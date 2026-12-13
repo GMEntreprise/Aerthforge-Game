@@ -4,15 +4,14 @@ using Aetherforge.CameraRig;
 using Aetherforge.Character;
 using Aetherforge.Flow;
 using Aetherforge.Interaction;
-using Aetherforge.Inventory;
-using Aetherforge.Localization;
 using Aetherforge.Presentation;
+using Aetherforge.Session;
+using Aetherforge.Settings;
+using Aetherforge.World;
 using Unity.Cinemachine;
 using UnityEditor;
-using UnityEditor.Animations;
 using UnityEditor.Events;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
@@ -31,13 +30,20 @@ namespace Aetherforge.EditorTools
             Camera view = BuildCamera(out CinemachineCamera rig, out CinemachineOrbitalFollow orbit);
             GameObject player = BuildPlayer(view.transform, bank);
             var input = player.GetComponent<PlayerInputReader>();
-            rig.Follow = rig.LookAt = player.transform.Find("CameraTarget");
-            PlayerCameraController cameraControl = Wire(rig.gameObject.AddComponent<PlayerCameraController>(), ("_orbit", orbit), ("_input", input));
+            Transform target = player.transform.Find("CameraTarget");
+            rig.Follow = rig.LookAt = target;
+            Wire(rig.gameObject.AddComponent<PlayerCameraController>(), ("_camera", rig), ("_orbit", orbit), ("_input", input), ("_motor", player.GetComponent<PlayerMotor>()), ("_target", target));
             rig.transform.SetPositionAndRotation(player.transform.position + new Vector3(0f, 2.6f, -4.4f), Quaternion.Euler(12f, 0f, 0f));
             view.transform.SetPositionAndRotation(rig.transform.position, rig.transform.rotation);
 
-            BuildGame(player, input, cameraControl, bank);
+            BuildGame(player, input, view, bank);
             BuildShard(WorldBuilder.Group(null, "Resources"));
+            Transform life = WorldBuilder.Group(null, "Life");
+            InhabitantsBuilder.Door(life, bank);
+            InhabitantsBuilder.Chest(life, bank);
+            InhabitantsBuilder.Arch(life, player.transform);
+            InhabitantsBuilder.Elwen(life, player.transform);
+            InhabitantsBuilder.Lumelin(life, player.GetComponent<PlayerMotor>(), bank);
             BuildAmbience(WorldBuilder.Group(null, "Ambience"), view.transform);
             BuildEffects(WorldBuilder.Group(null, "Effects"));
         }
@@ -55,28 +61,23 @@ namespace Aetherforge.EditorTools
             body.center = new Vector3(0f, 0.92f, 0f);
             body.minMoveDistance = 0f;
 
-            var hero = (GameObject)PrefabUtility.InstantiatePrefab(Paths.Require<GameObject>(ModelImport.HeroModel), player.transform);
-            hero.name = "Hero";
-            hero.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // The humanoid clips face -Z.
-            var animator = hero.GetComponent<Animator>();
-            animator.runtimeAnimatorController = Paths.Require<AnimatorController>(ContentSetup.Animator);
-            animator.applyRootMotion = false;
-            foreach (Transform part in hero.GetComponentsInChildren<Transform>()) part.gameObject.layer = ProjectSetup.PlayerLayer;
-            foreach (SkinnedMeshRenderer skin in hero.GetComponentsInChildren<SkinnedMeshRenderer>()) skin.updateWhenOffscreen = false;
+            Transform pivot = new GameObject("Pivot").transform;
+            pivot.SetParent(player.transform, false);
+            CharacterView character = CharacterBuilder.Build(pivot, "Character", ProjectSetup.PlayerLayer, true);
 
             Transform target = new GameObject("CameraTarget").transform;
             target.SetParent(player.transform, false);
             target.localPosition = Vector3.up * EyeLine;
 
-            PlayerInputReader input = Wire(player.AddComponent<PlayerInputReader>(), ("_actions", Paths.Require<InputActionAsset>(Paths.Content + "/Input/AetherforgeControls.inputactions")));
+            PlayerInputReader input = player.AddComponent<PlayerInputReader>();
             PlayerMotor motor = Wire(player.AddComponent<PlayerMotor>(), ("_config", Paths.Require<PlayerMovementConfig>(ContentSetup.Movement)), ("_input", input), ("_viewpoint", view));
-            PlayerAnimationController animation = Wire(player.AddComponent<PlayerAnimationController>(), ("_animator", animator), ("_motor", motor));
+            PlayerAnimationController animation = Wire(player.AddComponent<PlayerAnimationController>(), ("_view", character), ("_pivot", pivot), ("_motor", motor));
             PlayerInteractor interactor = Wire(player.AddComponent<PlayerInteractor>(), ("_input", input), ("_motor", motor), ("_animation", animation), ("_viewpoint", view),
                 ("_interactableLayers", 1 << ProjectSetup.InteractableLayer), ("_obstacleLayers", 1));
 
             AudioSource feet = Source(player.transform, "Feet", bank.Effects, 1f, 0.55f);
             feet.minDistance = 4f;
-            Wire(player.AddComponent<FootstepAudio>(), ("_motor", motor), ("_source", feet), ("_bank", bank));
+            Wire(player.AddComponent<FootstepAudio>(), ("_motor", motor), ("_view", character), ("_source", feet), ("_bank", bank));
             AudioSource hands = Source(player.transform, "Hands", bank.Effects, 0f, 0.8f);
             Wire(player.AddComponent<InteractionFeedback>(), ("_interactor", interactor), ("_source", hands), ("_bank", bank));
 
@@ -92,6 +93,7 @@ namespace Aetherforge.EditorTools
             view.nearClipPlane = 0.15f;
             view.farClipPlane = 1300f;
             view.allowHDR = true;
+            view.cullingMask = ~(1 << ProjectSetup.PreviewLayer);
             UniversalAdditionalCameraData data = view.GetUniversalAdditionalCameraData();
             data.renderPostProcessing = true;
             data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
@@ -132,21 +134,50 @@ namespace Aetherforge.EditorTools
 
         // ------------------------------------------------------------ composition root and interface
 
-        private static void BuildGame(GameObject player, PlayerInputReader input, PlayerCameraController cameraControl, SoundBank bank)
+        private static void BuildGame(GameObject player, PlayerInputReader input, Camera view, SoundBank bank)
         {
             var interactor = player.GetComponent<PlayerInteractor>();
             var root = new GameObject("Game");
             GameFlow flow = Wire(root.AddComponent<GameFlow>(), ("_input", input));
+            Conversation conversation = Wire(root.AddComponent<Conversation>(), ("_interactor", interactor), ("_flow", flow), ("_camera", Object.FindAnyObjectByType<PlayerCameraController>()));
+            GraphicsApplier graphics = Wire(root.AddComponent<GraphicsApplier>(), ("_camera", view), ("_sun", RenderSettings.sun), ("_terrain", Terrain.activeTerrain));
+            PreviewStage mirror = BuildMirror();
 
             var document = new GameObject("Hud", typeof(UIDocument)).GetComponent<UIDocument>();
             document.transform.SetParent(root.transform);
             document.panelSettings = Paths.Require<PanelSettings>(ContentSetup.Panel);
             document.visualTreeAsset = Paths.Require<VisualTreeAsset>(Paths.Content + "/UI/Hud.uxml");
             AudioSource sound = Source(document.transform, "InterfaceSound", bank.Interface, 0f, 0.8f);
-            GameHud hud = Wire(document.gameObject.AddComponent<GameHud>(), ("_input", input), ("_interactor", interactor), ("_flow", flow), ("_bank", bank), ("_source", sound));
+            GameHud hud = Wire(document.gameObject.AddComponent<GameHud>(), ("_input", input), ("_interactor", interactor), ("_flow", flow), ("_conversation", conversation), ("_mirror", mirror), ("_source", sound));
 
-            Wire(root.AddComponent<GameInstaller>(), ("_items", Paths.Require<ItemCatalogAsset>(ContentSetup.Items)), ("_french", Paths.Require<TextTable>(ContentSetup.French)),
-                ("_english", Paths.Require<TextTable>(ContentSetup.English)), ("_sounds", bank), ("_interactor", interactor), ("_camera", cameraControl), ("_hud", hud));
+            Wire(root.AddComponent<GameInstaller>(), ("_assets", Paths.Require<GameAssets>(ContentSetup.Game)), ("_player", player.GetComponent<PlayerMotor>()), ("_body", player.GetComponentInChildren<CharacterView>()),
+                ("_interactor", interactor), ("_hud", hud), ("_graphics", graphics));
+        }
+
+        /// <summary>The character shown in the inventory. High above the valley, so that nothing shades or crosses it.</summary>
+        private static PreviewStage BuildMirror()
+        {
+            RenderTexture image = Paths.LoadOrCreate(Paths.Settings + "/Mirror.renderTexture", () => new RenderTexture(720, 1080, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 });
+            Transform root = new GameObject("Mirror").transform;
+            root.position = new Vector3(0f, 400f, 0f);
+            var camera = new GameObject("MirrorCamera", typeof(Camera)).GetComponent<Camera>();
+            camera.transform.SetParent(root, false);
+            camera.targetTexture = image;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.clear;
+            camera.cullingMask = 1 << ProjectSetup.PreviewLayer;
+            camera.fieldOfView = 28f;
+            camera.nearClipPlane = 0.1f;
+            camera.farClipPlane = 12f;
+            camera.allowHDR = false;
+            camera.GetUniversalAdditionalCameraData().renderShadows = false;
+            var lights = new GameObject("Lights");
+            CharacterBuilder.Lamp(lights.transform, "Key", LightType.Point, new Vector3(1.4f, 2.3f, 2f), Vector3.up, "#FFE3BD", 3.2f, 7f);
+            CharacterBuilder.Lamp(lights.transform, "Fill", LightType.Point, new Vector3(-1.8f, 1.4f, 1.8f), Vector3.up, "#A9C6F2", 1.6f, 7f);
+            PreviewStage stage = CharacterBuilder.Stage(root, camera, lights);
+            stage.gameObject.SetActive(false);
+            camera.enabled = false;
+            return stage;
         }
 
         // ------------------------------------------------------------ crystal
@@ -216,7 +247,7 @@ namespace Aetherforge.EditorTools
             public readonly UnityEngine.Audio.AudioMixerGroup Music = AudioSetup.Group("Music");
         }
 
-        private static AudioSource Source(Transform parent, string name, UnityEngine.Audio.AudioMixerGroup group, float spatial, float volume)
+        public static AudioSource Source(Transform parent, string name, UnityEngine.Audio.AudioMixerGroup group, float spatial, float volume)
         {
             var source = new GameObject(name, typeof(AudioSource)).GetComponent<AudioSource>();
             source.transform.SetParent(parent, false);
@@ -228,7 +259,7 @@ namespace Aetherforge.EditorTools
             return source;
         }
 
-        private static AudioSource Spatial(AudioSource source, Vector3 position, float near, float far)
+        public static AudioSource Spatial(AudioSource source, Vector3 position, float near, float far)
         {
             source.transform.position = position;
             source.rolloffMode = AudioRolloffMode.Linear;

@@ -21,5 +21,14 @@ namespace Aetherforge.Tests
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
             Assert.That(problems, Is.Empty);
         }
+    
+        [Test]
+        public void TitleSceneIsComplete()
+        {
+            EditorSceneManager.OpenScene("Assets/Aetherforge/Scenes/Title/Title.unity");
+            List<string> problems = Validation.TitleScene();
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+            Assert.That(problems, Is.Empty);
+        }
     }
 }

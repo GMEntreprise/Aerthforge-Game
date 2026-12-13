@@ -7,9 +7,11 @@ namespace Aetherforge.Domain.Movement
     [Serializable]
     public sealed class MovementSettings
     {
-        public float WalkSpeed = 2f;
+        public float SlowWalkSpeed = 1.4f;
+        public float WalkSpeed = 2.2f;
         public float RunSpeed = 4.5f;
         public float SprintSpeed = 6.5f;
+        public float CrouchSpeed = 1.6f;
         public float GroundAcceleration = 22f;
         public float GroundDeceleration = 28f;
         public float AirControl = 0.35f;
@@ -22,9 +24,18 @@ namespace Aetherforge.Domain.Movement
 
         public float JumpVelocity => (float)Math.Sqrt(2f * -Gravity * JumpHeight);
 
+        /// <summary>Crouching caps every gait: sprinting crouched does not exist.</summary>
+        public float SpeedOf(Gait gait, Posture posture)
+        {
+            float speed = gait == Gait.SlowWalk ? SlowWalkSpeed : gait == Gait.Walk ? WalkSpeed : gait == Gait.Sprint ? SprintSpeed : RunSpeed;
+            return posture == Posture.Crouching ? Math.Min(speed, CrouchSpeed) : speed;
+        }
+
         public IReadOnlyList<string> Validate()
         {
             var errors = new List<string>();
+            Positive(errors, nameof(SlowWalkSpeed), SlowWalkSpeed);
+            Positive(errors, nameof(CrouchSpeed), CrouchSpeed);
             Positive(errors, nameof(WalkSpeed), WalkSpeed);
             Positive(errors, nameof(RunSpeed), RunSpeed);
             Positive(errors, nameof(SprintSpeed), SprintSpeed);
@@ -37,7 +48,7 @@ namespace Aetherforge.Domain.Movement
             if (!(CoyoteTime >= 0f && CoyoteTime <= 1f)) errors.Add("CoyoteTime must be between 0 and 1 second.");
             if (!(JumpBufferTime >= 0f && JumpBufferTime <= 1f)) errors.Add("JumpBufferTime must be between 0 and 1 second.");
             if (!(GroundStickSpeed >= 0f && GroundStickSpeed <= 20f)) errors.Add("GroundStickSpeed must be between 0 and 20.");
-            if (!(WalkSpeed <= RunSpeed && RunSpeed <= SprintSpeed)) errors.Add("Speeds must satisfy walk <= run <= sprint.");
+            if (!(SlowWalkSpeed <= WalkSpeed && WalkSpeed <= RunSpeed && RunSpeed <= SprintSpeed)) errors.Add("Speeds must satisfy slow walk <= walk <= run <= sprint.");
             return errors;
         }
 

@@ -5,7 +5,9 @@
         "Aetherforge.Domain",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Aetherforge.Editor"
+        "Aetherforge.Editor",
+        "Aetherforge.Runtime",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [
         "Editor"

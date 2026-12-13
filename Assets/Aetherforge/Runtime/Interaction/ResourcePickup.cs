@@ -1,6 +1,7 @@
-using System;
 using Aetherforge.Domain.Interaction;
 using Aetherforge.Domain.Inventory;
+using Aetherforge.Domain.World;
+using Aetherforge.Session;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -19,21 +20,35 @@ namespace Aetherforge.Interaction
         [SerializeField] private UnityEvent _collected = new UnityEvent();
 
         private ResourceNode _node;
+        private GatherInteraction _gather;
 
-        public ResourceNode Node => _node ??= new ResourceNode(_nodeId, new ItemId(_itemId), _quantity);
+        private static WorldState World => GameContext.Current.State.World;
+
+        public ResourceNode Node => _node ??= new ResourceNode(_nodeId, new ItemId(_itemId), _quantity, World.Has(WorldFact.Collected, _nodeId));
         public string PromptKey => _promptKey;
         public Vector3 FocusPoint => _focus.position;
         public bool IsAvailable => !Node.IsCollected;
         public float Duration => _duration;
+        public InteractionGesture Gesture => InteractionGesture.Gather;
 
-        public GatherResult Begin(GatherInteraction gather, float distance, bool hasLineOfSight) =>
-            gather.Begin(Node, distance, hasLineOfSight);
+        private void Start() => _visual.SetActive(IsAvailable);
 
-        public void OnCompleted(GatherResult result)
+        public bool Begin(InteractionAttempt attempt)
         {
-            if (result != GatherResult.Collected) return;
+            _gather = attempt.Gather;
+            return _gather.Begin(Node, attempt.Distance, attempt.HasLineOfSight) == GatherResult.Started;
+        }
+
+        public InteractionReport Complete()
+        {
+            GatherResult result = _gather.Complete();
+            if (result != GatherResult.Collected) return new InteractionReport(false, result == GatherResult.InventoryFull ? "inventory.full" : "interaction.failed");
+            World.Set(WorldFact.Collected, _nodeId);
             _visual.SetActive(false);
             _collected.Invoke();
+            return new InteractionReport(true, null, new ItemAmount(Node.Item, Node.Quantity));
         }
+
+        public void Cancel() => _gather?.Cancel();
     }
 }

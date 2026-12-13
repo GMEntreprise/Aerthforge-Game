@@ -9,9 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../Assets/Aetherforge/Domain/**/*.cs" />
-    <Compile Include="../../Assets/Aetherforge/Tests/EditMode/LocomotionTests.cs" />
-    <Compile Include="../../Assets/Aetherforge/Tests/EditMode/InventoryTests.cs" />
-    <Compile Include="../../Assets/Aetherforge/Tests/EditMode/InteractionTests.cs" />
+    <Compile Include="../../Assets/Aetherforge/Tests/EditMode/*.cs" Exclude="../../Assets/Aetherforge/Tests/EditMode/ConfigurationTests.cs;../../Assets/Aetherforge/Tests/EditMode/Unity*.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />

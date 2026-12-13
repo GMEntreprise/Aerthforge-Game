@@ -12,10 +12,13 @@ namespace Aetherforge.EditorTools
         public const string Materials = Content + "/Materials";
         public const string Environments = Content + "/Environments";
         public const string Hero = Content + "/Characters/Hero";
+        public const string Player = Content + "/Characters/Player";
+        public const string Lumelin = Content + "/Characters/Lumelin";
         public const string Settings = Root + "/Settings";
         public const string Generated = Content + "/Generated";
         public const string Prefabs = Root + "/Prefabs";
         public const string Scene = Root + "/Scenes/World/Brumeval.unity";
+        public const string Title = Root + "/Scenes/Title/Title.unity";
 
         public static void EnsureFolder(string path)
         {

@@ -16,13 +16,59 @@ MonoBehaviour:
   - Key: hud.region
     Text: Brumeval
   - Key: hud.hints
-    Text: "{Move}  se d\xE9placer  \xB7  {Sprint}  sprinter  \xB7  {Jump}  sauter\n{Inventory}  inventaire  \xB7  {Pause}  pause"
+    Text: "{Move}  se d\xE9placer  \xB7  {Sprint}  sprinter  \xB7  {Crouch}  s'accroupir  \xB7  {Jump}  sauter\n{Inventory}  inventaire  \xB7  {QuestJournal}  journal  \xB7  {Pause}  pause"
+  - Key: key.none
+    Text: "\u2014"
   - Key: key.Space
     Text: Espace
   - Key: key.Left Shift
     Text: Maj
+  - Key: key.Shift
+    Text: Maj
+  - Key: key.Right Shift
+    Text: Maj droite
+  - Key: key.Left Control
+    Text: Ctrl
+  - Key: key.Left Ctrl
+    Text: Ctrl
+  - Key: key.Control
+    Text: Ctrl
+  - Key: key.Right Control
+    Text: Ctrl droite
   - Key: key.Escape
     Text: "\xC9chap"
+  - Key: key.Caps Lock
+    Text: Verr. maj.
+  - Key: key.Enter
+    Text: "Entr\xE9e"
+  - Key: key.Tab
+    Text: Tab
+  - Key: key.Backspace
+    Text: "Retour arri\xE8re"
+  - Key: key.Left Alt
+    Text: Alt
+  - Key: key.Right Alt
+    Text: Alt droite
+  - Key: key.Left Button
+    Text: Clic gauche
+  - Key: key.Right Button
+    Text: Clic droit
+  - Key: key.Middle Button
+    Text: Clic molette
+  - Key: key.LMB
+    Text: Clic gauche
+  - Key: key.RMB
+    Text: Clic droit
+  - Key: key.MMB
+    Text: Clic molette
+  - Key: key.Up Arrow
+    Text: "Fl\xE8che haut"
+  - Key: key.Down Arrow
+    Text: "Fl\xE8che bas"
+  - Key: key.Left Arrow
+    Text: "Fl\xE8che gauche"
+  - Key: key.Right Arrow
+    Text: "Fl\xE8che droite"
   - Key: key.W/A/S/D
     Text: WASD
   - Key: key.Z/Q/S/D
@@ -31,45 +77,809 @@ MonoBehaviour:
     Text: Stick gauche
   - Key: key.Left Stick Press
     Text: L3
+  - Key: key.Right Stick Press
+    Text: R3
+  - Key: key.D-Pad/Left
+    Text: Croix gauche
+  - Key: key.D-Pad/Right
+    Text: Croix droite
+  - Key: key.D-Pad Left
+    Text: Croix gauche
+  - Key: key.D-Pad Right
+    Text: Croix droite
+  - Key: key.D-Pad/Up
+    Text: Croix haut
+  - Key: key.D-Pad/Down
+    Text: Croix bas
   - Key: interaction.gather_aether_shard
     Text: "Ramasser l'\xC9clat d'Aether"
   - Key: interaction.failed
     Text: Impossible de ramasser cet objet
+  - Key: interaction.open_door
+    Text: Ouvrir
+  - Key: interaction.close_door
+    Text: Fermer
+  - Key: interaction.door_locked
+    Text: "Porte verrouill\xE9e"
+  - Key: interaction.open_chest
+    Text: Ouvrir un coffre
+  - Key: interaction.talk_elwen
+    Text: "Parler \xE0 Elwen"
   - Key: item.aether_shard.name
     Text: "\xC9clat d'Aether"
   - Key: item.aether_shard.description
     Text: "Un fragment lumineux retrouv\xE9 pr\xE8s des anciennes pierres de la vall\xE9e."
-  - Key: inventory.title
-    Text: Inventaire
+  - Key: item.aether_shard.lore
+    Text: "Il pulse lentement, comme une respiration. Tenu pr\xE8s de l'oreille, on croirait entendre quelqu'un murmurer tr\xE8s loin."
+  - Key: item.equip
+    Text: "\xC9quiper"
+  - Key: item.unequip
+    Text: Retirer
+  - Key: item.examine
+    Text: Examiner
+  - Key: item.compare
+    Text: Comparer
+  - Key: item.comparing
+    Text: "Aper\xE7u : {0}, \xE0 la place de : {1}"
+  - Key: rarity.Common
+    Text: Commun
+  - Key: rarity.Uncommon
+    Text: Peu commun
+  - Key: rarity.Rare
+    Text: Rare
   - Key: inventory.full
     Text: Inventaire plein
   - Key: inventory.empty_slot
     Text: Emplacement vide
+  - Key: inventory.quantity
+    Text: "Quantit\xE9 :"
+  - Key: equipment.full
+    Text: "Inventaire plein : lib\xE9rez un emplacement avant de retirer cette pi\xE8ce"
+  - Key: equipment.required
+    Text: "Cette pi\xE8ce peut \xEAtre remplac\xE9e, mais pas retir\xE9e"
+  - Key: equipment.nothing
+    Text: Rien
+  - Key: slot.Head
+    Text: "T\xEAte"
+  - Key: slot.Torso
+    Text: Torse
+  - Key: slot.Legs
+    Text: Jambes
+  - Key: slot.Feet
+    Text: Pieds
+  - Key: slot.Hands
+    Text: Mains
+  - Key: slot.Scarf
+    Text: "\xC9charpe"
+  - Key: slot.Back
+    Text: Sac
+  - Key: book.Inventory
+    Text: Inventaire
+  - Key: book.Character
+    Text: Personnage
+  - Key: book.Journal
+    Text: Journal
+  - Key: book.settings
+    Text: "Param\xE8tres"
+  - Key: book.close
+    Text: Fermer
+  - Key: book.worn
+    Text: "Tenue port\xE9e"
+  - Key: book.customize
+    Text: Personnaliser mon apparence
+  - Key: journal.active
+    Text: "Qu\xEAtes en cours"
+  - Key: journal.completed
+    Text: "Qu\xEAtes termin\xE9es"
+  - Key: journal.active_none
+    Text: "Aucune qu\xEAte en cours. Quelqu'un au pont aurait peut-\xEAtre besoin d'aide."
+  - Key: journal.completed_none
+    Text: "Aucune qu\xEAte termin\xE9e pour l'instant."
+  - Key: journal.objective
+    Text: Objectif
+  - Key: journal.reward
+    Text: "R\xE9compense"
+  - Key: quest.updated
+    Text: "Journal mis \xE0 jour :"
+  - Key: quest.completed
+    Text: "Qu\xEAte termin\xE9e :"
   - Key: pause.title
     Text: Pause
   - Key: pause.resume
     Text: Reprendre
   - Key: pause.settings
     Text: "Param\xE8tres"
+  - Key: pause.menu
+    Text: Menu principal
   - Key: pause.quit
     Text: Quitter
+  - Key: pause.confirm_quit
+    Text: "Quitter le jeu ? Votre progression est enregistr\xE9e."
+  - Key: dialog.cancel
+    Text: Annuler
+  - Key: dialog.ok
+    Text: Compris
+  - Key: title.subtitle
+    Text: "La vall\xE9e de Brumeval"
+  - Key: title.continue
+    Text: Continuer
+  - Key: title.new_game
+    Text: Nouvelle partie
+  - Key: title.customize
+    Text: Personnaliser
+  - Key: title.settings
+    Text: "Param\xE8tres"
+  - Key: title.quit
+    Text: Quitter
+  - Key: title.confirm_new
+    Text: "Commencer une nouvelle partie ? Le personnage actuel sera remplac\xE9 ; une copie de sa sauvegarde est archiv\xE9e."
+  - Key: title.damaged
+    Text: "La sauvegarde est illisible. Elle est conserv\xE9e sur le disque et sera archiv\xE9e si vous commencez une nouvelle partie."
+  - Key: title.too_recent
+    Text: "Cette sauvegarde vient d'une version plus r\xE9cente du jeu. Elle n'a pas \xE9t\xE9 modifi\xE9e."
+  - Key: title.recovered
+    Text: "La derni\xE8re sauvegarde \xE9tait ab\xEEm\xE9e : la pr\xE9c\xE9dente a \xE9t\xE9 restaur\xE9e."
+  - Key: creator.title
+    Text: "Cr\xE9er mon personnage"
+  - Key: creator.title_edit
+    Text: Personnaliser
+  - Key: creator.category.Identity
+    Text: "Identit\xE9"
+  - Key: creator.category.Skin
+    Text: Apparence
+  - Key: creator.category.Face
+    Text: Visage
+  - Key: creator.category.Hair
+    Text: Cheveux
+  - Key: creator.category.Eyes
+    Text: Yeux
+  - Key: creator.category.Silhouette
+    Text: Silhouette
+  - Key: creator.category.Outfit
+    Text: Tenue
+  - Key: creator.category.Accessories
+    Text: Accessoires
+  - Key: creator.name
+    Text: Nom du personnage
+  - Key: creator.presets
+    Text: "Apparences de d\xE9part"
+  - Key: creator.name_error.Empty
+    Text: Choisissez un nom.
+  - Key: creator.name_error.TooLong
+    Text: "Ce nom est trop long (24 caract\xE8res au plus)."
+  - Key: creator.name_error.UnsupportedCharacter
+    Text: "Ce nom contient un caract\xE8re non pris en charge."
+  - Key: creator.randomize
+    Text: "Al\xE9atoire"
+  - Key: creator.undo
+    Text: Annuler
+  - Key: creator.redo
+    Text: "R\xE9tablir"
+  - Key: creator.reset_all
+    Text: "Tout r\xE9initialiser"
+  - Key: creator.reset
+    Text: "R\xE9initialiser"
+  - Key: creator.lock
+    Text: Verrouiller au tirage
+  - Key: creator.back
+    Text: Retour
+  - Key: creator.start
+    Text: Commencer l'aventure
+  - Key: creator.save
+    Text: Enregistrer les modifications
+  - Key: creator.abandon
+    Text: Abandonner les modifications ?
+  - Key: creator.abandon_yes
+    Text: Abandonner
+  - Key: creator.abandon_no
+    Text: "Continuer \xE0 modifier"
+  - Key: option.none
+    Text: Aucun
+  - Key: preview.face
+    Text: Visage
+  - Key: preview.upper
+    Text: Buste
+  - Key: preview.full
+    Text: En pied
+  - Key: preview.back
+    Text: Dos
+  - Key: preview.reset
+    Text: Recentrer
+  - Key: preview.idle
+    Text: Repos
+  - Key: preview.walk
+    Text: Marche
+  - Key: preview.run
+    Text: Course
+  - Key: preview.neutral
+    Text: "Lumi\xE8re neutre"
+  - Key: preview.outdoor
+    Text: "Ext\xE9rieur"
   - Key: settings.title
     Text: "Param\xE8tres"
-  - Key: settings.volume
-    Text: "Volume g\xE9n\xE9ral"
-  - Key: settings.music
-    Text: Musique
-  - Key: settings.sensitivity
-    Text: "Sensibilit\xE9 cam\xE9ra"
-  - Key: settings.quality
-    Text: "Qualit\xE9"
-  - Key: settings.fullscreen
+  - Key: settings.apply
+    Text: Appliquer
+  - Key: settings.cancel
+    Text: Annuler
+  - Key: settings.defaults
+    Text: "Restaurer les valeurs par d\xE9faut"
+  - Key: settings.unsaved
+    Text: "Des r\xE9glages n'ont pas \xE9t\xE9 enregistr\xE9s."
+  - Key: settings.discard
+    Text: Ne pas enregistrer
+  - Key: settings.keep
+    Text: Conserver
+  - Key: settings.revert
+    Text: Revenir
+  - Key: settings.confirm_display
+    Text: "Conserver cet affichage ? Retour \xE0 l'affichage pr\xE9c\xE9dent dans {0} s."
+  - Key: settings.native
+    Text: Native
+  - Key: settings.restore_controls
+    Text: Restaurer toutes les commandes de cet appareil ?
+  - Key: settings.keyboard
+    Text: Clavier et souris
+  - Key: settings.gamepad
+    Text: Manette
+  - Key: settings.waiting
+    Text: "Appuyez sur une commande\u2026"
+  - Key: settings.default
+    Text: "Par d\xE9faut"
+  - Key: settings.fixed_keyboard
+    Text: "\xC9chap annule la saisie. La souris, la molette, \xC9chap et les fl\xE8ches restent toujours disponibles."
+  - Key: settings.fixed_gamepad
+    Text: "\xC9chap annule la saisie. Les sticks, la croix haut et bas, et le bouton Menu restent toujours disponibles."
+  - Key: settings.reserved
+    Text: "\xAB {0} \xBB est r\xE9serv\xE9 \xE0 une commande essentielle."
+  - Key: settings.conflict
+    Text: "\xAB {0} \xBB est d\xE9j\xE0 utilis\xE9 par : {1}. \xC9changer les deux commandes ?"
+  - Key: settings.swap
+    Text: "\xC9changer"
+  - Key: settings.tab.General
+    Text: "G\xE9n\xE9ral"
+  - Key: settings.tab.Controls
+    Text: Commandes
+  - Key: settings.tab.Character
+    Text: Personnage
+  - Key: settings.tab.Camera
+    Text: "Cam\xE9ra"
+  - Key: settings.tab.Gamepad
+    Text: Manette
+  - Key: settings.tab.Graphics
+    Text: Graphismes
+  - Key: settings.tab.Display
+    Text: Affichage
+  - Key: settings.tab.Audio
+    Text: Audio
+  - Key: settings.tab.Accessibility
+    Text: "Accessibilit\xE9"
+  - Key: settings.tab.Interface
+    Text: Interface
+  - Key: settings.English
+    Text: Langue
+  - Key: settings.Hints
+    Text: Aide des commandes
+  - Key: settings.QuestTracker
+    Text: Suivi de l'objectif
+  - Key: settings.ConfirmQuit
+    Text: Confirmer avant de quitter
+  - Key: settings.SprintToggle
+    Text: Sprint
+  - Key: settings.CrouchToggle
+    Text: Accroupissement
+  - Key: settings.WalkByDefault
+    Text: "Allure par d\xE9faut"
+  - Key: settings.MouseX
+    Text: "Sensibilit\xE9 horizontale"
+  - Key: settings.MouseY
+    Text: "Sensibilit\xE9 verticale"
+  - Key: settings.InvertX
+    Text: Inverser l'axe horizontal
+  - Key: settings.InvertY
+    Text: Inverser l'axe vertical
+  - Key: settings.CameraDistance
+    Text: Distance
+  - Key: settings.FieldOfView
+    Text: Champ de vision
+  - Key: settings.CameraSmoothing
+    Text: Lissage du suivi
+  - Key: settings.Recentre
+    Text: Recentrage automatique
+  - Key: settings.PadSensitivity
+    Text: "Sensibilit\xE9 du stick"
+  - Key: settings.DeadZone
+    Text: Zone morte
+  - Key: settings.Vibration
+    Text: Vibrations
+  - Key: settings.Quality
+    Text: "Qualit\xE9 g\xE9n\xE9rale"
+  - Key: settings.Shadows
+    Text: Ombres
+  - Key: settings.Vegetation
+    Text: "Densit\xE9 de l'herbe"
+  - Key: settings.Textures
+    Text: Textures
+  - Key: settings.AntiAliasing
+    Text: "Anticr\xE9nelage"
+  - Key: settings.AmbientOcclusion
+    Text: Occlusion ambiante
+  - Key: settings.RenderScale
+    Text: "\xC9chelle de rendu"
+  - Key: settings.Resolution
+    Text: "R\xE9solution"
+  - Key: settings.Fullscreen
     Text: "Plein \xE9cran"
-  - Key: settings.back
-    Text: Retour
+  - Key: settings.VSync
+    Text: Synchronisation verticale
+  - Key: settings.FrameLimit
+    Text: Limite d'images par seconde
+  - Key: settings.MasterVolume
+    Text: "Volume g\xE9n\xE9ral"
+  - Key: settings.MusicVolume
+    Text: Musique
+  - Key: settings.AmbienceVolume
+    Text: Ambiance
+  - Key: settings.EffectsVolume
+    Text: Effets
+  - Key: settings.InterfaceVolume
+    Text: Interface
+  - Key: settings.InterfaceScale
+    Text: Taille de l'interface
+  - Key: settings.TextSize
+    Text: Taille du texte
+  - Key: settings.ReducedMotion
+    Text: "Mouvements r\xE9duits"
+  - Key: language.fr
+    Text: "Fran\xE7ais"
+  - Key: language.en
+    Text: English
+  - Key: choice.yes
+    Text: Oui
+  - Key: choice.no
+    Text: Non
+  - Key: choice.hold
+    Text: Maintenir
+  - Key: choice.toggle
+    Text: Basculer
+  - Key: choice.run
+    Text: Course
+  - Key: choice.walk
+    Text: Marche
+  - Key: choice.off
+    Text: Sans
+  - Key: choice.hard
+    Text: Nettes
+  - Key: choice.soft
+    Text: Douces
+  - Key: choice.fxaa
+    Text: FXAA
+  - Key: choice.smaa
+    Text: SMAA
+  - Key: choice.unlimited
+    Text: Sans limite
+  - Key: choice.30
+    Text: 30
+  - Key: choice.60
+    Text: 60
+  - Key: choice.120
+    Text: 120
+  - Key: choice.small
+    Text: Petit
+  - Key: choice.normal
+    Text: Normal
+  - Key: choice.large
+    Text: Grand
+  - Key: choice.very_large
+    Text: "Tr\xE8s grand"
   - Key: quality.low
     Text: Basse
   - Key: quality.medium
     Text: Moyenne
   - Key: quality.high
     Text: "\xC9lev\xE9e"
+  - Key: action.Move.up
+    Text: Avancer
+  - Key: action.Move.down
+    Text: Reculer
+  - Key: action.Move.left
+    Text: "Aller \xE0 gauche"
+  - Key: action.Move.right
+    Text: "Aller \xE0 droite"
+  - Key: action.Jump
+    Text: Sauter
+  - Key: action.Sprint
+    Text: Sprinter
+  - Key: action.ToggleWalk
+    Text: Marche lente
+  - Key: action.AutoWalk
+    Text: Marche automatique
+  - Key: action.Crouch
+    Text: S'accroupir
+  - Key: action.Interact
+    Text: Interagir
+  - Key: action.Inventory
+    Text: Inventaire
+  - Key: action.Character
+    Text: Personnage
+  - Key: action.QuestJournal
+    Text: Journal
+  - Key: action.Pause
+    Text: Pause
+  - Key: action.Zoom
+    Text: Zoom
+  - Key: npc.elwen.name
+    Text: Elwen
+  - Key: npc.elwen.role
+    Text: Gardienne du pont
+  - Key: quest.whispers_of_the_arch.title
+    Text: Les murmures de l'arche
+  - Key: quest.whispers_of_the_arch.summary
+    Text: "Elwen a remarqu\xE9 d'\xE9tranges fragments pr\xE8s de la vieille arche, au nord du pont. Elle aimerait en voir un de ses propres yeux."
+  - Key: quest.whispers_of_the_arch.step.Explore
+    Text: Explorer la vieille arche, au nord du pont
+  - Key: quest.whispers_of_the_arch.step.Collect
+    Text: "Trouver un \xC9clat d'Aether pr\xE8s de l'arche"
+  - Key: quest.whispers_of_the_arch.step.Return
+    Text: "Apporter l'\xC9clat d'Aether \xE0 Elwen"
+  - Key: elwen.intro
+    Text: "Tu es nouveau dans la vall\xE9e, n'est-ce pas ?\nDepuis quelques jours, d'\xE9tranges fragments apparaissent pr\xE8s de la vieille arche. Personne ne sait vraiment d'o\xF9 ils viennent."
+  - Key: elwen.choice.go
+    Text: Je peux aller voir.
+  - Key: elwen.choice.about
+    Text: Que sais-tu de ces fragments ?
+  - Key: elwen.choice.later
+    Text: Je reviendrai plus tard.
+  - Key: elwen.accepted
+    Text: "Merci. Traverse le pont et suis le sentier jusqu'aux pierres. Si tu trouves un fragment, rapporte-le-moi : je te le garderai pr\xE9cieusement, et tu ne repartiras pas les mains vides."
+  - Key: elwen.choice.have
+    Text: J'en ai justement un sur moi.
+  - Key: elwen.choice.leave
+    Text: "\xC0 bient\xF4t, Elwen."
+  - Key: elwen.about
+    Text: "Ils luisent \xE0 la tomb\xE9e du jour, et les pierres bourdonnent quand on les approche. Ma grand-m\xE8re disait que l'arche se souvient de ceux qui passent dessous. Je n'y ai jamais cru\u2026 jusqu'\xE0 la semaine derni\xE8re."
+  - Key: elwen.later
+    Text: Prends ton temps. Le pont ne bougera pas, et moi non plus.
+  - Key: elwen.active
+    Text: "As-tu trouv\xE9 quelque chose du c\xF4t\xE9 de l'arche ? Le sentier commence juste de l'autre c\xF4t\xE9 du pont."
+  - Key: elwen.choice.searching
+    Text: "Pas encore, je continue \xE0 chercher."
+  - Key: elwen.ready
+    Text: "Cette lueur dans ta main\u2026 Tu en as trouv\xE9 un. Puis-je le garder pour l'\xE9tudier ?"
+  - Key: elwen.choice.give
+    Text: "Tiens, il est \xE0 toi. (Donner un \xC9clat d'Aether)"
+  - Key: elwen.choice.keep
+    Text: J'aimerais le garder encore un peu.
+  - Key: elwen.thanks
+    Text: "Il est ti\xE8de\u2026 comme s'il respirait. Prends cette \xE9charpe : je l'ai tiss\xE9e avec le motif des runes. Elle te reconna\xEEtra quand tu repasseras sous l'arche."
+  - Key: elwen.choice.thanks
+    Text: Merci, Elwen.
+  - Key: elwen.after
+    Text: "Le fragment murmure toujours, la nuit. Je note tout ce que j'entends. Reviens me voir, la vall\xE9e n'a pas fini de parler."
+  - Key: skin.tone
+    Text: Teint
+  - Key: skin.tone.porcelain
+    Text: Porcelaine
+  - Key: skin.tone.ivory
+    Text: Ivoire
+  - Key: skin.tone.rose
+    Text: "Ros\xE9"
+  - Key: skin.tone.sand
+    Text: Sable
+  - Key: skin.tone.wheat
+    Text: "Bl\xE9"
+  - Key: skin.tone.honey
+    Text: Miel
+  - Key: skin.tone.olive
+    Text: Olive
+  - Key: skin.tone.amber
+    Text: Ambre
+  - Key: skin.tone.copper
+    Text: Cuivre
+  - Key: skin.tone.chestnut
+    Text: "Ch\xE2taigne"
+  - Key: skin.tone.cocoa
+    Text: Cacao
+  - Key: skin.tone.umber
+    Text: Terre d'ombre
+  - Key: skin.tone.ebony
+    Text: "\xC9b\xE8ne"
+  - Key: skin.tone.night
+    Text: Nuit
+  - Key: skin.marks
+    Text: Marques
+  - Key: skin.marks.none
+    Text: Aucune
+  - Key: skin.marks.freckles
+    Text: Taches de rousseur
+  - Key: skin.marks.scar
+    Text: Cicatrice
+  - Key: skin.marks.star
+    Text: "\xC9toile"
+  - Key: skin.marks.stripes
+    Text: Traits d'Aether
+  - Key: face.shape
+    Text: Forme du visage
+  - Key: face.shape.natural
+    Text: Naturel
+  - Key: face.shape.soft
+    Text: Doux
+  - Key: face.shape.angular
+    Text: Anguleux
+  - Key: face.shape.slender
+    Text: Fin
+  - Key: face.shape.broad
+    Text: Large
+  - Key: face.shape.marked
+    Text: "Marqu\xE9"
+  - Key: face.brows
+    Text: Sourcils
+  - Key: face.brows.natural
+    Text: Naturels
+  - Key: face.brows.thick
+    Text: "\xC9pais"
+  - Key: face.brows.thin
+    Text: Fins
+  - Key: face.beard
+    Text: Barbe
+  - Key: face.beard.none
+    Text: Aucune
+  - Key: face.beard.full
+    Text: Courte
+  - Key: hair.style
+    Text: Coiffure
+  - Key: hair.style.short
+    Text: Courte
+  - Key: hair.style.medium
+    Text: Mi-longue
+  - Key: hair.style.wavy
+    Text: "Ondul\xE9e"
+  - Key: hair.style.curly
+    Text: "Boucl\xE9e"
+  - Key: hair.style.long
+    Text: Longue
+  - Key: hair.style.ponytail
+    Text: Queue de cheval
+  - Key: hair.style.buns
+    Text: Chignons
+  - Key: hair.style.shaved
+    Text: "Ras\xE9e"
+  - Key: hair.style.bald
+    Text: Sans cheveux
+  - Key: hair.colour
+    Text: Couleur
+  - Key: hair.colour.ink
+    Text: Encre
+  - Key: hair.colour.brown
+    Text: Brun
+  - Key: hair.colour.chestnut
+    Text: "Ch\xE2tain"
+  - Key: hair.colour.hazel
+    Text: Noisette
+  - Key: hair.colour.auburn
+    Text: Auburn
+  - Key: hair.colour.copper
+    Text: "Cuivr\xE9"
+  - Key: hair.colour.honey
+    Text: Miel
+  - Key: hair.colour.wheat
+    Text: "Bl\xE9"
+  - Key: hair.colour.ash
+    Text: "Cendr\xE9"
+  - Key: hair.colour.silver
+    Text: Argent
+  - Key: hair.colour.mist
+    Text: Brume bleue
+  - Key: hair.colour.moss
+    Text: Mousse
+  - Key: eyes.colour
+    Text: Iris
+  - Key: eyes.colour.brown
+    Text: Brun
+  - Key: eyes.colour.hazel
+    Text: Noisette
+  - Key: eyes.colour.amber
+    Text: Ambre
+  - Key: eyes.colour.green
+    Text: Vert
+  - Key: eyes.colour.sage
+    Text: Sauge
+  - Key: eyes.colour.blue
+    Text: Bleu
+  - Key: eyes.colour.ice
+    Text: Glacier
+  - Key: eyes.colour.grey
+    Text: Gris
+  - Key: eyes.colour.violet
+    Text: Violet
+  - Key: eyes.colour.aether
+    Text: Aether
+  - Key: body.type
+    Text: Morphologie
+  - Key: body.type.broad
+    Text: Carrure large
+  - Key: body.type.slight
+    Text: Carrure fine
+  - Key: shape.height
+    Text: Taille
+  - Key: shape.build
+    Text: Corpulence
+  - Key: outfit.torso
+    Text: Haut
+  - Key: dye.torso
+    Text: Teinture du haut
+  - Key: dye.torso.original
+    Text: D'origine
+  - Key: dye.torso.midnight
+    Text: Nuit
+  - Key: dye.torso.teal
+    Text: Sarcelle
+  - Key: dye.torso.forest
+    Text: "For\xEAt"
+  - Key: dye.torso.moss
+    Text: Mousse
+  - Key: dye.torso.ochre
+    Text: Ocre
+  - Key: dye.torso.rust
+    Text: Rouille
+  - Key: dye.torso.burgundy
+    Text: Bordeaux
+  - Key: dye.torso.plum
+    Text: Prune
+  - Key: dye.torso.slate
+    Text: Ardoise
+  - Key: dye.torso.ivory
+    Text: Ivoire
+  - Key: outfit.legs
+    Text: Bas
+  - Key: dye.legs
+    Text: Teinture du bas
+  - Key: dye.legs.original
+    Text: D'origine
+  - Key: dye.legs.midnight
+    Text: Nuit
+  - Key: dye.legs.teal
+    Text: Sarcelle
+  - Key: dye.legs.forest
+    Text: "For\xEAt"
+  - Key: dye.legs.moss
+    Text: Mousse
+  - Key: dye.legs.ochre
+    Text: Ocre
+  - Key: dye.legs.rust
+    Text: Rouille
+  - Key: dye.legs.burgundy
+    Text: Bordeaux
+  - Key: dye.legs.plum
+    Text: Prune
+  - Key: dye.legs.slate
+    Text: Ardoise
+  - Key: dye.legs.ivory
+    Text: Ivoire
+  - Key: outfit.feet
+    Text: Bottes
+  - Key: dye.feet
+    Text: Teinte des cuirs
+  - Key: dye.feet.original
+    Text: D'origine
+  - Key: dye.feet.tan
+    Text: Fauve
+  - Key: dye.feet.chestnut
+    Text: "Ch\xE2taigne"
+  - Key: dye.feet.dark
+    Text: "Brun fonc\xE9"
+  - Key: dye.feet.black
+    Text: Noir
+  - Key: dye.feet.grey
+    Text: Gris
+  - Key: dye.feet.red
+    Text: Cerise
+  - Key: dye.feet.green
+    Text: Vert de gris
+  - Key: outfit.scarf
+    Text: "\xC9charpe"
+  - Key: dye.scarf
+    Text: "Teinture de l'\xE9charpe"
+  - Key: dye.scarf.original
+    Text: D'origine
+  - Key: dye.scarf.midnight
+    Text: Nuit
+  - Key: dye.scarf.teal
+    Text: Sarcelle
+  - Key: dye.scarf.forest
+    Text: "For\xEAt"
+  - Key: dye.scarf.moss
+    Text: Mousse
+  - Key: dye.scarf.ochre
+    Text: Ocre
+  - Key: dye.scarf.rust
+    Text: Rouille
+  - Key: dye.scarf.burgundy
+    Text: Bordeaux
+  - Key: dye.scarf.plum
+    Text: Prune
+  - Key: dye.scarf.slate
+    Text: Ardoise
+  - Key: dye.scarf.ivory
+    Text: Ivoire
+  - Key: outfit.hands
+    Text: Gants
+  - Key: outfit.head
+    Text: Coiffe
+  - Key: outfit.back
+    Text: Sac
+  - Key: preset.brumeval
+    Text: Apprenti de Brumeval
+  - Key: preset.workshop
+    Text: Mains d'atelier
+  - Key: preset.autumn
+    Text: Sentier d'automne
+  - Key: preset.watch
+    Text: Veille de nuit
+  - Key: preset.herbs
+    Text: Cueillette
+  - Key: equipment.torso.apprentice
+    Text: Tunique de l'apprenti
+  - Key: equipment.torso.apprentice.description
+    Text: "Une tunique bleue, solide et bien coup\xE9e."
+  - Key: equipment.torso.apprentice.lore
+    Text: "Le bleu de Brumeval se tire d'une fleur qui ne pousse qu'au bord du ruisseau. On l'offre \xE0 ceux qui commencent leur apprentissage."
+  - Key: equipment.torso.artisan
+    Text: Chemise de l'artisan
+  - Key: equipment.torso.artisan.description
+    Text: "Une chemise de lin l\xE9g\xE8re, aux manches retrouss\xE9es."
+  - Key: equipment.torso.artisan.lore
+    Text: "Dans les ateliers du village, on reconna\xEEt les bonnes chemises \xE0 leurs reprises."
+  - Key: equipment.legs.apprentice
+    Text: Pantalon de l'apprenti
+  - Key: equipment.legs.apprentice.description
+    Text: Un pantalon souple, fait pour les longues marches.
+  - Key: equipment.legs.apprentice.lore
+    Text: "Les genoux sont renforc\xE9s : les apprentis passent beaucoup de temps \xE0 observer le sol."
+  - Key: equipment.legs.artisan
+    Text: Pantalon de toile
+  - Key: equipment.legs.artisan.description
+    Text: Une toile ample et confortable.
+  - Key: equipment.legs.artisan.lore
+    Text: "Tiss\xE9 par la maison pr\xE8s du pont, avec une poche int\xE9rieure pour les petits outils."
+  - Key: equipment.feet.apprentice
+    Text: Bottes de l'apprenti
+  - Key: equipment.feet.apprentice.description
+    Text: "De bonnes bottes de cuir \xE0 revers."
+  - Key: equipment.feet.apprentice.lore
+    Text: Le cuir garde la marque de chaque chemin. Celles-ci en attendent encore beaucoup.
+  - Key: equipment.feet.artisan
+    Text: Bottines d'atelier
+  - Key: equipment.feet.artisan.description
+    Text: "Des bottines basses, faciles \xE0 enfiler."
+  - Key: equipment.feet.artisan.lore
+    Text: "La semelle ne glisse pas sur la pierre mouill\xE9e de la fontaine."
+  - Key: equipment.hands.artisan
+    Text: Gants de l'artisan
+  - Key: equipment.hands.artisan.description
+    Text: "Des gants de cuir \xE0 boucles, us\xE9s juste ce qu'il faut."
+  - Key: equipment.hands.artisan.lore
+    Text: "Une initiale est grav\xE9e \xE0 l'int\xE9rieur du poignet gauche. Elle est devenue illisible."
+  - Key: equipment.head.hood
+    Text: Capuche de voyage
+  - Key: equipment.head.hood.description
+    Text: "Elle prot\xE8ge du vent et de la brume du matin."
+  - Key: equipment.head.hood.lore
+    Text: "Les anciens disent que la brume de la vall\xE9e parle \xE0 ceux qui gardent la t\xEAte couverte."
+  - Key: equipment.scarf.traveler
+    Text: "\xC9charpe du voyageur"
+  - Key: equipment.scarf.traveler.description
+    Text: "Une longue \xE9charpe de laine rousse."
+  - Key: equipment.scarf.traveler.lore
+    Text: "Elle a travers\xE9 plus de cols que son propri\xE9taire."
+  - Key: equipment.scarf.brumeval
+    Text: "\xC9charpe de Brumeval"
+  - Key: equipment.scarf.brumeval.description
+    Text: "Une \xE9charpe bleue bord\xE9e de fil d'or, offerte par Elwen."
+  - Key: equipment.scarf.brumeval.lore
+    Text: "Le motif reprend les runes de la vieille arche. Pr\xE8s des pierres, le fil semble ti\xE9dir."
+  - Key: equipment.back.satchel
+    Text: Sac de voyage
+  - Key: equipment.back.satchel.description
+    Text: "Un sac de cuir port\xE9 sur la hanche."
+  - Key: equipment.back.satchel.lore
+    Text: "Il reste dans le fond une carte pli\xE9e en huit, trop us\xE9e pour \xEAtre lue."

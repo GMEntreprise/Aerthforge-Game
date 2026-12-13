@@ -1,62 +1,125 @@
 using System;
 using Aetherforge.Character;
+using Aetherforge.Domain.Flow;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Aetherforge.Flow
 {
-    public enum GameMode { Exploring, Inventory, Paused }
-
-    /// <summary>Sole owner of the current mode, time scale and cursor.</summary>
+    /// <summary>Sole owner of the control context, time scale and cursor.</summary>
     public sealed class GameFlow : MonoBehaviour
     {
         [SerializeField] private PlayerInputReader _input;
 
-        public event Action<GameMode> ModeChanged;
-        public GameMode Mode { get; private set; }
+        private readonly ModeStack _modes = new ModeStack();
+        private int _handledFrame = -1;
+
+        /// <summary>Previous mode, then new mode.</summary>
+        public event Action<GameMode, GameMode> ModeChanged;
+        public GameMode Mode => _modes.Current;
+
+        /// <summary>Lets a screen keep itself open, for instance to ask about unsaved changes.</summary>
+        public Func<GameMode, bool> MayLeave { get; set; }
 
         private void OnEnable()
         {
+            _modes.Changed += Apply;
             _input.InventoryPressed += ToggleInventory;
+            _input.CharacterPressed += ToggleCharacter;
+            _input.JournalPressed += ToggleJournal;
             _input.PausePressed += OnPausePressed;
-            _input.CancelPressed += Resume;
+            _input.CancelPressed += OnCancel;
+            InputSystem.onDeviceChange += OnDeviceChange;
         }
 
-        private void Start() => Apply(GameMode.Exploring);
+        private void Start() => Apply(Mode, Mode);
 
         private void OnDisable()
         {
+            _modes.Changed -= Apply;
             _input.InventoryPressed -= ToggleInventory;
+            _input.CharacterPressed -= ToggleCharacter;
+            _input.JournalPressed -= ToggleJournal;
             _input.PausePressed -= OnPausePressed;
-            _input.CancelPressed -= Resume;
+            _input.CancelPressed -= OnCancel;
+            InputSystem.onDeviceChange -= OnDeviceChange;
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        public void Resume() => Change(GameMode.Exploring);
+        public bool Enter(GameMode mode) => _modes.Push(mode);
 
-        public void ToggleInventory()
+        /// <summary>Returns to the context underneath the current one.</summary>
+        public bool Back()
         {
-            if (Mode == GameMode.Paused) return;
-            Change(Mode == GameMode.Inventory ? GameMode.Exploring : GameMode.Inventory);
+            if (MayLeave != null && !MayLeave(Mode)) return false;
+            return _modes.Pop();
         }
 
-        private void OnPausePressed() => Change(Mode == GameMode.Exploring ? GameMode.Paused : GameMode.Exploring);
-
-        private void Change(GameMode mode)
+        /// <summary>Leaves every screen, whatever was opened on top of what.</summary>
+        public void Resume()
         {
-            if (mode != Mode) Apply(mode);
+            while (Mode != GameMode.Exploring && Back()) { }
         }
 
-        private void Apply(GameMode mode)
+        public void ToggleInventory() => Toggle(GameMode.Inventory);
+        public void ToggleCharacter() => Toggle(GameMode.Character);
+        public void ToggleJournal() => Toggle(GameMode.Journal);
+
+        private void Toggle(GameMode panel)
         {
-            Mode = mode;
+            if (!Claim()) return;
+            if (Mode == panel) Back();
+            else Enter(panel);
+        }
+
+        private void OnPausePressed()
+        {
+            if (!Claim()) return;
+            if (Mode == GameMode.Exploring) Enter(GameMode.Paused);
+            else Back();
+        }
+
+        private void OnCancel()
+        {
+            if (Mode != GameMode.Exploring && Mode != GameMode.Rebinding && Claim()) Back();
+        }
+
+        /// <summary>Losing the controller or the window must not leave the character running.</summary>
+        private void OnDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            if ((change == InputDeviceChange.Disconnected || change == InputDeviceChange.Removed) && device is Gamepad && _input.IsGamepad) Interrupt();
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused && !Application.runInBackground && !Application.isEditor) Interrupt();
+        }
+
+        private void Interrupt()
+        {
+            if (Mode == GameMode.Exploring) Enter(GameMode.Paused);
+        }
+
+        /// <summary>One key can be bound to several maps: only its first effect of the frame counts, even when it only opened a question.</summary>
+        private bool Claim()
+        {
+            if (Time.frameCount == _handledFrame) return false;
+            _handledFrame = Time.frameCount;
+            return true;
+        }
+
+        private void Apply(GameMode previous, GameMode mode)
+        {
+            if (previous != mode) _handledFrame = Time.frameCount;
             bool exploring = mode == GameMode.Exploring;
-            Time.timeScale = mode == GameMode.Paused ? 0f : 1f;
+            Time.timeScale = _modes.Contains(GameMode.Paused) || _modes.Contains(GameMode.Settings) ? 0f : 1f;
             _input.SetGameplayEnabled(exploring);
+            _input.SetPanelKeysEnabled(mode != GameMode.Rebinding);
             Cursor.lockState = exploring ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !exploring;
-            ModeChanged?.Invoke(mode);
+            ModeChanged?.Invoke(previous, mode);
         }
     }
 }

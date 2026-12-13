@@ -115,10 +115,16 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: c0fa2cb6b2d6e40d18b3c3d9649d5e63
+    name: AmbienceVolume
+  - guid: 5bd405ada59824d6597f506fd14cb2e6
+    name: EffectsVolume
   - guid: 3873a8b65d37d41f18217eb05c6b5b8c
     name: MasterVolume
   - guid: 024e357ad2bd44f53852aa3be1627f27
     name: MusicVolume
+  - guid: 0337c593e5f924edc993ce6647c1563d
+    name: UIVolume
   m_AudioMixerGroupViews: []
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}

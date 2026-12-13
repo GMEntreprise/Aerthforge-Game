@@ -1,0 +1,687 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86cffd783f3be4222a4e32b640cb5d3f, type: 3}
+  m_Name: CharacterLibrary
+  m_EditorClassIdentifier: Aetherforge.Runtime::Aetherforge.Character.CharacterLibrary
+  _fields:
+  - Id: skin.tone
+    LabelKey: skin.tone
+    Category: 1
+    Control: 1
+    Default: wheat
+    Options:
+    - Id: porcelain
+      LabelKey: skin.tone.porcelain
+      Colour: {r: 0.8784314, g: 0.7176471, b: 0.6117647, a: 1}
+    - Id: ivory
+      LabelKey: skin.tone.ivory
+      Colour: {r: 0.827451, g: 0.64705884, b: 0.52156866, a: 1}
+    - Id: rose
+      LabelKey: skin.tone.rose
+      Colour: {r: 0.7882353, g: 0.5647059, b: 0.4745098, a: 1}
+    - Id: sand
+      LabelKey: skin.tone.sand
+      Colour: {r: 0.74509805, g: 0.56078434, b: 0.41568628, a: 1}
+    - Id: wheat
+      LabelKey: skin.tone.wheat
+      Colour: {r: 0.6627451, g: 0.4627451, b: 0.32156864, a: 1}
+    - Id: honey
+      LabelKey: skin.tone.honey
+      Colour: {r: 0.6509804, g: 0.43137255, b: 0.25882354, a: 1}
+    - Id: olive
+      LabelKey: skin.tone.olive
+      Colour: {r: 0.5764706, g: 0.4392157, b: 0.2901961, a: 1}
+    - Id: amber
+      LabelKey: skin.tone.amber
+      Colour: {r: 0.56078434, g: 0.3529412, b: 0.20784314, a: 1}
+    - Id: copper
+      LabelKey: skin.tone.copper
+      Colour: {r: 0.49411765, g: 0.2901961, b: 0.18039216, a: 1}
+    - Id: chestnut
+      LabelKey: skin.tone.chestnut
+      Colour: {r: 0.41960785, g: 0.2509804, b: 0.16078432, a: 1}
+    - Id: cocoa
+      LabelKey: skin.tone.cocoa
+      Colour: {r: 0.34117648, g: 0.2, b: 0.12941177, a: 1}
+    - Id: umber
+      LabelKey: skin.tone.umber
+      Colour: {r: 0.27450982, g: 0.16078432, b: 0.10980392, a: 1}
+    - Id: ebony
+      LabelKey: skin.tone.ebony
+      Colour: {r: 0.20784314, g: 0.1254902, b: 0.09803922, a: 1}
+    - Id: night
+      LabelKey: skin.tone.night
+      Colour: {r: 0.15294118, g: 0.09411765, b: 0.08235294, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: skin.marks
+    LabelKey: skin.marks
+    Category: 1
+    Control: 0
+    Default: none
+    Options:
+    - Id: none
+      LabelKey: skin.marks.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: freckles
+      LabelKey: skin.marks.freckles
+      Colour: {r: 0.5411765, g: 0.2901961, b: 0.16470589, a: 1}
+    - Id: scar
+      LabelKey: skin.marks.scar
+      Colour: {r: 0.7882353, g: 0.5411765, b: 0.47058824, a: 1}
+    - Id: star
+      LabelKey: skin.marks.star
+      Colour: {r: 0.9098039, g: 0.8235294, b: 0.5411765, a: 1}
+    - Id: stripes
+      LabelKey: skin.marks.stripes
+      Colour: {r: 0.30980393, g: 0.6509804, b: 0.78431374, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: face.shape
+    LabelKey: face.shape
+    Category: 2
+    Control: 0
+    Default: natural
+    Options:
+    - Id: natural
+      LabelKey: face.shape.natural
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: soft
+      LabelKey: face.shape.soft
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: angular
+      LabelKey: face.shape.angular
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: slender
+      LabelKey: face.shape.slender
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: broad
+      LabelKey: face.shape.broad
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: marked
+      LabelKey: face.shape.marked
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: face.brows
+    LabelKey: face.brows
+    Category: 2
+    Control: 0
+    Default: natural
+    Options:
+    - Id: natural
+      LabelKey: face.brows.natural
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: thick
+      LabelKey: face.brows.thick
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: thin
+      LabelKey: face.brows.thin
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: face.beard
+    LabelKey: face.beard
+    Category: 2
+    Control: 0
+    Default: none
+    Options:
+    - Id: none
+      LabelKey: face.beard.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: full
+      LabelKey: face.beard.full
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: hair.style
+    LabelKey: hair.style
+    Category: 3
+    Control: 0
+    Default: short
+    Options:
+    - Id: short
+      LabelKey: hair.style.short
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: medium
+      LabelKey: hair.style.medium
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: wavy
+      LabelKey: hair.style.wavy
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: curly
+      LabelKey: hair.style.curly
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: long
+      LabelKey: hair.style.long
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: ponytail
+      LabelKey: hair.style.ponytail
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: buns
+      LabelKey: hair.style.buns
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: shaved
+      LabelKey: hair.style.shaved
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: bald
+      LabelKey: hair.style.bald
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: hair.colour
+    LabelKey: hair.colour
+    Category: 3
+    Control: 1
+    Default: chestnut
+    Options:
+    - Id: ink
+      LabelKey: hair.colour.ink
+      Colour: {r: 0.13333334, g: 0.11764706, b: 0.13333334, a: 1}
+    - Id: brown
+      LabelKey: hair.colour.brown
+      Colour: {r: 0.2901961, g: 0.1882353, b: 0.13725491, a: 1}
+    - Id: chestnut
+      LabelKey: hair.colour.chestnut
+      Colour: {r: 0.41960785, g: 0.27450982, b: 0.1882353, a: 1}
+    - Id: hazel
+      LabelKey: hair.colour.hazel
+      Colour: {r: 0.5411765, g: 0.38431373, b: 0.25882354, a: 1}
+    - Id: auburn
+      LabelKey: hair.colour.auburn
+      Colour: {r: 0.4862745, g: 0.22745098, b: 0.13333334, a: 1}
+    - Id: copper
+      LabelKey: hair.colour.copper
+      Colour: {r: 0.6901961, g: 0.34509805, b: 0.17254902, a: 1}
+    - Id: honey
+      LabelKey: hair.colour.honey
+      Colour: {r: 0.7254902, g: 0.5411765, b: 0.30588236, a: 1}
+    - Id: wheat
+      LabelKey: hair.colour.wheat
+      Colour: {r: 0.8392157, g: 0.70980394, b: 0.4862745, a: 1}
+    - Id: ash
+      LabelKey: hair.colour.ash
+      Colour: {r: 0.5529412, g: 0.52156866, b: 0.4862745, a: 1}
+    - Id: silver
+      LabelKey: hair.colour.silver
+      Colour: {r: 0.7882353, g: 0.8, b: 0.8235294, a: 1}
+    - Id: mist
+      LabelKey: hair.colour.mist
+      Colour: {r: 0.36862746, g: 0.4862745, b: 0.61960787, a: 1}
+    - Id: moss
+      LabelKey: hair.colour.moss
+      Colour: {r: 0.37254903, g: 0.4509804, b: 0.3137255, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: eyes.colour
+    LabelKey: eyes.colour
+    Category: 4
+    Control: 1
+    Default: brown
+    Options:
+    - Id: brown
+      LabelKey: eyes.colour.brown
+      Colour: {r: 0.5411765, g: 0.3137255, b: 0.13333334, a: 1}
+    - Id: hazel
+      LabelKey: eyes.colour.hazel
+      Colour: {r: 0.6627451, g: 0.47843137, b: 0.22745098, a: 1}
+    - Id: amber
+      LabelKey: eyes.colour.amber
+      Colour: {r: 0.8392157, g: 0.5686275, b: 0.16862746, a: 1}
+    - Id: green
+      LabelKey: eyes.colour.green
+      Colour: {r: 0.37254903, g: 0.6039216, b: 0.33333334, a: 1}
+    - Id: sage
+      LabelKey: eyes.colour.sage
+      Colour: {r: 0.56078434, g: 0.654902, b: 0.4862745, a: 1}
+    - Id: blue
+      LabelKey: eyes.colour.blue
+      Colour: {r: 0.30980393, g: 0.56078434, b: 0.79607844, a: 1}
+    - Id: ice
+      LabelKey: eyes.colour.ice
+      Colour: {r: 0.64705884, g: 0.79607844, b: 0.8784314, a: 1}
+    - Id: grey
+      LabelKey: eyes.colour.grey
+      Colour: {r: 0.54901963, g: 0.59607846, b: 0.6392157, a: 1}
+    - Id: violet
+      LabelKey: eyes.colour.violet
+      Colour: {r: 0.54901963, g: 0.43529412, b: 0.7529412, a: 1}
+    - Id: aether
+      LabelKey: eyes.colour.aether
+      Colour: {r: 0.30980393, g: 0.8156863, b: 0.84705883, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: body.type
+    LabelKey: body.type
+    Category: 5
+    Control: 0
+    Default: broad
+    Options:
+    - Id: broad
+      LabelKey: body.type.broad
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: slight
+      LabelKey: body.type.slight
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: shape.height
+    LabelKey: shape.height
+    Category: 5
+    Control: 2
+    Default: 1
+    Options: []
+    Range: {x: 0.95, y: 1.05, z: 0.01}
+  - Id: shape.build
+    LabelKey: shape.build
+    Category: 5
+    Control: 2
+    Default: 0
+    Options: []
+    Range: {x: 0, y: 1, z: 0.05}
+  - Id: outfit.torso
+    LabelKey: outfit.torso
+    Category: 6
+    Control: 0
+    Default: equipment.torso.apprentice
+    Options:
+    - Id: equipment.torso.apprentice
+      LabelKey: equipment.torso.apprentice
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: equipment.torso.artisan
+      LabelKey: equipment.torso.artisan
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: dye.torso
+    LabelKey: dye.torso
+    Category: 6
+    Control: 1
+    Default: original
+    Options:
+    - Id: original
+      LabelKey: dye.torso.original
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: midnight
+      LabelKey: dye.torso.midnight
+      Colour: {r: 0.29803923, g: 0.3882353, b: 0.65882355, a: 1}
+    - Id: teal
+      LabelKey: dye.torso.teal
+      Colour: {r: 0.30980393, g: 0.65882355, b: 0.63529414, a: 1}
+    - Id: forest
+      LabelKey: dye.torso.forest
+      Colour: {r: 0.43529412, g: 0.6392157, b: 0.36078432, a: 1}
+    - Id: moss
+      LabelKey: dye.torso.moss
+      Colour: {r: 0.6392157, g: 0.6392157, b: 0.34509805, a: 1}
+    - Id: ochre
+      LabelKey: dye.torso.ochre
+      Colour: {r: 0.8784314, g: 0.627451, b: 0.2509804, a: 1}
+    - Id: rust
+      LabelKey: dye.torso.rust
+      Colour: {r: 0.8, g: 0.41568628, b: 0.23529412, a: 1}
+    - Id: burgundy
+      LabelKey: dye.torso.burgundy
+      Colour: {r: 0.6901961, g: 0.25490198, b: 0.30588236, a: 1}
+    - Id: plum
+      LabelKey: dye.torso.plum
+      Colour: {r: 0.5882353, g: 0.40784314, b: 0.61960787, a: 1}
+    - Id: slate
+      LabelKey: dye.torso.slate
+      Colour: {r: 0.5294118, g: 0.5803922, b: 0.65882355, a: 1}
+    - Id: ivory
+      LabelKey: dye.torso.ivory
+      Colour: {r: 0.9372549, g: 0.8862745, b: 0.78431374, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: outfit.legs
+    LabelKey: outfit.legs
+    Category: 6
+    Control: 0
+    Default: equipment.legs.apprentice
+    Options:
+    - Id: equipment.legs.apprentice
+      LabelKey: equipment.legs.apprentice
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: equipment.legs.artisan
+      LabelKey: equipment.legs.artisan
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: dye.legs
+    LabelKey: dye.legs
+    Category: 6
+    Control: 1
+    Default: original
+    Options:
+    - Id: original
+      LabelKey: dye.legs.original
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: midnight
+      LabelKey: dye.legs.midnight
+      Colour: {r: 0.29803923, g: 0.3882353, b: 0.65882355, a: 1}
+    - Id: teal
+      LabelKey: dye.legs.teal
+      Colour: {r: 0.30980393, g: 0.65882355, b: 0.63529414, a: 1}
+    - Id: forest
+      LabelKey: dye.legs.forest
+      Colour: {r: 0.43529412, g: 0.6392157, b: 0.36078432, a: 1}
+    - Id: moss
+      LabelKey: dye.legs.moss
+      Colour: {r: 0.6392157, g: 0.6392157, b: 0.34509805, a: 1}
+    - Id: ochre
+      LabelKey: dye.legs.ochre
+      Colour: {r: 0.8784314, g: 0.627451, b: 0.2509804, a: 1}
+    - Id: rust
+      LabelKey: dye.legs.rust
+      Colour: {r: 0.8, g: 0.41568628, b: 0.23529412, a: 1}
+    - Id: burgundy
+      LabelKey: dye.legs.burgundy
+      Colour: {r: 0.6901961, g: 0.25490198, b: 0.30588236, a: 1}
+    - Id: plum
+      LabelKey: dye.legs.plum
+      Colour: {r: 0.5882353, g: 0.40784314, b: 0.61960787, a: 1}
+    - Id: slate
+      LabelKey: dye.legs.slate
+      Colour: {r: 0.5294118, g: 0.5803922, b: 0.65882355, a: 1}
+    - Id: ivory
+      LabelKey: dye.legs.ivory
+      Colour: {r: 0.9372549, g: 0.8862745, b: 0.78431374, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: outfit.feet
+    LabelKey: outfit.feet
+    Category: 6
+    Control: 0
+    Default: equipment.feet.apprentice
+    Options:
+    - Id: equipment.feet.apprentice
+      LabelKey: equipment.feet.apprentice
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: equipment.feet.artisan
+      LabelKey: equipment.feet.artisan
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: none
+      LabelKey: option.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: dye.feet
+    LabelKey: dye.feet
+    Category: 6
+    Control: 1
+    Default: original
+    Options:
+    - Id: original
+      LabelKey: dye.feet.original
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: tan
+      LabelKey: dye.feet.tan
+      Colour: {r: 0.74509805, g: 0.5411765, b: 0.33333334, a: 1}
+    - Id: chestnut
+      LabelKey: dye.feet.chestnut
+      Colour: {r: 0.5411765, g: 0.32156864, b: 0.2, a: 1}
+    - Id: dark
+      LabelKey: dye.feet.dark
+      Colour: {r: 0.36078432, g: 0.2509804, b: 0.1882353, a: 1}
+    - Id: black
+      LabelKey: dye.feet.black
+      Colour: {r: 0.27058825, g: 0.25490198, b: 0.2901961, a: 1}
+    - Id: grey
+      LabelKey: dye.feet.grey
+      Colour: {r: 0.5803922, g: 0.5568628, b: 0.53333336, a: 1}
+    - Id: red
+      LabelKey: dye.feet.red
+      Colour: {r: 0.6039216, g: 0.26666668, b: 0.21960784, a: 1}
+    - Id: green
+      LabelKey: dye.feet.green
+      Colour: {r: 0.42352942, g: 0.5176471, b: 0.40784314, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: outfit.scarf
+    LabelKey: outfit.scarf
+    Category: 7
+    Control: 0
+    Default: equipment.scarf.traveler
+    Options:
+    - Id: equipment.scarf.traveler
+      LabelKey: equipment.scarf.traveler
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: none
+      LabelKey: option.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: dye.scarf
+    LabelKey: dye.scarf
+    Category: 7
+    Control: 1
+    Default: original
+    Options:
+    - Id: original
+      LabelKey: dye.scarf.original
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: midnight
+      LabelKey: dye.scarf.midnight
+      Colour: {r: 0.29803923, g: 0.3882353, b: 0.65882355, a: 1}
+    - Id: teal
+      LabelKey: dye.scarf.teal
+      Colour: {r: 0.30980393, g: 0.65882355, b: 0.63529414, a: 1}
+    - Id: forest
+      LabelKey: dye.scarf.forest
+      Colour: {r: 0.43529412, g: 0.6392157, b: 0.36078432, a: 1}
+    - Id: moss
+      LabelKey: dye.scarf.moss
+      Colour: {r: 0.6392157, g: 0.6392157, b: 0.34509805, a: 1}
+    - Id: ochre
+      LabelKey: dye.scarf.ochre
+      Colour: {r: 0.8784314, g: 0.627451, b: 0.2509804, a: 1}
+    - Id: rust
+      LabelKey: dye.scarf.rust
+      Colour: {r: 0.8, g: 0.41568628, b: 0.23529412, a: 1}
+    - Id: burgundy
+      LabelKey: dye.scarf.burgundy
+      Colour: {r: 0.6901961, g: 0.25490198, b: 0.30588236, a: 1}
+    - Id: plum
+      LabelKey: dye.scarf.plum
+      Colour: {r: 0.5882353, g: 0.40784314, b: 0.61960787, a: 1}
+    - Id: slate
+      LabelKey: dye.scarf.slate
+      Colour: {r: 0.5294118, g: 0.5803922, b: 0.65882355, a: 1}
+    - Id: ivory
+      LabelKey: dye.scarf.ivory
+      Colour: {r: 0.9372549, g: 0.8862745, b: 0.78431374, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: outfit.hands
+    LabelKey: outfit.hands
+    Category: 7
+    Control: 0
+    Default: none
+    Options:
+    - Id: equipment.hands.artisan
+      LabelKey: equipment.hands.artisan
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: none
+      LabelKey: option.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: outfit.head
+    LabelKey: outfit.head
+    Category: 7
+    Control: 0
+    Default: none
+    Options:
+    - Id: equipment.head.hood
+      LabelKey: equipment.head.hood
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: none
+      LabelKey: option.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: outfit.back
+    LabelKey: outfit.back
+    Category: 7
+    Control: 0
+    Default: none
+    Options:
+    - Id: equipment.back.satchel
+      LabelKey: equipment.back.satchel
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: none
+      LabelKey: option.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    Range: {x: 0, y: 0, z: 0}
+  _presets:
+  - LabelKey: preset.brumeval
+    Values: []
+  - LabelKey: preset.workshop
+    Values:
+    - body.type=slight
+    - skin.tone=copper
+    - face.shape=soft
+    - hair.style=buns
+    - hair.colour=ink
+    - eyes.colour=hazel
+    - outfit.torso=equipment.torso.artisan
+    - outfit.legs=equipment.legs.artisan
+    - outfit.feet=equipment.feet.artisan
+    - outfit.hands=equipment.hands.artisan
+    - outfit.scarf=none
+    - dye.legs=slate
+  - LabelKey: preset.autumn
+    Values:
+    - body.type=slight
+    - skin.tone=rose
+    - skin.marks=freckles
+    - face.shape=natural
+    - hair.style=long
+    - hair.colour=copper
+    - eyes.colour=green
+    - dye.torso=forest
+    - dye.scarf=ochre
+    - outfit.back=equipment.back.satchel
+  - LabelKey: preset.watch
+    Values:
+    - skin.tone=ebony
+    - face.shape=angular
+    - face.beard=full
+    - hair.style=shaved
+    - hair.colour=ink
+    - eyes.colour=amber
+    - shape.height=1.03
+    - shape.build=0.6
+    - outfit.head=equipment.head.hood
+    - outfit.hands=equipment.hands.artisan
+    - dye.torso=slate
+    - dye.scarf=burgundy
+    - dye.feet=black
+  - LabelKey: preset.herbs
+    Values:
+    - skin.tone=olive
+    - face.shape=slender
+    - hair.style=curly
+    - hair.colour=brown
+    - eyes.colour=sage
+    - shape.height=0.98
+    - outfit.torso=equipment.torso.artisan
+    - dye.torso=moss
+    - dye.scarf=ivory
+    - outfit.back=equipment.back.satchel
+  _garments:
+  - ItemId: equipment.torso.apprentice
+    Slot: 1
+    Parts:
+    - Apprentice_Torso
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
+    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+  - ItemId: equipment.torso.artisan
+    Slot: 1
+    Parts:
+    - Artisan_Torso
+    Reveals:
+    - Skin_Chest
+    - Skin_Forearms
+    Hides: []
+    HidesOnSlight:
+    - Skin_Chest
+    Primary: {r: 0.75686276, g: 0.70980394, b: 0.56078434, a: 1}
+    Secondary: {r: 0.49803922, g: 0.32156864, b: 0.15686275, a: 1}
+  - ItemId: equipment.legs.apprentice
+    Slot: 2
+    Parts:
+    - Apprentice_Legs
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+  - ItemId: equipment.legs.artisan
+    Slot: 2
+    Parts:
+    - Artisan_Legs
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.75686276, g: 0.70980394, b: 0.56078434, a: 1}
+    Secondary: {r: 0.84705883, g: 0.7647059, b: 0.6039216, a: 1}
+  - ItemId: equipment.feet.apprentice
+    Slot: 3
+    Parts:
+    - Apprentice_Feet
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
+    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+  - ItemId: equipment.feet.artisan
+    Slot: 3
+    Parts:
+    - Artisan_Feet
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.75686276, g: 0.70980394, b: 0.56078434, a: 1}
+    Secondary: {r: 0.49803922, g: 0.32156864, b: 0.15686275, a: 1}
+  - ItemId: equipment.hands.artisan
+    Slot: 4
+    Parts:
+    - Gloves
+    Reveals: []
+    Hides:
+    - Skin_Hands
+    - Skin_Forearms
+    HidesOnSlight: []
+    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
+    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+  - ItemId: equipment.head.hood
+    Slot: 0
+    Parts:
+    - Hood
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
+    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+  - ItemId: equipment.scarf.traveler
+    Slot: 5
+    Parts:
+    - Scarf_Traveler
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.70980394, g: 0.3372549, b: 0.18431373, a: 1}
+    Secondary: {r: 0.70980394, g: 0.3372549, b: 0.18431373, a: 1}
+  - ItemId: equipment.scarf.brumeval
+    Slot: 5
+    Parts:
+    - Scarf_Brumeval
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.24313726, g: 0.43529412, b: 0.72156864, a: 1}
+    Secondary: {r: 0.24313726, g: 0.43529412, b: 0.72156864, a: 1}
+  - ItemId: equipment.back.satchel
+    Slot: 6
+    Parts:
+    - Satchel
+    Reveals: []
+    Hides: []
+    HidesOnSlight: []
+    Primary: {r: 0.47843137, g: 0.30980393, b: 0.19215687, a: 1}
+    Secondary: {r: 0.47843137, g: 0.30980393, b: 0.19215687, a: 1}

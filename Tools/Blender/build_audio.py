@@ -192,10 +192,57 @@ def sprites():
     image(OUT + "/Icons/Icon_AetherShard.png", out)
 
 
+def living():
+    """Sounds added in phase 2: doors, clothes, quests, the Lumelin and conversations."""
+    def creak(d, f0, f1, knocks):
+        t = t_of(d)
+        n = len(t)
+        # Stick-slip: a pulse train whose rate wanders, ringing through wood.
+        rate = f0 + (f1 - f0) * t / d + 9 * np.sin(math.tau * 1.7 * t) + 5 * np.sin(math.tau * 4.3 * t)
+        pulses = (np.diff(np.floor(np.cumsum(rate) / SR), prepend=0) > 0).astype(float) * rng.uniform(0.4, 1, n)
+        ring = sum(np.sin(math.tau * f * t[:2600]) * np.exp(-t[:2600] * k) * a for f, k, a in ((430, 60, 1), (910, 90, 0.6), (1720, 140, 0.35)))
+        x = np.convolve(pulses, ring)[:n] * np.sin(math.pi * np.clip(t / d, 0, 1)) ** 0.7 * 0.35
+        for at, g in knocks:
+            i = int(at * SR)
+            k = t_of(0.3)
+            hit = (np.sin(math.tau * 92 * k) * np.exp(-k * 26) + np.sin(math.tau * 205 * k) * np.exp(-k * 40) * 0.5 + band(len(k), 200, 1600) * np.exp(-k * 60) * 0.5) * g
+            m = min(len(hit), n - i)
+            x[i:i + m] += hit[:m]
+        return x
+    write("Door_Open", creak(1.15, 34, 62, ((0.0, 0.5),)), 0.5)
+    write("Door_Close", creak(1.25, 58, 30, ((0.82, 1.5), (0.87, 0.6))), 0.55)
+    write("Door_Locked", creak(0.5, 1, 1, ((0.0, 0.7), (0.13, 0.9), (0.27, 0.5))), 0.4)
+    write("Chest_Open", creak(1.0, 46, 80, ((0.0, 0.7), (0.7, 0.6))), 0.5)
+    for name, up in (("Cloth_Equip", True), ("Cloth_Remove", False)):
+        t = t_of(0.42)
+        p = t / 0.42
+        x = band(len(t), 450, 4200, -0.3) * np.sin(math.pi * p ** (0.6 if up else 1.4)) ** 2 * slow(len(t), (5, 9, 14), 0.6)
+        snap = t_of(0.09)
+        i = int((0.27 if up else 0.05) * SR)
+        x[i:i + len(snap)] += (np.sin(math.tau * 640 * snap) * np.exp(-snap * 70) + band(len(snap), 900, 3000) * np.exp(-snap * 90)) * 0.35
+        write(name, x, 0.42)
+    n = lambda semis: 440 * 2 ** (semis / 12)
+    write("Quest_Updated", melody([(0, n(0), 0.5), (0.18, n(7), 0.5)], 1.6, 2.6), 0.4)
+    write("Quest_Completed", melody([(0, n(-7), 0.6), (0.16, n(0), 0.6), (0.32, n(5), 0.6), (0.5, n(9), 0.7), (0.5, n(12), 0.45), (0.82, n(17), 0.5)], 3.4, 1.7), 0.65)
+    t = t_of(0.12)
+    write("Talk", bell(n(-12), 0.3, 18) * 0.7 + np.pad(band(len(t), 700, 3500) * np.exp(-t * 60) * 0.2, (0, int(SR * 0.3) - len(t))), 0.25)
+    for k in range(4):
+        # Soft two-note trill, between a fox kit and a dove.
+        out = []
+        for _ in range(rng.integers(1, 3)):
+            d = rng.uniform(0.13, 0.24)
+            t = t_of(d)
+            f = rng.uniform(820, 1060) * (1 + 0.22 * np.sin(math.pi * t / d)) * (1 + 0.035 * np.sin(math.tau * rng.uniform(24, 31) * t))
+            phase = math.tau * np.cumsum(f) / SR
+            out += [(np.sin(phase) + 0.28 * np.sin(2 * phase) + 0.1 * np.sin(3 * phase)) * np.sin(math.pi * t / d) ** 0.9, np.zeros(int(SR * 0.05))]
+        write(f"Lumelin_Call_{k + 1}", np.concatenate(out + [np.zeros(SR // 8)]), 0.4)
+
+
 ambience()
 birds()
 steps()
 feedback()
 music()
 sprites()
+living()
 print("AUDIO done", len(os.listdir(OUT + "/Audio")))

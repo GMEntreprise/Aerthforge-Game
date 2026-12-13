@@ -19,6 +19,10 @@ namespace Aetherforge.EditorTools
         public static readonly Vector2 Shard = new Vector2(7.7f, 51.3f);
         public static readonly Vector2 Viewpoint = new Vector2(-40f, -20f);
 
+        /// <summary>South bank only: Elwen never stands on the bridge itself.</summary>
+        public static readonly Vector2[] GuardianRound = { new Vector2(1.4f, 19.6f), new Vector2(6.9f, 19.2f), new Vector2(2.2f, 14.6f) };
+        public static readonly Vector2 LumelinHome = new Vector2(-1.5f, 41.5f);
+
         private static readonly Vector2[] MainPath =
         {
             new Vector2(-2f, -62f), new Vector2(-1.5f, -47f), new Vector2(2.5f, -36f), new Vector2(3f, -26f), new Vector2(-1f, -16f), new Vector2(0f, -8f),

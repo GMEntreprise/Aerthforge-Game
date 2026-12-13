@@ -16,7 +16,7 @@ namespace Aetherforge.EditorTools
         {
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { Paths.Scene }, target = BuildTarget.StandaloneOSX, locationPathName = path, options = options
+                scenes = new[] { Paths.Title, Paths.Scene }, target = BuildTarget.StandaloneOSX, locationPathName = path, options = options
             });
             BuildSummary summary = report.summary;
             string text = "AETHERFORGE build " + summary.result + " " + summary.totalSize / 1048576 + " MB, " + summary.totalErrors + " errors, " + summary.totalWarnings + " warnings, " + summary.totalTime;

@@ -51,3 +51,8 @@ MonoBehaviour:
   Close: {fileID: 8300000, guid: 668667a8df383427a9fea16e86a137fb, type: 3}
   Confirm: {fileID: 8300000, guid: c5c307aaeb58342718ea078ec54a7de1, type: 3}
   Denied: {fileID: 8300000, guid: d517c450d7c2646ac8d19a1062bafe55, type: 3}
+  Equip: {fileID: 8300000, guid: 3c377f1f6d5c54f05acf3c7e0374d423, type: 3}
+  Unequip: {fileID: 8300000, guid: d5b150cc16d874200aa994d2b35d17a4, type: 3}
+  QuestUpdated: {fileID: 8300000, guid: 77d066b841bbc48cc81ea42b12887c3c, type: 3}
+  QuestCompleted: {fileID: 8300000, guid: 9f80c4fbf71544932968bfe662aee8e9, type: 3}
+  Talk: {fileID: 8300000, guid: 610eb87fc5ac9450f8abc5ed77bfd73d, type: 3}

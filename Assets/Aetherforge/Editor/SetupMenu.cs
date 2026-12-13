@@ -24,6 +24,7 @@ namespace Aetherforge.EditorTools
             WorldBuilder.Build();
             GameplayBuilder.Build();
             WorldBuilder.Save();
+            TitleBuilder.Build();
             Debug.Log("AETHERFORGE scene ready");
         }
 
@@ -42,6 +43,8 @@ namespace Aetherforge.EditorTools
         {
             UnityEditor.SceneManagement.EditorSceneManager.OpenScene(Paths.Scene);
             Report("Scene", Validation.Scene());
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(Paths.Title);
+            Report("Title", Validation.TitleScene());
         }
 
         [MenuItem("Aetherforge/Setup/Run Content Validation")]

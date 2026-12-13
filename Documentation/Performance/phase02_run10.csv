@@ -1,0 +1,24 @@
+quality,scenario,frames,median_ms,p95_ms,max_ms,frames_over_50ms,gc_bytes_per_frame,draw_calls,setpass,triangles,memory_mb,objects_added,materials_added,meshes_added,characters,worst_frame_at,gc_runs,check
+Low,arrivee,552,6.89,9.04,10.00,0,30,2696,62,4855582,417,0,0,0,3,348/552,0,
+Low,place,652,5.91,7.10,8.26,0,25,0,0,0,419,0,0,0,3,438/652,0,
+Low,foret,927,4.24,4.82,10.83,0,18,572,55,2805805,417,0,0,0,3,1/927,0,
+Low,point de vue,570,6.76,8.56,9.58,0,29,0,0,0,420,0,0,0,3,410/570,0,
+Medium,arrivee,335,11.88,12.72,20.77,0,50,7024,117,14708988,578,0,0,0,3,0/335,0,
+Medium,place,388,10.20,11.06,18.87,0,293,5609,122,13917386,575,0,0,0,3,0/388,0,
+Medium,foret,598,6.60,7.25,14.24,0,28,1042,76,5472732,561,0,0,0,3,0/598,0,
+Medium,point de vue,338,11.79,12.50,21.24,0,49,7005,129,15881244,580,0,0,0,3,0/338,0,
+High,arrivee,279,14.29,15.37,23.33,0,59,9760,145,19886218,626,0,0,0,3,0/279,0,
+High,place,352,11.28,11.90,21.28,0,47,6961,141,15925277,626,0,0,0,3,0/352,0,
+High,foret,561,7.01,7.72,15.03,0,30,0,0,0,608,0,0,0,3,0/561,0,
+High,point de vue,278,14.30,15.12,26.26,0,60,9910,163,22895420,627,0,0,0,3,0/278,0,
+High,01 pont immobile,526,7.49,8.18,16.54,0,32,1585,86,6991328,608,0,0,0,3,0/526,0,on Bridge_Collision
+High,02 sprint vers l'arche,488,7.99,9.99,17.93,0,73,1209,80,5007523,608,0,0,0,3,0/488,0,travelled 25.1 m at 6.5 m/s
+High,03 accroupi debout,441,10.83,11.72,20.65,0,259,6055,141,15320777,626,0,0,0,3,0/441,0,crouched 4/4 standing True
+High,04 course par la porte,543,8.89,9.71,17.68,0,235,8818,182,21615104,616,0,0,0,3,0/543,0,door Open inside 2.7 m
+High,05 inventaire ouvert ferme,362,11.27,12.37,20.87,0,1519,6054,140,15320725,636,0,0,0,3,1/362,0,inventory open 6/12
+High,06 vingt coiffures,277,10.95,12.00,19.21,0,890,6054,141,15320713,630,0,0,0,3,76/277,0,shown medium
+High,07 vingt teintures,264,11.62,13.13,20.90,0,933,6055,140,15320783,626,0,0,0,3,0/264,0,shown plum
+High,09 dialogue ouvert ferme,451,11.31,15.39,25.73,0,267,0,0,0,622,0,0,0,3,0/451,0,dialogues 3/3 closed True elwen ReturnToRoutine
+High,10 quete terminee,981,5.62,11.75,18.97,0,543,5203,113,14756826,623,0,0,0,3,0/981,0,quest Completed scarves 1
+High,08 echarpe equipee retiree,365,11.15,12.28,18.55,0,6355,11734,142,15241983,636,0,0,0,3,0/365,2,scarf equipment.scarf.brumeval inventory 1
+High,11 elwen et lumelin,673,8.88,9.32,17.39,0,25,3432,125,8582828,615,0,0,0,3,0/673,0,

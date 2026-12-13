@@ -14,6 +14,8 @@ namespace Aetherforge.EditorTools
         public const int FoliageLayer = 8;
         /// <summary>Solid for the player, ignored by the camera and by line-of-sight checks.</summary>
         public const int PropsLayer = 9;
+        /// <summary>The character shown in menus, seen by the preview camera only.</summary>
+        public const int PreviewLayer = 10;
 
         private readonly struct Preset
         {
@@ -50,6 +52,7 @@ namespace Aetherforge.EditorTools
             NameLayer(PlayerLayer, "Player");
             NameLayer(FoliageLayer, "Foliage");
             NameLayer(PropsLayer, "Props");
+            NameLayer(PreviewLayer, "Preview");
             ConfigureRendering();
         }
 

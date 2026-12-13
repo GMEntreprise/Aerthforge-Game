@@ -6,14 +6,19 @@ namespace Aetherforge.Domain.Movement
         public static readonly MovementIntent None = new MovementIntent(PlanarVector.Zero);
 
         public readonly PlanarVector Direction;
-        public readonly bool Walk;
-        public readonly bool Sprint;
+        public readonly Gait Gait;
+        public readonly Posture Posture;
 
         public MovementIntent(PlanarVector direction, bool walk = false, bool sprint = false)
+            : this(direction, walk ? Gait.Walk : sprint ? Gait.Sprint : Gait.Run, Posture.Standing)
+        {
+        }
+
+        public MovementIntent(PlanarVector direction, Gait gait, Posture posture)
         {
             Direction = Sanitize(direction);
-            Walk = walk;
-            Sprint = sprint;
+            Gait = gait;
+            Posture = posture;
         }
 
         private static PlanarVector Sanitize(PlanarVector value)

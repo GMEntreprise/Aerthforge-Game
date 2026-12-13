@@ -1,5 +1,7 @@
 using System;
 using Aetherforge.Domain.Movement;
+using Aetherforge.Session;
+using Aetherforge.Settings;
 using UnityEngine;
 
 namespace Aetherforge.Character
@@ -15,12 +17,16 @@ namespace Aetherforge.Character
         [SerializeField] private PlayerMovementConfig _config;
         [SerializeField] private PlayerInputReader _input;
         [SerializeField] private Transform _viewpoint;
+        [SerializeField] private LayerMask _ceiling = 1;
 
         private CharacterController _controller;
+        private readonly PostureState _posture = new PostureState();
+        private CapsuleShape _capsule;
         private LocomotionSimulator _simulator;
         private Vector3 _safePosition;
         private Vector3 _steepNormal;
         private float _turnVelocity;
+        private float _previousYaw;
 
         public event Action Jumped;
         public event Action<float> Landed;
@@ -28,6 +34,15 @@ namespace Aetherforge.Character
         public float Speed => _simulator.Velocity.Magnitude;
         public float VerticalVelocity => _simulator.VerticalVelocity;
         public bool IsGrounded => _simulator.IsGrounded;
+        public Vector3 Velocity => new Vector3(_simulator.Velocity.X, 0f, _simulator.Velocity.Z);
+        public Posture Posture => _posture.Current;
+        public bool CannotStand => _posture.IsBlocked;
+
+        /// <summary>0 standing, 1 fully crouched; follows the height of the capsule.</summary>
+        public float Crouch { get; private set; }
+
+        /// <summary>Signed turning speed in degrees per second, for leaning and stepping on the spot.</summary>
+        public float TurnRate { get; private set; }
         public MovementSettings Settings => _config.Settings;
         public bool MovementLocked { get; set; }
 
@@ -36,16 +51,45 @@ namespace Aetherforge.Character
             _controller = GetComponent<CharacterController>();
             _controller.slopeLimit = _config.MaxSlope;
             _controller.stepOffset = _config.StepOffset;
+            _capsule = new CapsuleShape(_controller.height, _config.CrouchHeight, _controller.center.y - _controller.height / 2f);
             _simulator = new LocomotionSimulator(_config.Settings);
             _safePosition = transform.position;
+            _previousYaw = transform.eulerAngles.y;
         }
 
-        private void OnEnable() => _input.JumpPressed += OnJumpPressed;
-        private void OnDisable() => _input.JumpPressed -= OnJumpPressed;
+        private void OnEnable()
+        {
+            _input.JumpPressed += OnJumpPressed;
+            _input.CrouchPressed += OnCrouchPressed;
+            _input.CrouchReleased += _posture.Release;
+            _input.SprintPressed += OnSprintPressed;
+        }
 
+        private void OnDisable()
+        {
+            _input.JumpPressed -= OnJumpPressed;
+            _input.CrouchPressed -= OnCrouchPressed;
+            _input.CrouchReleased -= _posture.Release;
+            _input.SprintPressed -= OnSprintPressed;
+        }
+
+        /// <summary>Jumping out of a crouch first stands up: the same key never does both.</summary>
         private void OnJumpPressed()
         {
-            if (!MovementLocked) _simulator.PressJump();
+            if (MovementLocked) return;
+            if (_posture.Current == Posture.Crouching) _posture.RequestStand();
+            else _simulator.PressJump();
+        }
+
+        private void OnCrouchPressed()
+        {
+            if (!MovementLocked && IsGrounded) _posture.Press();
+        }
+
+        /// <summary>A latched crouch gives way to a sprint; a held one wins over it.</summary>
+        private void OnSprintPressed()
+        {
+            if (_posture.Toggle) _posture.RequestStand();
         }
 
         public void Teleport(Vector3 position)
@@ -65,6 +109,7 @@ namespace Aetherforge.Character
 
         private void Update()
         {
+            UpdatePosture();
             MovementIntent intent = ReadIntent();
             float remaining = Mathf.Min(Time.deltaTime, MaxFrame);
             while (remaining > 1e-6f)
@@ -74,7 +119,28 @@ namespace Aetherforge.Character
                 remaining -= slice;
             }
             if (!MovementLocked) Turn(new Vector2(intent.Direction.X, intent.Direction.Z));
+            if (Time.deltaTime > 0f) TurnRate = Mathf.Lerp(TurnRate, Mathf.DeltaAngle(_previousYaw, transform.eulerAngles.y) / Time.deltaTime, 1f - Mathf.Exp(-Time.deltaTime * 14f));
+            _previousYaw = transform.eulerAngles.y;
             RecoverIfLost();
+        }
+
+        private void UpdatePosture()
+        {
+            if (GameContext.Current != null) _posture.Toggle = GameContext.Current.Settings.IsOn(SettingId.CrouchToggle);
+            bool crouching = _posture.Update(HasHeadroom()) == Posture.Crouching;
+            Crouch = Mathf.MoveTowards(Crouch, crouching ? 1f : 0f, Time.deltaTime / _config.CrouchTime);
+            _controller.height = _capsule.Height(Crouch);
+            _controller.center = new Vector3(0f, _capsule.Center(Crouch), 0f);
+        }
+
+        /// <summary>Checks the whole volume the standing capsule would fill, not just a ray.</summary>
+        private bool HasHeadroom()
+        {
+            if (_posture.Current == Posture.Standing) return true;
+            float radius = _controller.radius;
+            Vector3 low = transform.position + Vector3.up * (_capsule.Height(1f) - radius);
+            Vector3 high = transform.position + Vector3.up * (_capsule.Center(0f) + _capsule.Height(0f) / 2f - radius + 0.02f);
+            return !Physics.CheckCapsule(low, high, radius, _ceiling, QueryTriggerInteraction.Ignore);
         }
 
         private MovementIntent ReadIntent()
@@ -83,7 +149,7 @@ namespace Aetherforge.Character
             Vector2 raw = _input.Move;
             Quaternion heading = Quaternion.Euler(0f, _viewpoint.eulerAngles.y, 0f);
             Vector3 world = heading * new Vector3(raw.x, 0f, raw.y);
-            return new MovementIntent(new PlanarVector(world.x, world.z), _input.WalkToggled && !_input.Sprint, _input.Sprint);
+            return new MovementIntent(new PlanarVector(world.x, world.z), _input.Gait, _posture.Current);
         }
 
         private void Simulate(MovementIntent intent, float deltaTime)

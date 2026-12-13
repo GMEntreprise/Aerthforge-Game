@@ -10,12 +10,16 @@ namespace Aetherforge.Domain.Inventory
         public string NameKey { get; }
         public string DescriptionKey { get; }
         public int MaxStack { get; }
+        /// <summary>Where the item is worn; null for resources.</summary>
+        public EquipmentSlot? Slot { get; }
 
-        public ItemDefinition(ItemId id, string nameKey, string descriptionKey, int maxStack)
+        public ItemDefinition(ItemId id, string nameKey, string descriptionKey, int maxStack, EquipmentSlot? slot = null)
         {
             if (id.Value == null) throw new ArgumentException("An item needs an identifier.", nameof(id));
             if (maxStack < 1) throw new ArgumentException("Stack size must be at least one.", nameof(maxStack));
+            if (slot.HasValue && maxStack != 1) throw new ArgumentException("Equipment does not stack.", nameof(maxStack));
             Id = id;
+            Slot = slot;
             NameKey = nameKey;
             DescriptionKey = descriptionKey;
             MaxStack = maxStack;
@@ -34,6 +38,8 @@ namespace Aetherforge.Domain.Inventory
                 _items.Add(definition.Id, definition);
             }
         }
+
+        public IEnumerable<ItemDefinition> All => _items.Values;
 
         public bool TryGet(ItemId id, out ItemDefinition definition) => _items.TryGetValue(id, out definition);
     }

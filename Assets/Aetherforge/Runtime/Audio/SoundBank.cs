@@ -27,6 +27,11 @@ namespace Aetherforge.Audio
         public AudioClip Close;
         public AudioClip Confirm;
         public AudioClip Denied;
+        public AudioClip Equip;
+        public AudioClip Unequip;
+        public AudioClip QuestUpdated;
+        public AudioClip QuestCompleted;
+        public AudioClip Talk;
 
         public AudioClip[] StepsFor(GroundSurface surface)
         {

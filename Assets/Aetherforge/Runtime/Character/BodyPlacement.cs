@@ -1,0 +1,130 @@
+using System;
+using UnityEngine;
+
+namespace Aetherforge.Character
+{
+    /// <summary>
+    /// Plants the feet on real ground and turns the head. Runs inside the Animator's IK pass, so it
+    /// corrects the animation instead of fighting it. Contact weight comes from the animated foot height.
+    /// </summary>
+    [RequireComponent(typeof(Animator))]
+    public sealed class BodyPlacement : MonoBehaviour
+    {
+        private const float ContactHeight = 0.05f, SwingHeight = 0.16f;
+
+        [SerializeField] private LayerMask _ground = 1;
+        [SerializeField] private float _reach = 0.45f;
+        [SerializeField] private float _maxPelvisDrop = 0.32f;
+        [SerializeField] private float _smoothTime = 0.07f;
+
+        private readonly float[] _offset = new float[2], _offsetVelocity = new float[2];
+        private readonly Vector3[] _normal = { Vector3.up, Vector3.up };
+        private readonly bool[] _planted = new bool[2];
+        private Animator _animator;
+        private float _weight, _pelvis, _pelvisVelocity, _gaze;
+        private Vector3 _gazePoint;
+
+        /// <summary>Left 0, right 1, with what is under that foot.</summary>
+        public event Action<int, Collider> FootPlanted;
+
+        /// <summary>Off in the air, in the creator and for distant characters.</summary>
+        public bool Grounded { get; set; }
+
+        public Vector3? GazeTarget { get; set; }
+
+        /// <summary>Largest distance between a planted sole and the ground, for verification.</summary>
+        public float ContactError { get; private set; }
+
+        private void Awake() => _animator = GetComponent<Animator>();
+
+        private void OnDisable()
+        {
+            _weight = _pelvis = _pelvisVelocity = _gaze = 0f;
+            for (int i = 0; i < 2; i++) _offset[i] = _offsetVelocity[i] = 0f;
+        }
+
+        private void OnAnimatorIK(int layer)
+        {
+            if (layer != 0 || Time.deltaTime <= 0f) return;
+            _weight = Mathf.MoveTowards(_weight, Grounded ? 1f : 0f, Time.deltaTime / (Grounded ? 0.12f : 0.06f));
+            PlaceFeet();
+            Gaze();
+        }
+
+        private void PlaceFeet()
+        {
+            if (_weight <= 0f)
+            {
+                SetGoal(AvatarIKGoal.LeftFoot, 0f);
+                SetGoal(AvatarIKGoal.RightFoot, 0f);
+                _planted[0] = _planted[1] = false;
+                return;
+            }
+            float root = transform.position.y;
+            ContactError = 0f;
+            float lowest = 0f;
+            for (int i = 0; i < 2; i++)
+            {
+                AvatarIKGoal goal = i == 0 ? AvatarIKGoal.LeftFoot : AvatarIKGoal.RightFoot;
+                Vector3 animated = _animator.GetIKPosition(goal);
+                float height = animated.y - root - SoleHeight(i);
+                float contact = 1f - Mathf.InverseLerp(ContactHeight, SwingHeight, height);
+
+                float target = 0f;
+                Vector3 normal = Vector3.up;
+                Collider surface = null;
+                var ray = new Ray(new Vector3(animated.x, root + _reach, animated.z), Vector3.down);
+                if (Physics.Raycast(ray, out RaycastHit hit, _reach * 2f, _ground, QueryTriggerInteraction.Ignore) && hit.normal.y > 0.6f)
+                {
+                    target = hit.point.y - root;
+                    normal = hit.normal;
+                    surface = hit.collider;
+                }
+                _offset[i] = Mathf.SmoothDamp(_offset[i], target, ref _offsetVelocity[i], _smoothTime);
+                _normal[i] = Vector3.Slerp(_normal[i], normal, 1f - Mathf.Exp(-Time.deltaTime / _smoothTime));
+                lowest = Mathf.Min(lowest, _offset[i]);
+                Announce(i, contact, surface);
+                if (contact > 0.9f) ContactError = Mathf.Max(ContactError, Mathf.Abs(_offset[i] - target));
+
+                // Feet in swing still clear a higher step, but are not pulled down to a lower one.
+                float lift = _offset[i] > 0f ? _offset[i] : _offset[i] * contact;
+                _animator.SetIKPosition(goal, animated + Vector3.up * lift);
+                Quaternion tilt = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, _normal[i]), contact);
+                _animator.SetIKRotation(goal, tilt * _animator.GetIKRotation(goal));
+                SetGoal(goal, _weight);
+            }
+            _pelvis = Mathf.SmoothDamp(_pelvis, Mathf.Max(lowest, -_maxPelvisDrop), ref _pelvisVelocity, _smoothTime * 1.4f);
+            _animator.bodyPosition += Vector3.up * (_pelvis * _weight);
+        }
+
+        private void Announce(int foot, float contact, Collider surface)
+        {
+            if (_planted[foot])
+            {
+                if (contact < 0.35f) _planted[foot] = false;
+            }
+            else if (contact > 0.8f)
+            {
+                _planted[foot] = true;
+                FootPlanted?.Invoke(foot, surface);
+            }
+        }
+
+        private void Gaze()
+        {
+            _gaze = Mathf.MoveTowards(_gaze, GazeTarget.HasValue ? 1f : 0f, Time.deltaTime * 2.2f);
+            if (GazeTarget.HasValue) _gazePoint = _gaze < 0.02f ? GazeTarget.Value : Vector3.Lerp(_gazePoint, GazeTarget.Value, 1f - Mathf.Exp(-Time.deltaTime * 6f));
+            float eased = _gaze * _gaze * (3f - 2f * _gaze);
+            _animator.SetLookAtWeight(eased, 0.12f, 0.75f, 0f, 0.62f);
+            if (_gaze > 0f) _animator.SetLookAtPosition(_gazePoint);
+        }
+
+        private float SoleHeight(int foot) => (foot == 0 ? _animator.leftFeetBottomHeight : _animator.rightFeetBottomHeight) * transform.lossyScale.y;
+
+        private void SetGoal(AvatarIKGoal goal, float weight)
+        {
+            _animator.SetIKPositionWeight(goal, weight);
+            _animator.SetIKRotationWeight(goal, weight);
+        }
+    }
+}

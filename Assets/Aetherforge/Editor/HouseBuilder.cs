@@ -17,6 +17,8 @@ namespace Aetherforge.EditorTools
         public string PlasterTint = "#FFF1D8";
         public bool Dormer;
         public bool Vines;
+        /// <summary>Can be entered: real walls, floor, ceiling and a doorway instead of one solid box.</summary>
+        public bool Accessible;
         public int Seed;
     }
 
@@ -24,6 +26,7 @@ namespace Aetherforge.EditorTools
     internal static class HouseBuilder
     {
         private const float Floor = 3f;
+        public const float FloorLevel = 0.08f;
         private const string Kit = Paths.Quaternius + "/Village/Models/";
 
         public static Transform Build(HouseSpec spec, Transform parent)
@@ -46,6 +49,11 @@ namespace Aetherforge.EditorTools
             }
             Roof(root, spec, halfD);
 
+            if (spec.Accessible)
+            {
+                Shell(root, spec);
+                return root;
+            }
             var body = root.gameObject.AddComponent<BoxCollider>();
             body.center = new Vector3(0f, spec.Floors * Floor / 2f, 0f);
             body.size = new Vector3(spec.Width + 0.2f, spec.Floors * Floor, spec.Depth + 0.2f);
@@ -69,6 +77,13 @@ namespace Aetherforge.EditorTools
                 {
                     Part(root, wall + "Door_" + shape, position, yaw);
                     Part(root, "DoorFrame_" + shape + (brick ? "_Brick" : "_WoodDark"), position, yaw);
+                    if (spec.Accessible)
+                    {
+                        Transform doorway = new GameObject("Doorway").transform;
+                        doorway.SetParent(root, false);
+                        doorway.localPosition = position;
+                        continue;
+                    }
                     Part(root, (spec.Seed % 2 == 0 ? "Door_4_" : "Door_1_") + shape, position + turn * new Vector3(0.51f, 0f, 0f), yaw);
                     continue;
                 }
@@ -83,6 +98,49 @@ namespace Aetherforge.EditorTools
                 }
                 else Part(root, brick ? "Wall_UnevenBrick_Straight" : floor == 0 ? "Wall_Plaster_Straight_Base" : "Wall_Plaster_Straight", position, yaw);
             }
+        }
+
+        private static void Shell(Transform root, HouseSpec spec)
+        {
+            float halfW = spec.Width / 2f, halfD = spec.Depth / 2f;
+            const float depth = 0.4f, offset = 0.11f, opening = 0.56f, lintel = 2.14f;
+            var shell = new GameObject("Shell").transform;
+            shell.SetParent(root, false);
+            void Wall(Vector3 centre, Vector3 size)
+            {
+                var box = shell.gameObject.AddComponent<BoxCollider>();
+                box.center = centre;
+                box.size = size;
+            }
+            Wall(new Vector3(0f, Floor / 2f, -halfD - offset), new Vector3(spec.Width + 0.4f, Floor, depth));
+            foreach (int side in new[] { -1, 1 })
+            {
+                Wall(new Vector3(side * (halfW + offset), Floor / 2f, 0f), new Vector3(depth, Floor, spec.Depth + 0.4f));
+                Wall(new Vector3(side * (halfW + opening) / 2f, Floor / 2f, halfD + offset), new Vector3(halfW - opening, Floor, depth));
+            }
+            Wall(new Vector3(0f, (Floor + lintel) / 2f, halfD + offset), new Vector3(opening * 2f, Floor - lintel, depth));
+            Wall(new Vector3(0f, Floor + 0.06f, 0f), new Vector3(spec.Width, 0.12f, spec.Depth));
+
+            for (int x = 0; x < spec.Width / 2; x++)
+                for (int z = 0; z < spec.Depth / 2; z++)
+                {
+                    var tile = new Vector3(-halfW + 1f + 2f * x, 0f, -halfD + 1f + 2f * z);
+                    Part(root, "Floor_WoodDark", tile + Vector3.up * FloorLevel, 90f);
+                    Part(root, "Floor_WoodLight", tile + Vector3.up * (Floor - 0.02f), 0f);
+                }
+            Part(root, "Floor_WoodDark", new Vector3(0f, FloorLevel - 0.005f, halfD + 0.02f), 0f, new Vector3(0.56f, 1f, 0.32f));
+            for (int beam = 0; beam < spec.Depth / 2 - 1; beam++)
+            {
+                GameObject wood = Part(root, "HoleCover_Straight", new Vector3(0f, Floor - 0.12f, -halfD + 2f + 2f * beam), 0f);
+                wood.transform.localScale = new Vector3(wood.transform.localScale.x * spec.Width / 2f, wood.transform.localScale.y, wood.transform.localScale.z);
+            }
+
+            var ground = new GameObject("Floor");
+            ground.transform.SetParent(root, false);
+            var boards = ground.AddComponent<BoxCollider>();
+            boards.center = new Vector3(0f, FloorLevel - 0.14f, 0.15f);
+            boards.size = new Vector3(spec.Width, 0.3f, spec.Depth + 0.35f);
+            Wiring.Wire(ground.AddComponent<Audio.SurfaceMarker>(), ("_surface", (int)Audio.GroundSurface.Wood));
         }
 
         private static void Roof(Transform root, HouseSpec spec, float halfD)
@@ -133,10 +191,12 @@ namespace Aetherforge.EditorTools
             }
         }
 
-        public static GameObject Part(Transform root, string model, Vector3 position, float yaw)
+        public static GameObject Part(Transform root, string model, Vector3 position, float yaw, Vector3? scale = null)
         {
             string path = model.StartsWith("../../") ? Paths.Quaternius + "/" + model.Substring(6) : Kit + model;
-            return WorldBuilder.Place(path + ".fbx", root, root.TransformPoint(position), root.rotation * Quaternion.Euler(0f, yaw, 0f), 1f);
+            GameObject part = WorldBuilder.Place(path + ".fbx", root, root.TransformPoint(position), root.rotation * Quaternion.Euler(0f, yaw, 0f), 1f);
+            if (scale.HasValue) part.transform.localScale = Vector3.Scale(part.transform.localScale, scale.Value);
+            return part;
         }
     }
 }

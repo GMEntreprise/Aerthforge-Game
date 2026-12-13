@@ -11,11 +11,16 @@ namespace Aetherforge.EditorTools
         public const string Library1 = Paths.Quaternius + "/Animations/AnimationLibrary_Unity_Standard.fbx";
         public const string Library2 = Paths.Quaternius + "/Animations/UAL2_Standard.fbx";
         public const string HeroModel = Paths.Hero + "/Hero.fbx";
+        public const string BroadBody = Paths.Player + "/Body_Male.fbx";
+        public const string SlightBody = Paths.Player + "/Body_Female.fbx";
+        public const string LumelinModel = Paths.Lumelin + "/Lumelin.fbx";
+        private const string Configured = "aetherforge", LibraryConfigured = "aetherforge-2";
 
         private static readonly Dictionary<string, string[]> Clips = new Dictionary<string, string[]>
         {
-            [Library1] = new[] { "Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Sprint_Loop", "Jump_Start", "Jump_Loop", "Jump_Land" },
-            [Library2] = new[] { "Farm_Harvest" }
+            [Library1] = new[] { "Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Sprint_Loop", "Jump_Start", "Jump_Loop", "Jump_Land", "Crouch_Idle_Loop", "Crouch_Fwd_Loop", "Idle_Talking_Loop", "Interact" },
+            [Library2] = new[] { "Farm_Harvest", "Idle_FoldArms_Loop", "Yes" },
+            [LumelinModel] = new[] { "Lumelin_Idle", "Lumelin_Alert", "Lumelin_Walk", "Lumelin_Run", "Lumelin_Rest" }
         };
 
         public static void ConfigureTextures()
@@ -26,7 +31,7 @@ namespace Aetherforge.EditorTools
                 if (!(AssetImporter.GetAtPath(path) is TextureImporter importer) || importer.userData == "aetherforge") continue;
                 string name = System.IO.Path.GetFileNameWithoutExtension(path);
                 bool normal = name.EndsWith("_Normal");
-                bool data = name.EndsWith("_ORM") || name.EndsWith("_Roughness") || name.Contains("Noise");
+                bool data = name.EndsWith("_ORM") || name.EndsWith("_Roughness") || name.EndsWith("_Mask") || name.Contains("Marks") || name.Contains("Noise");
                 importer.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 importer.sRGBTexture = !data && !normal;
                 importer.mipmapEnabled = true;
@@ -36,7 +41,7 @@ namespace Aetherforge.EditorTools
                 importer.alphaIsTransparency = importer.mipMapsPreserveCoverage || sprite;
                 if (sprite) importer.wrapMode = TextureWrapMode.Clamp;
                 importer.anisoLevel = 4;
-                importer.maxTextureSize = path.Contains("/Hero/") ? 2048 : 1024;
+                importer.maxTextureSize = path.Contains("/Hero/") || path.Contains("/Player/") ? 2048 : 1024;
                 importer.textureCompression = TextureImporterCompression.CompressedHQ;
                 importer.userData = "aetherforge";
                 importer.SaveAndReimport();
@@ -50,18 +55,22 @@ namespace Aetherforge.EditorTools
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 bool staleMaterials = importer.GetExternalObjectMap().Values.Any(o => o == null);
-                if (importer.userData == "aetherforge" && !staleMaterials) continue;
-                bool hero = path == HeroModel, library = Clips.ContainsKey(path);
-                importer.importCameras = importer.importLights = importer.importBlendShapes = false;
-                importer.animationType = hero || library ? ModelImporterAnimationType.Human : ModelImporterAnimationType.None;
-                if (hero || library) importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-                importer.importAnimation = library;
+                bool creature = path == LumelinModel, library = Clips.ContainsKey(path) && !creature;
+                string version = library ? LibraryConfigured : Configured;
+                if (importer.userData == version && !staleMaterials) continue;
+                bool modular = path == BroadBody || path == SlightBody, hero = path == HeroModel || modular;
+                importer.importCameras = importer.importLights = false;
+                importer.importBlendShapes = modular;
+                if (modular) importer.importBlendShapeNormals = ModelImporterNormals.Calculate;
+                importer.animationType = hero || library ? ModelImporterAnimationType.Human : creature ? ModelImporterAnimationType.Generic : ModelImporterAnimationType.None;
+                if (hero || library || creature) importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.importAnimation = library || creature;
                 importer.materialImportMode = library ? ModelImporterMaterialImportMode.None : ModelImporterMaterialImportMode.ImportStandard;
                 importer.isReadable = path.Contains("/Nature/") || path.Contains("Bridge");
                 if (!library) Remap(path, importer);
-                importer.userData = "aetherforge";
+                importer.userData = version;
                 importer.SaveAndReimport();
-                if (library) SelectClips(path);
+                if (library || creature) SelectClips(path);
             }
         }
 
@@ -69,7 +78,7 @@ namespace Aetherforge.EditorTools
         {
             foreach (Material embedded in AssetDatabase.LoadAllAssetsAtPath(path).OfType<Material>())
             {
-                if (MaterialLibrary.TryGet(embedded.name, out Material material))
+                if (MaterialLibrary.TryGet((path.StartsWith(Paths.Player) ? "PC_" : string.Empty) + embedded.name, out Material material))
                     importer.AddRemap(new AssetImporter.SourceAssetIdentifier(embedded), material);
                 else Debug.LogWarning("No Aetherforge material for '" + embedded.name + "' in " + path);
             }
@@ -84,7 +93,7 @@ namespace Aetherforge.EditorTools
                 ModelImporterClipAnimation clip = importer.defaultClipAnimations.FirstOrDefault(c => c.takeName == wanted || c.takeName.EndsWith("|" + wanted));
                 if (clip == null) throw new System.InvalidOperationException("Clip " + wanted + " not found. Available: " + string.Join(", ", importer.defaultClipAnimations.Select(c => c.takeName)));
                 clip.name = wanted;
-                clip.loopTime = clip.loop = wanted.EndsWith("_Loop");
+                clip.loopTime = clip.loop = wanted.EndsWith("_Loop") || path == LumelinModel;
                 clip.lockRootRotation = clip.lockRootHeightY = clip.lockRootPositionXZ = true;
                 clip.keepOriginalOrientation = clip.keepOriginalPositionY = clip.keepOriginalPositionXZ = true;
                 selected.Add(clip);

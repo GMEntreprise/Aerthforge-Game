@@ -16,13 +16,59 @@ MonoBehaviour:
   - Key: hud.region
     Text: Brumeval
   - Key: hud.hints
-    Text: "{Move}  move  \xB7  {Sprint}  sprint  \xB7  {Jump}  jump\n{Inventory}  inventory  \xB7  {Pause}  pause"
+    Text: "{Move}  move  \xB7  {Sprint}  sprint  \xB7  {Crouch}  crouch  \xB7  {Jump}  jump\n{Inventory}  inventory  \xB7  {QuestJournal}  journal  \xB7  {Pause}  pause"
+  - Key: key.none
+    Text: "\u2014"
   - Key: key.Space
     Text: Space
   - Key: key.Left Shift
     Text: Shift
+  - Key: key.Shift
+    Text: Shift
+  - Key: key.Right Shift
+    Text: Right Shift
+  - Key: key.Left Control
+    Text: Ctrl
+  - Key: key.Left Ctrl
+    Text: Ctrl
+  - Key: key.Control
+    Text: Ctrl
+  - Key: key.Right Control
+    Text: Right Ctrl
   - Key: key.Escape
     Text: Esc
+  - Key: key.Caps Lock
+    Text: Caps Lock
+  - Key: key.Enter
+    Text: Enter
+  - Key: key.Tab
+    Text: Tab
+  - Key: key.Backspace
+    Text: Backspace
+  - Key: key.Left Alt
+    Text: Alt
+  - Key: key.Right Alt
+    Text: Right Alt
+  - Key: key.Left Button
+    Text: Left click
+  - Key: key.Right Button
+    Text: Right click
+  - Key: key.Middle Button
+    Text: Middle click
+  - Key: key.LMB
+    Text: Left click
+  - Key: key.RMB
+    Text: Right click
+  - Key: key.MMB
+    Text: Middle click
+  - Key: key.Up Arrow
+    Text: Up arrow
+  - Key: key.Down Arrow
+    Text: Down arrow
+  - Key: key.Left Arrow
+    Text: Left arrow
+  - Key: key.Right Arrow
+    Text: Right arrow
   - Key: key.W/A/S/D
     Text: WASD
   - Key: key.Z/Q/S/D
@@ -31,45 +77,811 @@ MonoBehaviour:
     Text: Left stick
   - Key: key.Left Stick Press
     Text: L3
+  - Key: key.Right Stick Press
+    Text: R3
+  - Key: key.D-Pad/Left
+    Text: D-pad left
+  - Key: key.D-Pad/Right
+    Text: D-pad right
+  - Key: key.D-Pad Left
+    Text: D-pad left
+  - Key: key.D-Pad Right
+    Text: D-pad right
+  - Key: key.D-Pad/Up
+    Text: D-pad up
+  - Key: key.D-Pad/Down
+    Text: D-pad down
   - Key: interaction.gather_aether_shard
     Text: Gather the Aether Shard
   - Key: interaction.failed
     Text: Unable to gather this
+  - Key: interaction.open_door
+    Text: Open
+  - Key: interaction.close_door
+    Text: Close
+  - Key: interaction.door_locked
+    Text: Locked door
+  - Key: interaction.open_chest
+    Text: Open the chest
+  - Key: interaction.talk_elwen
+    Text: Talk to Elwen
   - Key: item.aether_shard.name
     Text: Aether Shard
   - Key: item.aether_shard.description
     Text: A luminous fragment found near the valley's ancient stones.
-  - Key: inventory.title
-    Text: Inventory
+  - Key: item.aether_shard.lore
+    Text: It pulses slowly, like breathing. Held to the ear, it sounds as if someone were whispering far away.
+  - Key: item.equip
+    Text: Equip
+  - Key: item.unequip
+    Text: Remove
+  - Key: item.examine
+    Text: Examine
+  - Key: item.compare
+    Text: Compare
+  - Key: item.comparing
+    Text: 'Preview: {0}, instead of: {1}'
+  - Key: rarity.Common
+    Text: Common
+  - Key: rarity.Uncommon
+    Text: Uncommon
+  - Key: rarity.Rare
+    Text: Rare
   - Key: inventory.full
     Text: Inventory full
   - Key: inventory.empty_slot
     Text: Empty slot
+  - Key: inventory.quantity
+    Text: 'Quantity:'
+  - Key: equipment.full
+    Text: 'Inventory full: free a slot before removing this piece'
+  - Key: equipment.required
+    Text: This piece can be replaced, but not removed
+  - Key: equipment.nothing
+    Text: Nothing
+  - Key: slot.Head
+    Text: Head
+  - Key: slot.Torso
+    Text: Torso
+  - Key: slot.Legs
+    Text: Legs
+  - Key: slot.Feet
+    Text: Feet
+  - Key: slot.Hands
+    Text: Hands
+  - Key: slot.Scarf
+    Text: Scarf
+  - Key: slot.Back
+    Text: Bag
+  - Key: book.Inventory
+    Text: Inventory
+  - Key: book.Character
+    Text: Character
+  - Key: book.Journal
+    Text: Journal
+  - Key: book.settings
+    Text: Settings
+  - Key: book.close
+    Text: Close
+  - Key: book.worn
+    Text: Worn outfit
+  - Key: book.customize
+    Text: Customise my appearance
+  - Key: journal.active
+    Text: Active quests
+  - Key: journal.completed
+    Text: Completed quests
+  - Key: journal.active_none
+    Text: No active quest. Someone at the bridge may need help.
+  - Key: journal.completed_none
+    Text: No completed quest yet.
+  - Key: journal.objective
+    Text: Objective
+  - Key: journal.reward
+    Text: Reward
+  - Key: quest.updated
+    Text: 'Journal updated:'
+  - Key: quest.completed
+    Text: 'Quest completed:'
   - Key: pause.title
     Text: Paused
   - Key: pause.resume
     Text: Resume
   - Key: pause.settings
     Text: Settings
+  - Key: pause.menu
+    Text: Main menu
   - Key: pause.quit
     Text: Quit
+  - Key: pause.confirm_quit
+    Text: Quit the game? Your progress is saved.
+  - Key: dialog.cancel
+    Text: Cancel
+  - Key: dialog.ok
+    Text: Understood
+  - Key: title.subtitle
+    Text: The valley of Brumeval
+  - Key: title.continue
+    Text: Continue
+  - Key: title.new_game
+    Text: New game
+  - Key: title.customize
+    Text: Customise
+  - Key: title.settings
+    Text: Settings
+  - Key: title.quit
+    Text: Quit
+  - Key: title.confirm_new
+    Text: Start a new game? The current character will be replaced; a copy of its save is archived.
+  - Key: title.damaged
+    Text: The save cannot be read. It stays on disk and will be archived if you start a new game.
+  - Key: title.too_recent
+    Text: This save comes from a newer version of the game. It was not modified.
+  - Key: title.recovered
+    Text: 'The last save was damaged: the previous one was restored.'
+  - Key: creator.title
+    Text: Create my character
+  - Key: creator.title_edit
+    Text: Customise
+  - Key: creator.category.Identity
+    Text: Identity
+  - Key: creator.category.Skin
+    Text: Appearance
+  - Key: creator.category.Face
+    Text: Face
+  - Key: creator.category.Hair
+    Text: Hair
+  - Key: creator.category.Eyes
+    Text: Eyes
+  - Key: creator.category.Silhouette
+    Text: Figure
+  - Key: creator.category.Outfit
+    Text: Outfit
+  - Key: creator.category.Accessories
+    Text: Accessories
+  - Key: creator.name
+    Text: Character name
+  - Key: creator.presets
+    Text: Starting looks
+  - Key: creator.name_error.Empty
+    Text: Choose a name.
+  - Key: creator.name_error.TooLong
+    Text: This name is too long (24 characters at most).
+  - Key: creator.name_error.UnsupportedCharacter
+    Text: This name contains an unsupported character.
+  - Key: creator.randomize
+    Text: Randomise
+  - Key: creator.undo
+    Text: Undo
+  - Key: creator.redo
+    Text: Redo
+  - Key: creator.reset_all
+    Text: Reset all
+  - Key: creator.reset
+    Text: Reset
+  - Key: creator.lock
+    Text: Keep when randomising
+  - Key: creator.back
+    Text: Back
+  - Key: creator.start
+    Text: Begin the adventure
+  - Key: creator.save
+    Text: Save changes
+  - Key: creator.abandon
+    Text: Discard the changes?
+  - Key: creator.abandon_yes
+    Text: Discard
+  - Key: creator.abandon_no
+    Text: Keep editing
+  - Key: option.none
+    Text: None
+  - Key: preview.face
+    Text: Face
+  - Key: preview.upper
+    Text: Bust
+  - Key: preview.full
+    Text: Full
+  - Key: preview.back
+    Text: Back
+  - Key: preview.reset
+    Text: Reset
+  - Key: preview.idle
+    Text: Idle
+  - Key: preview.walk
+    Text: Walk
+  - Key: preview.run
+    Text: Run
+  - Key: preview.neutral
+    Text: Neutral light
+  - Key: preview.outdoor
+    Text: Outdoors
   - Key: settings.title
     Text: Settings
-  - Key: settings.volume
-    Text: Master volume
-  - Key: settings.music
-    Text: Music
-  - Key: settings.sensitivity
-    Text: Camera sensitivity
-  - Key: settings.quality
-    Text: Quality
-  - Key: settings.fullscreen
+  - Key: settings.apply
+    Text: Apply
+  - Key: settings.cancel
+    Text: Cancel
+  - Key: settings.defaults
+    Text: Restore defaults
+  - Key: settings.unsaved
+    Text: Some settings have not been saved.
+  - Key: settings.discard
+    Text: Discard
+  - Key: settings.keep
+    Text: Keep
+  - Key: settings.revert
+    Text: Revert
+  - Key: settings.confirm_display
+    Text: Keep this display? Reverting to the previous one in {0} s.
+  - Key: settings.native
+    Text: Native
+  - Key: settings.restore_controls
+    Text: Restore every control of this device?
+  - Key: settings.keyboard
+    Text: Keyboard and mouse
+  - Key: settings.gamepad
+    Text: Gamepad
+  - Key: settings.waiting
+    Text: "Press a control\u2026"
+  - Key: settings.default
+    Text: Default
+  - Key: settings.fixed_keyboard
+    Text: Esc cancels. The mouse, the wheel, Esc and the arrow keys always remain available.
+  - Key: settings.fixed_gamepad
+    Text: Esc cancels. The sticks, d-pad up and down, and the Menu button always remain available.
+  - Key: settings.reserved
+    Text: "\u201C{0}\u201D is reserved for an essential control."
+  - Key: settings.conflict
+    Text: "\u201C{0}\u201D is already used by: {1}. Swap the two controls?"
+  - Key: settings.swap
+    Text: Swap
+  - Key: settings.tab.General
+    Text: General
+  - Key: settings.tab.Controls
+    Text: Controls
+  - Key: settings.tab.Character
+    Text: Character
+  - Key: settings.tab.Camera
+    Text: Camera
+  - Key: settings.tab.Gamepad
+    Text: Gamepad
+  - Key: settings.tab.Graphics
+    Text: Graphics
+  - Key: settings.tab.Display
+    Text: Display
+  - Key: settings.tab.Audio
+    Text: Audio
+  - Key: settings.tab.Accessibility
+    Text: Accessibility
+  - Key: settings.tab.Interface
+    Text: Interface
+  - Key: settings.English
+    Text: Language
+  - Key: settings.Hints
+    Text: Control hints
+  - Key: settings.QuestTracker
+    Text: Objective tracker
+  - Key: settings.ConfirmQuit
+    Text: Confirm before quitting
+  - Key: settings.SprintToggle
+    Text: Sprint
+  - Key: settings.CrouchToggle
+    Text: Crouch
+  - Key: settings.WalkByDefault
+    Text: Default pace
+  - Key: settings.MouseX
+    Text: Horizontal sensitivity
+  - Key: settings.MouseY
+    Text: Vertical sensitivity
+  - Key: settings.InvertX
+    Text: Invert horizontal axis
+  - Key: settings.InvertY
+    Text: Invert vertical axis
+  - Key: settings.CameraDistance
+    Text: Distance
+  - Key: settings.FieldOfView
+    Text: Field of view
+  - Key: settings.CameraSmoothing
+    Text: Follow smoothing
+  - Key: settings.Recentre
+    Text: Automatic recentring
+  - Key: settings.PadSensitivity
+    Text: Stick sensitivity
+  - Key: settings.DeadZone
+    Text: Dead zone
+  - Key: settings.Vibration
+    Text: Vibration
+  - Key: settings.Quality
+    Text: Overall quality
+  - Key: settings.Shadows
+    Text: Shadows
+  - Key: settings.Vegetation
+    Text: Grass density
+  - Key: settings.Textures
+    Text: Textures
+  - Key: settings.AntiAliasing
+    Text: Anti-aliasing
+  - Key: settings.AmbientOcclusion
+    Text: Ambient occlusion
+  - Key: settings.RenderScale
+    Text: Render scale
+  - Key: settings.Resolution
+    Text: Resolution
+  - Key: settings.Fullscreen
     Text: Fullscreen
-  - Key: settings.back
-    Text: Back
+  - Key: settings.VSync
+    Text: VSync
+  - Key: settings.FrameLimit
+    Text: Frame rate limit
+  - Key: settings.MasterVolume
+    Text: Master volume
+  - Key: settings.MusicVolume
+    Text: Music
+  - Key: settings.AmbienceVolume
+    Text: Ambience
+  - Key: settings.EffectsVolume
+    Text: Effects
+  - Key: settings.InterfaceVolume
+    Text: Interface
+  - Key: settings.InterfaceScale
+    Text: Interface scale
+  - Key: settings.TextSize
+    Text: Text size
+  - Key: settings.ReducedMotion
+    Text: Reduced motion
+  - Key: language.fr
+    Text: "Fran\xE7ais"
+  - Key: language.en
+    Text: English
+  - Key: choice.yes
+    Text: Yes
+  - Key: choice.no
+    Text: No
+  - Key: choice.hold
+    Text: Hold
+  - Key: choice.toggle
+    Text: Toggle
+  - Key: choice.run
+    Text: Run
+  - Key: choice.walk
+    Text: Walk
+  - Key: choice.off
+    Text: Off
+  - Key: choice.hard
+    Text: Hard
+  - Key: choice.soft
+    Text: Soft
+  - Key: choice.fxaa
+    Text: FXAA
+  - Key: choice.smaa
+    Text: SMAA
+  - Key: choice.unlimited
+    Text: Unlimited
+  - Key: choice.30
+    Text: 30
+  - Key: choice.60
+    Text: 60
+  - Key: choice.120
+    Text: 120
+  - Key: choice.small
+    Text: Small
+  - Key: choice.normal
+    Text: Normal
+  - Key: choice.large
+    Text: Large
+  - Key: choice.very_large
+    Text: Very large
   - Key: quality.low
     Text: Low
   - Key: quality.medium
     Text: Medium
   - Key: quality.high
     Text: High
+  - Key: action.Move.up
+    Text: Forward
+  - Key: action.Move.down
+    Text: Backward
+  - Key: action.Move.left
+    Text: Left
+  - Key: action.Move.right
+    Text: Right
+  - Key: action.Jump
+    Text: Jump
+  - Key: action.Sprint
+    Text: Sprint
+  - Key: action.ToggleWalk
+    Text: Slow walk
+  - Key: action.AutoWalk
+    Text: Auto-walk
+  - Key: action.Crouch
+    Text: Crouch
+  - Key: action.Interact
+    Text: Interact
+  - Key: action.Inventory
+    Text: Inventory
+  - Key: action.Character
+    Text: Character
+  - Key: action.QuestJournal
+    Text: Journal
+  - Key: action.Pause
+    Text: Pause
+  - Key: action.Zoom
+    Text: Zoom
+  - Key: npc.elwen.name
+    Text: Elwen
+  - Key: npc.elwen.role
+    Text: Keeper of the bridge
+  - Key: quest.whispers_of_the_arch.title
+    Text: Whispers of the arch
+  - Key: quest.whispers_of_the_arch.summary
+    Text: Elwen has noticed strange fragments near the old arch, north of the bridge. She would like to see one with her own eyes.
+  - Key: quest.whispers_of_the_arch.step.Explore
+    Text: Explore the old arch, north of the bridge
+  - Key: quest.whispers_of_the_arch.step.Collect
+    Text: Find an Aether Shard near the arch
+  - Key: quest.whispers_of_the_arch.step.Return
+    Text: Bring the Aether Shard to Elwen
+  - Key: elwen.intro
+    Text: 'You are new to the valley, aren''t you?
+
+      For a few days now, strange fragments have been appearing near the old arch. Nobody really knows where they come from.'
+  - Key: elwen.choice.go
+    Text: I can go and look.
+  - Key: elwen.choice.about
+    Text: What do you know about these fragments?
+  - Key: elwen.choice.later
+    Text: I'll come back later.
+  - Key: elwen.accepted
+    Text: 'Thank you. Cross the bridge and follow the path to the stones. If you find a fragment, bring it to me: I will look after it, and you won''t leave empty-handed.'
+  - Key: elwen.choice.have
+    Text: I happen to have one with me.
+  - Key: elwen.choice.leave
+    Text: See you soon, Elwen.
+  - Key: elwen.about
+    Text: "They glow at dusk, and the stones hum when you come near. My grandmother used to say the arch remembers those who pass beneath it. I never believed it\u2026 until last week."
+  - Key: elwen.later
+    Text: Take your time. The bridge isn't going anywhere, and neither am I.
+  - Key: elwen.active
+    Text: Have you found anything by the arch? The path begins just across the bridge.
+  - Key: elwen.choice.searching
+    Text: Not yet, I'm still looking.
+  - Key: elwen.ready
+    Text: "That glow in your hand\u2026 You found one. May I keep it to study?"
+  - Key: elwen.choice.give
+    Text: Here, it's yours. (Give one Aether Shard)
+  - Key: elwen.choice.keep
+    Text: I'd like to keep it a little longer.
+  - Key: elwen.thanks
+    Text: "It is warm\u2026 as if it were breathing. Take this scarf: I wove it with the pattern of the runes. It will know you when you pass beneath the arch again."
+  - Key: elwen.choice.thanks
+    Text: Thank you, Elwen.
+  - Key: elwen.after
+    Text: The fragment still whispers at night. I write down everything I hear. Come and see me again, the valley has more to say.
+  - Key: skin.tone
+    Text: Skin tone
+  - Key: skin.tone.porcelain
+    Text: Porcelain
+  - Key: skin.tone.ivory
+    Text: Ivory
+  - Key: skin.tone.rose
+    Text: Rose
+  - Key: skin.tone.sand
+    Text: Sand
+  - Key: skin.tone.wheat
+    Text: Wheat
+  - Key: skin.tone.honey
+    Text: Honey
+  - Key: skin.tone.olive
+    Text: Olive
+  - Key: skin.tone.amber
+    Text: Amber
+  - Key: skin.tone.copper
+    Text: Copper
+  - Key: skin.tone.chestnut
+    Text: Chestnut
+  - Key: skin.tone.cocoa
+    Text: Cocoa
+  - Key: skin.tone.umber
+    Text: Umber
+  - Key: skin.tone.ebony
+    Text: Ebony
+  - Key: skin.tone.night
+    Text: Night
+  - Key: skin.marks
+    Text: Marks
+  - Key: skin.marks.none
+    Text: None
+  - Key: skin.marks.freckles
+    Text: Freckles
+  - Key: skin.marks.scar
+    Text: Scar
+  - Key: skin.marks.star
+    Text: Star
+  - Key: skin.marks.stripes
+    Text: Aether lines
+  - Key: face.shape
+    Text: Face shape
+  - Key: face.shape.natural
+    Text: Natural
+  - Key: face.shape.soft
+    Text: Soft
+  - Key: face.shape.angular
+    Text: Angular
+  - Key: face.shape.slender
+    Text: Slender
+  - Key: face.shape.broad
+    Text: Broad
+  - Key: face.shape.marked
+    Text: Marked
+  - Key: face.brows
+    Text: Eyebrows
+  - Key: face.brows.natural
+    Text: Natural
+  - Key: face.brows.thick
+    Text: Thick
+  - Key: face.brows.thin
+    Text: Thin
+  - Key: face.beard
+    Text: Beard
+  - Key: face.beard.none
+    Text: None
+  - Key: face.beard.full
+    Text: Short
+  - Key: hair.style
+    Text: Hairstyle
+  - Key: hair.style.short
+    Text: Short
+  - Key: hair.style.medium
+    Text: Medium
+  - Key: hair.style.wavy
+    Text: Wavy
+  - Key: hair.style.curly
+    Text: Curly
+  - Key: hair.style.long
+    Text: Long
+  - Key: hair.style.ponytail
+    Text: Ponytail
+  - Key: hair.style.buns
+    Text: Buns
+  - Key: hair.style.shaved
+    Text: Shaved
+  - Key: hair.style.bald
+    Text: Bald
+  - Key: hair.colour
+    Text: Colour
+  - Key: hair.colour.ink
+    Text: Ink
+  - Key: hair.colour.brown
+    Text: Brown
+  - Key: hair.colour.chestnut
+    Text: Chestnut
+  - Key: hair.colour.hazel
+    Text: Hazel
+  - Key: hair.colour.auburn
+    Text: Auburn
+  - Key: hair.colour.copper
+    Text: Copper
+  - Key: hair.colour.honey
+    Text: Honey
+  - Key: hair.colour.wheat
+    Text: Wheat
+  - Key: hair.colour.ash
+    Text: Ash
+  - Key: hair.colour.silver
+    Text: Silver
+  - Key: hair.colour.mist
+    Text: Blue mist
+  - Key: hair.colour.moss
+    Text: Moss
+  - Key: eyes.colour
+    Text: Iris
+  - Key: eyes.colour.brown
+    Text: Brown
+  - Key: eyes.colour.hazel
+    Text: Hazel
+  - Key: eyes.colour.amber
+    Text: Amber
+  - Key: eyes.colour.green
+    Text: Green
+  - Key: eyes.colour.sage
+    Text: Sage
+  - Key: eyes.colour.blue
+    Text: Blue
+  - Key: eyes.colour.ice
+    Text: Glacier
+  - Key: eyes.colour.grey
+    Text: Grey
+  - Key: eyes.colour.violet
+    Text: Violet
+  - Key: eyes.colour.aether
+    Text: Aether
+  - Key: body.type
+    Text: Body
+  - Key: body.type.broad
+    Text: Broad frame
+  - Key: body.type.slight
+    Text: Slight frame
+  - Key: shape.height
+    Text: Height
+  - Key: shape.build
+    Text: Build
+  - Key: outfit.torso
+    Text: Top
+  - Key: dye.torso
+    Text: Top dye
+  - Key: dye.torso.original
+    Text: Original
+  - Key: dye.torso.midnight
+    Text: Midnight
+  - Key: dye.torso.teal
+    Text: Teal
+  - Key: dye.torso.forest
+    Text: Forest
+  - Key: dye.torso.moss
+    Text: Moss
+  - Key: dye.torso.ochre
+    Text: Ochre
+  - Key: dye.torso.rust
+    Text: Rust
+  - Key: dye.torso.burgundy
+    Text: Burgundy
+  - Key: dye.torso.plum
+    Text: Plum
+  - Key: dye.torso.slate
+    Text: Slate
+  - Key: dye.torso.ivory
+    Text: Ivory
+  - Key: outfit.legs
+    Text: Bottom
+  - Key: dye.legs
+    Text: Bottom dye
+  - Key: dye.legs.original
+    Text: Original
+  - Key: dye.legs.midnight
+    Text: Midnight
+  - Key: dye.legs.teal
+    Text: Teal
+  - Key: dye.legs.forest
+    Text: Forest
+  - Key: dye.legs.moss
+    Text: Moss
+  - Key: dye.legs.ochre
+    Text: Ochre
+  - Key: dye.legs.rust
+    Text: Rust
+  - Key: dye.legs.burgundy
+    Text: Burgundy
+  - Key: dye.legs.plum
+    Text: Plum
+  - Key: dye.legs.slate
+    Text: Slate
+  - Key: dye.legs.ivory
+    Text: Ivory
+  - Key: outfit.feet
+    Text: Boots
+  - Key: dye.feet
+    Text: Leather colour
+  - Key: dye.feet.original
+    Text: Original
+  - Key: dye.feet.tan
+    Text: Tan
+  - Key: dye.feet.chestnut
+    Text: Chestnut
+  - Key: dye.feet.dark
+    Text: Dark brown
+  - Key: dye.feet.black
+    Text: Black
+  - Key: dye.feet.grey
+    Text: Grey
+  - Key: dye.feet.red
+    Text: Cherry
+  - Key: dye.feet.green
+    Text: Verdigris
+  - Key: outfit.scarf
+    Text: Scarf
+  - Key: dye.scarf
+    Text: Scarf dye
+  - Key: dye.scarf.original
+    Text: Original
+  - Key: dye.scarf.midnight
+    Text: Midnight
+  - Key: dye.scarf.teal
+    Text: Teal
+  - Key: dye.scarf.forest
+    Text: Forest
+  - Key: dye.scarf.moss
+    Text: Moss
+  - Key: dye.scarf.ochre
+    Text: Ochre
+  - Key: dye.scarf.rust
+    Text: Rust
+  - Key: dye.scarf.burgundy
+    Text: Burgundy
+  - Key: dye.scarf.plum
+    Text: Plum
+  - Key: dye.scarf.slate
+    Text: Slate
+  - Key: dye.scarf.ivory
+    Text: Ivory
+  - Key: outfit.hands
+    Text: Gloves
+  - Key: outfit.head
+    Text: Headwear
+  - Key: outfit.back
+    Text: Bag
+  - Key: preset.brumeval
+    Text: Apprentice of Brumeval
+  - Key: preset.workshop
+    Text: Workshop hands
+  - Key: preset.autumn
+    Text: Autumn path
+  - Key: preset.watch
+    Text: Night watch
+  - Key: preset.herbs
+    Text: Herb gatherer
+  - Key: equipment.torso.apprentice
+    Text: Apprentice's tunic
+  - Key: equipment.torso.apprentice.description
+    Text: A sturdy, well-cut blue tunic.
+  - Key: equipment.torso.apprentice.lore
+    Text: Brumeval blue comes from a flower that only grows by the stream. It is given to those who begin their apprenticeship.
+  - Key: equipment.torso.artisan
+    Text: Artisan's shirt
+  - Key: equipment.torso.artisan.description
+    Text: A light linen shirt with rolled sleeves.
+  - Key: equipment.torso.artisan.lore
+    Text: In the village workshops, a good shirt is known by its mending.
+  - Key: equipment.legs.apprentice
+    Text: Apprentice's trousers
+  - Key: equipment.legs.apprentice.description
+    Text: Supple trousers made for long walks.
+  - Key: equipment.legs.apprentice.lore
+    Text: 'The knees are reinforced: apprentices spend a lot of time studying the ground.'
+  - Key: equipment.legs.artisan
+    Text: Canvas trousers
+  - Key: equipment.legs.artisan.description
+    Text: Loose, comfortable canvas.
+  - Key: equipment.legs.artisan.lore
+    Text: Woven by the house near the bridge, with an inner pocket for small tools.
+  - Key: equipment.feet.apprentice
+    Text: Apprentice's boots
+  - Key: equipment.feet.apprentice.description
+    Text: Good leather boots with a turned cuff.
+  - Key: equipment.feet.apprentice.lore
+    Text: The leather keeps the mark of every path. This pair is still waiting for many.
+  - Key: equipment.feet.artisan
+    Text: Workshop shoes
+  - Key: equipment.feet.artisan.description
+    Text: Low shoes, easy to slip on.
+  - Key: equipment.feet.artisan.lore
+    Text: The sole does not slip on the wet stones of the fountain.
+  - Key: equipment.hands.artisan
+    Text: Artisan's gloves
+  - Key: equipment.hands.artisan.description
+    Text: Buckled leather gloves, worn just enough.
+  - Key: equipment.hands.artisan.lore
+    Text: An initial is engraved inside the left wrist. It can no longer be read.
+  - Key: equipment.head.hood
+    Text: Travelling hood
+  - Key: equipment.head.hood.description
+    Text: It keeps out the wind and the morning mist.
+  - Key: equipment.head.hood.lore
+    Text: The elders say the valley mist speaks to those who keep their head covered.
+  - Key: equipment.scarf.traveler
+    Text: Traveller's scarf
+  - Key: equipment.scarf.traveler.description
+    Text: A long russet wool scarf.
+  - Key: equipment.scarf.traveler.lore
+    Text: It has crossed more mountain passes than its owner.
+  - Key: equipment.scarf.brumeval
+    Text: Scarf of Brumeval
+  - Key: equipment.scarf.brumeval.description
+    Text: A blue scarf edged with gold thread, given by Elwen.
+  - Key: equipment.scarf.brumeval.lore
+    Text: The pattern follows the runes of the old arch. Near the stones, the thread seems to warm.
+  - Key: equipment.back.satchel
+    Text: Travel satchel
+  - Key: equipment.back.satchel.description
+    Text: A leather bag worn at the hip.
+  - Key: equipment.back.satchel.lore
+    Text: A map folded in eight lies at the bottom, too worn to be read.

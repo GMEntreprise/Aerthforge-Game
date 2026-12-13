@@ -73,10 +73,12 @@ namespace Aetherforge.Tests
             yield return Tap(Keys.escapeKey);
             yield return Seconds(0.6f);
             yield return Shoot("12e_pause");
-            Click("settings");
+            Choose(Hud.Kit, "settings");
             yield return Seconds(0.4f);
             yield return Shoot("12f_parametres");
             yield return Tap(Keys.escapeKey);
+            yield return Tap(Keys.escapeKey);
+            Assert.That(Flow.Mode, Is.EqualTo(Domain.Flow.GameMode.Exploring));
 
             yield return StandAt(-40f, -20.5f, 68f);
             yield return Shoot("13_point_de_vue");
@@ -91,64 +93,6 @@ namespace Aetherforge.Tests
             QualitySettings.SetQualityLevel(quality, true);
         }
 
-        private void Click(string button)
-        {
-            VisualElement target = Hud.GetComponent<UIDocument>().rootVisualElement.Q<Button>(button);
-            using (var submit = NavigationSubmitEvent.GetPooled())
-            {
-                submit.target = target;
-                target.SendEvent(submit);
-            }
-        }
-
-        private IEnumerator Shoot(string name, int width = 1920, int height = 1080)
-        {
-            PanelSettings panel = Hud.GetComponent<UIDocument>().panelSettings;
-            var ui = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-            var world = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-            bool clear = panel.clearColor;
-            Color clearValue = panel.colorClearValue;
-            panel.clearColor = true;
-            panel.colorClearValue = Color.clear;
-            panel.targetTexture = ui;
-            View.targetTexture = world;
-            // Interface transitions follow real time: hold the simulation still while they finish.
-            Time.captureDeltaTime = 1e-5f;
-            yield return new WaitForSecondsRealtime(0.45f);
-            Time.captureDeltaTime = 1f / 60f;
-            View.Render();
-            Color[] scene = Read(world), overlay = Read(ui);
-            // The panel writes premultiplied colour, blended here in linear space like the player does.
-            for (int i = 0; i < scene.Length; i++)
-            {
-                Color o = overlay[i];
-                if (o.a <= 0f) continue;
-                scene[i] = (scene[i].linear * (1f - o.a) + o.linear).gamma;
-                scene[i].a = 1f;
-            }
-            var image = new Texture2D(width, height, TextureFormat.RGB24, false);
-            image.SetPixels(scene);
-            File.WriteAllBytes(Folder + "/" + name + ".png", image.EncodeToPNG());
-            Object.Destroy(image);
-            View.targetTexture = null;
-            panel.targetTexture = null;
-            panel.clearColor = clear;
-            panel.colorClearValue = clearValue;
-            ui.Release();
-            world.Release();
-            yield return null;
-        }
-
-        private static Color[] Read(RenderTexture source)
-        {
-            RenderTexture.active = source;
-            var copy = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
-            copy.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
-            copy.Apply();
-            RenderTexture.active = null;
-            Color[] pixels = copy.GetPixels();
-            Object.Destroy(copy);
-            return pixels;
-        }
+        private IEnumerator Shoot(string name, int width = 1920, int height = 1080) => new Photographer(Hud.GetComponent<UIDocument>(), View, Folder).Shoot(name, width, height);
     }
 }

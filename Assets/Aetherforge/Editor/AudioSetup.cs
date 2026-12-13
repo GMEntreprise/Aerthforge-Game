@@ -22,6 +22,7 @@ namespace Aetherforge.EditorTools
         {
             foreach (string guid in AssetDatabase.FindAssets("t:AudioClip", new[] { Paths.Content + "/Audio" })) Import(AssetDatabase.GUIDToAssetPath(guid));
             if (AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath) == null) CreateMixer();
+            ExposeVolumes();
 
             SoundBank bank = Paths.LoadOrCreate(BankPath, ScriptableObject.CreateInstance<SoundBank>);
             bank.Mixer = Mixer;
@@ -39,6 +40,11 @@ namespace Aetherforge.EditorTools
             bank.Close = Clip("UI_Close");
             bank.Confirm = Clip("UI_Confirm");
             bank.Denied = Clip("UI_Denied");
+            bank.Equip = Clip("Cloth_Equip");
+            bank.Unequip = Clip("Cloth_Remove");
+            bank.QuestUpdated = Clip("Quest_Updated");
+            bank.QuestCompleted = Clip("Quest_Completed");
+            bank.Talk = Clip("Talk");
             EditorUtility.SetDirty(bank);
         }
 
@@ -68,18 +74,28 @@ namespace Aetherforge.EditorTools
             object mixer = controllerType.GetMethod("CreateMixerControllerAtPath", any).Invoke(null, new object[] { MixerPath });
             object master = controllerType.GetProperty("masterGroup", any).GetValue(mixer);
             MethodInfo create = controllerType.GetMethod("CreateNewGroup", any), attach = controllerType.GetMethod("AddChildToParent", any);
-            object music = null;
             foreach (string name in new[] { "Ambience", "Music", "Effects", "UI" })
             {
                 object group = create.Invoke(mixer, new object[] { name, false });
                 attach.Invoke(mixer, new[] { group, master });
-                if (name == "Music") music = group;
             }
-            foreach ((object group, string exposed) in new[] { (master, "MasterVolume"), (music, "MusicVolume") })
+            AssetDatabase.SaveAssets();
+        }
+    
+        /// <summary>Opens one volume per group to the settings screen. Safe to run again.</summary>
+        private static void ExposeVolumes()
+        {
+            const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+            Assembly editor = typeof(AudioImporter).Assembly;
+            Type pathType = editor.GetType("UnityEditor.Audio.AudioGroupParameterPath", true);
+            AudioMixer mixer = Mixer;
+            foreach ((string name, string exposed) in new[] { ("Master", "MasterVolume"), ("Music", "MusicVolume"), ("Ambience", "AmbienceVolume"), ("Effects", "EffectsVolume"), ("UI", "UIVolume") })
             {
+                if (mixer.GetFloat(exposed, out _)) continue;
+                object group = Group(name);
                 object guid = group.GetType().GetMethod("GetGUIDForVolume", any).Invoke(group, null);
-                controllerType.GetMethod("AddExposedParameter", any).Invoke(mixer, new[] { Activator.CreateInstance(pathType, any, null, new[] { group, guid }, null) });
-                PropertyInfo list = controllerType.GetProperty("exposedParameters", any);
+                mixer.GetType().GetMethod("AddExposedParameter", any).Invoke(mixer, new[] { Activator.CreateInstance(pathType, any, null, new[] { group, guid }, null) });
+                PropertyInfo list = mixer.GetType().GetProperty("exposedParameters", any);
                 var parameters = (Array)list.GetValue(mixer);
                 for (int i = 0; i < parameters.Length; i++)
                 {
@@ -89,8 +105,8 @@ namespace Aetherforge.EditorTools
                     parameters.SetValue(entry, i);
                 }
                 list.SetValue(mixer, parameters);
+                EditorUtility.SetDirty(mixer);
             }
-            EditorUtility.SetDirty((UnityEngine.Object)mixer);
             AssetDatabase.SaveAssets();
         }
     }

@@ -11,8 +11,8 @@ Usage commercial autorisé, attribution non obligatoire. Le texte de licence de 
 | Fantasy Props MegaKit | https://opengameart.org/content/fantasy-props-megakit | Forge, marché, mobilier |
 | Universal Animation Library 1 | https://opengameart.org/content/universal-animation-library | Marche, course, saut |
 | Universal Animation Library 2 | https://opengameart.org/content/universal-animation-library-2 | Geste de récolte |
-| Universal Base Characters | https://quaternius.itch.io/universal-base-characters | Tête et cheveux du héros |
-| Modular Character Outfits – Fantasy | https://quaternius.itch.io/modular-character-outfits-fantasy | Tenue du héros, recolorée |
+| Universal Base Characters | https://quaternius.itch.io/universal-base-characters | Les deux corps, têtes, cheveux, barbe et sourcils du personnage et d'Elwen |
+| Modular Character Outfits – Fantasy | https://quaternius.itch.io/modular-character-outfits-fantasy | Tenues d'apprenti et d'artisan, gants, coiffe, découpées en pièces et recolorables |
 
 SHA-256 des archives téléchargées :
 
@@ -30,11 +30,18 @@ fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40  universal-base
 
 Cinzel (titres) et Alegreya Sans (texte), depuis https://github.com/google/fonts ; licences dans `Content/Fonts`.
 
+## Phase 02
+
+Aucun nouvel asset tiers : tout le contenu ajouté vient des packs ci-dessus (CC0) ou des scripts du projet.
+
 ## Créations originales du projet
 
 | Contenu | Généré par |
 |---|---|
-| Héros assemblé, écharpe, sacoche, emblème | `Tools/Blender/build_hero.py` |
+| Héros de la phase 01 (remplacé, script conservé) | `Tools/Blender/build_hero.py` |
+| Personnage modulaire : recalage des tenues sur les corps, visages, sourcils, coiffures dérivées, marques de peau, écharpes et sacoche avec os | `Tools/Blender/build_characters.py` |
+| Lumelin (modèle, squelette, animations) | `Tools/Blender/build_lumelin.py` |
+| Icônes des vêtements | `Tools/Blender/build_icons.py` |
 | Fontaine, pont, arche, cristal, flèche, montagnes, textures de sol | `Tools/Blender/build_world_kit.py` |
-| Musique, ambiances, pas, sons d'interface, icône, particules | `Tools/Blender/build_audio.py` |
+| Musique, ambiances, pas, sons d'interface, porte, coffre, vêtements, quête, dialogue, cris du Lumelin, icône, particules | `Tools/Blender/build_audio.py` |
 | Shaders | `Content/Shaders` |

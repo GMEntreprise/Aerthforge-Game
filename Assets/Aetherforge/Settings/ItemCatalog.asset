@@ -18,4 +18,107 @@ MonoBehaviour:
     DescriptionKey: item.aether_shard.description
     MaxStack: 99
     Icon: {fileID: 2800000, guid: 0fa8e4cdbe9bf481b99c1ff11f093a89, type: 3}
+    Rarity: 1
+    LoreKey: item.aether_shard.lore
+    Wearable: 0
+    Slot: 0
+  - Id: equipment.torso.apprentice
+    NameKey: equipment.torso.apprentice
+    DescriptionKey: equipment.torso.apprentice.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 4bd6100b49617402d9bc710898ecd7a8, type: 3}
+    Rarity: 0
+    LoreKey: equipment.torso.apprentice.lore
+    Wearable: 1
+    Slot: 1
+  - Id: equipment.torso.artisan
+    NameKey: equipment.torso.artisan
+    DescriptionKey: equipment.torso.artisan.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 7f3701ead6edb4d0287f169830ee49c9, type: 3}
+    Rarity: 0
+    LoreKey: equipment.torso.artisan.lore
+    Wearable: 1
+    Slot: 1
+  - Id: equipment.legs.apprentice
+    NameKey: equipment.legs.apprentice
+    DescriptionKey: equipment.legs.apprentice.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 2b05a35a651b240019137fe3288b951e, type: 3}
+    Rarity: 0
+    LoreKey: equipment.legs.apprentice.lore
+    Wearable: 1
+    Slot: 2
+  - Id: equipment.legs.artisan
+    NameKey: equipment.legs.artisan
+    DescriptionKey: equipment.legs.artisan.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 25f5a439b53e042499ebe66d2dff94b8, type: 3}
+    Rarity: 0
+    LoreKey: equipment.legs.artisan.lore
+    Wearable: 1
+    Slot: 2
+  - Id: equipment.feet.apprentice
+    NameKey: equipment.feet.apprentice
+    DescriptionKey: equipment.feet.apprentice.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 4ad7072edd3e945d4b59b8f41e5feb75, type: 3}
+    Rarity: 0
+    LoreKey: equipment.feet.apprentice.lore
+    Wearable: 1
+    Slot: 3
+  - Id: equipment.feet.artisan
+    NameKey: equipment.feet.artisan
+    DescriptionKey: equipment.feet.artisan.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: fc512e1a65c134fe3836c5b37544c715, type: 3}
+    Rarity: 0
+    LoreKey: equipment.feet.artisan.lore
+    Wearable: 1
+    Slot: 3
+  - Id: equipment.hands.artisan
+    NameKey: equipment.hands.artisan
+    DescriptionKey: equipment.hands.artisan.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 2bd1f13bde86d4dea858124ee41daad1, type: 3}
+    Rarity: 0
+    LoreKey: equipment.hands.artisan.lore
+    Wearable: 1
+    Slot: 4
+  - Id: equipment.head.hood
+    NameKey: equipment.head.hood
+    DescriptionKey: equipment.head.hood.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 8aaf6fb9c125f43a0b808255df4bc38f, type: 3}
+    Rarity: 0
+    LoreKey: equipment.head.hood.lore
+    Wearable: 1
+    Slot: 0
+  - Id: equipment.scarf.traveler
+    NameKey: equipment.scarf.traveler
+    DescriptionKey: equipment.scarf.traveler.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: e454ec55acbbc47e1bbfa72a5de7a25b, type: 3}
+    Rarity: 0
+    LoreKey: equipment.scarf.traveler.lore
+    Wearable: 1
+    Slot: 5
+  - Id: equipment.scarf.brumeval
+    NameKey: equipment.scarf.brumeval
+    DescriptionKey: equipment.scarf.brumeval.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 524f2cf00a79f45f3b7e852f0f020a84, type: 3}
+    Rarity: 2
+    LoreKey: equipment.scarf.brumeval.lore
+    Wearable: 1
+    Slot: 5
+  - Id: equipment.back.satchel
+    NameKey: equipment.back.satchel
+    DescriptionKey: equipment.back.satchel.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 354cb795d79384c25a1e5efc8e18e673, type: 3}
+    Rarity: 1
+    LoreKey: equipment.back.satchel.lore
+    Wearable: 1
+    Slot: 6
   _inventorySlots: 12

@@ -92,7 +92,7 @@ namespace Aetherforge.Domain.Movement
 
         private PlanarVector IntegrateHorizontal(MovementIntent intent, float deltaTime)
         {
-            float speed = intent.Walk ? _settings.WalkSpeed : intent.Sprint ? _settings.SprintSpeed : _settings.RunSpeed;
+            float speed = _settings.SpeedOf(intent.Gait, intent.Posture);
             PlanarVector target = intent.Direction * speed;
             float rate = target.Magnitude >= Velocity.Magnitude ? _settings.GroundAcceleration : _settings.GroundDeceleration;
             if (!IsGrounded) rate *= _settings.AirControl;

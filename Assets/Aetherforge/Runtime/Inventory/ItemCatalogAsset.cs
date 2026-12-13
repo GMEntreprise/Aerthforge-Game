@@ -5,6 +5,8 @@ using UnityEngine;
 
 namespace Aetherforge.Inventory
 {
+    public enum Rarity { Common, Uncommon, Rare }
+
     [Serializable]
     public sealed class ItemEntry
     {
@@ -13,6 +15,11 @@ namespace Aetherforge.Inventory
         public string DescriptionKey;
         [Min(1)] public int MaxStack = 99;
         public Texture2D Icon;
+        public Rarity Rarity;
+        /// <summary>Longer text shown when the item is examined.</summary>
+        public string LoreKey;
+        public bool Wearable;
+        public EquipmentSlot Slot;
     }
 
     [CreateAssetMenu(menuName = "Aetherforge/Item Catalog")]
@@ -25,13 +32,9 @@ namespace Aetherforge.Inventory
 
         /// <summary>Throws when identifiers are duplicated or stack sizes are invalid.</summary>
         public ItemCatalog Build() => new ItemCatalog(_items.Select(item =>
-            new ItemDefinition(new ItemId(item.Id), item.NameKey, item.DescriptionKey, item.MaxStack)));
+            new ItemDefinition(new ItemId(item.Id), item.NameKey, item.DescriptionKey, item.MaxStack, item.Wearable ? item.Slot : (EquipmentSlot?)null)));
 
-        public Texture2D IconOf(ItemId id)
-        {
-            foreach (ItemEntry item in _items)
-                if (item.Id == id.Value) return item.Icon;
-            return null;
-        }
+        public ItemEntry Entry(ItemId id) => Array.Find(_items, item => item.Id == id.Value) ?? throw new ArgumentException("Unknown item: " + id);
+        public Texture2D IconOf(ItemId id) => Entry(id).Icon;
     }
 }

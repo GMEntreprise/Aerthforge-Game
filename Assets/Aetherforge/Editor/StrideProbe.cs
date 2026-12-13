@@ -9,9 +9,18 @@ namespace Aetherforge.EditorTools
     /// <summary>Measures how fast an in-place cycle would travel, from the backward speed of the planted foot.</summary>
     internal static class StrideProbe
     {
-        public static float NaturalSpeed(AnimationClip clip)
+        public struct Stride
         {
-            GameObject hero = Object.Instantiate(Paths.Require<GameObject>(ModelImport.HeroModel));
+            public AnimationClip Clip;
+            /// <summary>Metres per second.</summary>
+            public float Speed;
+            /// <summary>Normalised time at which the left foot is furthest forward.</summary>
+            public float Phase;
+        }
+
+        public static Stride Measure(AnimationClip clip)
+        {
+            GameObject hero = Object.Instantiate(Paths.Require<GameObject>(ModelImport.BroadBody));
             var animator = hero.GetComponent<Animator>();
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             PlayableGraph graph = PlayableGraph.Create("StrideProbe");
@@ -44,8 +53,17 @@ namespace Aetherforge.EditorTools
                 speeds.Sort();
                 // Touch-down and toe-off are slower than the stance itself, so the upper quartile is the stride speed.
                 float stride = speeds[speeds.Count * 3 / 4];
-                Debug.Log("STRIDE " + clip.name + " " + stride.ToString("F2") + " m/s");
-                return stride;
+                // First harmonic of the left foot's travel: robust against the noise of a single extreme frame.
+                float forward = 0f, cosine = 0f, sine = 0f;
+                for (int i = 0; i < samples; i++)
+                {
+                    if (tracks[0][i].y < tracks[0].Min(p => p.y) + 0.03f) forward += tracks[0][i].z - tracks[0][i + 1].z;
+                    cosine += tracks[0][i].z * Mathf.Cos(2f * Mathf.PI * i / samples);
+                    sine += tracks[0][i].z * Mathf.Sin(2f * Mathf.PI * i / samples);
+                }
+                float phase = Mathf.Repeat(Mathf.Atan2(sine * Mathf.Sign(forward), cosine * Mathf.Sign(forward)) / (2f * Mathf.PI), 1f);
+                Debug.Log("STRIDE " + clip.name + " " + stride.ToString("F2") + " m/s, phase " + phase.ToString("F2"));
+                return new Stride { Clip = clip, Speed = stride, Phase = phase };
             }
             finally
             {

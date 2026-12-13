@@ -22,7 +22,7 @@ namespace Aetherforge.EditorTools
         private static readonly HouseSpec[] Houses =
         {
             new HouseSpec { Name = "Inn", Position = new Vector2(-16.5f, 3f), Yaw = 96f, Width = 8, Depth = 10, Floors = 2, RoofTint = "#E9A98C", PlasterTint = "#FFF0D2", Dormer = true, Vines = true, Seed = 4 },
-            new HouseSpec { Name = "ArtisanWorkshop", Position = new Vector2(16.5f, 1.5f), Yaw = 264f, Width = 6, Depth = 8, Floors = 1, RoofTint = "#8FA9D8", PlasterTint = "#F4E3C4", Seed = 7 },
+            new HouseSpec { Name = "ArtisanWorkshop", Position = new Vector2(16.5f, 1.5f), Yaw = 264f, Width = 6, Depth = 8, Floors = 1, RoofTint = "#8FA9D8", PlasterTint = "#F4E3C4", Seed = 7, Accessible = true },
             new HouseSpec { Name = "WeaverHouse", Position = new Vector2(-13.5f, 18f), Yaw = 140f, Width = 6, Depth = 8, Floors = 2, RoundOpenings = true, RoofTint = "#93B0DC", PlasterTint = "#F6DDBE", Vines = true, Seed = 3 },
             new HouseSpec { Name = "MillerHouse", Position = new Vector2(17f, 17f), Yaw = 218f, Width = 6, Depth = 6, Floors = 2, RoofTint = "#FFC2A0", PlasterTint = "#FFF6E4", RoundOpenings = true, Dormer = true, Seed = 10 },
             new HouseSpec { Name = "GateHouse", Position = new Vector2(16f, -17f), Yaw = 300f, Width = 6, Depth = 8, Floors = 2, BrickGround = false, RoofTint = "#E8B090", PlasterTint = "#FBE7C6", Vines = true, Seed = 12 }
@@ -41,6 +41,8 @@ namespace Aetherforge.EditorTools
             Occupy(ValleyLayout.Shard, 0.9f);
             Occupy(ValleyLayout.Bridge + Vector2.up * 4.6f, 1.6f);
             Occupy(ValleyLayout.Bridge + Vector2.down * 4.6f, 1.6f);
+            foreach (Vector2 point in ValleyLayout.GuardianRound) Occupy(point, 1.4f);
+            Occupy(ValleyLayout.LumelinHome, 2.2f);
 
             Transform world = new GameObject("World").transform;
             _terrain = TerrainBuilder.Build(world);
@@ -57,7 +59,7 @@ namespace Aetherforge.EditorTools
         public static void Save()
         {
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), Paths.Scene);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Paths.Scene, true) };
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Paths.Title, true), new EditorBuildSettingsScene(Paths.Scene, true) };
             AssetDatabase.SaveAssets();
         }
 
@@ -114,7 +116,11 @@ namespace Aetherforge.EditorTools
 
         private static void BuildVillage(Transform root)
         {
-            foreach (HouseSpec house in Houses) HouseBuilder.Build(house, root);
+            foreach (HouseSpec house in Houses)
+            {
+                Transform built = HouseBuilder.Build(house, root);
+                if (house.Accessible) Interior(built);
+            }
             GameObject fountain = Prop(root, Kit + "Fountain", 0f, 0f, 12f, 1f, false, 0.02f);
             fountain.AddComponent<MeshCollider>();
             GameObject bridge = Place(Kit + "Bridge.fbx", root, new Vector3(ValleyLayout.Bridge.x, -0.02f, ValleyLayout.Bridge.y), Quaternion.identity, 1f);
@@ -132,6 +138,40 @@ namespace Aetherforge.EditorTools
             Dressing(Group(root, "Dressing"));
             Fences(Group(root, "Fences"));
             ViewpointSteps(Group(root, "Viewpoint"));
+        }
+
+        /// <summary>Furniture of the artisan's workshop, in the space of the house. The door is at +Z.</summary>
+        private static void Interior(Transform house)
+        {
+            Transform root = new GameObject("Interior").transform;
+            root.SetParent(house, false);
+            void Furnish(string model, float x, float z, float yaw, float y = 0f, float scale = 1f, bool solid = false)
+            {
+                GameObject go = Place(Props + model + ".fbx", root, house.TransformPoint(new Vector3(x, HouseBuilder.FloorLevel + y, z)), house.rotation * Quaternion.Euler(0f, yaw, 0f), scale);
+                if (solid) AddBox(go);
+            }
+            Furnish("Bookcase_2", -1.9f, -3.62f, 0f, 0f, 1f, true);
+            Furnish("Cabinet", 0.1f, -3.66f, 0f, 0f, 1f, true);
+            Furnish("BookGroup_Medium_1", -0.2f, -3.66f, 0f, 1f);
+            Furnish("CandleStick_Triple", 0.42f, -3.66f, 0f, 1f);
+            Furnish("WeaponStand", 2.2f, -3.4f, 0f, 0f, 0.9f, true);
+            Furnish("Table_Large", 2.28f, -0.5f, 90f, 0f, 1f, true);
+            Furnish("Book_Stack_1", 2.35f, -1.35f, 30f, 0.81f);
+            Furnish("Scroll_1", 2.2f, -0.6f, 70f, 0.81f);
+            Furnish("Candle_1", 2.5f, 0.05f, 0f, 0.81f);
+            Furnish("Mug", 2.1f, 0.45f, 140f, 0.81f);
+            Furnish("Stool", 1.25f, -0.35f, 10f, 0f, 1f, true);
+            Furnish("Shelf_Simple", -2.89f, 0.2f, 90f, 1.75f);
+            Furnish("Pot_1", -2.68f, 0.05f, 0f, 1.86f, 0.6f);
+            Furnish("Barrel", -2.4f, 2.9f, 0f, 0f, 1f, true);
+            Furnish("Crate_Wooden", 2.3f, 2.9f, 12f, 0f, 1f, true);
+            Furnish("Rope_2", 2.3f, 2.9f, 0f, 0.8f);
+            Furnish("Chandelier", 0f, -0.4f, 20f, 2.86f, 0.55f);
+            foreach ((float x, float y, float z, float power) in new[] { (0f, 2.1f, -0.4f, 3.2f), (0.4f, 1.6f, -3.2f, 1.2f) })
+            {
+                Light lamp = CharacterBuilder.Lamp(root, "InteriorLight", LightType.Point, new Vector3(x, y, z), Vector3.zero, "#FFB873", power, 6.5f);
+                Wiring.Wire(lamp.gameObject.AddComponent<Presentation.PulsingLight>(), ("_light", lamp));
+            }
         }
 
         private static void Workshop(Transform root)

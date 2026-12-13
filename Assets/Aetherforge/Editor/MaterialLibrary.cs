@@ -84,7 +84,29 @@ namespace Aetherforge.EditorTools
             Surface("MI_HeroScarf", null, null, null, tint: "#B5562F", variation: 0, rim: 0.6f, roughness: 0.95f);
             Surface("MI_HeroLeather", null, null, null, tint: "#7A4F31", variation: 0, rim: 0.4f, roughness: 0.7f);
             Surface("MI_HeroGold", null, null, null, tint: "#D9AD58", metallic: 1, variation: 0, roughness: 0.4f);
+            BuildCharacters();
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Modular characters. The prefix keeps them apart from the materials of the first hero.</summary>
+        private static void BuildCharacters()
+        {
+            const string player = Paths.Player + "/Textures/";
+            foreach (string body in new[] { "Male", "Female" })
+                Character("PC_MI_Skin_" + body, player + "T_Skin_" + body + "_BaseColor", player + "T_Skin_" + body + "_Normal", player + "T_Skin_" + body + "_Roughness", null, roughness: 0.95f, scatter: 0.35f, rim: 0.4f, occlusion: 0f)
+                    .SetTexture("_MarkMap", Texture(player + "T_Marks_" + body));
+            foreach (string hair in new[] { "1", "2" })
+                Character("PC_MI_Hair_" + hair, player + "T_Hair_" + hair + "_BaseColor", player + "T_Hair_" + hair + "_Normal", null, null, roughness: 0.8f, sheen: 0.55f, scatter: 0.15f, rim: 0.55f);
+            foreach (string cloth in new[] { "Ranger", "Peasant" })
+                Character("PC_MI_" + cloth, player + "T_" + cloth + "_BaseColor", player + "T_" + cloth + "_Normal", player + "T_" + cloth + "_ORM", player + "T_" + cloth + "_Mask", metallic: 1f);
+            Character("PC_MI_Eyes", player + "T_Eye_BaseColor", null, null, player + "T_Eye_Mask", roughness: 0.22f, rim: 0.1f);
+            Character("PC_MI_Scarf", player + "T_Scarf_BaseColor", player + "T_Scarf_Normal", null, null, roughness: 0.95f, scatter: 0.3f, rim: 0.6f);
+            Character("PC_MI_Leather", null, null, null, null, roughness: 0.65f, rim: 0.35f);
+            Character("PC_MI_Gold", null, null, null, null, roughness: 0.38f, metallic: 1f).SetVector("_Tint", Hex("#D9AD58").linear);
+
+            Surface("MI_LumelinFur", null, null, null, variation: 0.08f, vertexTint: 1, rim: 0.75f);
+            Surface("MI_LumelinEye", Paths.Lumelin + "/Textures/T_Lumelin_Eye", null, null, variation: 0, roughness: 0.15f);
+            Emissive("MI_LumelinGlow", "#E8F6FF", "#6FD2FF", 1.5f);
         }
 
         public static Color Hex(string hex)
@@ -109,6 +131,21 @@ namespace Aetherforge.EditorTools
             Cache[name] = material;
             return material;
         }
+
+        private static Material Character(string name, string albedo, string normal, string orm, string mask, float metallic = 0f, float roughness = 0.9f,
+            float scatter = 0f, float sheen = 0f, float rim = 0.5f, float occlusion = 1f) => Create(name, "Aetherforge/Character", m =>
+        {
+            if (albedo != null) m.SetTexture("_BaseMap", Texture(albedo));
+            if (normal != null) m.SetTexture("_BumpMap", Texture(normal));
+            if (orm != null) m.SetTexture("_OrmMap", Texture(orm));
+            if (mask != null) m.SetTexture("_MaskMap", Texture(mask));
+            m.SetFloat("_Metallic", metallic);
+            m.SetFloat("_Roughness", roughness);
+            m.SetFloat("_Scatter", scatter);
+            m.SetFloat("_Sheen", sheen);
+            m.SetFloat("_Rim", rim);
+            m.SetFloat("_Occlusion", occlusion);
+        });
 
         private static void WorldShader(string name, string shader, System.Action<Material> configure) => Create(name, shader, configure);
 
