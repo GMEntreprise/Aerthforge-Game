@@ -349,7 +349,7 @@ namespace Aetherforge.EditorTools
                 float spacing = forest ? 2.3f : 2.9f;
                 if (!IsFree(p, spacing)) continue;
                 string model = forest || (rim && R(0f, 1f) < 0.6f) ? Pick("Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5", "CommonTree_3") : Pick("CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5", "Pine_4");
-                Tree(trees, model, p, R(0.75f, 1.35f), R(0f, 360f));
+                Tree(trees, model, p, R(0.75f, 1.35f), R(0f, 360f), radius < 95f);
                 placed++;
             }
 
@@ -366,9 +366,11 @@ namespace Aetherforge.EditorTools
             Shoreline(stones, random);
         }
 
-        private static void Tree(Transform parent, string model, Vector2 p, float scale, float yaw)
+        private static void Tree(Transform parent, string model, Vector2 p, float scale, float yaw, bool shadow = true)
         {
             GameObject go = Place(Nature + model + ".fbx", parent, OnGround(p) + Vector3.down * 0.05f, Quaternion.Euler(0f, yaw, 0f), scale);
+            // Trees beyond the rim only ever shade ground that nobody can see closely.
+            if (!shadow) foreach (MeshRenderer r in go.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off;
             var trunk = new GameObject("Trunk", typeof(CapsuleCollider));
             trunk.transform.SetParent(go.transform.parent);
             trunk.transform.position = go.transform.position;
@@ -420,7 +422,9 @@ namespace Aetherforge.EditorTools
                     var p = new Vector2(px, ValleyLayout.StreamZ(px) + side * (ValleyLayout.StreamHalfWidth + 0.1f + (float)random.NextDouble() * 0.9f));
                     bool big = random.NextDouble() < 0.10;
                     GameObject go = Place(Nature + (big ? "Rock_Medium_2" : "Pebble_Round_" + random.Next(1, 6)) + ".fbx", parent, OnGround(p) + Vector3.down * 0.03f, Quaternion.Euler(0f, random.Next(360), 0f), big ? 0.35f : 1f + (float)random.NextDouble() * 1.6f);
+                    CullWhenTiny(go);
                     if (big) go.AddComponent<MeshCollider>().convex = true;
+                    else foreach (MeshRenderer r in go.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off;
                 }
             }
         }
@@ -473,7 +477,7 @@ namespace Aetherforge.EditorTools
                 lamp.transform.position = OnGround(new Vector2(x, z)) + Vector3.up * 2.3f;
                 lamp.type = LightType.Point;
                 lamp.color = MaterialLibrary.Hex("#FFB066");
-                lamp.intensity = 5f;
+                lamp.intensity = 2f;
                 lamp.range = 6f;
             }
         }

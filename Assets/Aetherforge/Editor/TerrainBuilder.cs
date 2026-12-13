@@ -99,7 +99,7 @@ namespace Aetherforge.EditorTools
                     float cover = weights[0] + weights[3] * 0.55f;
                     if (cover < 0.45f) continue;
                     float clump = ValleyLayout.Noise(p, 0.16f, 31f), drift = ValleyLayout.Noise(p, 0.07f, 57f);
-                    float density = cover * Mathf.Lerp(1.2f, 4.2f, clump) * (radius > 66f ? 0.6f : 1f);
+                    float density = cover * Mathf.Lerp(1.2f, 4.2f, clump) * (radius > 66f ? 0.6f : 1f) * ValleyLayout.Smooth(40f, 16f, data.GetSteepness((x + 0.5f) / n, (z + 0.5f) / n));
                     layers[0][z, x] = Round(density * 0.8f, random);
                     layers[1][z, x] = Round(density * 0.55f * ValleyLayout.Smooth(0.45f, 0.75f, drift) * ValleyLayout.Smooth(1.5f, 4f, ValleyLayout.PathDistance(p)), random);
                     layers[2][z, x] = Round(density * 0.35f, random);

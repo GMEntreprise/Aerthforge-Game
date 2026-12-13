@@ -1,0 +1,40 @@
+# Registre des assets
+
+## Modèles et animations — Quaternius, CC0 1.0
+
+Usage commercial autorisé, attribution non obligatoire. Le texte de licence de chaque pack est conservé à côté des fichiers dans `Content/ThirdParty/Quaternius`.
+
+| Pack (édition Standard gratuite) | Source | Usage |
+|---|---|---|
+| Medieval Village MegaKit | https://opengameart.org/content/medieval-village-megakit | Maisons, clôtures, chariot |
+| Stylized Nature MegaKit | https://opengameart.org/content/stylized-nature-megakit | Arbres, herbes, fleurs, rochers |
+| Fantasy Props MegaKit | https://opengameart.org/content/fantasy-props-megakit | Forge, marché, mobilier |
+| Universal Animation Library 1 | https://opengameart.org/content/universal-animation-library | Marche, course, saut |
+| Universal Animation Library 2 | https://opengameart.org/content/universal-animation-library-2 | Geste de récolte |
+| Universal Base Characters | https://quaternius.itch.io/universal-base-characters | Tête et cheveux du héros |
+| Modular Character Outfits – Fantasy | https://quaternius.itch.io/modular-character-outfits-fantasy | Tenue du héros, recolorée |
+
+SHA-256 des archives téléchargées :
+
+```
+0bc1e5843c9f245c44bda82f97f738b09f88fe51bb34d2a69a7847a969f868e3  fantasy_props_megakitstandard.zip
+58c3e1b9713ee85749ade230c36e1195af5d96951435532b4411e993b46387bd  medieval_village_megakitstandard.zip
+d7d1196601ddeadedfb7288f8e5624c35ad1a7287fc68de97c223b6e8ce2b926  modular-character-outfits-fantasy.zip
+298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9  stylized_nature_megakitstandard.zip
+ec0e40d6d78fe9aaad59e322f40865a8675c22f0745e291622e54520391a9217  universal_animation_library_2standard.zip
+18ff1a7215f4852b320203e8aaf02a1578b5c8eef9027fbaedfcedc7b85a3ac2  universal_animation_librarystandard.zip
+fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40  universal-base-characters.zip
+```
+
+## Polices — SIL Open Font License 1.1
+
+Cinzel (titres) et Alegreya Sans (texte), depuis https://github.com/google/fonts ; licences dans `Content/Fonts`.
+
+## Créations originales du projet
+
+| Contenu | Généré par |
+|---|---|
+| Héros assemblé, écharpe, sacoche, emblème | `Tools/Blender/build_hero.py` |
+| Fontaine, pont, arche, cristal, flèche, montagnes, textures de sol | `Tools/Blender/build_world_kit.py` |
+| Musique, ambiances, pas, sons d'interface, icône, particules | `Tools/Blender/build_audio.py` |
+| Shaders | `Content/Shaders` |

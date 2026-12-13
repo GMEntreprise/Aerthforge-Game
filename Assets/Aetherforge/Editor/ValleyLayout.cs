@@ -68,6 +68,7 @@ namespace Aetherforge.EditorTools
             float forest = Smooth(34f, 44f, p.y + wobble * 3f) * 0.85f;
             forest = Mathf.Max(forest, Smooth(58f, 74f, p.magnitude + wobble * 4f) * 0.35f);
             float stream = StreamDistance(p) + wobble * 0.5f;
+            forest *= Mathf.Lerp(0.25f, 1f, Smooth(76f, 60f, p.magnitude));
 
             float dirt = Smooth(1.9f, 0.9f, path);
             dirt = Mathf.Max(dirt, 0.55f * Smooth(15f, 10f, square));

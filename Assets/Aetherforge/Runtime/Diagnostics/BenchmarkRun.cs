@@ -8,6 +8,7 @@ using Aetherforge.Character;
 using Unity.Cinemachine;
 using Unity.Profiling;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Aetherforge.Diagnostics
 {
@@ -38,14 +39,15 @@ namespace Aetherforge.Diagnostics
             var motor = FindAnyObjectByType<PlayerMotor>();
             var orbit = FindAnyObjectByType<CinemachineOrbitalFollow>();
             Terrain terrain = Terrain.activeTerrain;
-            var report = new StringBuilder("quality,view,width,height,median_ms,p95_ms,cpu_main_ms,gpu_ms,gc_bytes_per_frame,draw_calls,setpass,triangles,memory_mb\n");
+            var report = new StringBuilder("quality,view,width,height,median_ms,p95_ms,max_ms,gc_bytes_per_frame,draw_calls,setpass,triangles,memory_mb\n");
 
             using ProfilerRecorder gc = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
             using ProfilerRecorder memory = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "Total Used Memory");
             using ProfilerRecorder draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
             using ProfilerRecorder passes = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
             using ProfilerRecorder triangles = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
-            var timings = new FrameTiming[1];
+            Camera lens = Camera.main;
+            var target = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
 
             for (int level = 0; level < QualitySettings.count; level++)
             {
@@ -59,29 +61,46 @@ namespace Aetherforge.Diagnostics
                     orbit.HorizontalAxis.Value = yaw;
                     yield return new WaitForSecondsRealtime(2.5f);
 
+                    // Offscreen and fully synchronised: CPU and GPU work add up, whatever the window manager does.
+                    // Real play overlaps them, so these figures are an upper bound.
+                    lens.targetTexture = target;
+                    yield return null;
+                    yield return null;
                     var frames = new List<float>(4096);
-                    double cpu = 0, gpu = 0, garbage = 0;
-                    int timed = 0;
+                    double garbage = 0;
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
                     for (float end = Time.realtimeSinceStartup + 4f; Time.realtimeSinceStartup < end;)
                     {
                         yield return null;
-                        frames.Add(Time.unscaledDeltaTime * 1000f);
+                        AsyncGPUReadback.Request(target, 0, 0, 1, 0, 1, 0, 1).WaitForCompletion();
+                        frames.Add((float)clock.Elapsed.TotalMilliseconds);
+                        clock.Restart();
                         garbage += gc.LastValue;
-                        FrameTimingManager.CaptureFrameTimings();
-                        if (FrameTimingManager.GetLatestTimings(1, timings) == 0) continue;
-                        cpu += timings[0].cpuMainThreadFrameTime;
-                        gpu += timings[0].gpuFrameTime;
-                        timed++;
                     }
                     int count = frames.Count;
                     frames.Sort();
-                    report.AppendLine(FormattableString.Invariant($"{QualitySettings.names[level]},{view},{Screen.width},{Screen.height},{frames[count / 2]:F2},{frames[(int)(count * 0.95f)]:F2},{cpu / Math.Max(timed, 1):F2},{gpu / Math.Max(timed, 1):F2},{garbage / count:F0},{draws.LastValue},{passes.LastValue},{triangles.LastValue},{memory.LastValue / 1048576}"));
-                    ScreenCapture.CaptureScreenshot(Path.Combine(_folder, QualitySettings.names[level] + "_" + view.Replace(' ', '_') + ".png"));
+                    report.AppendLine(FormattableString.Invariant($"{QualitySettings.names[level]},{view},{target.width},{target.height},{frames[count / 2]:F2},{frames[(int)(count * 0.95f)]:F2},{frames[count - 1]:F2},{garbage / count:F0},{draws.LastValue},{passes.LastValue},{triangles.LastValue},{memory.LastValue / 1048576}"));
+                    string file = Path.Combine(_folder, QualitySettings.names[level] + "_" + view.Replace(' ', '_'));
+                    SaveImage(target, file + ".png");
+                    lens.targetTexture = null;
+                    yield return null;
+                    yield return null;
+                    ScreenCapture.CaptureScreenshot(file + "_window.png");
                     yield return new WaitForSecondsRealtime(0.3f);
                 }
             }
             File.WriteAllText(Path.Combine(_folder, "benchmark.csv"), report.ToString());
             Application.Quit();
+        }
+
+        private static void SaveImage(RenderTexture source, string path)
+        {
+            RenderTexture.active = source;
+            var image = new Texture2D(source.width, source.height, TextureFormat.RGB24, false);
+            image.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
+            RenderTexture.active = null;
+            File.WriteAllBytes(path, image.EncodeToPNG());
+            Destroy(image);
         }
     }
 }
