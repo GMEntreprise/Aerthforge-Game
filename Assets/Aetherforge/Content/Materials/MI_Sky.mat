@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MI_Sky
+  m_Shader: {fileID: 4800000, guid: a8024a3078626420aba63dd08ef5b2a2, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _NoiseMap:
+        m_Texture: {fileID: 2800000, guid: 27bc1d4a935214e8491fc82b040b9f07, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Coverage: 0.5
+    - _Exposure: 1
+    - _Wind: 0.003
+    m_Colors:
+    - _CloudLight: {r: 1, g: 0.95, b: 0.86, a: 1}
+    - _CloudShade: {r: 0.6, g: 0.65999997, b: 0.8, a: 1}
+    - _HorizonColor: {r: 0.97999996, g: 0.86, b: 0.68, a: 1}
+    - _MidColor: {r: 0.41999996, g: 0.68, b: 0.88, a: 1}
+    - _ZenithColor: {r: 0.15999997, g: 0.37999994, b: 0.7, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

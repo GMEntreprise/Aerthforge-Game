@@ -120,7 +120,15 @@ namespace Aetherforge.Character
         {
             bool underFeet = hit.point.y < transform.position.y + _controller.radius;
             float angle = Vector3.Angle(hit.normal, Vector3.up);
-            if (underFeet && angle > _config.MaxSlope && angle < 85f) _steepNormal = hit.normal;
+            if (underFeet && angle > _config.MaxSlope && angle < 85f && !IsLedge(hit)) _steepNormal = hit.normal;
+        }
+
+        /// <summary>A capsule touching the edge of a step reports a slanted normal although the step itself is flat.</summary>
+        private bool IsLedge(ControllerColliderHit hit)
+        {
+            Vector3 inwards = new Vector3(-hit.normal.x, 0f, -hit.normal.z).normalized * 0.04f;
+            var ray = new Ray(hit.point + inwards + Vector3.up * _config.StepOffset, Vector3.down);
+            return hit.collider.Raycast(ray, out RaycastHit surface, _config.StepOffset * 2f) && Vector3.Angle(surface.normal, Vector3.up) <= _config.MaxSlope;
         }
 
         private void Turn(Vector2 direction)

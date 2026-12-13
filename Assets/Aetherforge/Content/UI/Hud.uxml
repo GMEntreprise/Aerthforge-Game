@@ -1,0 +1,52 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Hud.uss" />
+    <ui:VisualElement name="root" picking-mode="Ignore" class="root">
+        <ui:VisualElement name="scrim" class="scrim hidden" />
+
+        <ui:VisualElement name="hints" picking-mode="Ignore" class="hints">
+            <ui:Label text="@hud.region" class="region" />
+            <ui:VisualElement class="rule" />
+            <ui:Label name="hint-text" class="hint-text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="toast" picking-mode="Ignore" class="surface toast hidden">
+            <ui:VisualElement name="toast-icon" class="toast-icon" />
+            <ui:Label name="toast-text" class="toast-text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="prompt" picking-mode="Ignore" class="surface prompt hidden">
+            <ui:Label name="prompt-key" class="key" />
+            <ui:Label name="prompt-text" class="prompt-text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="inventory" class="surface panel inventory hidden">
+            <ui:Label text="@inventory.title" class="title" />
+            <ui:VisualElement class="rule" />
+            <ui:VisualElement name="slots" class="slots" />
+            <ui:VisualElement class="details">
+                <ui:Label name="item-name" class="item-name" />
+                <ui:Label name="item-description" class="item-description" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pause" class="surface panel pause hidden">
+            <ui:VisualElement name="pause-main">
+                <ui:Label text="@pause.title" class="title" />
+                <ui:VisualElement class="rule" />
+                <ui:Button name="resume" text="@pause.resume" class="action" />
+                <ui:Button name="settings" text="@pause.settings" class="action" />
+                <ui:Button name="quit" text="@pause.quit" class="action" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pause-settings" style="display: none;">
+                <ui:Label text="@settings.title" class="title" />
+                <ui:VisualElement class="rule" />
+                <ui:VisualElement class="row"><ui:Label text="@settings.volume" class="row-label" /><ui:Slider name="volume" low-value="0" high-value="1" class="row-control" /></ui:VisualElement>
+                <ui:VisualElement class="row"><ui:Label text="@settings.music" class="row-label" /><ui:Slider name="music" low-value="0" high-value="1" class="row-control" /></ui:VisualElement>
+                <ui:VisualElement class="row"><ui:Label text="@settings.sensitivity" class="row-label" /><ui:Slider name="sensitivity" low-value="0.2" high-value="3" class="row-control" /></ui:VisualElement>
+                <ui:VisualElement class="row"><ui:Label text="@settings.quality" class="row-label" /><ui:DropdownField name="quality" class="row-control" /></ui:VisualElement>
+                <ui:VisualElement class="row"><ui:Label text="@settings.fullscreen" class="row-label" /><ui:Toggle name="fullscreen" class="row-control" /></ui:VisualElement>
+                <ui:Button name="back" text="@settings.back" class="action" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

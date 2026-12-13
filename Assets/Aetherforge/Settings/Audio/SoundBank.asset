@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00cf899713e704c60886d5c5d9d2fd2d, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: Aetherforge.Runtime::Aetherforge.Audio.SoundBank
+  Mixer: {fileID: 24100000, guid: bfc0457659883467fae4899a1b17393f, type: 2}
+  Effects: {fileID: 4983364275525090383, guid: bfc0457659883467fae4899a1b17393f, type: 2}
+  Interface: {fileID: -5142935115816783217, guid: bfc0457659883467fae4899a1b17393f, type: 2}
+  Footsteps:
+  - Surface: 0
+    Clips:
+    - {fileID: 8300000, guid: df7074b0516f74fb1b4e949e5c5ca087, type: 3}
+    - {fileID: 8300000, guid: 25af3cc88513845378f4edaa5fa28c02, type: 3}
+    - {fileID: 8300000, guid: b8883e2ccafc44ec590b1f77c6081ac2, type: 3}
+    - {fileID: 8300000, guid: 682d342dfec7e4312802899374257b76, type: 3}
+    - {fileID: 8300000, guid: a6127cb0b03f143ac935dd510e4ded11, type: 3}
+  - Surface: 1
+    Clips:
+    - {fileID: 8300000, guid: d22761e0802da416eb2ccfce183f11db, type: 3}
+    - {fileID: 8300000, guid: 4b77bbd10309e4ce9a178ed05d5c539b, type: 3}
+    - {fileID: 8300000, guid: abece3e0d3f7e4365afc30392374cfd3, type: 3}
+    - {fileID: 8300000, guid: 218ac5f7a6b974880bf6795ad54d52a6, type: 3}
+    - {fileID: 8300000, guid: 26fb476462b5344be8a3f042e7afe8b8, type: 3}
+  - Surface: 2
+    Clips:
+    - {fileID: 8300000, guid: 20b8db2aebe07407aa6b5bd4f2190f41, type: 3}
+    - {fileID: 8300000, guid: 2b02d3c6b27a94c65a7d997ca4f5885e, type: 3}
+    - {fileID: 8300000, guid: ada80b04d4f134deab32855554c7a38a, type: 3}
+    - {fileID: 8300000, guid: eb0761977607b4c7ca46f0bcf8173ba9, type: 3}
+    - {fileID: 8300000, guid: 5f719aa14466244e9bbe29a1ae31cd42, type: 3}
+  - Surface: 3
+    Clips:
+    - {fileID: 8300000, guid: 83d501ae7879b4fb0a925edf606b6748, type: 3}
+    - {fileID: 8300000, guid: c4577e1d1e16d44008fd3b03ba6a4f62, type: 3}
+    - {fileID: 8300000, guid: 8ef8e61e4e3624b31a3cd2a67508c161, type: 3}
+    - {fileID: 8300000, guid: 23a26e67dd35d4dddb5f19cc039878cc, type: 3}
+    - {fileID: 8300000, guid: 28f376c00f2154766b695c1fe7091210, type: 3}
+  Discover: {fileID: 8300000, guid: f5d928f16af1f4878b68b1d106794eb5, type: 3}
+  Gather: {fileID: 8300000, guid: 52574d6da17e64b55bb0d70352861020, type: 3}
+  Collect: {fileID: 8300000, guid: 07eaa6a6f8d0741ffae370ea5e9a8ab2, type: 3}
+  Open: {fileID: 8300000, guid: 44dd44d5b58304e1cbe364c032b5ce6d, type: 3}
+  Close: {fileID: 8300000, guid: 668667a8df383427a9fea16e86a137fb, type: 3}
+  Confirm: {fileID: 8300000, guid: c5c307aaeb58342718ea078ec54a7de1, type: 3}
+  Denied: {fileID: 8300000, guid: d517c450d7c2646ac8d19a1062bafe55, type: 3}

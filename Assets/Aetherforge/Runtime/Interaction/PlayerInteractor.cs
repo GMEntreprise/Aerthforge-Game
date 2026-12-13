@@ -22,6 +22,7 @@ namespace Aetherforge.Interaction
         private float _remaining;
 
         public event Action<IInteractable> TargetChanged;
+        public event Action<IInteractable> Started;
         public event Action<IInteractable, GatherResult> Completed;
 
         public IInteractable Target { get; private set; }
@@ -59,6 +60,7 @@ namespace Aetherforge.Interaction
             _motor.MovementLocked = true;
             _animation.SetGathering(true);
             SetTarget(null);
+            Started?.Invoke(target);
         }
 
         private void ContinueGathering()

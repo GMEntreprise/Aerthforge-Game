@@ -1,10 +1,21 @@
 {
     "name": "Aetherforge.Tests.EditMode",
     "rootNamespace": "Aetherforge.Tests",
-    "references": ["Aetherforge.Domain", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
-    "includePlatforms": ["Editor"],
+    "references": [
+        "Aetherforge.Domain",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Aetherforge.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "overrideReferences": true,
-    "precompiledReferences": ["nunit.framework.dll"],
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
     "autoReferenced": false,
-    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
 }

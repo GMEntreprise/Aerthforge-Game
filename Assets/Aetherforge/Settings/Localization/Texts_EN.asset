@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926b9e28bc3264b7f857a06c8dd561e6, type: 3}
+  m_Name: Texts_EN
+  m_EditorClassIdentifier: Aetherforge.Runtime::Aetherforge.Localization.TextTable
+  _entries:
+  - Key: hud.region
+    Text: Brumeval
+  - Key: hud.hints
+    Text: "{Move}  move  \xB7  {Sprint}  sprint  \xB7  {Jump}  jump\n{Inventory}  inventory  \xB7  {Pause}  pause"
+  - Key: key.Space
+    Text: Space
+  - Key: key.Left Shift
+    Text: Shift
+  - Key: key.Escape
+    Text: Esc
+  - Key: key.W/A/S/D
+    Text: WASD
+  - Key: key.Z/Q/S/D
+    Text: ZQSD
+  - Key: key.LS
+    Text: Left stick
+  - Key: key.Left Stick Press
+    Text: L3
+  - Key: interaction.gather_aether_shard
+    Text: Gather the Aether Shard
+  - Key: interaction.failed
+    Text: Unable to gather this
+  - Key: item.aether_shard.name
+    Text: Aether Shard
+  - Key: item.aether_shard.description
+    Text: A luminous fragment found near the valley's ancient stones.
+  - Key: inventory.title
+    Text: Inventory
+  - Key: inventory.full
+    Text: Inventory full
+  - Key: inventory.empty_slot
+    Text: Empty slot
+  - Key: pause.title
+    Text: Paused
+  - Key: pause.resume
+    Text: Resume
+  - Key: pause.settings
+    Text: Settings
+  - Key: pause.quit
+    Text: Quit
+  - Key: settings.title
+    Text: Settings
+  - Key: settings.volume
+    Text: Master volume
+  - Key: settings.music
+    Text: Music
+  - Key: settings.sensitivity
+    Text: Camera sensitivity
+  - Key: settings.quality
+    Text: Quality
+  - Key: settings.fullscreen
+    Text: Fullscreen
+  - Key: settings.back
+    Text: Back
+  - Key: quality.low
+    Text: Low
+  - Key: quality.medium
+    Text: Medium
+  - Key: quality.high
+    Text: High

@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Aetherforge/Scenes/World/Brumeval.unity
+    guid: afe7bc5b816fa45adbd9a926310e4b68
   m_configObjects: {}

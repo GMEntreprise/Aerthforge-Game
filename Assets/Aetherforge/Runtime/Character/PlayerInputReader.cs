@@ -33,8 +33,19 @@ namespace Aetherforge.Character
         public Vector2 Look => _look.ReadValue<Vector2>();
         public bool LookIsRate => _look.activeControl?.device is Gamepad;
 
-        public string InteractBinding =>
-            _interact.GetBindingDisplayString(InputBinding.MaskByGroup(IsGamepad ? GamepadGroup : KeyboardGroup));
+        /// <summary>Display name of the primary binding for the device currently in use.</summary>
+        public string BindingOf(string actionName)
+        {
+            InputAction action = _actions.FindActionMap("Gameplay", true).FindAction(actionName, true);
+            string group = IsGamepad ? GamepadGroup : KeyboardGroup;
+            for (int i = 0; i < action.bindings.Count; i++)
+            {
+                if (action.bindings[i].isPartOfComposite) continue;
+                InputBinding device = action.bindings[i].isComposite ? action.bindings[i + 1] : action.bindings[i];
+                if (device.groups != null && device.groups.Contains(group)) return action.GetBindingDisplayString(i);
+            }
+            throw new InvalidOperationException(actionName + " has no binding for " + group);
+        }
 
         private void Awake()
         {

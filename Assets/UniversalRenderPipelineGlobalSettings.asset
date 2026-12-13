@@ -81,7 +81,31 @@ MonoBehaviour:
       - rid: 5478691930087358512
       - rid: 5478691930087358513
     m_RuntimeSettings:
-      m_List: []
+      m_List:
+      - rid: 5478691930087358467
+      - rid: 5478691930087358470
+      - rid: 5478691930087358471
+      - rid: 5478691930087358473
+      - rid: 5478691930087358474
+      - rid: 5478691930087358475
+      - rid: 5478691930087358480
+      - rid: 5478691930087358481
+      - rid: 5478691930087358482
+      - rid: 5478691930087358483
+      - rid: 5478691930087358484
+      - rid: 5478691930087358489
+      - rid: 5478691930087358491
+      - rid: 5478691930087358493
+      - rid: 5478691930087358494
+      - rid: 5478691930087358495
+      - rid: 5478691930087358500
+      - rid: 5478691930087358501
+      - rid: 5478691930087358503
+      - rid: 5478691930087358505
+      - rid: 5478691930087358507
+      - rid: 5478691930087358509
+      - rid: 5478691930087358512
+      - rid: 5478691930087358513
   m_AssetVersion: 14
   m_ObsoleteDefaultVolumeProfile: {fileID: 0}
   m_RenderingLayerNames:
@@ -109,7 +133,9 @@ MonoBehaviour:
       type: {class: Shadow2DGeometrySettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_Version: 0
-        m_Generators: []
+        m_Generators:
+        - rid: 5478691930715717632
+        - rid: 5478691930715717633
         m_GeometryVersion: 0
     - rid: 5478691930087358468
       type: {class: UniversalRenderPipelineEditorShaders, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
@@ -535,3 +561,9 @@ MonoBehaviour:
       data:
         m_Version: 0
         m_reactiveMaskPS: {fileID: 4800000, guid: a32e79e9a0e86a14894684c864a169a3, type: 3}
+    - rid: 5478691930715717632
+      type: {class: LegacyShadowGeometryGenerator, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
+    - rid: 5478691930715717633
+      type: {class: SoftShadowGeometryGenerator, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 

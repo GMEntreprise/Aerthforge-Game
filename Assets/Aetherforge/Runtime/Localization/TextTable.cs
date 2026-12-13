@@ -18,14 +18,19 @@ namespace Aetherforge.Localization
         [SerializeField] private Entry[] _entries = Array.Empty<Entry>();
         private Dictionary<string, string> _lookup;
 
-        public string Get(string key)
+        public bool TryGet(string key, out string text)
         {
             if (_lookup == null)
             {
                 _lookup = new Dictionary<string, string>(StringComparer.Ordinal);
                 foreach (Entry entry in _entries) _lookup.Add(entry.Key, entry.Text);
             }
-            if (_lookup.TryGetValue(key, out string text)) return text;
+            return _lookup.TryGetValue(key, out text);
+        }
+
+        public string Get(string key)
+        {
+            if (TryGet(key, out string text)) return text;
             Debug.LogError("Missing text '" + key + "' in " + name, this);
             return key;
         }
