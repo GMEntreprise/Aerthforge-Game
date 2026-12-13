@@ -1,0 +1,6 @@
+{
+    "name": "Aetherforge.Runtime",
+    "rootNamespace": "Aetherforge",
+    "references": ["Aetherforge.Domain", "Unity.InputSystem", "Unity.Cinemachine"],
+    "autoReferenced": true
+}

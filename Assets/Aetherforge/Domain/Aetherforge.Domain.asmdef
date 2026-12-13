@@ -1,0 +1,7 @@
+{
+    "name": "Aetherforge.Domain",
+    "rootNamespace": "Aetherforge.Domain",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

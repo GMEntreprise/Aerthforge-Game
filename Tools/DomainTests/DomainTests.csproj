@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fast TDD loop: compiles the exact domain sources and EditMode tests used by Unity. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Aetherforge/Domain/**/*.cs" />
+    <Compile Include="../../Assets/Aetherforge/Tests/EditMode/LocomotionTests.cs" />
+    <Compile Include="../../Assets/Aetherforge/Tests/EditMode/InventoryTests.cs" />
+    <Compile Include="../../Assets/Aetherforge/Tests/EditMode/InteractionTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>
