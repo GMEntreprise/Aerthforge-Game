@@ -41,10 +41,19 @@ namespace Aetherforge.EditorTools
             Transform life = WorldBuilder.Group(null, "Life");
             InhabitantsBuilder.Door(life, bank);
             InhabitantsBuilder.Chest(life, bank);
+            InhabitantsBuilder.Mirror();
             InhabitantsBuilder.Arch(life, player.transform);
             InhabitantsBuilder.Elwen(life, player.transform);
+            VillageBuilder.Residents(life, player.transform, view, player.GetComponent<PlayerInteractor>());
+            // Where the tracked objective is, read by the HUD, the minimap and the full map alike.
+            GameObject game = GameObject.Find("Game");
+            ObjectiveLocator objective = Wire(game.AddComponent<ObjectiveLocator>(), ("_arch", Object.FindAnyObjectByType<ExploredPlace>().transform),
+                ("_shard", Object.FindAnyObjectByType<ResourcePickup>()), ("_guardian", Object.FindAnyObjectByType<BridgeGuardian>()));
+            Wire(Object.FindAnyObjectByType<GameHud>(), ("_player", player.transform), ("_view", view.transform), ("_objective", objective),
+                ("_village", Object.FindAnyObjectByType<VillageLife>()), ("_carrier", player.GetComponent<PlayerCarrier>()), ("_fishing", player.GetComponent<FishingController>()));
             InhabitantsBuilder.Lumelin(life, player.GetComponent<PlayerMotor>(), bank);
             BuildAmbience(WorldBuilder.Group(null, "Ambience"), view.transform);
+            BuildAtmosphere(WorldBuilder.Group(null, "Atmosphere"), view.transform, bank);
             BuildEffects(WorldBuilder.Group(null, "Effects"));
         }
 
@@ -72,8 +81,14 @@ namespace Aetherforge.EditorTools
             PlayerInputReader input = player.AddComponent<PlayerInputReader>();
             PlayerMotor motor = Wire(player.AddComponent<PlayerMotor>(), ("_config", Paths.Require<PlayerMovementConfig>(ContentSetup.Movement)), ("_input", input), ("_viewpoint", view));
             PlayerAnimationController animation = Wire(player.AddComponent<PlayerAnimationController>(), ("_view", character), ("_pivot", pivot), ("_motor", motor));
+            AudioSource carried = Source(player.transform, "Carried", bank.Effects, 1f, 0.7f);
+            int solid = (1 << 0) | (1 << ProjectSetup.PropsLayer) | (1 << ProjectSetup.InteractableLayer);
+            PlayerCarrier carrier = Wire(player.AddComponent<PlayerCarrier>(), ("_motor", motor), ("_animation", animation), ("_solid", solid),
+                ("_interactables", 1 << ProjectSetup.InteractableLayer), ("_waterLevel", ValleyLayout.WaterLevel + 0.2f), ("_sound", carried),
+                ("_takeClip", AudioSetup.Clip("Object_Take")), ("_placeClip", AudioSetup.Clip("Object_Place")), ("_refusedClip", AudioSetup.Clip("UI_Denied")));
             PlayerInteractor interactor = Wire(player.AddComponent<PlayerInteractor>(), ("_input", input), ("_motor", motor), ("_animation", animation), ("_viewpoint", view),
-                ("_interactableLayers", 1 << ProjectSetup.InteractableLayer), ("_obstacleLayers", 1));
+                ("_carrier", carrier), ("_interactableLayers", 1 << ProjectSetup.InteractableLayer), ("_obstacleLayers", 1),
+                ("_fishing", FishingBuilder.Player(player, motor, animation, input, bank)));
 
             AudioSource feet = Source(player.transform, "Feet", bank.Effects, 1f, 0.55f);
             feet.minDistance = 4f;
@@ -217,6 +232,25 @@ namespace Aetherforge.EditorTools
         }
 
         // ------------------------------------------------------------ sound and particles
+
+        /// <summary>The sky driven by the world clock and the weather: moon, lanterns, interior lights, rain.</summary>
+        private static void BuildAtmosphere(Transform root, Transform view, SoundBank bank)
+        {
+            var moon = new GameObject("Moon", typeof(Light)).GetComponent<Light>();
+            moon.transform.SetParent(root);
+            moon.type = LightType.Directional;
+            moon.color = new Color(0.62f, 0.72f, 1f);
+            moon.shadows = LightShadows.None;
+            moon.intensity = 0f;
+            ParticleSystem rain = EffectsBuilder.Rain(root);
+            AudioSource rainSound = Source(root, "RainSound", bank.Ambience, 0f, 0f);
+            rainSound.clip = AudioSetup.Clip("Rain_Loop");
+            rainSound.loop = true;
+            Light[] lights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include);
+            Wire(root.gameObject.AddComponent<WorldAtmosphere>(), ("_sun", RenderSettings.sun), ("_moon", moon), ("_sky", MaterialLibrary.Get("MI_Sky")),
+                ("_lanterns", lights.Where(l => l.name == "WarmGlow").ToArray()), ("_interior", lights.Where(l => l.name == "InteriorLight").ToArray()),
+                ("_rain", rain), ("_rainSound", rainSound), ("_camera", view), ("_roofs", (1 << 0) | (1 << ProjectSetup.PropsLayer)));
+        }
 
         private static void BuildAmbience(Transform root, Transform listener)
         {

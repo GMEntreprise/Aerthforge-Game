@@ -17,7 +17,9 @@ namespace Aetherforge.EditorTools
             view.SetParent(parent, false);
             view.localRotation = Quaternion.Euler(0f, 180f, 0f); // The humanoid clips face -Z.
             CharacterBody broad = Body(view, ModelImport.BroadBody, "Broad", layer, placement), slight = Body(view, ModelImport.SlightBody, "Slight", layer, placement);
-            return Wire(view.gameObject.AddComponent<CharacterView>(), ("_library", Paths.Require<CharacterLibrary>(CharacterContent.Library)), ("_broad", broad), ("_slight", slight));
+            CharacterView built = Wire(view.gameObject.AddComponent<CharacterView>(), ("_library", Paths.Require<CharacterLibrary>(CharacterContent.Library)), ("_broad", broad), ("_slight", slight));
+            Wire(view.gameObject.AddComponent<CharacterFace>(), ("_view", built));
+            return built;
         }
 
         private static CharacterBody Body(Transform parent, string model, string name, int layer, bool placement)
@@ -31,7 +33,9 @@ namespace Aetherforge.EditorTools
             animator.runtimeAnimatorController = Paths.Require<AnimatorController>(ContentSetup.Animator);
             animator.applyRootMotion = false;
             // The player's steps are heard and placed even when a wall hides them.
-            animator.cullingMode = layer == ProjectSetup.PlayerLayer ? AnimatorCullingMode.AlwaysAnimate : AnimatorCullingMode.CullUpdateTransforms;
+            // Residents are moved by script, not by their animation: off screen, nothing needs evaluating at all.
+            animator.cullingMode = layer == ProjectSetup.PlayerLayer ? AnimatorCullingMode.AlwaysAnimate
+                : layer == ProjectSetup.PreviewLayer ? AnimatorCullingMode.AlwaysAnimate : AnimatorCullingMode.CullCompletely;
             if (placement) body.AddComponent<BodyPlacement>();
             Springs(body);
             CharacterBody result = Wire(body.AddComponent<CharacterBody>(), ("_parts", parts));

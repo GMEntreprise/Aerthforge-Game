@@ -33,10 +33,34 @@ namespace Aetherforge.EditorTools
             return problems;
         }
 
+        /// <summary>Every French line has an English and a Spanish line, written for that language.</summary>
+        public static IEnumerable<string> Translations()
+        {
+            var village = new HashSet<string>(GameTexts.Village.Select(v => v.key).Concat(WorldContent.Texts.Select(v => v.key)));
+            foreach (string key in Keys(ContentSetup.French))
+            {
+                if (SpanishTexts.Of(key) == null && !village.Contains(key)) yield return "No Spanish text for " + key;
+            }
+            var english = new HashSet<string>(Keys(ContentSetup.English));
+            var spanish = new HashSet<string>(Keys(ContentSetup.Spanish));
+            foreach (string key in Keys(ContentSetup.French))
+            {
+                if (!english.Contains(key)) yield return "No English text for " + key;
+                if (!spanish.Contains(key)) yield return "Spanish table lacks " + key;
+            }
+        }
+
+        private static IEnumerable<string> Keys(string table)
+        {
+            SerializedProperty entries = new SerializedObject(Paths.Require<Localization.TextTable>(table)).FindProperty("_entries");
+            for (int i = 0; i < entries.arraySize; i++) yield return entries.GetArrayElementAtIndex(i).FindPropertyRelative("Key").stringValue;
+        }
+
         public static List<string> Content()
         {
             var problems = new List<string>();
             problems.AddRange(Paths.Require<PlayerMovementConfig>(ContentSetup.Movement).Settings.Validate());
+            problems.AddRange(Translations());
 
             var items = new SerializedObject(Paths.Require<ItemCatalogAsset>(ContentSetup.Items));
             Paths.Require<ItemCatalogAsset>(ContentSetup.Items).Build();
@@ -121,9 +145,58 @@ namespace Aetherforge.EditorTools
         }
 
         /// <summary>Validates the valley, which must be open.</summary>
+        /// <summary>
+        /// Every resident's places exist and every walk between two steps of its day is a clear straight line:
+        /// residents walk without path finding, so a blocked leg would make them give up at each round.
+        /// </summary>
+        public static IEnumerable<string> Routines()
+        {
+            var spots = Object.FindObjectsByType<World.ResidentSpot>(FindObjectsInactive.Include).ToDictionary(s => s.Id, s => s.Position);
+            foreach (Seat seat in Object.FindObjectsByType<Seat>(FindObjectsInactive.Include)) spots[seat.Id] = seat.Approach;
+            int solid = (1 << 0) | (1 << ProjectSetup.PropsLayer);
+            Physics.SyncTransforms();
+            foreach (World.VillageResident resident in Object.FindObjectsByType<World.VillageResident>(FindObjectsInactive.Include))
+            {
+                SerializedProperty steps = new SerializedObject(resident).FindProperty("_steps");
+                var points = new List<(string id, Vector3 position)>();
+                for (int i = 0; i < steps.arraySize; i++)
+                {
+                    SerializedProperty step = steps.GetArrayElementAtIndex(i);
+                    string spot = step.FindPropertyRelative("Spot").stringValue;
+                    SerializedProperty via = step.FindPropertyRelative("Via");
+                    for (int v = 0; v < via.arraySize; v++)
+                    {
+                        Vector2 p = via.GetArrayElementAtIndex(v).vector2Value;
+                        points.Add((spot + " via " + v, new Vector3(p.x, 0f, p.y)));
+                    }
+                    if (!spots.TryGetValue(spot, out Vector3 position)) yield return resident.Id + " goes to unknown place " + spot;
+                    else points.Add((spot, position));
+                }
+                for (int i = 0; i < points.Count; i++)
+                {
+                    (string fromId, Vector3 from) = points[i];
+                    (string toId, Vector3 to) = points[(i + 1) % points.Count];
+                    int count = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(from, to) / 0.5f));
+                    for (int k = 0; k <= count; k++)
+                    {
+                        Vector3 p = Vector3.Lerp(from, to, (float)k / count);
+                        p.y = Terrain.activeTerrain.SampleHeight(p) + Terrain.activeTerrain.transform.position.y;
+                        foreach (Collider hit in Physics.OverlapSphere(p + Vector3.up * 0.65f, 0.3f, solid, QueryTriggerInteraction.Ignore))
+                            if (!(hit is TerrainCollider))
+                            {
+                                yield return $"{resident.Id}: {fromId} → {toId} blocked by {hit.name} at {p}";
+                                k = count + 1;
+                                break;
+                            }
+                    }
+                }
+            }
+        }
+
         public static List<string> Scene()
         {
             var problems = new List<string>();
+            problems.AddRange(Routines());
             Transform[] all = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include);
             foreach (Transform t in all)
             {

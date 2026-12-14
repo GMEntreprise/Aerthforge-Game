@@ -56,5 +56,19 @@ namespace Aetherforge.Tests
             _modes.Pop();
             Assert.That(count, Is.EqualTo(2));
         }
+    
+        [Test]
+        public void TheMapIsAPanelLikeTheBook()
+        {
+            var modes = new ModeStack();
+            Assert.That(modes.Push(GameMode.Inventory));
+            Assert.That(modes.Push(GameMode.Map), "Switching from the inventory to the map");
+            Assert.That(modes.Contains(GameMode.Inventory), Is.False, "The map replaces the inventory");
+            Assert.That(modes.Push(GameMode.Settings), "Settings open from the map");
+            modes.Pop();
+            Assert.That(modes.Current, Is.EqualTo(GameMode.Map));
+            modes.Pop();
+            Assert.That(modes.Current, Is.EqualTo(GameMode.Exploring));
+        }
     }
 }

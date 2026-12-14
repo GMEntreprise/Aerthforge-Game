@@ -19,9 +19,17 @@
             <ui:Label name="toast-text" class="toast-text" />
         </ui:VisualElement>
 
+        <ui:VisualElement name="subtitle" picking-mode="Ignore" class="subtitle hidden">
+            <ui:Label name="subtitle-speaker" class="subtitle-speaker" />
+            <ui:Label name="subtitle-text" class="subtitle-text" />
+        </ui:VisualElement>
+
         <ui:VisualElement name="prompt" picking-mode="Ignore" class="surface prompt hidden">
-            <ui:Label name="prompt-key" class="key" />
-            <ui:Label name="prompt-text" class="prompt-text" />
+            <ui:VisualElement name="prompt-main" class="prompt-row">
+                <ui:Label name="prompt-key" class="key" />
+                <ui:Label name="prompt-text" class="prompt-text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="prompt-more" class="prompt-more" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

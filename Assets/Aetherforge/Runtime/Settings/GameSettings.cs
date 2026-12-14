@@ -22,7 +22,12 @@ namespace Aetherforge.Settings
             _mixer = mixer;
             _store = store ?? new PlayerPrefsStore();
             foreach (SettingDefinition definition in SettingsCatalog.All)
-                _live[definition.Id] = _saved[definition.Id] = definition.Sanitize(_store.GetNumber(definition.StoreKey, definition.Default));
+            {
+                float initial = definition.Default;
+                if (definition.Id == SettingId.Language)
+                    initial = Application.systemLanguage == SystemLanguage.Spanish ? 2f : Application.systemLanguage == SystemLanguage.English ? 1f : 0f;
+                _live[definition.Id] = _saved[definition.Id] = definition.Sanitize(_store.GetNumber(definition.StoreKey, initial));
+            }
         }
 
         public event Action Changed;
@@ -78,6 +83,7 @@ namespace Aetherforge.Settings
             _mixer.SetFloat("AmbienceVolume", Decibels(this[SettingId.AmbienceVolume]));
             _mixer.SetFloat("EffectsVolume", Decibels(this[SettingId.EffectsVolume]));
             _mixer.SetFloat("UIVolume", Decibels(this[SettingId.InterfaceVolume]));
+            _mixer.SetFloat("VoicesVolume", Decibels(this[SettingId.VoiceVolume]));
             Changed?.Invoke();
         }
 

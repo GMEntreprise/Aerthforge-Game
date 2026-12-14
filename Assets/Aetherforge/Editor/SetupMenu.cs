@@ -23,6 +23,7 @@ namespace Aetherforge.EditorTools
         {
             WorldBuilder.Build();
             GameplayBuilder.Build();
+            MapBaker.Bake();
             WorldBuilder.Save();
             TitleBuilder.Build();
             Debug.Log("AETHERFORGE scene ready");

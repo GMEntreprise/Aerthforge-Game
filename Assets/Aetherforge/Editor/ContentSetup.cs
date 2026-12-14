@@ -22,6 +22,7 @@ namespace Aetherforge.EditorTools
         public const string Items = Paths.Settings + "/ItemCatalog.asset";
         public const string French = Paths.Settings + "/Localization/Texts_FR.asset";
         public const string English = Paths.Settings + "/Localization/Texts_EN.asset";
+        public const string Spanish = Paths.Settings + "/Localization/Texts_ES.asset";
         public const string Panel = Paths.Settings + "/HudPanel.asset";
         public const string Animator = Paths.Player + "/Player.controller";
         public const string LumelinAnimator = Paths.Lumelin + "/Lumelin.controller";
@@ -35,10 +36,20 @@ namespace Aetherforge.EditorTools
             var texts = new List<(string key, string fr, string en)>(GameTexts.All);
             CharacterContent.Create(texts);
             CreateItems(texts);
+            var spanish = texts.Select(t => (t.key, SpanishTexts.Of(t.key) ?? t.en)).ToList();
+            foreach (var line in GameTexts.Village.Concat(WorldContent.Texts))
+            {
+                texts.Add((line.key, line.fr, line.en));
+                spanish.Add((line.key, line.es));
+            }
             WriteTable(French, texts.Select(t => (t.key, t.fr)).ToArray());
             WriteTable(English, texts.Select(t => (t.key, t.en)).ToArray());
+            WriteTable(Spanish, spanish.ToArray());
             CreatePanel();
             CreateAnimator();
+            AddSeatingAnimations();
+            AddHandsAndBreath();
+            AddDrinkingPose();
             CreateLumelinAnimator();
             CreateGameAssets();
         }
@@ -65,6 +76,7 @@ namespace Aetherforge.EditorTools
                     Icon = MaterialLibrary.Texture(Paths.Content + "/Icons/Icon_" + item.Icon), Rarity = item.Rarity, Wearable = true, Slot = item.Slot
                 });
             }
+            entries.AddRange(WorldContent.Items(texts, new Dictionary<string, string>()));
             typeof(ItemCatalogAsset).GetField("_items", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(catalog, entries.ToArray());
             EditorUtility.SetDirty(catalog);
         }
@@ -76,8 +88,13 @@ namespace Aetherforge.EditorTools
             assets.Characters = Paths.Require<CharacterLibrary>(CharacterContent.Library);
             assets.French = Paths.Require<TextTable>(French);
             assets.English = Paths.Require<TextTable>(English);
+            assets.Spanish = Paths.Require<TextTable>(Spanish);
+            assets.Spanish.Fallback = null;
+            EditorUtility.SetDirty(assets.Spanish);
             assets.Sounds = Paths.Require<SoundBank>(AudioSetup.BankPath);
             assets.Controls = Paths.Require<InputActionAsset>(Paths.Content + "/Input/AetherforgeControls.inputactions");
+            assets.Places = WorldContent.Places;
+            assets.Fish = WorldContent.Fish();
             assets.Quests = new[]
             {
                 new QuestEntry { Id = "quest.whispers_of_the_arch", Place = "place.ancient_arch", RequiredItem = "resource.aether_shard", RewardItem = "equipment.scarf.brumeval" }
@@ -125,6 +142,144 @@ namespace Aetherforge.EditorTools
         }
 
         // ------------------------------------------------------------ animator
+
+        internal static void AddSeatingAnimations()
+        {
+            var controller = Paths.Require<AnimatorController>(Animator);
+            AnimatorStateMachine machine = controller.layers[0].stateMachine;
+            if (machine.states.Any(s => s.state.name == "Seated")) return;
+            AnimatorState enter = State(machine, "Sit down", ModelImport.Library1, "Sitting_Enter", 1.4f);
+            AnimatorState idle = State(machine, "Seated", ModelImport.Library1, "Sitting_Idle_Loop", 1f);
+            AnimatorState leave = State(machine, "Stand up", ModelImport.Library1, "Sitting_Exit", 1.5f);
+            End(enter, idle, 0.86f, 0.15f);
+            End(leave, machine.defaultState, 0.85f, 0.15f);
+            EditorUtility.SetDirty(controller);
+        }
+
+        /// <summary>
+        /// Kneeling to drink: the lowest moment of the licensed harvest clip, held as a still pose, so that the hands
+        /// can be brought to the water by IK while the body stays down.
+        /// </summary>
+        internal static void AddDrinkingPose()
+        {
+            var controller = Paths.Require<AnimatorController>(Animator);
+            if (controller.parameters.Any(p => p.name == "Drinking")) return;
+            AnimationClip harvest = Clip(ModelImport.Library2, "Farm_Harvest");
+            EditorCurveBinding[] bindings = AnimationUtility.GetCurveBindings(harvest);
+            AnimationCurve height = AnimationUtility.GetEditorCurve(harvest, bindings.First(b => b.propertyName == "RootT.y"));
+            float lowest = 0f;
+            for (float t = 0f; t <= harvest.length; t += 1f / 30f)
+                if (height.Evaluate(t) < height.Evaluate(lowest)) lowest = t;
+            var kneel = Paths.LoadOrCreate(Paths.Player + "/Clips/Kneel_Drink.anim", () => new AnimationClip());
+            kneel.ClearCurves();
+            foreach (EditorCurveBinding binding in bindings)
+            {
+                float value = AnimationUtility.GetEditorCurve(harvest, binding).Evaluate(lowest);
+                AnimationUtility.SetEditorCurve(kneel, binding, AnimationCurve.Constant(0f, 1f, value));
+            }
+            EditorUtility.SetDirty(kneel);
+            controller.AddParameter("Drinking", AnimatorControllerParameterType.Bool);
+            AnimatorStateMachine machine = controller.layers[0].stateMachine;
+            AnimatorState drink = machine.AddState("Drink");
+            drink.motion = kneel;
+            AnimatorState locomotion = machine.states.First(s => s.state.name == "Locomotion").state;
+            Transition(locomotion, drink, 0.35f, ("Drinking", true));
+            Transition(drink, locomotion, 0.4f, ("Drinking", false));
+            EditorUtility.SetDirty(controller);
+        }
+
+        /// <summary>
+        /// Two finger-only layers (relaxed ↔ holding, one per hand) and a light additive breath. They are humanoid
+        /// muscle poses, so every character sharing the controller gets them, whatever its body.
+        /// </summary>
+        internal static void AddHandsAndBreath()
+        {
+            var controller = Paths.Require<AnimatorController>(Animator);
+            if (controller.parameters.Any(p => p.name == "GripLeft")) return;
+            Paths.EnsureFolder(Paths.Player + "/Clips");
+            // Stretched: 1 straight, -1 closed. Relaxed hands curl a little more towards the little finger.
+            var relaxed = new Dictionary<string, (float one, float two, float three, float spread)>
+            {
+                ["Thumb"] = (0.3f, 0.25f, 0.2f, 0f), ["Index"] = (0.35f, 0.3f, 0.3f, 0.1f), ["Middle"] = (0.25f, 0.2f, 0.25f, 0f),
+                ["Ring"] = (0.15f, 0.1f, 0.2f, -0.1f), ["Little"] = (0.05f, 0.05f, 0.15f, -0.2f)
+            };
+            var grip = new Dictionary<string, (float one, float two, float three, float spread)>
+            {
+                ["Thumb"] = (-0.2f, -0.4f, -0.4f, 0f), ["Index"] = (-0.75f, -0.8f, -0.7f, 0f), ["Middle"] = (-0.8f, -0.8f, -0.7f, 0f),
+                ["Ring"] = (-0.8f, -0.85f, -0.7f, 0f), ["Little"] = (-0.8f, -0.85f, -0.7f, 0f)
+            };
+            AnimationClip Pose(string name, string side, Dictionary<string, (float one, float two, float three, float spread)> pose)
+            {
+                var clip = Paths.LoadOrCreate(Paths.Player + "/Clips/" + name + ".anim", () => new AnimationClip());
+                clip.ClearCurves();
+                foreach (var finger in pose)
+                {
+                    void Curve(string muscle, float value) => AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(Animator), side + "Hand." + finger.Key + "." + muscle), AnimationCurve.Constant(0f, 1f, value));
+                    Curve("1 Stretched", finger.Value.one);
+                    Curve("2 Stretched", finger.Value.two);
+                    Curve("3 Stretched", finger.Value.three);
+                    Curve("Spread", finger.Value.spread);
+                }
+                EditorUtility.SetDirty(clip);
+                return clip;
+            }
+
+            AvatarMask Mask(string name, params AvatarMaskBodyPart[] only)
+            {
+                AvatarMask mask = Paths.LoadOrCreate(Paths.Player + "/" + name + ".mask", () => new AvatarMask());
+                foreach (AvatarMaskBodyPart part in System.Enum.GetValues(typeof(AvatarMaskBodyPart)))
+                    if (part != AvatarMaskBodyPart.LastBodyPart) mask.SetHumanoidBodyPartActive(part, System.Array.IndexOf(only, part) >= 0);
+                EditorUtility.SetDirty(mask);
+                return mask;
+            }
+
+            foreach (string side in new[] { "Left", "Right" })
+            {
+                string parameter = "Grip" + side;
+                controller.AddParameter(parameter, AnimatorControllerParameterType.Float);
+                controller.AddLayer("Hand" + side);
+                AnimatorControllerLayer[] layers = controller.layers;
+                int index = layers.Length - 1;
+                layers[index].avatarMask = Mask(side + "Fingers", side == "Left" ? AvatarMaskBodyPart.LeftFingers : AvatarMaskBodyPart.RightFingers);
+                layers[index].defaultWeight = 1f;
+                controller.layers = layers;
+                AnimatorState hold = controller.CreateBlendTreeInController("Hold", out BlendTree tree, index);
+                tree.blendParameter = parameter;
+                tree.useAutomaticThresholds = false;
+                tree.AddChild(Pose("Hand_Relaxed_" + side, side, relaxed), 0f);
+                tree.AddChild(Pose("Hand_Grip_" + side, side, grip), 1f);
+                controller.layers[index].stateMachine.defaultState = hold;
+            }
+
+            // Breathing: chest and shoulders rise a little every four seconds, added on top of every animation.
+            AnimationClip breath = Paths.LoadOrCreate(Paths.Player + "/Clips/Breath.anim", () => new AnimationClip());
+            breath.ClearCurves();
+            void Wave(string muscle, float amplitude)
+            {
+                var curve = new AnimationCurve();
+                for (int k = 0; k <= 8; k++) curve.AddKey(k * 0.525f, amplitude * (1f - Mathf.Cos(k / 8f * Mathf.PI * 2f)) * 0.5f);
+                AnimationUtility.SetEditorCurve(breath, EditorCurveBinding.FloatCurve("", typeof(Animator), muscle), curve);
+            }
+            Wave("Chest Front-Back", -0.05f);
+            Wave("UpperChest Front-Back", -0.04f);
+            Wave("Left Shoulder Down-Up", 0.035f);
+            Wave("Right Shoulder Down-Up", 0.035f);
+            AnimationClipSettings loop = AnimationUtility.GetAnimationClipSettings(breath);
+            loop.loopTime = true;
+            AnimationUtility.SetAnimationClipSettings(breath, loop);
+            EditorUtility.SetDirty(breath);
+            controller.AddLayer("Breath");
+            AnimatorControllerLayer[] all = controller.layers;
+            int last = all.Length - 1;
+            all[last].blendingMode = AnimatorLayerBlendingMode.Additive;
+            all[last].defaultWeight = 1f;
+            all[last].avatarMask = Mask("Torso", AvatarMaskBodyPart.Body, AvatarMaskBodyPart.LeftArm, AvatarMaskBodyPart.RightArm);
+            controller.layers = all;
+            AnimatorState breathe = controller.layers[last].stateMachine.AddState("Breathe");
+            breathe.motion = breath;
+            controller.layers[last].stateMachine.defaultState = breathe;
+            EditorUtility.SetDirty(controller);
+        }
 
         private static void CreateAnimator()
         {

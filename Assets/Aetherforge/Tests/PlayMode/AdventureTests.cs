@@ -24,7 +24,7 @@ namespace Aetherforge.Tests
         private const string Quest = "quest.whispers_of_the_arch";
         private static readonly ItemId Reward = new ItemId("equipment.scarf.brumeval");
 
-        private Door Door => Object.FindAnyObjectByType<Door>();
+        private Door Door => GameObject.Find("Life/WorkshopDoor").GetComponent<Door>();
         private Chest Chest => Object.FindAnyObjectByType<Chest>();
         private BridgeGuardian Elwen => Object.FindAnyObjectByType<BridgeGuardian>();
         private QuestLog Quests => Context.State.Quests;
@@ -42,6 +42,63 @@ namespace Aetherforge.Tests
         }
 
         // ------------------------------------------------------------ door and building
+
+        [UnityTest]
+        public IEnumerator WorkshopMirrorEditsTheCurrentCharacterAndReturnsToTheSamePlace()
+        {
+            GameObject mirror = GameObject.Find("WorkshopMirror");
+            Assert.That(mirror, Is.Not.Null);
+            yield return StandNear(mirror.transform.position, mirror.transform.forward, 1.2f);
+            Assert.That(Hud.PromptText, Does.EndWith("mon apparence"));
+            Vector3 start = Position;
+            var state = Context.State;
+            string id = Context.Profile.Id;
+            yield return Tap(Keys.eKey);
+            yield return AwaitScene("Title");
+            var title = Object.FindAnyObjectByType<Aetherforge.Title.TitleScreen>();
+            Assert.That(title.Creator.IsOpen);
+            title.Creator.ShowCategory(Aetherforge.Domain.Character.AppearanceCategory.Hair);
+            Choose(title.Kit, "hair.style=long");
+            Choose(title.Kit, "creator-confirm");
+            yield return AwaitScene("Brumeval");
+            yield return Reconnect();
+            Assert.That(Context.Profile.Id, Is.EqualTo(id));
+            Assert.That(Context.State, Is.SameAs(state));
+            Assert.That(Body.IsShown("Hair_Long"));
+            Assert.That(Vector3.Distance(Position, start), Is.LessThan(0.25f));
+        }
+
+        private static IEnumerator AwaitScene(string name)
+        {
+            float deadline = Time.realtimeSinceStartup + 20f;
+            while (SceneManager.GetActiveScene().name != name)
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(deadline), name);
+                yield return null;
+            }
+            yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator EveryHouseCanBeEnteredAndLeftThroughItsOwnDoor()
+        {
+            foreach (string houseName in new[] { "Inn", "ArtisanWorkshop", "WeaverHouse", "MillerHouse", "GateHouse" })
+            {
+                Transform house = GameObject.Find(houseName).transform;
+                Transform doorway = house.Find("Doorway");
+                Assert.That(doorway, Is.Not.Null, houseName);
+                Assert.That(house.Find("Interior"), Is.Not.Null, houseName);
+                yield return StandNear(doorway.position, doorway.forward, 1.4f);
+                Assert.That(Interactor.Target, Is.InstanceOf<Door>(), houseName);
+                yield return Tap(Keys.eKey);
+                yield return Seconds(1.6f);
+                yield return Hold(0.8f, Keys.wKey);
+                Assert.That(Vector3.Dot(Position - doorway.position, doorway.forward), Is.LessThan(-0.5f), houseName);
+                yield return Hold(1.2f, Keys.sKey);
+                Assert.That(Vector3.Dot(Position - doorway.position, doorway.forward), Is.GreaterThan(0.5f), houseName);
+            }
+        }
 
         [UnityTest]
         public IEnumerator TheDoorLetsThePlayerInAndOut()
@@ -93,7 +150,7 @@ namespace Aetherforge.Tests
             yield return Seconds(1.8f);
             Assert.That(Context.State.Inventory.QuantityOf(new ItemId("equipment.back.satchel")), Is.EqualTo(1));
             Assert.That(Context.State.Inventory.QuantityOf(new ItemId("equipment.hands.artisan")), Is.EqualTo(1));
-            Assert.That(Hud.IsPromptVisible, Is.False);
+            Assert.That(Hud.PromptText, Does.Not.EndWith("Ouvrir un coffre"), "An opened chest is no longer offered");
             yield return Tap(Keys.eKey);
             yield return Seconds(1.2f);
             Assert.That(Context.State.Inventory.Slots.Count(s => !s.IsEmpty), Is.EqualTo(2));

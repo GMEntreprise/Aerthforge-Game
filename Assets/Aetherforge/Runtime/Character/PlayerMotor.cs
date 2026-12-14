@@ -45,6 +45,10 @@ namespace Aetherforge.Character
         public float TurnRate { get; private set; }
         public MovementSettings Settings => _config.Settings;
         public bool MovementLocked { get; set; }
+        /// <summary>Fastest gait allowed now, for instance walking while carrying a chair. Null for no limit.</summary>
+        public Gait? MaxGait { get; set; }
+        /// <summary>Hands full or seated: jumping is refused.</summary>
+        public bool JumpLocked { get; set; }
 
         private void Awake()
         {
@@ -76,7 +80,7 @@ namespace Aetherforge.Character
         /// <summary>Jumping out of a crouch first stands up: the same key never does both.</summary>
         private void OnJumpPressed()
         {
-            if (MovementLocked) return;
+            if (MovementLocked || JumpLocked) return;
             if (_posture.Current == Posture.Crouching) _posture.RequestStand();
             else _simulator.PressJump();
         }
@@ -105,6 +109,16 @@ namespace Aetherforge.Character
         {
             Vector3 direction = point - transform.position;
             Turn(new Vector2(direction.x, direction.z));
+        }
+
+        // The capsule remains in the aisle throughout sitting, including the exit animation.
+        public bool AlignTo(Vector3 point, Vector3 forward)
+        {
+            Vector3 delta = Vector3.ProjectOnPlane(point - transform.position, Vector3.up);
+            _controller.Move(Vector3.ClampMagnitude(delta, 2.4f * Time.deltaTime));
+            Quaternion facing = Quaternion.LookRotation(forward);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, facing, 540f * Time.deltaTime);
+            return delta.sqrMagnitude < 0.003f && Quaternion.Angle(transform.rotation, facing) < 3f;
         }
 
         private void Update()
@@ -149,7 +163,8 @@ namespace Aetherforge.Character
             Vector2 raw = _input.Move;
             Quaternion heading = Quaternion.Euler(0f, _viewpoint.eulerAngles.y, 0f);
             Vector3 world = heading * new Vector3(raw.x, 0f, raw.y);
-            return new MovementIntent(new PlanarVector(world.x, world.z), _input.Gait, _posture.Current);
+            Gait gait = MaxGait.HasValue && _input.Gait > MaxGait.Value ? MaxGait.Value : _input.Gait;
+            return new MovementIntent(new PlanarVector(world.x, world.z), gait, _posture.Current);
         }
 
         private void Simulate(MovementIntent intent, float deltaTime)

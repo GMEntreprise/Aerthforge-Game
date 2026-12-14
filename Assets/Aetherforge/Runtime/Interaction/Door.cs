@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Aetherforge.Interaction
 {
     /// <summary>Hinged leaf driven by a <see cref="DoorState"/>. Swings away from whoever opens it and never pushes anyone.</summary>
-    public sealed class Door : MonoBehaviour, IInteractable
+    public sealed class Door : MonoBehaviour, IInteractable, ISecondaryInteractable
     {
         [SerializeField] private string _doorId;
         [SerializeField] private Transform _hinge;
@@ -18,13 +18,17 @@ namespace Aetherforge.Interaction
         [SerializeField] private bool _locked;
         [SerializeField] private LayerMask _bodies;
         [SerializeField] private AudioSource _source;
-        [SerializeField] private AudioClip _opening, _closing, _refused;
+        [SerializeField] private AudioClip _opening, _closing, _refused, _knock;
 
-        private readonly Collider[] _hits = new Collider[4];
+        /// <summary>Someone knocked at this door; the residents decide whether anyone answers.</summary>
+        public static event Action<Door> Knocked;
+
+        private readonly Collider[] _hits = new Collider[8];
         private DoorState _state;
         private Quaternion _rest;
         private float _side = 1f;
 
+        public string Id => _doorId;
         public DoorPhase Phase => _state.Phase;
         public float Progress => _state.Progress;
         public string PromptKey => _state.Phase == DoorPhase.Locked ? "interaction.door_locked" : _state.Progress > 0.5f ? "interaction.close_door" : "interaction.open_door";
@@ -43,6 +47,24 @@ namespace Aetherforge.Interaction
         }
 
         public void Unlock() => _state.Unlock();
+
+        public string SecondaryPromptKey => !_state.IsMoving && _state.Progress <= 0f ? "interaction.knock" : null;
+
+        public void Secondary(PlayerInteractor player)
+        {
+            if (SecondaryPromptKey == null) return;
+            if (_knock != null) _source.PlayOneShot(_knock);
+            Knocked?.Invoke(this);
+        }
+
+        /// <summary>Opened by someone inside, who stands on the far side of the leaf.</summary>
+        public void OpenFromInside()
+        {
+            if (_state.IsMoving || _state.Progress > 0f || _state.Phase == DoorPhase.Locked) return;
+            // Swings inwards, towards the resident, never onto the visitor outside.
+            _side = 1f;
+            Complete();
+        }
 
         public bool Begin(InteractionAttempt attempt)
         {
@@ -84,7 +106,11 @@ namespace Aetherforge.Interaction
             Quaternion relative = Quaternion.Inverse(_hinge.rotation) * leaf.rotation;
             Vector3 centre = _hinge.position + turn * Vector3.Scale(local, _hinge.lossyScale);
             Vector3 half = Vector3.Scale(_leaf.size, leaf.lossyScale) / 2f;
-            return Physics.OverlapBoxNonAlloc(centre, new Vector3(Mathf.Abs(half.x), Mathf.Abs(half.y), Mathf.Abs(half.z)), _hits, turn * relative, _bodies, QueryTriggerInteraction.Ignore) > 0;
+            int count = Physics.OverlapBoxNonAlloc(centre, new Vector3(Mathf.Abs(half.x), Mathf.Abs(half.y), Mathf.Abs(half.z)), _hits, turn * relative, _bodies, QueryTriggerInteraction.Ignore);
+            // The player and the residents stop the leaf; its own parts and the objects it may brush do not.
+            for (int i = 0; i < count; i++)
+                if (!_hits[i].transform.IsChildOf(transform) && _hits[i].GetComponent<WorldObject>() == null) return true;
+            return false;
         }
     }
 }

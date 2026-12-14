@@ -9,14 +9,15 @@ namespace Aetherforge.Settings
 
     public enum SettingId
     {
-        English, Hints, QuestTracker, ConfirmQuit,
+        Language, Hints, QuestTracker, ConfirmQuit,
         SprintToggle, CrouchToggle, WalkByDefault,
         MouseX, MouseY, InvertX, InvertY, CameraDistance, FieldOfView, CameraSmoothing, Recentre,
         PadSensitivity, DeadZone, Vibration,
         Quality, Shadows, Vegetation, Textures, AntiAliasing, AmbientOcclusion, RenderScale,
         Resolution, Fullscreen, VSync, FrameLimit,
         MasterVolume, MusicVolume, AmbienceVolume, EffectsVolume, InterfaceVolume,
-        InterfaceScale, TextSize, ReducedMotion
+        InterfaceScale, TextSize, ReducedMotion, ResidentGreetings, GreetingInterval, VoiceVolume, Subtitles,
+        Tutorials, HudMode, MinimapRotation, SubtitleBackground, FishingAssist
     }
 
     public sealed class SettingDefinition
@@ -54,7 +55,17 @@ namespace Aetherforge.Settings
 
         public static readonly IReadOnlyList<SettingDefinition> All = new[]
         {
-            Choice(SettingId.English, SettingSection.General, 0, "language.fr", "language.en"),
+            // Stored under its first name, so that a language chosen before Spanish existed is kept.
+            new SettingDefinition(SettingId.Language, SettingSection.General, SettingKind.Choice, "settings.English", 0f, 0f, 2f, 1f, null, new[] { "language.fr", "language.en", "language.es" }),
+            Toggle(SettingId.ResidentGreetings, SettingSection.General, true),
+            Slider(SettingId.GreetingInterval, SettingSection.General, 75f, 60f, 120f, 5f, "s"),
+            Slider(SettingId.VoiceVolume, SettingSection.Audio, 0.8f, 0f, 1f, 0.01f, "%"),
+            Toggle(SettingId.Subtitles, SettingSection.Accessibility, true),
+            Toggle(SettingId.SubtitleBackground, SettingSection.Accessibility, true),
+            Toggle(SettingId.FishingAssist, SettingSection.Accessibility, false),
+            Toggle(SettingId.Tutorials, SettingSection.Interface, true),
+            Choice(SettingId.HudMode, SettingSection.Interface, 0, "choice.full", "choice.minimal", "choice.hidden"),
+            Toggle(SettingId.MinimapRotation, SettingSection.Interface, true),
             Toggle(SettingId.Hints, SettingSection.Interface, true),
             Toggle(SettingId.QuestTracker, SettingSection.Interface, true),
             Toggle(SettingId.ConfirmQuit, SettingSection.General, true),

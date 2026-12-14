@@ -10,7 +10,7 @@ using Random = System.Random;
 namespace Aetherforge.World
 {
     /// <summary>Elwen. Performs the routine decided by <see cref="GuardianRoutine"/> and can be spoken to.</summary>
-    public sealed class BridgeGuardian : MonoBehaviour, IInteractable
+    public sealed class BridgeGuardian : MonoBehaviour, IInteractable, ISpeaker
     {
         private static readonly int Speed = Animator.StringToHash("Speed"), CycleRate = Animator.StringToHash("CycleRate"), Talking = Animator.StringToHash("Talking"),
             Greet = Animator.StringToHash("Greet"), Grounded = Animator.StringToHash("Grounded"), Observing = Animator.StringToHash("Observing");

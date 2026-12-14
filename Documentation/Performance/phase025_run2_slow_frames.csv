@@ -1,0 +1,2 @@
+quality,scenario,frame,frame_ms,main_thread_ms,cpu_main_ms,cpu_render_ms,gpu_ms,gc_ran
+High,15 habitants sur la place,355,39.1,24.7,25.4,0.1,14.7,0

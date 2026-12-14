@@ -124,7 +124,55 @@ MonoBehaviour:
     - Id: thin
       LabelKey: face.brows.thin
       Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: arched
+      LabelKey: face.brows.arched
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: straight
+      LabelKey: face.brows.straight
+      Colour: {r: 1, g: 1, b: 1, a: 1}
     Range: {x: 0, y: 0, z: 0}
+  - Id: face.jaw
+    LabelKey: face.jaw
+    Category: 2
+    Control: 2
+    Default: 0
+    Options: []
+    Range: {x: -1, y: 1, z: 0.05}
+  - Id: face.chin
+    LabelKey: face.chin
+    Category: 2
+    Control: 2
+    Default: 0
+    Options: []
+    Range: {x: -1, y: 1, z: 0.05}
+  - Id: face.cheeks
+    LabelKey: face.cheeks
+    Category: 2
+    Control: 2
+    Default: 0
+    Options: []
+    Range: {x: -1, y: 1, z: 0.05}
+  - Id: face.nose_width
+    LabelKey: face.nose_width
+    Category: 2
+    Control: 2
+    Default: 0
+    Options: []
+    Range: {x: -1, y: 1, z: 0.05}
+  - Id: face.nose_length
+    LabelKey: face.nose_length
+    Category: 2
+    Control: 2
+    Default: 0
+    Options: []
+    Range: {x: -1, y: 1, z: 0.05}
+  - Id: face.lips
+    LabelKey: face.lips
+    Category: 2
+    Control: 2
+    Default: 0
+    Options: []
+    Range: {x: -1, y: 1, z: 0.05}
   - Id: face.beard
     LabelKey: face.beard
     Category: 2
@@ -136,6 +184,15 @@ MonoBehaviour:
       Colour: {r: 1, g: 1, b: 1, a: 1}
     - Id: full
       LabelKey: face.beard.full
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: goatee
+      LabelKey: face.beard.goatee
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: moustache
+      LabelKey: face.beard.moustache
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: stubble
+      LabelKey: face.beard.stubble
       Colour: {r: 1, g: 1, b: 1, a: 1}
     Range: {x: 0, y: 0, z: 0}
   - Id: hair.style
@@ -494,6 +551,12 @@ MonoBehaviour:
     - Id: equipment.hands.artisan
       LabelKey: equipment.hands.artisan
       Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: equipment.hands.mitts
+      LabelKey: equipment.hands.mitts
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+    - Id: equipment.hands.bracers
+      LabelKey: equipment.hands.bracers
+      Colour: {r: 1, g: 1, b: 1, a: 1}
     - Id: none
       LabelKey: option.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
@@ -649,6 +712,26 @@ MonoBehaviour:
     HidesOnSlight: []
     Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
     Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+  - ItemId: equipment.hands.mitts
+    Slot: 4
+    Parts:
+    - Gloves_Mitts
+    Reveals: []
+    Hides:
+    - Skin_Hands
+    HidesOnSlight: []
+    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
+    Secondary: {r: 0.47843137, g: 0.32156864, b: 0.19607843, a: 1}
+  - ItemId: equipment.hands.bracers
+    Slot: 4
+    Parts:
+    - Gloves_Bracers
+    Reveals: []
+    Hides:
+    - Skin_Forearms
+    HidesOnSlight: []
+    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
+    Secondary: {r: 0.41960785, g: 0.2901961, b: 0.18039216, a: 1}
   - ItemId: equipment.head.hood
     Slot: 0
     Parts:

@@ -16,6 +16,7 @@ MonoBehaviour:
   Characters: {fileID: 11400000, guid: 876398e65cb74444c9bb1bcde15a759d, type: 2}
   French: {fileID: 11400000, guid: 8151e576d4ffc4316821138f4984f1f2, type: 2}
   English: {fileID: 11400000, guid: 1e11a31f41f874cf6b512189402fab83, type: 2}
+  Spanish: {fileID: 11400000, guid: 19e34b50500ce4efbb8c16b5d9f48421, type: 2}
   Sounds: {fileID: 11400000, guid: 063cefcad1e2a4175a516d607c7c3cc3, type: 2}
   Controls: {fileID: -944628639613478452, guid: ae5aad344e79c4379a57379300da2f57, type: 3}
   Quests:
@@ -106,3 +107,149 @@ MonoBehaviour:
       Next: 
       Effect: 0
       Condition: 0
+  Places:
+  - Id: region.promise
+    Region: region.promise
+    X: 0
+    Z: 0
+    Radius: 110
+    Kind: 0
+    Hidden: 0
+  - Id: place.bethel
+    Region: region.promise
+    X: 0
+    Z: 0
+    Radius: 24
+    Kind: 1
+    Hidden: 0
+  - Id: place.ancient_arch
+    Region: region.promise
+    X: 6
+    Z: 46
+    Radius: 9
+    Kind: 2
+    Hidden: 0
+  - Id: place.jabbok_bridge
+    Region: region.promise
+    X: 4
+    Z: 26
+    Radius: 7
+    Kind: 2
+    Hidden: 0
+  - Id: place.watchers_path
+    Region: region.promise
+    X: -6
+    Z: 40
+    Radius: 14
+    Kind: 2
+    Hidden: 0
+  - Id: place.heights
+    Region: region.promise
+    X: -40
+    Z: -20
+    Radius: 9
+    Kind: 5
+    Hidden: 0
+  - Id: place.inn
+    Region: region.promise
+    X: -16.5
+    Z: 3
+    Radius: 6.5
+    Kind: 3
+    Hidden: 0
+  - Id: place.workshop
+    Region: region.promise
+    X: 16.5
+    Z: 1.5
+    Radius: 5.5
+    Kind: 3
+    Hidden: 0
+  - Id: place.weaver
+    Region: region.promise
+    X: -13.5
+    Z: 18
+    Radius: 5.5
+    Kind: 3
+    Hidden: 0
+  - Id: place.miller
+    Region: region.promise
+    X: 17
+    Z: 17
+    Radius: 5
+    Kind: 3
+    Hidden: 0
+  - Id: place.gatehouse
+    Region: region.promise
+    X: 16
+    Z: -17
+    Radius: 5.5
+    Kind: 3
+    Hidden: 0
+  - Id: place.fishing.bridge
+    Region: region.promise
+    X: 11.361035
+    Z: 23.108927
+    Radius: 4
+    Kind: 4
+    Hidden: 1
+  - Id: place.fishing.rapids
+    Region: region.promise
+    X: -11.477623
+    Z: 23.901344
+    Radius: 4
+    Kind: 4
+    Hidden: 1
+  - Id: place.fishing.spring
+    Region: region.promise
+    X: -30.594875
+    Z: 27.397781
+    Radius: 4
+    Kind: 4
+    Hidden: 1
+  Map: {fileID: 2800000, guid: ed031d2dd275f40b7847cce49d53f28f, type: 3}
+  MapMinX: -95
+  MapMinZ: -95
+  MapSize: 190
+  Fish:
+  - Item: fish.roach
+    Rarity: 0
+    Waters: 3
+    FromHour: -1
+    ToHour: -1
+    Strength: 0.3
+  - Item: fish.perch
+    Rarity: 0
+    Waters: 2
+    FromHour: -1
+    ToHour: -1
+    Strength: 0.45
+  - Item: fish.carp
+    Rarity: 1
+    Waters: 1
+    FromHour: -1
+    ToHour: -1
+    Strength: 0.7
+  - Item: fish.trout
+    Rarity: 1
+    Waters: 2
+    FromHour: -1
+    ToHour: -1
+    Strength: 0.6
+  - Item: fish.pike
+    Rarity: 2
+    Waters: 1
+    FromHour: 17
+    ToHour: 22
+    Strength: 0.85
+  - Item: fish.golden_trout
+    Rarity: 2
+    Waters: 4
+    FromHour: 5
+    ToHour: 10
+    Strength: 0.65
+  - Item: fish.silverfish
+    Rarity: 3
+    Waters: 4
+    FromHour: 21
+    ToHour: 4
+    Strength: 0.5

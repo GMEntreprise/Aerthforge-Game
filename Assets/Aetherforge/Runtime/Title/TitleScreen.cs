@@ -47,7 +47,7 @@ namespace Aetherforge.Title
             UnityEngine.Cursor.visible = true;
             Time.timeScale = 1f;
             _game = GameContext.Ensure(_assets);
-            _profile = _game.Continue();
+            _profile = _game.CustomizeRequested && _game.State != null ? ContinueResult.Ready : _game.Continue();
             _kit = new UiKit(_game, GetComponent<UIDocument>(), _source);
             _menu = _kit.Box(_kit.Root, "menu");
             _menu.name = "menu";

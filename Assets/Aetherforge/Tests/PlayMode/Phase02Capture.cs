@@ -133,6 +133,22 @@ namespace Aetherforge.Tests
     {
         private Photographer _camera;
 
+        [UnityTest, Timeout(120000)]
+        public IEnumerator BenchCapture()
+        {
+            _camera = new Photographer(Hud.GetComponent<UIDocument>(), View, "Documentation/VisualQA/Phase025");
+            Transform seat = GameObject.Find("World/Village/Dressing/Bench/SeatLeft").transform;
+            yield return StandNear(seat.position, seat.forward, 1f);
+            yield return Tap(Keys.eKey);
+            yield return Seconds(1.8f);
+            Look(seat.eulerAngles.y + 110f, 9f);
+            Orbit.Radius = 2.8f;
+            yield return Seconds(0.7f);
+            yield return _camera.Shoot("banc_assis");
+            yield return Tap(Keys.spaceKey);
+            yield return _camera.Film("phase025_lever", 1.8f);
+        }
+
         [UnityTest, Timeout(900000)]
         public IEnumerator Capture()
         {
@@ -180,7 +196,7 @@ namespace Aetherforge.Tests
             yield return _camera.Shoot("12_traversee_pont");
             Release(Keys.wKey);
 
-            Transform door = Object.FindAnyObjectByType<Interaction.Door>().transform;
+            Transform door = GameObject.Find("Life/WorkshopDoor").GetComponent<Interaction.Door>().transform;
             yield return StandNear(door.position, door.forward, 1.5f);
             yield return Seconds(0.5f);
             yield return _camera.Shoot("17a_porte_fermee");
@@ -290,7 +306,7 @@ namespace Aetherforge.Tests
             Look(Motor.transform.eulerAngles.y + 22f, 14f);
             MoveZoom(6);
             yield return Along(_camera.Film("film_lumelin", 10f), Approach());
-            Transform door = Object.FindAnyObjectByType<Interaction.Door>().transform;
+            Transform door = GameObject.Find("Life/WorkshopDoor").GetComponent<Interaction.Door>().transform;
             yield return StandNear(door.position, door.forward, 1.6f);
             yield return Along(_camera.Film("film_porte", 6f), EnterWorkshop());
         }

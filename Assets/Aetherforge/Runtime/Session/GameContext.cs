@@ -43,7 +43,7 @@ namespace Aetherforge.Session
         public ItemCatalog Catalog { get; }
         public GameSettings Settings { get; }
         public InputBindings Controls { get; }
-        public TextTable Texts => Settings.IsOn(SettingId.English) ? Assets.English : Assets.French;
+        public TextTable Texts => Settings.Index(SettingId.Language) switch { 2 => Assets.Spanish, 1 => Assets.English, _ => Assets.French };
 
         public PlayerProfile Profile { get; private set; }
         public Appearance Look { get; private set; }

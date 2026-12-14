@@ -17,8 +17,6 @@ namespace Aetherforge.EditorTools
         public string PlasterTint = "#FFF1D8";
         public bool Dormer;
         public bool Vines;
-        /// <summary>Can be entered: real walls, floor, ceiling and a doorway instead of one solid box.</summary>
-        public bool Accessible;
         public int Seed;
     }
 
@@ -49,14 +47,7 @@ namespace Aetherforge.EditorTools
             }
             Roof(root, spec, halfD);
 
-            if (spec.Accessible)
-            {
-                Shell(root, spec);
-                return root;
-            }
-            var body = root.gameObject.AddComponent<BoxCollider>();
-            body.center = new Vector3(0f, spec.Floors * Floor / 2f, 0f);
-            body.size = new Vector3(spec.Width + 0.2f, spec.Floors * Floor, spec.Depth + 0.2f);
+            Shell(root, spec);
             return root;
         }
 
@@ -77,14 +68,9 @@ namespace Aetherforge.EditorTools
                 {
                     Part(root, wall + "Door_" + shape, position, yaw);
                     Part(root, "DoorFrame_" + shape + (brick ? "_Brick" : "_WoodDark"), position, yaw);
-                    if (spec.Accessible)
-                    {
-                        Transform doorway = new GameObject("Doorway").transform;
-                        doorway.SetParent(root, false);
-                        doorway.localPosition = position;
-                        continue;
-                    }
-                    Part(root, (spec.Seed % 2 == 0 ? "Door_4_" : "Door_1_") + shape, position + turn * new Vector3(0.51f, 0f, 0f), yaw);
+                    Transform doorway = new GameObject("Doorway").transform;
+                    doorway.SetParent(root, false);
+                    doorway.localPosition = position;
                     continue;
                 }
                 double roll = random.NextDouble();
@@ -113,12 +99,14 @@ namespace Aetherforge.EditorTools
                 box.size = size;
             }
             Wall(new Vector3(0f, Floor / 2f, -halfD - offset), new Vector3(spec.Width + 0.4f, Floor, depth));
+            float doorX = root.Find("Doorway").localPosition.x;
             foreach (int side in new[] { -1, 1 })
             {
                 Wall(new Vector3(side * (halfW + offset), Floor / 2f, 0f), new Vector3(depth, Floor, spec.Depth + 0.4f));
-                Wall(new Vector3(side * (halfW + opening) / 2f, Floor / 2f, halfD + offset), new Vector3(halfW - opening, Floor, depth));
+                float edge = doorX + side * opening;
+                Wall(new Vector3((side * halfW + edge) / 2f, Floor / 2f, halfD + offset), new Vector3(Mathf.Abs(side * halfW - edge), Floor, depth));
             }
-            Wall(new Vector3(0f, (Floor + lintel) / 2f, halfD + offset), new Vector3(opening * 2f, Floor - lintel, depth));
+            Wall(new Vector3(doorX, (Floor + lintel) / 2f, halfD + offset), new Vector3(opening * 2f, Floor - lintel, depth));
             Wall(new Vector3(0f, Floor + 0.06f, 0f), new Vector3(spec.Width, 0.12f, spec.Depth));
 
             for (int x = 0; x < spec.Width / 2; x++)
@@ -128,7 +116,7 @@ namespace Aetherforge.EditorTools
                     Part(root, "Floor_WoodDark", tile + Vector3.up * FloorLevel, 90f);
                     Part(root, "Floor_WoodLight", tile + Vector3.up * (Floor - 0.02f), 0f);
                 }
-            Part(root, "Floor_WoodDark", new Vector3(0f, FloorLevel - 0.005f, halfD + 0.02f), 0f, new Vector3(0.56f, 1f, 0.32f));
+            Part(root, "Floor_WoodDark", new Vector3(doorX, FloorLevel - 0.005f, halfD + 0.02f), 0f, new Vector3(0.56f, 1f, 0.32f));
             for (int beam = 0; beam < spec.Depth / 2 - 1; beam++)
             {
                 GameObject wood = Part(root, "HoleCover_Straight", new Vector3(0f, Floor - 0.12f, -halfD + 2f + 2f * beam), 0f);

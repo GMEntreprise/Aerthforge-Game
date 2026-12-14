@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aetherforge.Domain.Inventory;
 using UnityEngine;
 
@@ -79,7 +80,8 @@ namespace Aetherforge.Character
             string hair = look.Appearance[Looks.Hair];
             // Any volume would cross the fabric of a hood.
             if (hair != "bald") _visible.Add(_visible.Contains("Hood") ? "Hair_Shaved" : "Hair_" + char.ToUpperInvariant(hair[0]) + hair.Substring(1));
-            if (look.Appearance[Looks.Beard] != Looks.None) _visible.Add("Beard");
+            string beard = look.Appearance[Looks.Beard];
+            if (beard != Looks.None) _visible.Add(beard == "full" ? "Beard" : "Beard_" + char.ToUpperInvariant(beard[0]) + beard.Substring(1));
         }
 
         private void Colour(CharacterLook look)
@@ -104,7 +106,9 @@ namespace Aetherforge.Character
                     _block.SetVector(MarkWeights, name == "Skin_Head" ? weights : Vector4.zero);
                     _block.SetVector(MarkTint, ink);
                 }
-                else if (name.StartsWith("Hair_", StringComparison.Ordinal) || name == "Brows" || name == "Beard") _block.SetVector(Tint, hair);
+                // Stubble is the beard cut very short: the skin shows through, so it reads darker and thinner.
+                else if (name == "Beard_Stubble") _block.SetVector(Tint, hair * 0.7f);
+                else if (name.StartsWith("Hair_", StringComparison.Ordinal) || name == "Brows" || name.StartsWith("Beard", StringComparison.Ordinal)) _block.SetVector(Tint, hair);
                 else if (name == "Eyes") _block.SetVector(Primary, eyes);
                 part.SetPropertyBlock(_block);
             }
@@ -144,6 +148,12 @@ namespace Aetherforge.Character
         {
             float build = look.Appearance.Amount(Looks.Build) * 100f;
             string face = look.Appearance[Looks.Face], brows = look.Appearance[Looks.Brows];
+            float Amount(string field) => look.Appearance.Entries.Any(e => e.Key == field) ? look.Appearance.Amount(field) * 100f : 0f;
+            var features = new (string key, float weight)[]
+            {
+                ("Jaw_Wide", Amount(Looks.Jaw)), ("Chin_Long", Amount(Looks.Chin)), ("Cheeks_High", Amount(Looks.Cheeks)),
+                ("Nose_Wide", Amount(Looks.NoseWidth)), ("Nose_Long", Amount(Looks.NoseLength)), ("Lips_Full", Amount(Looks.Lips))
+            };
             foreach (SkinnedMeshRenderer part in Body.Parts)
             {
                 if (!_visible.Contains(part.name)) continue;
@@ -154,7 +164,9 @@ namespace Aetherforge.Character
                     float weight = key == "Size" ? build : 0f;
                     foreach (string kind in Faces)
                         if (key == "Face_" + kind && string.Equals(face, kind, StringComparison.OrdinalIgnoreCase)) weight = 100f;
-                    if (key == "Brow_Thick" && brows == "thick" || key == "Brow_Thin" && brows == "thin") weight = 100f;
+                    if (key == "Brow_Thick" && brows == "thick" || key == "Brow_Thin" && brows == "thin" || key == "Brow_Arched" && brows == "arched" || key == "Brow_Straight" && brows == "straight") weight = 100f;
+                    foreach ((string feature, float amount) in features)
+                        if (key == feature) weight = amount;
                     part.SetBlendShapeWeight(i, weight);
                 }
             }

@@ -1,0 +1,1300 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926b9e28bc3264b7f857a06c8dd561e6, type: 3}
+  m_Name: Texts_ES
+  m_EditorClassIdentifier: Aetherforge.Runtime::Aetherforge.Localization.TextTable
+  _entries:
+  - Key: interaction.sit
+    Text: Sentarse
+  - Key: interaction.stand
+    Text: Levantarse
+  - Key: hud.region
+    Text: Betel
+  - Key: hud.hints
+    Text: "{Move}  moverse  \xB7  {Sprint}  esprintar  \xB7  {Crouch}  agacharse  \xB7  {Jump}  saltar\n{Inventory}  inventario  \xB7  {QuestJournal}  diario  \xB7  {Pause}  pausa"
+  - Key: key.none
+    Text: "\u2014"
+  - Key: key.Space
+    Text: Espacio
+  - Key: key.Left Shift
+    Text: "May\xFAs"
+  - Key: key.Shift
+    Text: "May\xFAs"
+  - Key: key.Right Shift
+    Text: "May\xFAs dcha."
+  - Key: key.Left Control
+    Text: Ctrl
+  - Key: key.Left Ctrl
+    Text: Ctrl
+  - Key: key.Control
+    Text: Ctrl
+  - Key: key.Right Control
+    Text: Ctrl dcha.
+  - Key: key.Escape
+    Text: Esc
+  - Key: key.Caps Lock
+    Text: "Bloq May\xFAs"
+  - Key: key.Enter
+    Text: Intro
+  - Key: key.Tab
+    Text: Tab
+  - Key: key.Backspace
+    Text: Retroceso
+  - Key: key.Left Alt
+    Text: Alt
+  - Key: key.Right Alt
+    Text: Alt dcha.
+  - Key: key.Left Button
+    Text: Clic izquierdo
+  - Key: key.Right Button
+    Text: Clic derecho
+  - Key: key.Middle Button
+    Text: Clic central
+  - Key: key.LMB
+    Text: Clic izquierdo
+  - Key: key.RMB
+    Text: Clic derecho
+  - Key: key.MMB
+    Text: Clic central
+  - Key: key.Up Arrow
+    Text: Flecha arriba
+  - Key: key.Down Arrow
+    Text: Flecha abajo
+  - Key: key.Left Arrow
+    Text: Flecha izquierda
+  - Key: key.Right Arrow
+    Text: Flecha derecha
+  - Key: key.W/A/S/D
+    Text: WASD
+  - Key: key.Z/Q/S/D
+    Text: ZQSD
+  - Key: key.LS
+    Text: Stick izquierdo
+  - Key: key.Left Stick Press
+    Text: L3
+  - Key: key.Right Stick Press
+    Text: R3
+  - Key: key.D-Pad/Left
+    Text: Cruceta izquierda
+  - Key: key.D-Pad/Right
+    Text: Cruceta derecha
+  - Key: key.D-Pad Left
+    Text: Cruceta izquierda
+  - Key: key.D-Pad Right
+    Text: Cruceta derecha
+  - Key: key.D-Pad/Up
+    Text: Cruceta arriba
+  - Key: key.D-Pad/Down
+    Text: Cruceta abajo
+  - Key: interaction.gather_aether_shard
+    Text: "Recoger la Esquirla de \xC9ter"
+  - Key: interaction.failed
+    Text: No se puede recoger
+  - Key: interaction.open_door
+    Text: Abrir
+  - Key: interaction.close_door
+    Text: Cerrar
+  - Key: interaction.door_locked
+    Text: Puerta cerrada con llave
+  - Key: interaction.open_chest
+    Text: Abrir el cofre
+  - Key: interaction.talk_elwen
+    Text: Hablar con Elwen
+  - Key: item.aether_shard.name
+    Text: "Esquirla de \xC9ter"
+  - Key: item.aether_shard.description
+    Text: Un fragmento luminoso hallado cerca de las piedras antiguas del valle.
+  - Key: item.aether_shard.lore
+    Text: "Late despacio, como una respiraci\xF3n. Si te lo acercas al o\xEDdo, parece que alguien susurra muy lejos."
+  - Key: item.equip
+    Text: Equipar
+  - Key: item.unequip
+    Text: Quitar
+  - Key: item.examine
+    Text: Examinar
+  - Key: item.compare
+    Text: Comparar
+  - Key: item.comparing
+    Text: 'Vista previa: {0}, en lugar de: {1}'
+  - Key: rarity.Common
+    Text: "Com\xFAn"
+  - Key: rarity.Uncommon
+    Text: "Poco com\xFAn"
+  - Key: rarity.Rare
+    Text: Raro
+  - Key: inventory.full
+    Text: Inventario lleno
+  - Key: inventory.empty_slot
+    Text: "Hueco vac\xEDo"
+  - Key: inventory.quantity
+    Text: 'Cantidad:'
+  - Key: equipment.full
+    Text: 'Inventario lleno: libera un hueco antes de quitarte esta prenda'
+  - Key: equipment.required
+    Text: Esta prenda se puede cambiar, pero no quitar
+  - Key: equipment.nothing
+    Text: Nada
+  - Key: slot.Head
+    Text: Cabeza
+  - Key: slot.Torso
+    Text: Torso
+  - Key: slot.Legs
+    Text: Piernas
+  - Key: slot.Feet
+    Text: Pies
+  - Key: slot.Hands
+    Text: Manos
+  - Key: slot.Scarf
+    Text: Bufanda
+  - Key: slot.Back
+    Text: Bolsa
+  - Key: book.Inventory
+    Text: Inventario
+  - Key: book.Character
+    Text: Personaje
+  - Key: book.Journal
+    Text: Diario
+  - Key: book.settings
+    Text: Ajustes
+  - Key: book.close
+    Text: Cerrar
+  - Key: book.worn
+    Text: Ropa puesta
+  - Key: book.customize
+    Text: Personalizar mi aspecto
+  - Key: journal.active
+    Text: Misiones activas
+  - Key: journal.completed
+    Text: Misiones completadas
+  - Key: journal.active_none
+    Text: "Ninguna misi\xF3n activa. Quiz\xE1 alguien junto al puente necesite ayuda."
+  - Key: journal.completed_none
+    Text: "A\xFAn no has completado ninguna misi\xF3n."
+  - Key: journal.objective
+    Text: Objetivo
+  - Key: journal.reward
+    Text: Recompensa
+  - Key: quest.updated
+    Text: 'Diario actualizado:'
+  - Key: quest.completed
+    Text: "Misi\xF3n completada:"
+  - Key: pause.title
+    Text: Pausa
+  - Key: pause.resume
+    Text: Continuar
+  - Key: pause.settings
+    Text: Ajustes
+  - Key: pause.menu
+    Text: "Men\xFA principal"
+  - Key: pause.quit
+    Text: Salir
+  - Key: pause.confirm_quit
+    Text: "\xBFSalir del juego? Tu progreso est\xE1 guardado."
+  - Key: dialog.cancel
+    Text: Cancelar
+  - Key: dialog.ok
+    Text: Entendido
+  - Key: title.subtitle
+    Text: Betel, valle de la Promesa
+  - Key: title.continue
+    Text: Continuar
+  - Key: title.new_game
+    Text: Nueva partida
+  - Key: title.customize
+    Text: Personalizar
+  - Key: title.settings
+    Text: Ajustes
+  - Key: title.quit
+    Text: Salir
+  - Key: title.confirm_new
+    Text: "\xBFEmpezar una nueva partida? El personaje actual se sustituir\xE1; se archiva una copia de su partida."
+  - Key: title.damaged
+    Text: "No se puede leer la partida. Se queda en el disco y se archivar\xE1 si empiezas una nueva."
+  - Key: title.too_recent
+    Text: "Esta partida viene de una versi\xF3n m\xE1s reciente del juego. No se ha modificado."
+  - Key: title.recovered
+    Text: "La \xFAltima partida estaba da\xF1ada: se ha restaurado la anterior."
+  - Key: creator.title
+    Text: Crear mi personaje
+  - Key: creator.title_edit
+    Text: Personalizar
+  - Key: creator.category.Identity
+    Text: Identidad
+  - Key: creator.category.Skin
+    Text: Aspecto
+  - Key: creator.category.Face
+    Text: Rostro
+  - Key: creator.category.Hair
+    Text: Pelo
+  - Key: creator.category.Eyes
+    Text: Ojos
+  - Key: creator.category.Silhouette
+    Text: Figura
+  - Key: creator.category.Outfit
+    Text: Ropa
+  - Key: creator.category.Accessories
+    Text: Accesorios
+  - Key: creator.name
+    Text: Nombre del personaje
+  - Key: creator.presets
+    Text: Aspectos iniciales
+  - Key: creator.name_error.Empty
+    Text: Elige un nombre.
+  - Key: creator.name_error.TooLong
+    Text: "Este nombre es demasiado largo (24 caracteres como m\xE1ximo)."
+  - Key: creator.name_error.UnsupportedCharacter
+    Text: "Este nombre contiene un car\xE1cter no admitido."
+  - Key: creator.randomize
+    Text: Aleatorio
+  - Key: creator.undo
+    Text: Deshacer
+  - Key: creator.redo
+    Text: Rehacer
+  - Key: creator.reset_all
+    Text: Restablecer todo
+  - Key: creator.reset
+    Text: Restablecer
+  - Key: creator.lock
+    Text: Conservar al aleatorizar
+  - Key: creator.back
+    Text: Volver
+  - Key: creator.start
+    Text: Comenzar la aventura
+  - Key: creator.save
+    Text: Guardar los cambios
+  - Key: creator.abandon
+    Text: "\xBFDescartar los cambios?"
+  - Key: creator.abandon_yes
+    Text: Descartar
+  - Key: creator.abandon_no
+    Text: Seguir editando
+  - Key: option.none
+    Text: Ninguno
+  - Key: preview.face
+    Text: Rostro
+  - Key: preview.upper
+    Text: Busto
+  - Key: preview.full
+    Text: Entero
+  - Key: preview.back
+    Text: Espalda
+  - Key: preview.reset
+    Text: Recentrar
+  - Key: preview.idle
+    Text: Reposo
+  - Key: preview.walk
+    Text: Caminar
+  - Key: preview.run
+    Text: Correr
+  - Key: preview.neutral
+    Text: Luz neutra
+  - Key: preview.outdoor
+    Text: Exterior
+  - Key: settings.title
+    Text: Ajustes
+  - Key: settings.apply
+    Text: Aplicar
+  - Key: settings.cancel
+    Text: Cancelar
+  - Key: settings.defaults
+    Text: Restablecer valores
+  - Key: settings.unsaved
+    Text: Hay ajustes sin guardar.
+  - Key: settings.discard
+    Text: Descartar
+  - Key: settings.keep
+    Text: Conservar
+  - Key: settings.revert
+    Text: Revertir
+  - Key: settings.confirm_display
+    Text: "\xBFConservar esta pantalla? Se volver\xE1 a la anterior en {0} s."
+  - Key: settings.native
+    Text: Nativa
+  - Key: settings.restore_controls
+    Text: "\xBFRestablecer todos los controles de este dispositivo?"
+  - Key: settings.keyboard
+    Text: "Teclado y rat\xF3n"
+  - Key: settings.gamepad
+    Text: Mando
+  - Key: settings.waiting
+    Text: "Pulsa un control\u2026"
+  - Key: settings.default
+    Text: Predeterminado
+  - Key: settings.fixed_keyboard
+    Text: "Esc cancela. El rat\xF3n, la rueda, Esc y las flechas siempre est\xE1n disponibles."
+  - Key: settings.fixed_gamepad
+    Text: "Esc cancela. Los sticks, la cruceta arriba y abajo y el bot\xF3n Men\xFA siempre est\xE1n disponibles."
+  - Key: settings.reserved
+    Text: "\xAB{0}\xBB est\xE1 reservado para un control esencial."
+  - Key: settings.conflict
+    Text: "\xAB{0}\xBB ya lo usa: {1}. \xBFIntercambiar los dos controles?"
+  - Key: settings.swap
+    Text: Intercambiar
+  - Key: settings.tab.General
+    Text: General
+  - Key: settings.tab.Controls
+    Text: Controles
+  - Key: settings.tab.Character
+    Text: Personaje
+  - Key: settings.tab.Camera
+    Text: "C\xE1mara"
+  - Key: settings.tab.Gamepad
+    Text: Mando
+  - Key: settings.tab.Graphics
+    Text: "Gr\xE1ficos"
+  - Key: settings.tab.Display
+    Text: Pantalla
+  - Key: settings.tab.Audio
+    Text: Sonido
+  - Key: settings.tab.Accessibility
+    Text: Accesibilidad
+  - Key: settings.tab.Interface
+    Text: Interfaz
+  - Key: settings.Language
+    Text: Idioma
+  - Key: settings.Hints
+    Text: Ayuda de controles
+  - Key: settings.QuestTracker
+    Text: Seguimiento de objetivos
+  - Key: settings.ConfirmQuit
+    Text: Confirmar al salir
+  - Key: settings.SprintToggle
+    Text: Esprintar
+  - Key: settings.CrouchToggle
+    Text: Agacharse
+  - Key: settings.WalkByDefault
+    Text: Ritmo predeterminado
+  - Key: settings.MouseX
+    Text: Sensibilidad horizontal
+  - Key: settings.MouseY
+    Text: Sensibilidad vertical
+  - Key: settings.InvertX
+    Text: Invertir eje horizontal
+  - Key: settings.InvertY
+    Text: Invertir eje vertical
+  - Key: settings.CameraDistance
+    Text: Distancia
+  - Key: settings.FieldOfView
+    Text: "Campo de visi\xF3n"
+  - Key: settings.CameraSmoothing
+    Text: Suavizado del seguimiento
+  - Key: settings.Recentre
+    Text: "Recentrado autom\xE1tico"
+  - Key: settings.PadSensitivity
+    Text: Sensibilidad del stick
+  - Key: settings.DeadZone
+    Text: Zona muerta
+  - Key: settings.Vibration
+    Text: "Vibraci\xF3n"
+  - Key: settings.Quality
+    Text: Calidad general
+  - Key: settings.Shadows
+    Text: Sombras
+  - Key: settings.Vegetation
+    Text: Densidad de la hierba
+  - Key: settings.Textures
+    Text: Texturas
+  - Key: settings.AntiAliasing
+    Text: Antialiasing
+  - Key: settings.AmbientOcclusion
+    Text: "Oclusi\xF3n ambiental"
+  - Key: settings.RenderScale
+    Text: Escala de renderizado
+  - Key: settings.Resolution
+    Text: "Resoluci\xF3n"
+  - Key: settings.Fullscreen
+    Text: Pantalla completa
+  - Key: settings.VSync
+    Text: "Sincronizaci\xF3n vertical"
+  - Key: settings.FrameLimit
+    Text: "L\xEDmite de fotogramas"
+  - Key: settings.MasterVolume
+    Text: Volumen general
+  - Key: settings.MusicVolume
+    Text: "M\xFAsica"
+  - Key: settings.AmbienceVolume
+    Text: Ambiente
+  - Key: settings.EffectsVolume
+    Text: Efectos
+  - Key: settings.InterfaceVolume
+    Text: Interfaz
+  - Key: settings.InterfaceScale
+    Text: Escala de la interfaz
+  - Key: settings.TextSize
+    Text: "Tama\xF1o del texto"
+  - Key: settings.ReducedMotion
+    Text: Movimiento reducido
+  - Key: language.fr
+    Text: "Fran\xE7ais"
+  - Key: language.en
+    Text: English
+  - Key: language.es
+    Text: "Espa\xF1ol"
+  - Key: choice.yes
+    Text: "S\xED"
+  - Key: choice.no
+    Text: No
+  - Key: choice.hold
+    Text: Mantener
+  - Key: choice.toggle
+    Text: Alternar
+  - Key: choice.run
+    Text: Correr
+  - Key: choice.walk
+    Text: Caminar
+  - Key: choice.off
+    Text: Desactivado
+  - Key: choice.hard
+    Text: Duras
+  - Key: choice.soft
+    Text: Suaves
+  - Key: choice.fxaa
+    Text: FXAA
+  - Key: choice.smaa
+    Text: SMAA
+  - Key: choice.unlimited
+    Text: "Sin l\xEDmite"
+  - Key: choice.30
+    Text: 30
+  - Key: choice.60
+    Text: 60
+  - Key: choice.120
+    Text: 120
+  - Key: choice.small
+    Text: "Peque\xF1o"
+  - Key: choice.normal
+    Text: Normal
+  - Key: choice.large
+    Text: Grande
+  - Key: choice.very_large
+    Text: Muy grande
+  - Key: quality.low
+    Text: Baja
+  - Key: quality.medium
+    Text: Media
+  - Key: quality.high
+    Text: Alta
+  - Key: action.Move.up
+    Text: Adelante
+  - Key: action.Move.down
+    Text: "Atr\xE1s"
+  - Key: action.Move.left
+    Text: Izquierda
+  - Key: action.Move.right
+    Text: Derecha
+  - Key: action.Jump
+    Text: Saltar
+  - Key: action.Sprint
+    Text: Esprintar
+  - Key: action.ToggleWalk
+    Text: Caminar despacio
+  - Key: action.AutoWalk
+    Text: "Avance autom\xE1tico"
+  - Key: action.Crouch
+    Text: Agacharse
+  - Key: action.Interact
+    Text: Interactuar
+  - Key: action.Inventory
+    Text: Inventario
+  - Key: action.Character
+    Text: Personaje
+  - Key: action.QuestJournal
+    Text: Diario
+  - Key: action.Pause
+    Text: Pausa
+  - Key: action.Zoom
+    Text: Zoom
+  - Key: npc.elwen.name
+    Text: Elwen
+  - Key: npc.elwen.role
+    Text: Guardiana del puente
+  - Key: quest.whispers_of_the_arch.title
+    Text: Susurros del arco
+  - Key: quest.whispers_of_the_arch.summary
+    Text: "Elwen ha visto fragmentos extra\xF1os cerca del viejo arco, al norte del puente. Le gustar\xEDa ver uno con sus propios ojos."
+  - Key: quest.whispers_of_the_arch.step.Explore
+    Text: Explora el viejo arco, al norte del puente
+  - Key: quest.whispers_of_the_arch.step.Collect
+    Text: "Encuentra una Esquirla de \xC9ter cerca del arco"
+  - Key: quest.whispers_of_the_arch.step.Return
+    Text: "Lleva la Esquirla de \xC9ter a Elwen"
+  - Key: elwen.intro
+    Text: "Eres nuevo en el valle, \xBFverdad? Desde hace unos d\xEDas aparecen fragmentos extra\xF1os cerca del viejo arco. Nadie sabe bien de d\xF3nde vienen."
+  - Key: elwen.choice.go
+    Text: Puedo ir a mirar.
+  - Key: elwen.choice.about
+    Text: "\xBFQu\xE9 sabes de esos fragmentos?"
+  - Key: elwen.choice.later
+    Text: "Volver\xE9 m\xE1s tarde."
+  - Key: elwen.accepted
+    Text: "Gracias. Cruza el puente y sigue el camino hasta las piedras. Si encuentras un fragmento, tr\xE1emelo: lo cuidar\xE9, y no te ir\xE1s con las manos vac\xEDas."
+  - Key: elwen.choice.have
+    Text: Precisamente llevo uno encima.
+  - Key: elwen.choice.leave
+    Text: Hasta pronto, Elwen.
+  - Key: elwen.about
+    Text: "Brillan al anochecer, y las piedras zumban cuando te acercas. Mi abuela dec\xEDa que el arco recuerda a quienes pasan bajo \xE9l. Nunca lo cre\xED\u2026 hasta la semana pasada."
+  - Key: elwen.later
+    Text: "T\xF3mate tu tiempo. El puente no se va a ir a ninguna parte, y yo tampoco."
+  - Key: elwen.active
+    Text: "\xBFHas encontrado algo junto al arco? El camino empieza justo al otro lado del puente."
+  - Key: elwen.choice.searching
+    Text: "Todav\xEDa no, sigo buscando."
+  - Key: elwen.ready
+    Text: "Ese brillo en tu mano\u2026 Has encontrado uno. \xBFPuedo qued\xE1rmelo para estudiarlo?"
+  - Key: elwen.choice.give
+    Text: "Toma, es tuyo. (Dar una Esquirla de \xC9ter)"
+  - Key: elwen.choice.keep
+    Text: "Prefiero guardarlo un poco m\xE1s."
+  - Key: elwen.thanks
+    Text: "Est\xE1 tibio\u2026 como si respirara. Toma esta bufanda: la tej\xED con el dibujo de las runas. Te reconocer\xE1 cuando vuelvas a pasar bajo el arco."
+  - Key: elwen.choice.thanks
+    Text: Gracias, Elwen.
+  - Key: elwen.after
+    Text: "El fragmento sigue susurrando por la noche. Apunto todo lo que oigo. Vuelve a verme, el valle tiene m\xE1s que contar."
+  - Key: skin.tone
+    Text: Tono de piel
+  - Key: skin.tone.porcelain
+    Text: Porcelana
+  - Key: skin.tone.ivory
+    Text: Marfil
+  - Key: skin.tone.rose
+    Text: Rosado
+  - Key: skin.tone.sand
+    Text: Arena
+  - Key: skin.tone.wheat
+    Text: Trigo
+  - Key: skin.tone.honey
+    Text: Miel
+  - Key: skin.tone.olive
+    Text: Oliva
+  - Key: skin.tone.amber
+    Text: "\xC1mbar"
+  - Key: skin.tone.copper
+    Text: Cobre
+  - Key: skin.tone.chestnut
+    Text: "Casta\xF1o"
+  - Key: skin.tone.cocoa
+    Text: Cacao
+  - Key: skin.tone.umber
+    Text: Sombra
+  - Key: skin.tone.ebony
+    Text: "\xC9bano"
+  - Key: skin.tone.night
+    Text: Noche
+  - Key: skin.marks
+    Text: Marcas
+  - Key: skin.marks.none
+    Text: Ninguna
+  - Key: skin.marks.freckles
+    Text: Pecas
+  - Key: skin.marks.scar
+    Text: Cicatriz
+  - Key: skin.marks.star
+    Text: Estrella
+  - Key: skin.marks.stripes
+    Text: "L\xEDneas de \xE9ter"
+  - Key: face.shape
+    Text: Forma del rostro
+  - Key: face.shape.natural
+    Text: Natural
+  - Key: face.shape.soft
+    Text: Suave
+  - Key: face.shape.angular
+    Text: Anguloso
+  - Key: face.shape.slender
+    Text: Fino
+  - Key: face.shape.broad
+    Text: Ancho
+  - Key: face.shape.marked
+    Text: Marcado
+  - Key: face.brows
+    Text: Cejas
+  - Key: face.brows.natural
+    Text: Naturales
+  - Key: face.brows.thick
+    Text: Pobladas
+  - Key: face.brows.thin
+    Text: Finas
+  - Key: face.brows.arched
+    Text: Arqueadas
+  - Key: face.brows.straight
+    Text: Rectas
+  - Key: face.jaw
+    Text: "Anchura de la mand\xEDbula"
+  - Key: face.chin
+    Text: "Ment\xF3n"
+  - Key: face.cheeks
+    Text: "P\xF3mulos"
+  - Key: face.nose_width
+    Text: Anchura de la nariz
+  - Key: face.nose_length
+    Text: Longitud de la nariz
+  - Key: face.lips
+    Text: Labios
+  - Key: face.beard
+    Text: Barba
+  - Key: face.beard.none
+    Text: Ninguna
+  - Key: face.beard.full
+    Text: Corta
+  - Key: face.beard.goatee
+    Text: Perilla
+  - Key: face.beard.moustache
+    Text: Bigote
+  - Key: face.beard.stubble
+    Text: Barba incipiente
+  - Key: hair.style
+    Text: Peinado
+  - Key: hair.style.short
+    Text: Corto
+  - Key: hair.style.medium
+    Text: Media melena
+  - Key: hair.style.wavy
+    Text: Ondulado
+  - Key: hair.style.curly
+    Text: Rizado
+  - Key: hair.style.long
+    Text: Largo
+  - Key: hair.style.ponytail
+    Text: Coleta
+  - Key: hair.style.buns
+    Text: "Mo\xF1os"
+  - Key: hair.style.shaved
+    Text: Rapado
+  - Key: hair.style.bald
+    Text: Sin pelo
+  - Key: hair.colour
+    Text: Color
+  - Key: hair.colour.ink
+    Text: Tinta
+  - Key: hair.colour.brown
+    Text: "Casta\xF1o oscuro"
+  - Key: hair.colour.chestnut
+    Text: "Casta\xF1o"
+  - Key: hair.colour.hazel
+    Text: Avellana
+  - Key: hair.colour.auburn
+    Text: Caoba
+  - Key: hair.colour.copper
+    Text: Cobrizo
+  - Key: hair.colour.honey
+    Text: Miel
+  - Key: hair.colour.wheat
+    Text: Trigo
+  - Key: hair.colour.ash
+    Text: Ceniza
+  - Key: hair.colour.silver
+    Text: Plateado
+  - Key: hair.colour.mist
+    Text: Bruma azul
+  - Key: hair.colour.moss
+    Text: Musgo
+  - Key: eyes.colour
+    Text: Iris
+  - Key: eyes.colour.brown
+    Text: "Marr\xF3n"
+  - Key: eyes.colour.hazel
+    Text: Avellana
+  - Key: eyes.colour.amber
+    Text: "\xC1mbar"
+  - Key: eyes.colour.green
+    Text: Verde
+  - Key: eyes.colour.sage
+    Text: Salvia
+  - Key: eyes.colour.blue
+    Text: Azul
+  - Key: eyes.colour.ice
+    Text: Glaciar
+  - Key: eyes.colour.grey
+    Text: Gris
+  - Key: eyes.colour.violet
+    Text: Violeta
+  - Key: eyes.colour.aether
+    Text: "\xC9ter"
+  - Key: body.type
+    Text: Cuerpo
+  - Key: body.type.broad
+    Text: "Complexi\xF3n ancha"
+  - Key: body.type.slight
+    Text: "Complexi\xF3n fina"
+  - Key: shape.height
+    Text: Estatura
+  - Key: shape.build
+    Text: Corpulencia
+  - Key: outfit.torso
+    Text: Parte de arriba
+  - Key: dye.torso
+    Text: Tinte de arriba
+  - Key: dye.torso.original
+    Text: Original
+  - Key: dye.torso.midnight
+    Text: Medianoche
+  - Key: dye.torso.teal
+    Text: Verde azulado
+  - Key: dye.torso.forest
+    Text: Bosque
+  - Key: dye.torso.moss
+    Text: Musgo
+  - Key: dye.torso.ochre
+    Text: Ocre
+  - Key: dye.torso.rust
+    Text: "\xD3xido"
+  - Key: dye.torso.burgundy
+    Text: Burdeos
+  - Key: dye.torso.plum
+    Text: Ciruela
+  - Key: dye.torso.slate
+    Text: Pizarra
+  - Key: dye.torso.ivory
+    Text: Marfil
+  - Key: outfit.legs
+    Text: Parte de abajo
+  - Key: dye.legs
+    Text: Tinte de abajo
+  - Key: dye.legs.original
+    Text: Original
+  - Key: dye.legs.midnight
+    Text: Medianoche
+  - Key: dye.legs.teal
+    Text: Verde azulado
+  - Key: dye.legs.forest
+    Text: Bosque
+  - Key: dye.legs.moss
+    Text: Musgo
+  - Key: dye.legs.ochre
+    Text: Ocre
+  - Key: dye.legs.rust
+    Text: "\xD3xido"
+  - Key: dye.legs.burgundy
+    Text: Burdeos
+  - Key: dye.legs.plum
+    Text: Ciruela
+  - Key: dye.legs.slate
+    Text: Pizarra
+  - Key: dye.legs.ivory
+    Text: Marfil
+  - Key: outfit.feet
+    Text: Botas
+  - Key: dye.feet
+    Text: Color del cuero
+  - Key: dye.feet.original
+    Text: Original
+  - Key: dye.feet.tan
+    Text: Cuero claro
+  - Key: dye.feet.chestnut
+    Text: "Casta\xF1o"
+  - Key: dye.feet.dark
+    Text: "Marr\xF3n oscuro"
+  - Key: dye.feet.black
+    Text: Negro
+  - Key: dye.feet.grey
+    Text: Gris
+  - Key: dye.feet.red
+    Text: Cereza
+  - Key: dye.feet.green
+    Text: Cardenillo
+  - Key: outfit.scarf
+    Text: Bufanda
+  - Key: dye.scarf
+    Text: Tinte de la bufanda
+  - Key: dye.scarf.original
+    Text: Original
+  - Key: dye.scarf.midnight
+    Text: Medianoche
+  - Key: dye.scarf.teal
+    Text: Verde azulado
+  - Key: dye.scarf.forest
+    Text: Bosque
+  - Key: dye.scarf.moss
+    Text: Musgo
+  - Key: dye.scarf.ochre
+    Text: Ocre
+  - Key: dye.scarf.rust
+    Text: "\xD3xido"
+  - Key: dye.scarf.burgundy
+    Text: Burdeos
+  - Key: dye.scarf.plum
+    Text: Ciruela
+  - Key: dye.scarf.slate
+    Text: Pizarra
+  - Key: dye.scarf.ivory
+    Text: Marfil
+  - Key: outfit.hands
+    Text: Guantes
+  - Key: outfit.head
+    Text: Tocado
+  - Key: outfit.back
+    Text: Bolsa
+  - Key: preset.brumeval
+    Text: Aprendiz de Betel
+  - Key: preset.workshop
+    Text: Manos de taller
+  - Key: preset.autumn
+    Text: "Sendero de oto\xF1o"
+  - Key: preset.watch
+    Text: Guardia nocturna
+  - Key: preset.herbs
+    Text: Recolectora de hierbas
+  - Key: equipment.torso.apprentice
+    Text: "T\xFAnica del aprendiz"
+  - Key: equipment.torso.apprentice.description
+    Text: "Una t\xFAnica azul, resistente y bien cortada."
+  - Key: equipment.torso.apprentice.lore
+    Text: El azul de Betel se saca de una flor que solo crece junto al arroyo. Se regala a quienes empiezan su aprendizaje.
+  - Key: equipment.torso.artisan
+    Text: Camisa del artesano
+  - Key: equipment.torso.artisan.description
+    Text: Una camisa ligera de lino, con las mangas remangadas.
+  - Key: equipment.torso.artisan.lore
+    Text: En los talleres del pueblo, una buena camisa se reconoce por sus zurcidos.
+  - Key: equipment.legs.apprentice
+    Text: "Pantal\xF3n del aprendiz"
+  - Key: equipment.legs.apprentice.description
+    Text: "Un pantal\xF3n flexible, hecho para las largas caminatas."
+  - Key: equipment.legs.apprentice.lore
+    Text: "Las rodillas est\xE1n reforzadas: los aprendices pasan mucho tiempo observando el suelo."
+  - Key: equipment.legs.artisan
+    Text: "Pantal\xF3n de lona"
+  - Key: equipment.legs.artisan.description
+    Text: "Una lona amplia y c\xF3moda."
+  - Key: equipment.legs.artisan.lore
+    Text: "Tejido por la casa junto al puente, con un bolsillo interior para las herramientas peque\xF1as."
+  - Key: equipment.feet.apprentice
+    Text: Botas del aprendiz
+  - Key: equipment.feet.apprentice.description
+    Text: Buenas botas de cuero con vuelta.
+  - Key: equipment.feet.apprentice.lore
+    Text: "El cuero guarda la huella de cada camino. Estas a\xFAn esperan muchos."
+  - Key: equipment.feet.artisan
+    Text: Botines de taller
+  - Key: equipment.feet.artisan.description
+    Text: "Unos botines bajos, f\xE1ciles de calzar."
+  - Key: equipment.feet.artisan.lore
+    Text: La suela no resbala en las piedras mojadas de la fuente.
+  - Key: equipment.hands.artisan
+    Text: Guantes del artesano
+  - Key: equipment.hands.artisan.description
+    Text: Guantes de cuero con hebillas, gastados lo justo.
+  - Key: equipment.hands.artisan.lore
+    Text: "Hay una inicial grabada en el interior de la mu\xF1eca izquierda. Ya no se puede leer."
+  - Key: equipment.hands.mitts
+    Text: Mitones de cuero
+  - Key: equipment.hands.mitts.description
+    Text: "Mitones flexibles que dejan libres las mu\xF1ecas."
+  - Key: equipment.hands.mitts.lore
+    Text: Cortados de los retales de los guantes del taller.
+  - Key: equipment.hands.bracers
+    Text: Brazales de viaje
+  - Key: equipment.hands.bracers.description
+    Text: Brazales atados que protegen los antebrazos.
+  - Key: equipment.hands.bracers.lore
+    Text: "Los gu\xEDas del paso los llevan para apartar las zarzas."
+  - Key: equipment.head.hood
+    Text: Capucha de viaje
+  - Key: equipment.head.hood.description
+    Text: "Protege del viento y de la bruma de la ma\xF1ana."
+  - Key: equipment.head.hood.lore
+    Text: Los ancianos dicen que la bruma del valle habla a quienes llevan la cabeza cubierta.
+  - Key: equipment.scarf.traveler
+    Text: Bufanda del viajero
+  - Key: equipment.scarf.traveler.description
+    Text: Una larga bufanda de lana rojiza.
+  - Key: equipment.scarf.traveler.lore
+    Text: "Ha cruzado m\xE1s puertos de monta\xF1a que su due\xF1o."
+  - Key: equipment.scarf.brumeval
+    Text: Bufanda de Betel
+  - Key: equipment.scarf.brumeval.description
+    Text: Una bufanda azul ribeteada con hilo de oro, regalo de Elwen.
+  - Key: equipment.scarf.brumeval.lore
+    Text: El dibujo sigue las runas del viejo arco. Cerca de las piedras, el hilo parece calentarse.
+  - Key: equipment.back.satchel
+    Text: Morral de viaje
+  - Key: equipment.back.satchel.description
+    Text: Una bolsa de cuero que se lleva a la cadera.
+  - Key: equipment.back.satchel.lore
+    Text: En el fondo hay un mapa doblado en ocho, demasiado gastado para leerse.
+  - Key: fish.roach
+    Text: Rutilo
+  - Key: fish.roach.description
+    Text: "Un pez peque\xF1o y plateado, com\xFAn en aguas tranquilas."
+  - Key: fish.perch
+    Text: Perca
+  - Key: fish.perch.description
+    Text: Rayada de verde, le gusta la corriente.
+  - Key: fish.carp
+    Text: Carpa
+  - Key: fish.carp.description
+    Text: Pesada y paciente, tira con fuerza.
+  - Key: fish.trout
+    Text: Trucha
+  - Key: fish.trout.description
+    Text: Moteada y viva, remonta el Jaboc.
+  - Key: fish.pike
+    Text: Lucio
+  - Key: fish.pike.description
+    Text: Caza al anochecer, cerca de las hierbas.
+  - Key: fish.golden_trout
+    Text: Trucha dorada
+  - Key: fish.golden_trout.description
+    Text: Solo se ve en los manantiales, al amanecer.
+  - Key: fish.silverfish
+    Text: Pez de plata
+  - Key: fish.silverfish.description
+    Text: "Brilla d\xE9bilmente, como la Esquirla de \xC9ter."
+  - Key: tool.fishing_rod
+    Text: "Ca\xF1a de pescar"
+  - Key: tool.fishing_rod.description
+    Text: "Una ca\xF1a de avellano y un sedal de lino, para la orilla."
+  - Key: interaction.seat_taken
+    Text: Sitio ocupado
+  - Key: interaction.blocked
+    Text: Paso bloqueado
+  - Key: interaction.move_chair
+    Text: Mover
+  - Key: interaction.put_down
+    Text: Dejar
+  - Key: interaction.rotate
+    Text: Girar
+  - Key: interaction.put_back
+    Text: Devolver a su sitio
+  - Key: interaction.refused.no_room
+    Text: "No hay sitio aqu\xED"
+  - Key: interaction.refused.uneven
+    Text: Suelo demasiado inclinado
+  - Key: interaction.refused.water
+    Text: En el agua no
+  - Key: interaction.refused.blocked
+    Text: Algo lo impide
+  - Key: interaction.refused.doorway
+    Text: Hay que dejar libre el paso
+  - Key: interaction.drink
+    Text: Beber
+  - Key: interaction.knock
+    Text: Llamar
+  - Key: interaction.mirror
+    Text: Cambiar mi aspecto
+  - Key: interaction.take.jar
+    Text: Coger la vasija
+  - Key: interaction.take.pot
+    Text: Coger la olla
+  - Key: interaction.take.mug
+    Text: Coger la jarra
+  - Key: interaction.take.book
+    Text: Coger el libro
+  - Key: interaction.take.bucket
+    Text: Coger el cubo
+  - Key: interaction.take.apples
+    Text: Levantar la caja de manzanas
+  - Key: interaction.take.bottle
+    Text: Coger la botella
+  - Key: interaction.take.basket
+    Text: Levantar la caja
+  - Key: action.Secondary
+    Text: "Acci\xF3n secundaria"
+  - Key: action.Rotate
+    Text: Girar el objeto
+  - Key: action.Greet
+    Text: Saludar
+  - Key: settings.ResidentGreetings
+    Text: Saludos de los habitantes
+  - Key: settings.GreetingInterval
+    Text: Tiempo entre saludos
+  - Key: settings.Subtitles
+    Text: "Subt\xEDtulos"
+  - Key: settings.VoiceVolume
+    Text: Volumen de las voces
+  - Key: npc.greeting.hello
+    Text: "\xA1Hola!"
+  - Key: npc.greeting.good_morning
+    Text: "\xA1Buenos d\xEDas!"
+  - Key: npc.greeting.good_evening
+    Text: "\xA1Buenas noches!"
+  - Key: npc.greeting.welcome_back
+    Text: "\xA1Qu\xE9 alegr\xEDa volver a verte!"
+  - Key: npc.greeting.enjoy_walk
+    Text: "\xA1Que disfrutes del paseo!"
+  - Key: npc.greeting.goodbye
+    Text: "\xA1Hasta pronto!"
+  - Key: npc.knock.answer
+    Text: "\xA1Ya voy!"
+  - Key: npc.knock.nobody
+    Text: Nadie responde.
+  - Key: resident.mael.name
+    Text: "Ma\xEBl"
+  - Key: resident.mael.role
+    Text: Artesano
+  - Key: resident.lina.name
+    Text: Lina
+  - Key: resident.lina.role
+    Text: Florista
+  - Key: resident.orin.name
+    Text: Orin
+  - Key: resident.orin.role
+    Text: Mercader
+  - Key: resident.alba.name
+    Text: Alba
+  - Key: resident.alba.role
+    Text: Vecina
+  - Key: resident.tobias.name
+    Text: "Tob\xEDas"
+  - Key: resident.tobias.role
+    Text: Carpintero
+  - Key: resident.mira.name
+    Text: Mira
+  - Key: resident.mira.role
+    Text: Panadera
+  - Key: resident.elian.name
+    Text: Elian
+  - Key: resident.elian.role
+    Text: Viajero
+  - Key: resident.neria.name
+    Text: "N\xE9ria"
+  - Key: resident.neria.role
+    Text: Herbolaria
+  - Key: resident.mael.talk
+    Text: "Hablar con Ma\xEBl"
+  - Key: resident.lina.talk
+    Text: Hablar con Lina
+  - Key: resident.orin.talk
+    Text: Hablar con Orin
+  - Key: resident.alba.talk
+    Text: Hablar con Alba
+  - Key: resident.tobias.talk
+    Text: "Hablar con Tob\xEDas"
+  - Key: resident.mira.talk
+    Text: Hablar con Mira
+  - Key: resident.elian.talk
+    Text: Hablar con Elian
+  - Key: resident.neria.talk
+    Text: "Hablar con N\xE9ria"
+  - Key: resident.mael.reply
+    Text: "La madera del puente aguant\xF3 bien este invierno."
+  - Key: resident.lina.reply
+    Text: "Las flores azules prefieren la sombra de la ma\xF1ana."
+  - Key: resident.orin.reply
+    Text: "Las manzanas vienen del huerto r\xEDo arriba."
+  - Key: resident.alba.reply
+    Text: Hay sitio a mi lado.
+  - Key: resident.tobias.reply
+    Text: "Estas tablas llevan sec\xE1ndose desde la primavera."
+  - Key: resident.mira.reply
+    Text: La primera hornada es para los madrugadores.
+  - Key: resident.elian.reply
+    Text: Dicen que este camino lleva al arco antiguo.
+  - Key: resident.neria.reply
+    Text: La menta silvestre crece cerca del agua.
+  - Key: region.promise.name
+    Text: Valle de la Promesa
+  - Key: place.bethel.name
+    Text: Betel
+  - Key: place.ancient_arch.name
+    Text: Guilgal, el arco antiguo
+  - Key: place.jabbok_bridge.name
+    Text: Puente del Jaboc
+  - Key: place.watchers_path.name
+    Text: "Sendero de los Vig\xEDas"
+  - Key: place.heights.name
+    Text: Alturas de la Luz
+  - Key: place.inn.name
+    Text: Posada
+  - Key: place.workshop.name
+    Text: Taller del artesano
+  - Key: place.weaver.name
+    Text: Casa del tejedor
+  - Key: place.miller.name
+    Text: Casa del molinero
+  - Key: place.gatehouse.name
+    Text: Casa de guardia
+  - Key: place.fishing.bridge.name
+    Text: Remanso del puente
+  - Key: place.fishing.rapids.name
+    Text: "R\xE1pidos del Jaboc"
+  - Key: place.fishing.spring.name
+    Text: Fuentes de Vida
+  - Key: place.discovered
+    Text: Lugar descubierto
+  - Key: river.jabbok
+    Text: "R\xEDo Jaboc"
+  - Key: hud.day
+    Text: "D\xEDa {0} \xB7 {1}"
+  - Key: journal.track
+    Text: Seguir el objetivo
+  - Key: journal.tracked
+    Text: Objetivo seguido
+  - Key: hud.discovered
+    Text: Lugar descubierto
+  - Key: weather.Clear
+    Text: Cielo despejado
+  - Key: weather.Cloudy
+    Text: Nublado
+  - Key: weather.LightFog
+    Text: Bruma ligera
+  - Key: weather.LightRain
+    Text: Lluvia fina
+  - Key: hud.objective
+    Text: "Objetivo \xB7 {0} m"
+  - Key: hud.waypoint
+    Text: "Marca \xB7 {0} m"
+  - Key: map.title
+    Text: Mapa
+  - Key: map.centre
+    Text: "Centrar en m\xED"
+  - Key: map.waypoint_set
+    Text: Poner marca
+  - Key: map.waypoint_clear
+    Text: Quitar marca
+  - Key: map.track
+    Text: Seguir el objetivo
+  - Key: map.filter.places
+    Text: Lugares
+  - Key: map.filter.people
+    Text: Habitantes
+  - Key: map.filter.fishing
+    Text: Pesca
+  - Key: map.legend.player
+    Text: "T\xFA"
+  - Key: map.legend.quest
+    Text: "Misi\xF3n"
+  - Key: map.legend.waypoint
+    Text: Marca
+  - Key: map.unexplored
+    Text: Tierra inexplorada
+  - Key: action.Map
+    Text: Mapa
+  - Key: book.Map
+    Text: Mapa
+  - Key: tutorial.move.title
+    Text: Primeros pasos
+  - Key: tutorial.move.text
+    Text: '{Move}  moverse'
+  - Key: tutorial.camera.title
+    Text: Mirar alrededor
+  - Key: tutorial.camera.text
+    Text: "{Look}  girar la c\xE1mara"
+  - Key: tutorial.zoom.title
+    Text: Distancia
+  - Key: tutorial.zoom.text
+    Text: "{Zoom}  acercar o alejar la c\xE1mara"
+  - Key: tutorial.interact.title
+    Text: Actuar
+  - Key: tutorial.interact.text
+    Text: '{Interact}  cerca de un objeto o una persona'
+  - Key: tutorial.map.title
+    Text: El mapa
+  - Key: tutorial.map.text
+    Text: '{Map}  abrir el mapa del valle'
+  - Key: tutorial.greet.title
+    Text: Saludar
+  - Key: tutorial.greet.text
+    Text: '{Greet}  saludar a un habitante'
+  - Key: tutorial.sit.title
+    Text: Descansar
+  - Key: tutorial.sit.text
+    Text: '{Interact}  sentarse en un banco'
+  - Key: tutorial.carry.title
+    Text: Llevar
+  - Key: tutorial.carry.text
+    Text: '{Interact}  coger una vasija, {Interact}  dejarla'
+  - Key: tutorial.journal.title
+    Text: El diario
+  - Key: tutorial.journal.text
+    Text: '{QuestJournal}  abrir el diario'
+  - Key: tutorial.fish.title
+    Text: La pesca
+  - Key: tutorial.fish.text
+    Text: '{Interact}  lanzar, esperar a que el corcho se hunda, {Interact}  clavar, y mantener para recoger sin tensar demasiado el sedal'
+  - Key: tutorial.skip
+    Text: Omitir
+  - Key: key.mouse
+    Text: "Rat\xF3n"
+  - Key: key.wheel
+    Text: Rueda
+  - Key: key.RS
+    Text: Stick derecho
+  - Key: key.dpad_vertical
+    Text: Cruceta arriba/abajo
+  - Key: settings.Tutorials
+    Text: Tutoriales
+  - Key: settings.ReplayTutorials
+    Text: Volver a ver los tutoriales
+  - Key: settings.HudMode
+    Text: Interfaz en juego
+  - Key: settings.MinimapRotation
+    Text: Minimapa giratorio
+  - Key: settings.SubtitleBackground
+    Text: "Fondo de los subt\xEDtulos"
+  - Key: settings.FishingAssist
+    Text: Pesca asistida
+  - Key: choice.full
+    Text: Completa
+  - Key: choice.minimal
+    Text: "M\xEDnima"
+  - Key: choice.hidden
+    Text: Oculta
+  - Key: interaction.fish
+    Text: Pescar
+  - Key: interaction.take_rod
+    Text: "Coger la ca\xF1a de pescar"
+  - Key: interaction.need_rod
+    Text: "Hace falta una ca\xF1a"
+  - Key: fishing.cast
+    Text: Lanzar
+  - Key: fishing.strike
+    Text: Clavar
+  - Key: fishing.collect
+    Text: Guardar el pez
+  - Key: fishing.waiting
+    Text: "Esperando que piquen\u2026"
+  - Key: fishing.bite
+    Text: "\xA1Pican! Clavar"
+  - Key: fishing.reel
+    Text: Mantener para recoger
+  - Key: fishing.tension
+    Text: "Tensi\xF3n del sedal"
+  - Key: fishing.tension.low
+    Text: baja
+  - Key: fishing.tension.good
+    Text: buena
+  - Key: fishing.tension.high
+    Text: "\xA1demasiado alta!"
+  - Key: fishing.caught
+    Text: 'Capturado: {0}'
+  - Key: fishing.escaped
+    Text: "El pez se escap\xF3."
+  - Key: fishing.snapped
+    Text: "El sedal se rompi\xF3."
+  - Key: fishing.nothing
+    Text: "Aqu\xED no vive nada a esta hora."
+  - Key: fishing.full
+    Text: 'Bolsa llena: el pez sigue en el sedal.'
+  - Key: fishing.stop
+    Text: "Guardar la ca\xF1a"
+  - Key: resident.about_bethel
+    Text: "H\xE1blame de Betel."
+  - Key: resident.where_fish
+    Text: "\xBFD\xF3nde puedo pescar?"
+  - Key: resident.need_help
+    Text: "\xBFNecesitas ayuda?"
+  - Key: resident.goodbye
+    Text: Hasta pronto.
+  - Key: resident.ask_more
+    Text: Tengo otra pregunta.
+  - Key: resident.greeting
+    Text: "\xBFQu\xE9 puedo hacer por ti?"
+  - Key: resident.bethel_answer
+    Text: "Betel, la casa de Dios, dec\xEDan los ancianos. Se llega cansado y se parte con el coraz\xF3n ligero."
+  - Key: resident.fish_answer
+    Text: "En el remanso bajo el puente el agua est\xE1 tranquila. Los r\xE1pidos del oeste son para las truchas. Hay una ca\xF1a junto al embarcadero."
+  - Key: resident.help_answer
+    Text: Por ahora no, gracias. Pero Elwen, en el puente, busca a alguien curioso.
+  Fallback: {fileID: 0}

@@ -1,0 +1,4 @@
+quality,scenario,frame,frame_ms,main_thread_ms,cpu_main_ms,cpu_render_ms,gpu_ms,gc_ran
+High,05 inventaire ouvert ferme,1,46.4,34.8,7.8,0.1,13.1,0
+High,14 boire au ruisseau,340,44.9,51.4,12.8,0.2,9.5,0
+High,14 boire au ruisseau,341,35.5,32.8,12.0,0.2,7.8,0

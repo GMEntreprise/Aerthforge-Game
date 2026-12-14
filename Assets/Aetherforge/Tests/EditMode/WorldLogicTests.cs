@@ -127,6 +127,22 @@ namespace Aetherforge.Tests
         }
 
         [Test]
+        public void GuardianGreetsOncePerVisitAndRecognizesANewApproach()
+        {
+            var guardian = new GuardianRoutine(3, new Random(2));
+            guardian.Step(0.2f, 4f, false);
+            Assert.That(guardian.Phase, Is.EqualTo(GuardianPhase.GreetPlayer));
+            for (int i = 0; i < 900; i++)
+            {
+                guardian.Step(0.2f, 3f, true);
+                if (i > 30) Assert.That(guardian.Phase, Is.Not.EqualTo(GuardianPhase.GreetPlayer));
+            }
+            guardian.Step(0.2f, 10f, true);
+            guardian.Step(0.2f, 4f, false);
+            Assert.That(guardian.Phase, Is.EqualTo(GuardianPhase.GreetPlayer));
+        }
+
+        [Test]
         public void GuardianWalksObservesAndGreets()
         {
             var guardian = new GuardianRoutine(3, new Random(1));

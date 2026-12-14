@@ -19,10 +19,10 @@ namespace Aetherforge.EditorTools
         private static readonly List<Vector3> Occupied = new List<Vector3>();
         private static Terrain _terrain;
 
-        private static readonly HouseSpec[] Houses =
+        internal static readonly HouseSpec[] Houses =
         {
             new HouseSpec { Name = "Inn", Position = new Vector2(-16.5f, 3f), Yaw = 96f, Width = 8, Depth = 10, Floors = 2, RoofTint = "#E9A98C", PlasterTint = "#FFF0D2", Dormer = true, Vines = true, Seed = 4 },
-            new HouseSpec { Name = "ArtisanWorkshop", Position = new Vector2(16.5f, 1.5f), Yaw = 264f, Width = 6, Depth = 8, Floors = 1, RoofTint = "#8FA9D8", PlasterTint = "#F4E3C4", Seed = 7, Accessible = true },
+            new HouseSpec { Name = "ArtisanWorkshop", Position = new Vector2(16.5f, 1.5f), Yaw = 264f, Width = 6, Depth = 8, Floors = 1, RoofTint = "#8FA9D8", PlasterTint = "#F4E3C4", Seed = 7 },
             new HouseSpec { Name = "WeaverHouse", Position = new Vector2(-13.5f, 18f), Yaw = 140f, Width = 6, Depth = 8, Floors = 2, RoundOpenings = true, RoofTint = "#93B0DC", PlasterTint = "#F6DDBE", Vines = true, Seed = 3 },
             new HouseSpec { Name = "MillerHouse", Position = new Vector2(17f, 17f), Yaw = 218f, Width = 6, Depth = 6, Floors = 2, RoofTint = "#FFC2A0", PlasterTint = "#FFF6E4", RoundOpenings = true, Dormer = true, Seed = 10 },
             new HouseSpec { Name = "GateHouse", Position = new Vector2(16f, -17f), Yaw = 300f, Width = 6, Depth = 8, Floors = 2, BrickGround = false, RoofTint = "#E8B090", PlasterTint = "#FBE7C6", Vines = true, Seed = 12 }
@@ -53,7 +53,79 @@ namespace Aetherforge.EditorTools
             BuildHorizon(Group(world, "Horizon"));
             BuildBoundary(Group(world, "Boundary"));
             BuildLighting(Group(world, "Lighting"));
+            AddSeats(world);
+            InteractionBuilder.Build(world, _terrain);
             MarkStatic(world);
+        }
+
+        // Upgrade existing valleys without regenerating the terrain or touching authored scenery.
+        public static void OpenVillageHouses()
+        {
+            var scene = EditorSceneManager.OpenScene(Paths.Scene);
+            var village = GameObject.Find("World/Village").transform;
+            var life = GameObject.Find("Life").transform;
+            var bank = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath);
+            _terrain = Terrain.activeTerrain;
+            foreach (HouseSpec house in Houses)
+            {
+                Transform existing = village.Find(house.Name);
+                if (existing.Find("Doorway") != null) continue;
+                UnityEngine.Object.DestroyImmediate(existing.gameObject);
+                Transform built = HouseBuilder.Build(house, village);
+                Interior(built);
+                MarkStatic(built);
+                InhabitantsBuilder.BuildDoor(life, bank, house, built.Find("Doorway"));
+            }
+            InhabitantsBuilder.Mirror();
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        public static void InstallSeating()
+        {
+            var scene = EditorSceneManager.OpenScene(Paths.Scene);
+            ModelImport.ConfigureModels();
+            ContentSetup.AddSeatingAnimations();
+            AddSeats(GameObject.Find("World").transform);
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        private static void AddSeats(Transform world)
+        {
+            foreach (BoxCollider box in world.GetComponentsInChildren<BoxCollider>())
+            {
+                Transform furniture = box.transform;
+                bool bench = furniture.name == "Bench";
+                if (!bench && furniture.name != "Chair_1" && furniture.name != "Stool") continue;
+                Quaternion facing = furniture.rotation * Quaternion.Inverse(Paths.Require<GameObject>(Props + furniture.name + ".fbx").transform.rotation);
+                Vector3 centre = box.bounds.center;
+                centre.y = bench || furniture.name == "Stool" ? box.bounds.max.y : box.bounds.min.y + 0.48f;
+                void PlaceSeat(string name, float offset)
+                {
+                    if (furniture.Find(name) != null) return;
+                    Transform seat = Group(furniture, name);
+                    seat.SetPositionAndRotation(centre + facing * Vector3.right * offset, facing);
+                    seat.localScale = Vector3.one / furniture.lossyScale.x;
+                    seat.gameObject.layer = ProjectSetup.InteractableLayer;
+                    var zone = seat.gameObject.AddComponent<SphereCollider>();
+                    zone.isTrigger = true;
+                    zone.radius = 0.32f;
+                    string side = name == "SeatLeft" ? ".left" : name == "SeatRight" ? ".right" : string.Empty;
+                    // The feet stand clear of the furniture: its depth along the facing, plus the body's radius.
+                    Vector3 extents = box.bounds.extents;
+                    Vector3 front = facing * Vector3.forward;
+                    float depth = Mathf.Abs(front.x) * extents.x + Mathf.Abs(front.z) * extents.z;
+                    Wiring.Wire(seat.gameObject.AddComponent<Interaction.Seat>(), ("_id", "seat." + furniture.name.ToLowerInvariant() + "." + InteractionBuilder.Key(furniture.position) + side),
+                        ("_approachDistance", Mathf.Max(0.77f, depth + 0.4f)),
+                        ("_solid", (1 << 0) | (1 << ProjectSetup.PropsLayer) | (1 << ProjectSetup.InteractableLayer)));
+                }
+                if (bench)
+                {
+                    PlaceSeat("SeatLeft", -0.65f);
+                    PlaceSeat("SeatRight", 0.65f);
+                }
+                else PlaceSeat("Seat", 0f);
+            }
         }
 
         public static void Save()
@@ -119,7 +191,7 @@ namespace Aetherforge.EditorTools
             foreach (HouseSpec house in Houses)
             {
                 Transform built = HouseBuilder.Build(house, root);
-                if (house.Accessible) Interior(built);
+                Interior(built);
             }
             GameObject fountain = Prop(root, Kit + "Fountain", 0f, 0f, 12f, 1f, false, 0.02f);
             fountain.AddComponent<MeshCollider>();
@@ -149,6 +221,30 @@ namespace Aetherforge.EditorTools
             {
                 GameObject go = Place(Props + model + ".fbx", root, house.TransformPoint(new Vector3(x, HouseBuilder.FloorLevel + y, z)), house.rotation * Quaternion.Euler(0f, yaw, 0f), scale);
                 if (solid) AddBox(go);
+            }
+            switch (house.name)
+            {
+                case "Inn":
+                    Furnish("Table_Large", -2.7f, -1.6f, 90f, solid: true);
+                    Furnish("Mug", -2.7f, -1.6f, 20f, 0.81f);
+                    Furnish("Chair_1", -1.8f, -1.6f, 90f, solid: true);
+                    Furnish("Bed_Twin2", 2.4f, -3f, 0f, solid: true);
+                    return;
+                case "WeaverHouse":
+                    Furnish("Bed_Twin1", -1.8f, -2.2f, 0f, solid: true);
+                    Furnish("Cabinet", 1.7f, -3.4f, 0f, solid: true);
+                    Furnish("Banner_1_Cloth", 1.4f, -3.7f, 0f, 2.4f);
+                    return;
+                case "MillerHouse":
+                    Furnish("Barrel", -2f, -2.2f, 0f, solid: true);
+                    Furnish("Crate_Wooden", -1f, -2.2f, 6f, solid: true);
+                    Furnish("Bed_Twin1", 1.8f, -1.4f, 0f, solid: true);
+                    return;
+                case "GateHouse":
+                    Furnish("Bookcase_2", -1.6f, -3.6f, 0f, solid: true);
+                    Furnish("WeaponStand", 1.7f, -3.4f, 0f, solid: true);
+                    Furnish("Stool", -1.8f, -1.4f, 10f, solid: true);
+                    return;
             }
             Furnish("Bookcase_2", -1.9f, -3.62f, 0f, 0f, 1f, true);
             Furnish("Cabinet", 0.1f, -3.66f, 0f, 0f, 1f, true);
@@ -559,6 +655,12 @@ namespace Aetherforge.EditorTools
             {
                 // Vegetation bends around its own origin in the shader, so it must not be batched into one mesh.
                 bool bends = renderer.sharedMaterials.Any(m => m != null && m.shader.name == "Aetherforge/Foliage");
+                // Furniture and objects the player can move are never merged into a static batch.
+                if (renderer.GetComponentInParent<Interaction.WorldObject>() != null)
+                {
+                    GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, 0);
+                    continue;
+                }
                 GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, bends ? StaticEditorFlags.ReflectionProbeStatic : StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic);
             }
         }

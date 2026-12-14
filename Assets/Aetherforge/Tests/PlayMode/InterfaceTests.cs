@@ -107,17 +107,17 @@ namespace Aetherforge.Tests
             Choose(Hud.Kit, "tab-Controls");
             Choose(Hud.Kit, "bind-Interact");
             yield return null;
-            yield return Tap(Keys.gKey);
+            yield return Tap(Keys.hKey);
             yield return Seconds(0.3f);
             Assert.That(Flow.Mode, Is.EqualTo(GameMode.Settings));
             yield return Tap(Keys.escapeKey);
             yield return Tap(Keys.escapeKey);
             yield return StandAtShard();
-            Assert.That(Hud.PromptText, Is.EqualTo("G Ramasser l'Éclat d'Aether"));
+            Assert.That(Hud.PromptText, Is.EqualTo("H Ramasser l'Éclat d'Aether"));
             yield return Tap(Keys.eKey);
             yield return null;
             Assert.That(Interactor.IsGathering, Is.False);
-            yield return Tap(Keys.gKey);
+            yield return Tap(Keys.hKey);
             Assert.That(Interactor.IsGathering);
         }
 
@@ -163,7 +163,7 @@ namespace Aetherforge.Tests
         [UnityTest]
         public IEnumerator TheInterfaceSwitchesToEnglish()
         {
-            Context.Settings.Set(SettingId.English, 1f);
+            Context.Settings.Set(SettingId.Language, 1f);
             yield return StandAtShard();
             Assert.That(Hud.PromptText, Is.EqualTo("E Gather the Aether Shard"));
         }

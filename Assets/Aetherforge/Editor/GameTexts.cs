@@ -5,7 +5,8 @@ namespace Aetherforge.EditorTools
     {
         public static readonly (string key, string fr, string en)[] All =
         {
-            ("hud.region", "Brumeval", "Brumeval"),
+            ("interaction.sit", "S'asseoir", "Sit down"), ("interaction.stand", "Se lever", "Stand up"),
+            ("hud.region", "Béthel", "Bethel"),
             ("hud.hints", "{Move}  se déplacer  ·  {Sprint}  sprinter  ·  {Crouch}  s'accroupir  ·  {Jump}  sauter\n{Inventory}  inventaire  ·  {QuestJournal}  journal  ·  {Pause}  pause",
                 "{Move}  move  ·  {Sprint}  sprint  ·  {Crouch}  crouch  ·  {Jump}  jump\n{Inventory}  inventory  ·  {QuestJournal}  journal  ·  {Pause}  pause"),
 
@@ -45,7 +46,7 @@ namespace Aetherforge.EditorTools
             ("pause.confirm_quit", "Quitter le jeu ? Votre progression est enregistrée.", "Quit the game? Your progress is saved."),
             ("dialog.cancel", "Annuler", "Cancel"), ("dialog.ok", "Compris", "Understood"),
 
-            ("title.subtitle", "La vallée de Brumeval", "The valley of Brumeval"), ("title.continue", "Continuer", "Continue"), ("title.new_game", "Nouvelle partie", "New game"), ("title.customize", "Personnaliser", "Customise"),
+            ("title.subtitle", "Béthel, vallée de la Promesse", "Bethel, Valley of the Promise"), ("title.continue", "Continuer", "Continue"), ("title.new_game", "Nouvelle partie", "New game"), ("title.customize", "Personnaliser", "Customise"),
             ("title.settings", "Paramètres", "Settings"), ("title.quit", "Quitter", "Quit"),
             ("title.confirm_new", "Commencer une nouvelle partie ? Le personnage actuel sera remplacé ; une copie de sa sauvegarde est archivée.", "Start a new game? The current character will be replaced; a copy of its save is archived."),
             ("title.damaged", "La sauvegarde est illisible. Elle est conservée sur le disque et sera archivée si vous commencez une nouvelle partie.", "The save cannot be read. It stays on disk and will be archived if you start a new game."),
@@ -75,7 +76,7 @@ namespace Aetherforge.EditorTools
             ("settings.reserved", "« {0} » est réservé à une commande essentielle.", "“{0}” is reserved for an essential control."), ("settings.conflict", "« {0} » est déjà utilisé par : {1}. Échanger les deux commandes ?", "“{0}” is already used by: {1}. Swap the two controls?"), ("settings.swap", "Échanger", "Swap"),
             ("settings.tab.General", "Général", "General"), ("settings.tab.Controls", "Commandes", "Controls"), ("settings.tab.Character", "Personnage", "Character"), ("settings.tab.Camera", "Caméra", "Camera"), ("settings.tab.Gamepad", "Manette", "Gamepad"),
             ("settings.tab.Graphics", "Graphismes", "Graphics"), ("settings.tab.Display", "Affichage", "Display"), ("settings.tab.Audio", "Audio", "Audio"), ("settings.tab.Accessibility", "Accessibilité", "Accessibility"), ("settings.tab.Interface", "Interface", "Interface"),
-            ("settings.English", "Langue", "Language"), ("settings.Hints", "Aide des commandes", "Control hints"), ("settings.QuestTracker", "Suivi de l'objectif", "Objective tracker"), ("settings.ConfirmQuit", "Confirmer avant de quitter", "Confirm before quitting"),
+            ("settings.Language", "Langue", "Language"), ("settings.Hints", "Aide des commandes", "Control hints"), ("settings.QuestTracker", "Suivi de l'objectif", "Objective tracker"), ("settings.ConfirmQuit", "Confirmer avant de quitter", "Confirm before quitting"),
             ("settings.SprintToggle", "Sprint", "Sprint"), ("settings.CrouchToggle", "Accroupissement", "Crouch"), ("settings.WalkByDefault", "Allure par défaut", "Default pace"),
             ("settings.MouseX", "Sensibilité horizontale", "Horizontal sensitivity"), ("settings.MouseY", "Sensibilité verticale", "Vertical sensitivity"), ("settings.InvertX", "Inverser l'axe horizontal", "Invert horizontal axis"), ("settings.InvertY", "Inverser l'axe vertical", "Invert vertical axis"),
             ("settings.CameraDistance", "Distance", "Distance"), ("settings.FieldOfView", "Champ de vision", "Field of view"), ("settings.CameraSmoothing", "Lissage du suivi", "Follow smoothing"), ("settings.Recentre", "Recentrage automatique", "Automatic recentring"),
@@ -85,7 +86,7 @@ namespace Aetherforge.EditorTools
             ("settings.Resolution", "Résolution", "Resolution"), ("settings.Fullscreen", "Plein écran", "Fullscreen"), ("settings.VSync", "Synchronisation verticale", "VSync"), ("settings.FrameLimit", "Limite d'images par seconde", "Frame rate limit"),
             ("settings.MasterVolume", "Volume général", "Master volume"), ("settings.MusicVolume", "Musique", "Music"), ("settings.AmbienceVolume", "Ambiance", "Ambience"), ("settings.EffectsVolume", "Effets", "Effects"), ("settings.InterfaceVolume", "Interface", "Interface"),
             ("settings.InterfaceScale", "Taille de l'interface", "Interface scale"), ("settings.TextSize", "Taille du texte", "Text size"), ("settings.ReducedMotion", "Mouvements réduits", "Reduced motion"),
-            ("language.fr", "Français", "Français"), ("language.en", "English", "English"), ("choice.yes", "Oui", "Yes"), ("choice.no", "Non", "No"), ("choice.hold", "Maintenir", "Hold"), ("choice.toggle", "Basculer", "Toggle"), ("choice.run", "Course", "Run"), ("choice.walk", "Marche", "Walk"),
+            ("language.fr", "Français", "Français"), ("language.en", "English", "English"), ("language.es", "Español", "Español"), ("choice.yes", "Oui", "Yes"), ("choice.no", "Non", "No"), ("choice.hold", "Maintenir", "Hold"), ("choice.toggle", "Basculer", "Toggle"), ("choice.run", "Course", "Run"), ("choice.walk", "Marche", "Walk"),
             ("choice.off", "Sans", "Off"), ("choice.hard", "Nettes", "Hard"), ("choice.soft", "Douces", "Soft"), ("choice.fxaa", "FXAA", "FXAA"), ("choice.smaa", "SMAA", "SMAA"), ("choice.unlimited", "Sans limite", "Unlimited"), ("choice.30", "30", "30"), ("choice.60", "60", "60"), ("choice.120", "120", "120"),
             ("choice.small", "Petit", "Small"), ("choice.normal", "Normal", "Normal"), ("choice.large", "Grand", "Large"), ("choice.very_large", "Très grand", "Very large"),
             ("quality.low", "Basse", "Low"), ("quality.medium", "Moyenne", "Medium"), ("quality.high", "Élevée", "High"),
@@ -110,6 +111,75 @@ namespace Aetherforge.EditorTools
             ("elwen.ready", "Cette lueur dans ta main… Tu en as trouvé un. Puis-je le garder pour l'étudier ?", "That glow in your hand… You found one. May I keep it to study?"), ("elwen.choice.give", "Tiens, il est à toi. (Donner un Éclat d'Aether)", "Here, it's yours. (Give one Aether Shard)"), ("elwen.choice.keep", "J'aimerais le garder encore un peu.", "I'd like to keep it a little longer."),
             ("elwen.thanks", "Il est tiède… comme s'il respirait. Prends cette écharpe : je l'ai tissée avec le motif des runes. Elle te reconnaîtra quand tu repasseras sous l'arche.", "It is warm… as if it were breathing. Take this scarf: I wove it with the pattern of the runes. It will know you when you pass beneath the arch again."), ("elwen.choice.thanks", "Merci, Elwen.", "Thank you, Elwen."),
             ("elwen.after", "Le fragment murmure toujours, la nuit. Je note tout ce que j'entends. Reviens me voir, la vallée n'a pas fini de parler.", "The fragment still whispers at night. I write down everything I hear. Come and see me again, the valley has more to say.")
+        };
+    
+        /// <summary>Lines added with the living village, written directly in the three languages.</summary>
+        public static readonly (string key, string fr, string en, string es)[] Village =
+        {
+            ("interaction.seat_taken", "Place occupée", "Seat taken", "Sitio ocupado"),
+            ("interaction.blocked", "Passage bloqué", "Way blocked", "Paso bloqueado"),
+            ("interaction.move_chair", "Déplacer", "Move", "Mover"),
+            ("interaction.put_down", "Poser", "Put down", "Dejar"),
+            ("interaction.rotate", "Tourner", "Turn", "Girar"),
+            ("interaction.put_back", "Remettre en place", "Put back", "Devolver a su sitio"),
+            ("interaction.refused.no_room", "Pas de place ici", "No room here", "No hay sitio aquí"),
+            ("interaction.refused.uneven", "Sol trop en pente", "Ground too uneven", "Suelo demasiado inclinado"),
+            ("interaction.refused.water", "Pas dans l'eau", "Not in the water", "En el agua no"),
+            ("interaction.refused.blocked", "Quelque chose gêne", "Something is in the way", "Algo lo impide"),
+            ("interaction.refused.doorway", "Le passage doit rester libre", "Keep the doorway clear", "Hay que dejar libre el paso"),
+            ("interaction.drink", "Boire", "Drink", "Beber"),
+            ("interaction.knock", "Frapper", "Knock", "Llamar"),
+            ("interaction.mirror", "Modifier mon apparence", "Change my appearance", "Cambiar mi aspecto"),
+            ("interaction.take.jar", "Ramasser la jarre", "Pick up the jar", "Coger la vasija"),
+            ("interaction.take.pot", "Ramasser le pot", "Pick up the pot", "Coger la olla"),
+            ("interaction.take.mug", "Ramasser la chope", "Pick up the mug", "Coger la jarra"),
+            ("interaction.take.book", "Ramasser le livre", "Pick up the book", "Coger el libro"),
+            ("interaction.take.bucket", "Ramasser le seau", "Pick up the bucket", "Coger el cubo"),
+            ("interaction.take.apples", "Soulever la caisse de pommes", "Lift the crate of apples", "Levantar la caja de manzanas"),
+            ("interaction.take.bottle", "Ramasser la bouteille", "Pick up the bottle", "Coger la botella"),
+            ("interaction.take.basket", "Soulever le cageot", "Lift the crate", "Levantar la caja"),
+            ("action.Secondary", "Action secondaire", "Secondary action", "Acción secundaria"),
+            ("action.Rotate", "Tourner l'objet porté", "Turn the carried object", "Girar el objeto"),
+            ("action.Greet", "Saluer", "Wave", "Saludar"),
+
+            ("settings.ResidentGreetings", "Salutations des habitants", "Resident greetings", "Saludos de los habitantes"),
+            ("settings.GreetingInterval", "Délai entre deux salutations", "Time between greetings", "Tiempo entre saludos"),
+            ("settings.Subtitles", "Sous-titres", "Subtitles", "Subtítulos"),
+            ("settings.VoiceVolume", "Volume des voix", "Voice volume", "Volumen de las voces"),
+
+            ("npc.greeting.hello", "Bonjour !", "Hello!", "¡Hola!"),
+            ("npc.greeting.good_morning", "Bonjour, quelle belle matinée !", "Good morning!", "¡Buenos días!"),
+            ("npc.greeting.good_evening", "Bonsoir !", "Good evening!", "¡Buenas noches!"),
+            ("npc.greeting.welcome_back", "Heureux de te revoir !", "Good to see you again!", "¡Qué alegría volver a verte!"),
+            ("npc.greeting.enjoy_walk", "Bonne promenade !", "Enjoy your walk!", "¡Que disfrutes del paseo!"),
+            ("npc.greeting.goodbye", "À bientôt !", "See you soon!", "¡Hasta pronto!"),
+            ("npc.knock.answer", "J'arrive !", "Coming!", "¡Ya voy!"),
+            ("npc.knock.nobody", "Personne ne répond.", "Nobody answers.", "Nadie responde."),
+
+            ("resident.mael.name", "Maël", "Maël", "Maël"), ("resident.mael.role", "Artisan", "Craftsman", "Artesano"),
+            ("resident.lina.name", "Lina", "Lina", "Lina"), ("resident.lina.role", "Fleuriste", "Florist", "Florista"),
+            ("resident.orin.name", "Orin", "Orin", "Orin"), ("resident.orin.role", "Marchand", "Merchant", "Mercader"),
+            ("resident.alba.name", "Alba", "Alba", "Alba"), ("resident.alba.role", "Habitante", "Villager", "Vecina"),
+            ("resident.tobias.name", "Tobias", "Tobias", "Tobías"), ("resident.tobias.role", "Charpentier", "Carpenter", "Carpintero"),
+            ("resident.mira.name", "Mira", "Mira", "Mira"), ("resident.mira.role", "Boulangère", "Baker", "Panadera"),
+            ("resident.elian.name", "Elian", "Elian", "Elian"), ("resident.elian.role", "Voyageur", "Traveller", "Viajero"),
+            ("resident.neria.name", "Néria", "Néria", "Néria"), ("resident.neria.role", "Herboriste", "Herbalist", "Herbolaria"),
+            ("resident.mael.talk", "Parler à Maël", "Talk to Maël", "Hablar con Maël"),
+            ("resident.lina.talk", "Parler à Lina", "Talk to Lina", "Hablar con Lina"),
+            ("resident.orin.talk", "Parler à Orin", "Talk to Orin", "Hablar con Orin"),
+            ("resident.alba.talk", "Parler à Alba", "Talk to Alba", "Hablar con Alba"),
+            ("resident.tobias.talk", "Parler à Tobias", "Talk to Tobias", "Hablar con Tobías"),
+            ("resident.mira.talk", "Parler à Mira", "Talk to Mira", "Hablar con Mira"),
+            ("resident.elian.talk", "Parler à Elian", "Talk to Elian", "Hablar con Elian"),
+            ("resident.neria.talk", "Parler à Néria", "Talk to Néria", "Hablar con Néria"),
+            ("resident.mael.reply", "Le bois du pont a bien tenu cet hiver.", "The bridge timber held up well this winter.", "La madera del puente aguantó bien este invierno."),
+            ("resident.lina.reply", "Les fleurs bleues préfèrent l'ombre du matin.", "The blue flowers prefer morning shade.", "Las flores azules prefieren la sombra de la mañana."),
+            ("resident.orin.reply", "Les pommes viennent du verger en amont.", "The apples come from the orchard upstream.", "Las manzanas vienen del huerto río arriba."),
+            ("resident.alba.reply", "Il y a encore de la place à côté de moi.", "There is room beside me.", "Hay sitio a mi lado."),
+            ("resident.tobias.reply", "Ces planches sèchent depuis le printemps.", "These boards have been drying since spring.", "Estas tablas llevan secándose desde la primavera."),
+            ("resident.mira.reply", "La première fournée est pour les lève-tôt.", "The first batch is for early risers.", "La primera hornada es para los madrugadores."),
+            ("resident.elian.reply", "Ce sentier rejoint la vieille arche, paraît-il.", "They say this path leads to the old arch.", "Dicen que este camino lleva al arco antiguo."),
+            ("resident.neria.reply", "La menthe sauvage pousse près de l'eau.", "Wild mint grows by the water.", "La menta silvestre crece cerca del agua.")
         };
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Aetherforge.Interaction
 {
-    public enum InteractionGesture { None, Gather, Use }
+    public enum InteractionGesture { None, Gather, Use, Drink, DrinkStanding }
 
     /// <summary>What an object may rely on when the player reaches for it.</summary>
     public readonly struct InteractionAttempt

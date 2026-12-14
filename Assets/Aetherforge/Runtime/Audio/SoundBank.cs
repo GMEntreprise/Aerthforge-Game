@@ -19,6 +19,8 @@ namespace Aetherforge.Audio
         public AudioMixer Mixer;
         public AudioMixerGroup Effects;
         public AudioMixerGroup Interface;
+        public AudioMixerGroup Ambience;
+        public AudioMixerGroup Voices;
         public FootstepSet[] Footsteps = Array.Empty<FootstepSet>();
         public AudioClip Discover;
         public AudioClip Gather;

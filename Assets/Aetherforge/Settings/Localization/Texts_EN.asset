@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: Texts_EN
   m_EditorClassIdentifier: Aetherforge.Runtime::Aetherforge.Localization.TextTable
   _entries:
+  - Key: interaction.sit
+    Text: Sit down
+  - Key: interaction.stand
+    Text: Stand up
   - Key: hud.region
-    Text: Brumeval
+    Text: Bethel
   - Key: hud.hints
     Text: "{Move}  move  \xB7  {Sprint}  sprint  \xB7  {Crouch}  crouch  \xB7  {Jump}  jump\n{Inventory}  inventory  \xB7  {QuestJournal}  journal  \xB7  {Pause}  pause"
   - Key: key.none
@@ -200,7 +204,7 @@ MonoBehaviour:
   - Key: dialog.ok
     Text: Understood
   - Key: title.subtitle
-    Text: The valley of Brumeval
+    Text: Bethel, Valley of the Promise
   - Key: title.continue
     Text: Continue
   - Key: title.new_game
@@ -355,7 +359,7 @@ MonoBehaviour:
     Text: Accessibility
   - Key: settings.tab.Interface
     Text: Interface
-  - Key: settings.English
+  - Key: settings.Language
     Text: Language
   - Key: settings.Hints
     Text: Control hints
@@ -433,6 +437,8 @@ MonoBehaviour:
     Text: "Fran\xE7ais"
   - Key: language.en
     Text: English
+  - Key: language.es
+    Text: "Espa\xF1ol"
   - Key: choice.yes
     Text: Yes
   - Key: choice.no
@@ -621,12 +627,34 @@ MonoBehaviour:
     Text: Thick
   - Key: face.brows.thin
     Text: Thin
+  - Key: face.brows.arched
+    Text: Arched
+  - Key: face.brows.straight
+    Text: Straight
+  - Key: face.jaw
+    Text: Jaw width
+  - Key: face.chin
+    Text: Chin
+  - Key: face.cheeks
+    Text: Cheekbones
+  - Key: face.nose_width
+    Text: Nose width
+  - Key: face.nose_length
+    Text: Nose length
+  - Key: face.lips
+    Text: Lips
   - Key: face.beard
     Text: Beard
   - Key: face.beard.none
     Text: None
   - Key: face.beard.full
     Text: Short
+  - Key: face.beard.goatee
+    Text: Goatee
+  - Key: face.beard.moustache
+    Text: Moustache
+  - Key: face.beard.stubble
+    Text: Stubble
   - Key: hair.style
     Text: Hairstyle
   - Key: hair.style.short
@@ -810,7 +838,7 @@ MonoBehaviour:
   - Key: outfit.back
     Text: Bag
   - Key: preset.brumeval
-    Text: Apprentice of Brumeval
+    Text: Apprentice of Bethel
   - Key: preset.workshop
     Text: Workshop hands
   - Key: preset.autumn
@@ -824,7 +852,7 @@ MonoBehaviour:
   - Key: equipment.torso.apprentice.description
     Text: A sturdy, well-cut blue tunic.
   - Key: equipment.torso.apprentice.lore
-    Text: Brumeval blue comes from a flower that only grows by the stream. It is given to those who begin their apprenticeship.
+    Text: Bethel blue comes from a flower that only grows by the stream. It is given to those who begin their apprenticeship.
   - Key: equipment.torso.artisan
     Text: Artisan's shirt
   - Key: equipment.torso.artisan.description
@@ -861,6 +889,18 @@ MonoBehaviour:
     Text: Buckled leather gloves, worn just enough.
   - Key: equipment.hands.artisan.lore
     Text: An initial is engraved inside the left wrist. It can no longer be read.
+  - Key: equipment.hands.mitts
+    Text: Leather mitts
+  - Key: equipment.hands.mitts.description
+    Text: Supple mitts that leave the wrists free.
+  - Key: equipment.hands.mitts.lore
+    Text: Cut from the offcuts of the workshop gloves.
+  - Key: equipment.hands.bracers
+    Text: Travel bracers
+  - Key: equipment.hands.bracers.description
+    Text: Laced bracers that guard the forearms.
+  - Key: equipment.hands.bracers.lore
+    Text: The pass guides wear them to push brambles aside.
   - Key: equipment.head.hood
     Text: Travelling hood
   - Key: equipment.head.hood.description
@@ -874,7 +914,7 @@ MonoBehaviour:
   - Key: equipment.scarf.traveler.lore
     Text: It has crossed more mountain passes than its owner.
   - Key: equipment.scarf.brumeval
-    Text: Scarf of Brumeval
+    Text: Scarf of Bethel
   - Key: equipment.scarf.brumeval.description
     Text: A blue scarf edged with gold thread, given by Elwen.
   - Key: equipment.scarf.brumeval.lore
@@ -885,3 +925,378 @@ MonoBehaviour:
     Text: A leather bag worn at the hip.
   - Key: equipment.back.satchel.lore
     Text: A map folded in eight lies at the bottom, too worn to be read.
+  - Key: fish.roach
+    Text: Roach
+  - Key: fish.roach.description
+    Text: A small silvery fish, common in calm water.
+  - Key: fish.perch
+    Text: Perch
+  - Key: fish.perch.description
+    Text: Striped with green, it likes the current.
+  - Key: fish.carp
+    Text: Carp
+  - Key: fish.carp.description
+    Text: Heavy and patient, it pulls hard.
+  - Key: fish.trout
+    Text: Trout
+  - Key: fish.trout.description
+    Text: Speckled and lively, it swims up the Jabbok.
+  - Key: fish.pike
+    Text: Pike
+  - Key: fish.pike.description
+    Text: It hunts at dusk, near the weeds.
+  - Key: fish.golden_trout
+    Text: Golden trout
+  - Key: fish.golden_trout.description
+    Text: Seen only at the springs, at daybreak.
+  - Key: fish.silverfish
+    Text: Silverfish
+  - Key: fish.silverfish.description
+    Text: It glows faintly, like the Aether Shard.
+  - Key: tool.fishing_rod
+    Text: Fishing rod
+  - Key: tool.fishing_rod.description
+    Text: A hazel rod and a linen line, for the water's edge.
+  - Key: interaction.seat_taken
+    Text: Seat taken
+  - Key: interaction.blocked
+    Text: Way blocked
+  - Key: interaction.move_chair
+    Text: Move
+  - Key: interaction.put_down
+    Text: Put down
+  - Key: interaction.rotate
+    Text: Turn
+  - Key: interaction.put_back
+    Text: Put back
+  - Key: interaction.refused.no_room
+    Text: No room here
+  - Key: interaction.refused.uneven
+    Text: Ground too uneven
+  - Key: interaction.refused.water
+    Text: Not in the water
+  - Key: interaction.refused.blocked
+    Text: Something is in the way
+  - Key: interaction.refused.doorway
+    Text: Keep the doorway clear
+  - Key: interaction.drink
+    Text: Drink
+  - Key: interaction.knock
+    Text: Knock
+  - Key: interaction.mirror
+    Text: Change my appearance
+  - Key: interaction.take.jar
+    Text: Pick up the jar
+  - Key: interaction.take.pot
+    Text: Pick up the pot
+  - Key: interaction.take.mug
+    Text: Pick up the mug
+  - Key: interaction.take.book
+    Text: Pick up the book
+  - Key: interaction.take.bucket
+    Text: Pick up the bucket
+  - Key: interaction.take.apples
+    Text: Lift the crate of apples
+  - Key: interaction.take.bottle
+    Text: Pick up the bottle
+  - Key: interaction.take.basket
+    Text: Lift the crate
+  - Key: action.Secondary
+    Text: Secondary action
+  - Key: action.Rotate
+    Text: Turn the carried object
+  - Key: action.Greet
+    Text: Wave
+  - Key: settings.ResidentGreetings
+    Text: Resident greetings
+  - Key: settings.GreetingInterval
+    Text: Time between greetings
+  - Key: settings.Subtitles
+    Text: Subtitles
+  - Key: settings.VoiceVolume
+    Text: Voice volume
+  - Key: npc.greeting.hello
+    Text: Hello!
+  - Key: npc.greeting.good_morning
+    Text: Good morning!
+  - Key: npc.greeting.good_evening
+    Text: Good evening!
+  - Key: npc.greeting.welcome_back
+    Text: Good to see you again!
+  - Key: npc.greeting.enjoy_walk
+    Text: Enjoy your walk!
+  - Key: npc.greeting.goodbye
+    Text: See you soon!
+  - Key: npc.knock.answer
+    Text: Coming!
+  - Key: npc.knock.nobody
+    Text: Nobody answers.
+  - Key: resident.mael.name
+    Text: "Ma\xEBl"
+  - Key: resident.mael.role
+    Text: Craftsman
+  - Key: resident.lina.name
+    Text: Lina
+  - Key: resident.lina.role
+    Text: Florist
+  - Key: resident.orin.name
+    Text: Orin
+  - Key: resident.orin.role
+    Text: Merchant
+  - Key: resident.alba.name
+    Text: Alba
+  - Key: resident.alba.role
+    Text: Villager
+  - Key: resident.tobias.name
+    Text: Tobias
+  - Key: resident.tobias.role
+    Text: Carpenter
+  - Key: resident.mira.name
+    Text: Mira
+  - Key: resident.mira.role
+    Text: Baker
+  - Key: resident.elian.name
+    Text: Elian
+  - Key: resident.elian.role
+    Text: Traveller
+  - Key: resident.neria.name
+    Text: "N\xE9ria"
+  - Key: resident.neria.role
+    Text: Herbalist
+  - Key: resident.mael.talk
+    Text: "Talk to Ma\xEBl"
+  - Key: resident.lina.talk
+    Text: Talk to Lina
+  - Key: resident.orin.talk
+    Text: Talk to Orin
+  - Key: resident.alba.talk
+    Text: Talk to Alba
+  - Key: resident.tobias.talk
+    Text: Talk to Tobias
+  - Key: resident.mira.talk
+    Text: Talk to Mira
+  - Key: resident.elian.talk
+    Text: Talk to Elian
+  - Key: resident.neria.talk
+    Text: "Talk to N\xE9ria"
+  - Key: resident.mael.reply
+    Text: The bridge timber held up well this winter.
+  - Key: resident.lina.reply
+    Text: The blue flowers prefer morning shade.
+  - Key: resident.orin.reply
+    Text: The apples come from the orchard upstream.
+  - Key: resident.alba.reply
+    Text: There is room beside me.
+  - Key: resident.tobias.reply
+    Text: These boards have been drying since spring.
+  - Key: resident.mira.reply
+    Text: The first batch is for early risers.
+  - Key: resident.elian.reply
+    Text: They say this path leads to the old arch.
+  - Key: resident.neria.reply
+    Text: Wild mint grows by the water.
+  - Key: region.promise.name
+    Text: Valley of the Promise
+  - Key: place.bethel.name
+    Text: Bethel
+  - Key: place.ancient_arch.name
+    Text: Gilgal, the ancient arch
+  - Key: place.jabbok_bridge.name
+    Text: Jabbok Bridge
+  - Key: place.watchers_path.name
+    Text: Path of the Watchers
+  - Key: place.heights.name
+    Text: Heights of Light
+  - Key: place.inn.name
+    Text: Inn
+  - Key: place.workshop.name
+    Text: Artisan's workshop
+  - Key: place.weaver.name
+    Text: Weaver's house
+  - Key: place.miller.name
+    Text: Miller's house
+  - Key: place.gatehouse.name
+    Text: Gatehouse
+  - Key: place.fishing.bridge.name
+    Text: Bridge pool
+  - Key: place.fishing.rapids.name
+    Text: Jabbok rapids
+  - Key: place.fishing.spring.name
+    Text: Springs of Life
+  - Key: place.discovered
+    Text: Place discovered
+  - Key: river.jabbok
+    Text: Jabbok River
+  - Key: hud.day
+    Text: "Day {0} \xB7 {1}"
+  - Key: journal.track
+    Text: Track objective
+  - Key: journal.tracked
+    Text: Objective tracked
+  - Key: hud.discovered
+    Text: Place discovered
+  - Key: weather.Clear
+    Text: Clear sky
+  - Key: weather.Cloudy
+    Text: Overcast
+  - Key: weather.LightFog
+    Text: Light mist
+  - Key: weather.LightRain
+    Text: Light rain
+  - Key: hud.objective
+    Text: "Objective \xB7 {0} m"
+  - Key: hud.waypoint
+    Text: "Waypoint \xB7 {0} m"
+  - Key: map.title
+    Text: Map
+  - Key: map.centre
+    Text: Centre on me
+  - Key: map.waypoint_set
+    Text: Set waypoint
+  - Key: map.waypoint_clear
+    Text: Remove waypoint
+  - Key: map.track
+    Text: Track objective
+  - Key: map.filter.places
+    Text: Places
+  - Key: map.filter.people
+    Text: Residents
+  - Key: map.filter.fishing
+    Text: Fishing
+  - Key: map.legend.player
+    Text: You
+  - Key: map.legend.quest
+    Text: Quest
+  - Key: map.legend.waypoint
+    Text: Waypoint
+  - Key: map.unexplored
+    Text: Unexplored land
+  - Key: action.Map
+    Text: Map
+  - Key: book.Map
+    Text: Map
+  - Key: tutorial.move.title
+    Text: First steps
+  - Key: tutorial.move.text
+    Text: '{Move}  move'
+  - Key: tutorial.camera.title
+    Text: Look around
+  - Key: tutorial.camera.text
+    Text: '{Look}  turn the camera'
+  - Key: tutorial.zoom.title
+    Text: Distance
+  - Key: tutorial.zoom.text
+    Text: '{Zoom}  bring the camera closer or further'
+  - Key: tutorial.interact.title
+    Text: Act
+  - Key: tutorial.interact.text
+    Text: '{Interact}  near an object or a person'
+  - Key: tutorial.map.title
+    Text: The map
+  - Key: tutorial.map.text
+    Text: '{Map}  open the map of the valley'
+  - Key: tutorial.greet.title
+    Text: Greeting
+  - Key: tutorial.greet.text
+    Text: '{Greet}  wave to a resident'
+  - Key: tutorial.sit.title
+    Text: Resting
+  - Key: tutorial.sit.text
+    Text: '{Interact}  sit on a bench'
+  - Key: tutorial.carry.title
+    Text: Carrying
+  - Key: tutorial.carry.text
+    Text: '{Interact}  pick up a jar, {Interact}  put it down'
+  - Key: tutorial.journal.title
+    Text: The journal
+  - Key: tutorial.journal.text
+    Text: '{QuestJournal}  open the journal'
+  - Key: tutorial.fish.title
+    Text: Fishing
+  - Key: tutorial.fish.text
+    Text: '{Interact}  cast, wait for the float to dip, {Interact}  strike, then hold to reel without pulling the line too tight'
+  - Key: tutorial.skip
+    Text: Skip
+  - Key: key.mouse
+    Text: Mouse
+  - Key: key.wheel
+    Text: Wheel
+  - Key: key.RS
+    Text: Right stick
+  - Key: key.dpad_vertical
+    Text: D-pad up/down
+  - Key: settings.Tutorials
+    Text: Tutorials
+  - Key: settings.ReplayTutorials
+    Text: Replay tutorials
+  - Key: settings.HudMode
+    Text: In-game interface
+  - Key: settings.MinimapRotation
+    Text: Rotating minimap
+  - Key: settings.SubtitleBackground
+    Text: Subtitle background
+  - Key: settings.FishingAssist
+    Text: Assisted fishing
+  - Key: choice.full
+    Text: Full
+  - Key: choice.minimal
+    Text: Minimal
+  - Key: choice.hidden
+    Text: Hidden
+  - Key: interaction.fish
+    Text: Fish
+  - Key: interaction.take_rod
+    Text: Take the fishing rod
+  - Key: interaction.need_rod
+    Text: A fishing rod is needed
+  - Key: fishing.cast
+    Text: Cast
+  - Key: fishing.strike
+    Text: Strike
+  - Key: fishing.collect
+    Text: Stow the fish
+  - Key: fishing.waiting
+    Text: "Waiting for a bite\u2026"
+  - Key: fishing.bite
+    Text: A bite! Strike
+  - Key: fishing.reel
+    Text: Hold to reel in
+  - Key: fishing.tension
+    Text: Line tension
+  - Key: fishing.tension.low
+    Text: low
+  - Key: fishing.tension.good
+    Text: good
+  - Key: fishing.tension.high
+    Text: too high!
+  - Key: fishing.caught
+    Text: 'Caught: {0}'
+  - Key: fishing.escaped
+    Text: The fish got away.
+  - Key: fishing.snapped
+    Text: The line snapped.
+  - Key: fishing.nothing
+    Text: Nothing lives here at this hour.
+  - Key: fishing.full
+    Text: 'Bag full: the fish stays on the line.'
+  - Key: fishing.stop
+    Text: Put the rod away
+  - Key: resident.about_bethel
+    Text: Tell me about Bethel.
+  - Key: resident.where_fish
+    Text: Where can I fish?
+  - Key: resident.need_help
+    Text: Do you need any help?
+  - Key: resident.goodbye
+    Text: See you soon.
+  - Key: resident.ask_more
+    Text: I have another question.
+  - Key: resident.greeting
+    Text: What can I do for you?
+  - Key: resident.bethel_answer
+    Text: Bethel, the house of God, the elders used to say. You arrive tired and leave with a light heart.
+  - Key: resident.fish_answer
+    Text: In the pool under the bridge the water is calm. The rapids to the west are for trout. A rod waits by the jetty.
+  - Key: resident.help_answer
+    Text: Not for now, thank you. But Elwen, at the bridge, is looking for someone curious.
+  Fallback: {fileID: 0}

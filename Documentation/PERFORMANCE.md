@@ -1,5 +1,100 @@
 # Performances
 
+## Phase 02.6 — 14 décembre 2026
+
+Build de développement macOS, 1920×1080 fenêtrée, Mac M5 16 Go, même protocole que la 2.5 (`-benchmark`, sauvegarde isolée, échauffement). Données : `Performance/phase026_run1.csv`, images lentes : `phase026_run1_slow_frames.csv`.
+
+| Qualité | Scénario | Médiane ms | p95 ms | Max ms | > 50 ms |
+|---|---|---|---|---|---|
+| Low | arrivee | 8.78 | 10.05 | 11.76 | 0 |
+| Low | place | 7.64 | 9.73 | 10.79 | 0 |
+| Low | foret | 3.73 | 4.73 | 11.88 | 0 |
+| Low | point de vue | 7.69 | 9.85 | 11.00 | 0 |
+| Medium | arrivee | 12.60 | 13.76 | 19.65 | 0 |
+| Medium | place | 10.57 | 11.69 | 16.69 | 0 |
+| Medium | foret | 5.78 | 6.92 | 11.85 | 0 |
+| Medium | point de vue | 13.01 | 14.45 | 22.49 | 0 |
+| High | arrivee | 15.45 | 17.07 | 23.20 | 0 |
+| High | place | 11.95 | 13.08 | 19.94 | 0 |
+| High | foret | 7.03 | 7.68 | 13.50 | 0 |
+| High | point de vue | 15.90 | 17.75 | 30.51 | 0 |
+| High | 01 pont immobile | 7.74 | 8.60 | 15.46 | 0 |
+| High | 02 sprint vers l'arche | 8.57 | 10.08 | 19.39 | 0 |
+| High | 03 accroupi debout | 13.70 | 15.58 | 22.86 | 0 |
+| High | 04 course par la porte | 10.31 | 12.10 | 20.20 | 0 |
+| High | 05 inventaire ouvert ferme | 14.14 | 17.42 | 46.45 | 0 |
+| High | 06 vingt coiffures | 13.10 | 14.25 | 24.09 | 0 |
+| High | 07 vingt teintures | 13.94 | 16.07 | 26.42 | 0 |
+| High | 09 dialogue ouvert ferme | 13.35 | 16.07 | 21.33 | 0 |
+| High | 10 quete terminee | 6.51 | 15.57 | 27.86 | 0 |
+| High | 08 echarpe equipee retiree | 13.71 | 16.01 | 26.02 | 0 |
+| High | 11 elwen et lumelin | 10.40 | 11.10 | 20.89 | 0 |
+| High | 12 assis sur le banc | 10.98 | 12.36 | 18.83 | 0 |
+| High | 13 porter une jarre | 12.82 | 15.92 | 30.05 | 0 |
+| High | 14 boire au ruisseau | 9.23 | 13.37 | 44.94 | 0 |
+| High | 15 habitants sur la place | 14.38 | 16.37 | 32.80 | 0 |
+| High | 16 parcours du village | 14.57 | 18.18 | 44.53 | 0 |
+
+- **Aucune image au-dessus de 50 ms** sur les 28 scénarios. High « arrivée » : 15,45 ms de médiane (2.5 : 14,8–16,6) malgré l'horloge, l'atmosphère, la minicarte, les habitants nocturnes et la pêche.
+- Trois images au-dessus de 33 ms : ouverture de l'inventaire (46 ms, une fois, construction de l'interface), et deux images consécutives en arrivant au ruisseau (45 / 36 ms, fil principal, sans GC) — probablement le chargement de la zone du ruisseau ; non profilé dans cette phase.
+- Minicarte : marqueurs en pool, aucune allocation par image ; GC par image inchangé hors écrans de personnalisation (qui reconstruisent leurs listes, comme en phase 02).
+- Non mesuré : la carte complète ouverte, la pêche et la pluie n'ont pas de scénario de benchmark dédié (elles sont vérifiées par les tests et les captures, pas chronométrées).
+
+## Phase 02.5 — 14 décembre 2026
+
+Même machine, même méthode, build de développement, 1920×1080. Résultats bruts : `Performance/phase025_run{1,2}.csv`
+et `phase025_run2_slow_frames.csv`. Le banc enregistre désormais, en plus, la moyenne, le 99ᵉ centile, les images
+au-delà de 33 et 100 ms, et pour chaque image lente les temps du thread principal, du rendu et du GPU. Mise en garde :
+le banc attend le GPU à chaque image, donc le temps « CPU principal » inclut cette attente ; seul le temps GPU est isolé
+(≈ 10,5–11 ms dans la vue la plus lourde en Haute).
+
+### Vues de la phase 01, qualité Haute (médiane)
+
+| Vue | Phase 02 | Phase 02.5, série 1 | Phase 02.5, série 2 |
+|---|---|---|---|
+| Arrivée | 14,3 ms | 14,8 ms | 16,6 ms |
+| Place | 11,4 ms | 11,8 ms | 13,5 ms |
+| Forêt | 7,0 ms | 6,0 ms | 7,2 ms |
+| Point de vue | 14,3 ms | 14,9 ms | 16,5 ms |
+
+Régression de +0,4 à +2,3 ms selon la série ; la série 2 est partout 10 à 15 % plus lente que la série 1, y compris
+sur des vues inchangées : la machine elle-même varie d'une série à l'autre (non maîtrisé). Au 95ᵉ centile, la place et
+la vue d'arrivée dépassent le budget de 16,67 ms dans la série 2 (21,9 et 19,7 ms).
+
+### Scénarios de la phase 02.5 (qualité Haute, série 1)
+
+| Scénario | Médiane | 95ᵉ centile | Vérification |
+|---|---|---|---|
+| Assis sur le banc | 11,1 ms | 12,0 ms | assis |
+| Porter une jarre | 13,3 ms | 15,5 ms | portée |
+| Boire au ruisseau | 8,5 ms | 10,8 ms | bu |
+| Huit habitants sur la place | 12,7 ms | 13,6 ms | — |
+| Parcours du village, caméra en mouvement | 13,5 ms | 17,0 ms | 30,1 m parcourus |
+
+Images au-delà de 33 ms sur les mesures stables des trois séries : **une** (39 ms, habitants sur la place : thread
+principal 24,7 ms, GPU 14,7 ms). Aucune au-delà de 50 ms hors la toute première image de chaque mesure (changement de
+cible de rendu du banc).
+
+### Pics de 50 à 205 ms (phases 01 et 02)
+
+Recherchés avec une trace complète du profileur Unity sur la build (`ProfileReader.Spikes`) et trois séries
+instrumentées : non reproduits pendant les mesures. Les seules images de plus de 100 ms attribuées l'ont été au banc
+lui-même (encodage PNG de l'image de contrôle, capture de fenêtre), en dehors des fenêtres mesurées. Cause des pics
+historiques : **non déterminée**.
+
+### Vérifications
+
+| Point | Résultat |
+|---|---|
+| Objets, matériaux, maillages accumulés | 0 dans toutes les mesures |
+| Personnages d'aperçu en fuite | aucun (nombre constant) |
+| Allocation pendant les nouveaux scénarios | 0,2 à 1,5 Ko par image, rien d'accumulé |
+| Recherche de chemin | aucune : trajets droits bornés, abandon après 3 essais |
+| Optimisation faite | animation des habitants coupée hors écran (`CullCompletely`) : 12,5 ms au lieu de 12,7–14,2 avec les habitants |
+
+Prochaines optimisations utiles, non faites : fusion des maillages d'un personnage éloigné, niveaux de détail des
+arbres et des maisons, profileur sur les vues qui dépassent le budget au 95ᵉ centile.
+
 ## Phase 02 — 13 décembre 2026
 
 Build de développement, Apple M5, 16 Go, macOS, rendu 1920×1080. Résultats bruts des quatre séries valides : `Documentation/Performance/phase02_run{7,8,9,10}.csv` (dans les séries 7 et 8, le scénario 1 était placé par erreur sur le chemin d'arrivée puis sous le pont ; seules les séries 9 et 10 le mesurent sur le tablier).

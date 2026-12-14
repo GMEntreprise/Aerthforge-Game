@@ -105,6 +105,77 @@ namespace Aetherforge.EditorTools
             return system;
         }
 
+        /// <summary>A few flat rings spreading on the water where the hands touch it.</summary>
+        public static ParticleSystem Ripple(Transform parent, Vector3 position)
+        {
+            ParticleSystem system = Create("Ripple", parent, position, Sprite("MI_Ripple", "T_SoftDot", new Color(0.85f, 0.95f, 1f, 0.55f), true), 8);
+            var main = system.main;
+            main.loop = false;
+            main.prewarm = false;
+            main.playOnAwake = false;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.3f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.14f);
+            var emission = system.emission;
+            emission.rateOverTime = 0f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 2), new ParticleSystem.Burst(0.25f, 2) });
+            var shape = system.shape;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = 0.08f;
+            shape.rotation = new Vector3(90f, 0f, 0f);
+            system.GetComponent<ParticleSystemRenderer>().renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+            Fade(system, 0f);
+            Grow(system, 1f, 7f);
+            return system;
+        }
+
+        /// <summary>Fine spray where a fountain spout meets the basin.</summary>
+        public static ParticleSystem Splash(Transform parent, Vector3 position)
+        {
+            ParticleSystem system = Create("Splash", parent, position, Sprite("MI_Spray", "T_SoftDot", new Color(0.9f, 0.97f, 1f, 0.5f), true), 30);
+            var main = system.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.6f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.4f, 1.1f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.03f, 0.07f);
+            main.gravityModifier = 0.9f;
+            var emission = system.emission;
+            emission.rateOverTime = 22f;
+            var shape = system.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 35f;
+            shape.radius = 0.06f;
+            shape.rotation = new Vector3(-90f, 0f, 0f);
+            Fade(system, 0f);
+            return system;
+        }
+
+        /// <summary>Light rain in a box around the camera; the atmosphere moves it and sets how much falls.</summary>
+        public static ParticleSystem Rain(Transform parent)
+        {
+            ParticleSystem system = Create("Rain", parent, Vector3.zero, Sprite("MI_Rain", "T_SoftDot", new Color(0.75f, 0.82f, 0.9f, 0.35f), false), 3000);
+            var main = system.main;
+            main.loop = true;
+            main.playOnAwake = false;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.startLifetime = 0.9f;
+            main.startSpeed = 0f;
+            main.startSize3D = true;
+            main.startSizeX = 0.012f;
+            main.startSizeY = 0.32f;
+            main.startSizeZ = 0.012f;
+            main.gravityModifier = 1.4f;
+            var emission = system.emission;
+            emission.rateOverTime = 0f;
+            var shape = system.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(22f, 1f, 22f);
+            var renderer = system.GetComponent<ParticleSystemRenderer>();
+            renderer.renderMode = ParticleSystemRenderMode.Stretch;
+            renderer.velocityScale = 0.04f;
+            renderer.lengthScale = 1f;
+            return system;
+        }
+
         private static ParticleSystem Create(string name, Transform parent, Vector3 position, Material material, int max)
         {
             var system = new GameObject(name, typeof(ParticleSystem)).GetComponent<ParticleSystem>();

@@ -9,6 +9,38 @@ namespace Aetherforge.Tests
     public sealed class GatheringTests : BrumevalSession
     {
         [UnityTest]
+        public IEnumerator DisablingPickupDuringGatheringReleasesPlayerAndPreservesShard()
+        {
+            yield return StandAtShard();
+            yield return Tap(Keys.eKey);
+            Assert.That(Interactor.IsGathering);
+            Pickup.gameObject.SetActive(false);
+            yield return null;
+            yield return null;
+            Assert.That(Interactor.IsGathering, Is.False);
+            Assert.That(Motor.MovementLocked, Is.False);
+            Assert.That(Shards, Is.Zero);
+            Pickup.gameObject.SetActive(true);
+            yield return Seconds(0.1f);
+            yield return Tap(Keys.eKey);
+            yield return Seconds(1.2f);
+            Assert.That(Shards, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator OpeningInventoryDuringGatheringCancelsReward()
+        {
+            yield return StandAtShard();
+            yield return Tap(Keys.eKey);
+            Assert.That(Interactor.IsGathering);
+            yield return Tap(Keys.iKey);
+            yield return Seconds(1.2f);
+            Assert.That(Shards, Is.Zero);
+            Assert.That(Pickup.IsAvailable);
+            Assert.That(Interactor.IsGathering, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator PromptAppearsInRangeAndDisappearsOutside()
         {
             Assert.That(Hud.IsPromptVisible, Is.False);

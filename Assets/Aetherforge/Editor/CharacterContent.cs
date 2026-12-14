@@ -36,7 +36,7 @@ namespace Aetherforge.EditorTools
         {
             new Item { Id = "equipment.torso.apprentice", Slot = EquipmentSlot.Torso, Parts = new[] { "Apprentice_Torso" }, Icon = "Apprentice_Torso", Primary = "#5491FF", Secondary = "#9B6C42",
                 French = "Tunique de l'apprenti", English = "Apprentice's tunic", FrenchText = "Une tunique bleue, solide et bien coupée.", EnglishText = "A sturdy, well-cut blue tunic.",
-                FrenchLore = "Le bleu de Brumeval se tire d'une fleur qui ne pousse qu'au bord du ruisseau. On l'offre à ceux qui commencent leur apprentissage.", EnglishLore = "Brumeval blue comes from a flower that only grows by the stream. It is given to those who begin their apprenticeship." },
+                FrenchLore = "Le bleu de Béthel se tire d'une fleur qui ne pousse qu'au bord du ruisseau. On l'offre à ceux qui commencent leur apprentissage.", EnglishLore = "Bethel blue comes from a flower that only grows by the stream. It is given to those who begin their apprenticeship." },
             new Item { Id = "equipment.torso.artisan", Slot = EquipmentSlot.Torso, Parts = new[] { "Artisan_Torso" }, Reveals = new[] { "Skin_Chest", "Skin_Forearms" }, HidesOnSlight = new[] { "Skin_Chest" }, Icon = "Artisan_Torso", Primary = "#C1B58F", Secondary = "#7F5228",
                 French = "Chemise de l'artisan", English = "Artisan's shirt", FrenchText = "Une chemise de lin légère, aux manches retroussées.", EnglishText = "A light linen shirt with rolled sleeves.",
                 FrenchLore = "Dans les ateliers du village, on reconnaît les bonnes chemises à leurs reprises.", EnglishLore = "In the village workshops, a good shirt is known by its mending." },
@@ -55,6 +55,12 @@ namespace Aetherforge.EditorTools
             new Item { Id = "equipment.hands.artisan", Slot = EquipmentSlot.Hands, Parts = new[] { "Gloves" }, Hides = new[] { "Skin_Hands", "Skin_Forearms" }, Icon = "Gloves", Primary = "#5491FF", Secondary = "#9B6C42",
                 French = "Gants de l'artisan", English = "Artisan's gloves", FrenchText = "Des gants de cuir à boucles, usés juste ce qu'il faut.", EnglishText = "Buckled leather gloves, worn just enough.",
                 FrenchLore = "Une initiale est gravée à l'intérieur du poignet gauche. Elle est devenue illisible.", EnglishLore = "An initial is engraved inside the left wrist. It can no longer be read." },
+            new Item { Id = "equipment.hands.mitts", Slot = EquipmentSlot.Hands, Parts = new[] { "Gloves_Mitts" }, Hides = new[] { "Skin_Hands" }, Icon = "Gloves", Primary = "#5491FF", Secondary = "#7A5232",
+                French = "Mitaines de cuir", English = "Leather mitts", FrenchText = "Des mitaines souples qui laissent les poignets libres.", EnglishText = "Supple mitts that leave the wrists free.",
+                FrenchLore = "Taillées dans les chutes des gants de l'atelier.", EnglishLore = "Cut from the offcuts of the workshop gloves." },
+            new Item { Id = "equipment.hands.bracers", Slot = EquipmentSlot.Hands, Parts = new[] { "Gloves_Bracers" }, Hides = new[] { "Skin_Forearms" }, Icon = "Gloves", Primary = "#5491FF", Secondary = "#6B4A2E",
+                French = "Brassards de voyage", English = "Travel bracers", FrenchText = "Des brassards lacés qui protègent les avant-bras.", EnglishText = "Laced bracers that guard the forearms.",
+                FrenchLore = "Les passeurs du col les portent pour écarter les ronces.", EnglishLore = "The pass guides wear them to push brambles aside." },
             new Item { Id = "equipment.head.hood", Slot = EquipmentSlot.Head, Parts = new[] { "Hood" }, Icon = "Hood", Primary = "#5491FF", Secondary = "#9B6C42",
                 French = "Capuche de voyage", English = "Travelling hood", FrenchText = "Elle protège du vent et de la brume du matin.", EnglishText = "It keeps out the wind and the morning mist.",
                 FrenchLore = "Les anciens disent que la brume de la vallée parle à ceux qui gardent la tête couverte.", EnglishLore = "The elders say the valley mist speaks to those who keep their head covered." },
@@ -62,7 +68,7 @@ namespace Aetherforge.EditorTools
                 French = "Écharpe du voyageur", English = "Traveller's scarf", FrenchText = "Une longue écharpe de laine rousse.", EnglishText = "A long russet wool scarf.",
                 FrenchLore = "Elle a traversé plus de cols que son propriétaire.", EnglishLore = "It has crossed more mountain passes than its owner." },
             new Item { Id = "equipment.scarf.brumeval", Slot = EquipmentSlot.Scarf, Parts = new[] { "Scarf_Brumeval" }, Icon = "Scarf_Brumeval", Primary = "#3E6FB8", Secondary = "#3E6FB8", Rarity = Rarity.Rare,
-                French = "Écharpe de Brumeval", English = "Scarf of Brumeval", FrenchText = "Une écharpe bleue bordée de fil d'or, offerte par Elwen.", EnglishText = "A blue scarf edged with gold thread, given by Elwen.",
+                French = "Écharpe de Béthel", English = "Scarf of Bethel", FrenchText = "Une écharpe bleue bordée de fil d'or, offerte par Elwen.", EnglishText = "A blue scarf edged with gold thread, given by Elwen.",
                 FrenchLore = "Le motif reprend les runes de la vieille arche. Près des pierres, le fil semble tiédir.", EnglishLore = "The pattern follows the runes of the old arch. Near the stones, the thread seems to warm." },
             new Item { Id = "equipment.back.satchel", Slot = EquipmentSlot.Back, Parts = new[] { "Satchel" }, Icon = "Satchel", Primary = "#7A4F31", Secondary = "#7A4F31", Rarity = Rarity.Uncommon,
                 French = "Sac de voyage", English = "Travel satchel", FrenchText = "Un sac de cuir porté sur la hanche.", EnglishText = "A leather bag worn at the hip.",
@@ -104,7 +110,7 @@ namespace Aetherforge.EditorTools
 
         private static readonly (string key, string fr, string en, string[] values)[] Presets =
         {
-            ("preset.brumeval", "Apprenti de Brumeval", "Apprentice of Brumeval", new string[0]),
+            ("preset.brumeval", "Apprenti de Béthel", "Apprentice of Bethel", new string[0]),
             ("preset.workshop", "Mains d'atelier", "Workshop hands", new[] { "body.type=slight", "skin.tone=copper", "face.shape=soft", "hair.style=buns", "hair.colour=ink", "eyes.colour=hazel", "outfit.torso=equipment.torso.artisan",
                 "outfit.legs=equipment.legs.artisan", "outfit.feet=equipment.feet.artisan", "outfit.hands=equipment.hands.artisan", "outfit.scarf=none", "dye.legs=slate" }),
             ("preset.autumn", "Sentier d'automne", "Autumn path", new[] { "body.type=slight", "skin.tone=rose", "skin.marks=freckles", "face.shape=natural", "hair.style=long", "hair.colour=copper", "eyes.colour=green",
@@ -173,8 +179,17 @@ namespace Aetherforge.EditorTools
                 (Looks.None, "Aucune", "None", "#FFFFFF"), ("freckles", "Taches de rousseur", "Freckles", "#8A4A2A"), ("scar", "Cicatrice", "Scar", "#C98A78"), ("star", "Étoile", "Star", "#E8D28A"), ("stripes", "Traits d'Aether", "Aether lines", "#4FA6C8")
             });
             yield return Cards(Looks.Face, "Forme du visage", "Face shape", AppearanceCategory.Face, "natural", ("natural", "Naturel", "Natural"), ("soft", "Doux", "Soft"), ("angular", "Anguleux", "Angular"), ("slender", "Fin", "Slender"), ("broad", "Large", "Broad"), ("marked", "Marqué", "Marked"));
-            yield return Cards(Looks.Brows, "Sourcils", "Eyebrows", AppearanceCategory.Face, "natural", ("natural", "Naturels", "Natural"), ("thick", "Épais", "Thick"), ("thin", "Fins", "Thin"));
-            yield return Cards(Looks.Beard, "Barbe", "Beard", AppearanceCategory.Face, Looks.None, (Looks.None, "Aucune", "None"), ("full", "Courte", "Short"));
+            yield return Cards(Looks.Brows, "Sourcils", "Eyebrows", AppearanceCategory.Face, "natural", ("natural", "Naturels", "Natural"), ("thick", "Épais", "Thick"), ("thin", "Fins", "Thin"),
+                ("arched", "Arqués", "Arched"), ("straight", "Droits", "Straight"));
+            // Proportions of the face, sculpted as blend shapes; 0 is the chosen face shape unchanged.
+            yield return Slider(Looks.Jaw, "Largeur de la mâchoire", "Jaw width", AppearanceCategory.Face, new Vector3(-1f, 1f, 0.05f), 0f);
+            yield return Slider(Looks.Chin, "Menton", "Chin", AppearanceCategory.Face, new Vector3(-1f, 1f, 0.05f), 0f);
+            yield return Slider(Looks.Cheeks, "Pommettes", "Cheekbones", AppearanceCategory.Face, new Vector3(-1f, 1f, 0.05f), 0f);
+            yield return Slider(Looks.NoseWidth, "Largeur du nez", "Nose width", AppearanceCategory.Face, new Vector3(-1f, 1f, 0.05f), 0f);
+            yield return Slider(Looks.NoseLength, "Longueur du nez", "Nose length", AppearanceCategory.Face, new Vector3(-1f, 1f, 0.05f), 0f);
+            yield return Slider(Looks.Lips, "Lèvres", "Lips", AppearanceCategory.Face, new Vector3(-1f, 1f, 0.05f), 0f);
+            yield return Cards(Looks.Beard, "Barbe", "Beard", AppearanceCategory.Face, Looks.None, (Looks.None, "Aucune", "None"), ("full", "Courte", "Short"),
+                ("goatee", "Bouc", "Goatee"), ("moustache", "Moustache", "Moustache"), ("stubble", "Barbe naissante", "Stubble"));
             yield return Cards(Looks.Hair, "Coiffure", "Hairstyle", AppearanceCategory.Hair, "short", ("short", "Courte", "Short"), ("medium", "Mi-longue", "Medium"), ("wavy", "Ondulée", "Wavy"), ("curly", "Bouclée", "Curly"), ("long", "Longue", "Long"),
                 ("ponytail", "Queue de cheval", "Ponytail"), ("buns", "Chignons", "Buns"), ("shaved", "Rasée", "Shaved"), ("bald", "Sans cheveux", "Bald"));
             yield return Field(Looks.HairColour, "Couleur", "Colour", AppearanceCategory.Hair, AppearanceControl.Swatches, "chestnut", Hairs);

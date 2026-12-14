@@ -12,6 +12,7 @@ namespace Aetherforge.Character
     {
         public const string Body = "body.type", Skin = "skin.tone", Marks = "skin.marks", Face = "face.shape", Brows = "face.brows", Beard = "face.beard",
             Hair = "hair.style", HairColour = "hair.colour", Eyes = "eyes.colour", Height = "shape.height", Build = "shape.build",
+            Jaw = "face.jaw", Chin = "face.chin", NoseWidth = "face.nose_width", NoseLength = "face.nose_length", Cheeks = "face.cheeks", Lips = "face.lips",
             TorsoDye = "dye.torso", LegsDye = "dye.legs", FeetDye = "dye.feet", ScarfDye = "dye.scarf", OutfitPrefix = "outfit.", None = "none", Original = "original";
 
         public static string OutfitOf(EquipmentSlot slot) => OutfitPrefix + slot.ToString().ToLowerInvariant();

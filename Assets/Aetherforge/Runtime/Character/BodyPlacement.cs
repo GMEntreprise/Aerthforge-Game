@@ -31,6 +31,12 @@ namespace Aetherforge.Character
         public bool Grounded { get; set; }
 
         public Vector3? GazeTarget { get; set; }
+        /// <summary>How much the spine follows the gaze, to lean over something; 0 turns the head only.</summary>
+        public float LookBody { get; set; }
+
+        /// <summary>Where each hand should go (carrying, drinking, a door handle), or null to follow the animation.</summary>
+        public HandGoal? LeftHand { get; set; }
+        public HandGoal? RightHand { get; set; }
 
         /// <summary>Largest distance between a planted sole and the ground, for verification.</summary>
         public float ContactError { get; private set; }
@@ -48,7 +54,28 @@ namespace Aetherforge.Character
             if (layer != 0 || Time.deltaTime <= 0f) return;
             _weight = Mathf.MoveTowards(_weight, Grounded ? 1f : 0f, Time.deltaTime / (Grounded ? 0.12f : 0.06f));
             PlaceFeet();
+            Reach(AvatarIKGoal.LeftHand, AvatarIKHint.LeftElbow, LeftHand, ref _hands[0], ref _handGoals[0], -1f);
+            Reach(AvatarIKGoal.RightHand, AvatarIKHint.RightElbow, RightHand, ref _hands[1], ref _handGoals[1], 1f);
             Gaze();
+        }
+
+        private readonly float[] _hands = new float[2];
+        private readonly HandGoal[] _handGoals = new HandGoal[2];
+
+        /// <summary>Eases a hand onto its goal and back; the elbow is kept low and outward, as a relaxed arm.</summary>
+        private void Reach(AvatarIKGoal goal, AvatarIKHint hint, HandGoal? wanted, ref float weight, ref HandGoal last, float side)
+        {
+            if (wanted.HasValue) last = wanted.Value;
+            weight = Mathf.MoveTowards(weight, wanted.HasValue ? 1f : 0f, Time.deltaTime / 0.22f);
+            float eased = weight * weight * (3f - 2f * weight) * last.Weight;
+            _animator.SetIKPositionWeight(goal, eased);
+            _animator.SetIKRotationWeight(goal, last.Rotation.HasValue ? eased : 0f);
+            _animator.SetIKHintPositionWeight(hint, eased * 0.6f);
+            if (eased <= 0f) return;
+            _animator.SetIKPosition(goal, last.Position);
+            if (last.Rotation.HasValue) _animator.SetIKRotation(goal, last.Rotation.Value);
+            Transform body = transform;
+            _animator.SetIKHintPosition(hint, body.position + body.up * 1.0f + body.right * (side * 0.45f) - body.forward * 0.1f);
         }
 
         private void PlaceFeet()
@@ -115,7 +142,7 @@ namespace Aetherforge.Character
             _gaze = Mathf.MoveTowards(_gaze, GazeTarget.HasValue ? 1f : 0f, Time.deltaTime * 2.2f);
             if (GazeTarget.HasValue) _gazePoint = _gaze < 0.02f ? GazeTarget.Value : Vector3.Lerp(_gazePoint, GazeTarget.Value, 1f - Mathf.Exp(-Time.deltaTime * 6f));
             float eased = _gaze * _gaze * (3f - 2f * _gaze);
-            _animator.SetLookAtWeight(eased, 0.12f, 0.75f, 0f, 0.62f);
+            _animator.SetLookAtWeight(eased, Mathf.Max(0.12f, LookBody), 0.75f, 0f, 0.62f);
             if (_gaze > 0f) _animator.SetLookAtPosition(_gazePoint);
         }
 
@@ -125,6 +152,21 @@ namespace Aetherforge.Character
         {
             _animator.SetIKPositionWeight(goal, weight);
             _animator.SetIKRotationWeight(goal, weight);
+        }
+    }
+
+    /// <summary>A target for one hand, in world space.</summary>
+    public struct HandGoal
+    {
+        public Vector3 Position;
+        public Quaternion? Rotation;
+        public float Weight;
+
+        public HandGoal(Vector3 position, Quaternion? rotation = null, float weight = 1f)
+        {
+            Position = position;
+            Rotation = rotation;
+            Weight = weight;
         }
     }
 }

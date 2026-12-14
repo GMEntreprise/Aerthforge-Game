@@ -20,9 +20,17 @@ namespace Aetherforge.Domain.Persistence
 
     /// <summary>Plain content of a save file. Public fields only, so that any serializer can handle it.</summary>
     [Serializable]
+    public sealed class SavedObject
+    {
+        public string Id;
+        public float X, Y, Z, Yaw;
+        public string Surface;
+    }
+
+    [Serializable]
     public sealed class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 3;
 
         public int Version = CurrentVersion;
         public string ProfileId;
@@ -36,6 +44,19 @@ namespace Aetherforge.Domain.Persistence
         public string[] OpenedChests = Array.Empty<string>();
         public string[] OpenDoors = Array.Empty<string>();
         public string[] ExploredPlaces = Array.Empty<string>();
+        /// <summary>Version 2: furniture and objects moved by the player, residents already met.</summary>
+        public SavedObject[] Objects = Array.Empty<SavedObject>();
+        public string[] MetResidents = Array.Empty<string>();
+        /// <summary>Version 3: the world's day and hour, its weather, the places found, the waypoint and the tutorials.</summary>
+        public int Day = 1;
+        public float MinuteOfDay = 8f * 60f;
+        public int Weather;
+        public string[] Discovered = Array.Empty<string>();
+        public bool HasWaypoint;
+        public float WaypointX, WaypointZ;
+        public string[] Tutorials = Array.Empty<string>();
+        public bool TutorialsOff;
+        public string TrackedQuest;
         public bool HasPosition;
         public float X, Y, Z, Yaw;
     }
@@ -43,7 +64,24 @@ namespace Aetherforge.Domain.Persistence
     /// <summary>Upgrades old saves one version at a time. Refuses files written by a newer game.</summary>
     public sealed class SaveMigrator
     {
-        public static readonly SaveMigrator Default = new SaveMigrator(SaveData.CurrentVersion, Array.Empty<Action<SaveData>>());
+        public static readonly SaveMigrator Default = new SaveMigrator(SaveData.CurrentVersion, new Action<SaveData>[]
+        {
+            // 1 → 2: the village remembers moved objects and residents met.
+            data =>
+            {
+                data.Objects = data.Objects ?? Array.Empty<SavedObject>();
+                data.MetResidents = data.MetResidents ?? Array.Empty<string>();
+            },
+            // 2 → 3: a new world clock starts in the morning, under a clear sky, with nothing yet discovered.
+            data =>
+            {
+                data.Day = 1;
+                data.MinuteOfDay = 8f * 60f;
+                data.Weather = 0;
+                data.Discovered = data.Discovered ?? Array.Empty<string>();
+                data.Tutorials = data.Tutorials ?? Array.Empty<string>();
+            }
+        });
 
         private readonly int _current;
         private readonly Action<SaveData>[] _steps;

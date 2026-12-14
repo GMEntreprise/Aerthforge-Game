@@ -18,7 +18,7 @@ namespace Aetherforge.EditorTools
 
         private static readonly Dictionary<string, string[]> Clips = new Dictionary<string, string[]>
         {
-            [Library1] = new[] { "Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Sprint_Loop", "Jump_Start", "Jump_Loop", "Jump_Land", "Crouch_Idle_Loop", "Crouch_Fwd_Loop", "Idle_Talking_Loop", "Interact" },
+            [Library1] = new[] { "Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Sprint_Loop", "Jump_Start", "Jump_Loop", "Jump_Land", "Crouch_Idle_Loop", "Crouch_Fwd_Loop", "Idle_Talking_Loop", "Interact", "Sitting_Enter", "Sitting_Idle_Loop", "Sitting_Exit" },
             [Library2] = new[] { "Farm_Harvest", "Idle_FoldArms_Loop", "Yes" },
             [LumelinModel] = new[] { "Lumelin_Idle", "Lumelin_Alert", "Lumelin_Walk", "Lumelin_Run", "Lumelin_Rest" }
         };
@@ -56,7 +56,7 @@ namespace Aetherforge.EditorTools
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 bool staleMaterials = importer.GetExternalObjectMap().Values.Any(o => o == null);
                 bool creature = path == LumelinModel, library = Clips.ContainsKey(path) && !creature;
-                string version = library ? LibraryConfigured : Configured;
+                string version = path == Library1 ? "aetherforge-seating" : library ? LibraryConfigured : Configured;
                 if (importer.userData == version && !staleMaterials) continue;
                 bool modular = path == BroadBody || path == SlightBody, hero = path == HeroModel || modular;
                 importer.importCameras = importer.importLights = false;

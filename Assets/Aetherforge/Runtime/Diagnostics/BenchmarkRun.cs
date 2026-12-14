@@ -11,6 +11,7 @@ using Aetherforge.Domain.Flow;
 using Aetherforge.Domain.Inventory;
 using Aetherforge.Flow;
 using Aetherforge.Interaction;
+using Aetherforge.Domain.World;
 using Aetherforge.Session;
 using Aetherforge.Settings;
 using Aetherforge.World;
@@ -41,7 +42,9 @@ namespace Aetherforge.Diagnostics
         private static string s_folder;
 
         private readonly HashSet<Key> _held = new HashSet<Key>();
-        private readonly StringBuilder _report = new StringBuilder("quality,scenario,frames,median_ms,p95_ms,max_ms,frames_over_50ms,gc_bytes_per_frame,draw_calls,setpass,triangles,memory_mb,objects_added,materials_added,meshes_added,characters,worst_frame_at,gc_runs,check\n");
+        private readonly StringBuilder _report = new StringBuilder("quality,scenario,frames,median_ms,p95_ms,max_ms,frames_over_50ms,gc_bytes_per_frame,draw_calls,setpass,triangles,memory_mb,objects_added,materials_added,meshes_added,characters,worst_frame_at,gc_runs,check,mean_ms,p99_ms,frames_over_33ms,frames_over_100ms,cpu_main_median_ms,cpu_main_p95_ms,gpu_median_ms,gpu_p95_ms\n");
+        private readonly StringBuilder _slow = new StringBuilder("quality,scenario,frame,frame_ms,main_thread_ms,cpu_main_ms,cpu_render_ms,gpu_ms,gc_ran\n");
+        private readonly FrameTiming[] _timing = new FrameTiming[1];
         private string _check = "";
         private Keyboard _keyboard;
         private PlayerMotor _motor;
@@ -50,7 +53,7 @@ namespace Aetherforge.Diagnostics
         private GameContext _game;
         private Camera _lens;
         private RenderTexture _target;
-        private ProfilerRecorder _gc, _memory, _draws, _passes, _triangles;
+        private ProfilerRecorder _gc, _memory, _draws, _passes, _triangles, _mainThread;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Prepare()
@@ -96,6 +99,7 @@ namespace Aetherforge.Diagnostics
             _draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
             _passes = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
             _triangles = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
+            _mainThread = ProfilerRecorder.StartNew(ProfilerCategory.Internal, "Main Thread");
 
             // Shaders compile on first sight: look around every view once before measuring anything.
             for (int level = 0; level < QualitySettings.count; level++)
@@ -123,7 +127,7 @@ namespace Aetherforge.Diagnostics
             yield return Scenario("01 pont immobile", () => Place(new Vector3(4f, 0f, 26f), 0f), OnBridge());
             yield return Scenario("02 sprint vers l'arche", () => Place(new Vector3(3.5f, 0f, 8f), 3f), Sprint());
             yield return Scenario("03 accroupi debout", () => Place(new Vector3(0f, 0f, -6f), 0f), CrouchRepeatedly());
-            Door door = FindAnyObjectByType<Door>();
+            Door door = GameObject.Find("Life/WorkshopDoor").GetComponent<Door>();
             yield return Scenario("04 course par la porte", () => PlaceNear(door.transform.position, door.transform.forward, 1.4f), ThroughDoor(door));
             yield return Scenario("05 inventaire ouvert ferme", () => Place(new Vector3(0f, 0f, -6f), 0f), InventoryRepeatedly());
             yield return Scenario("06 vingt coiffures", null, Looks("hair.style"));
@@ -134,13 +138,27 @@ namespace Aetherforge.Diagnostics
             yield return Scenario("08 echarpe equipee retiree", () => Place(new Vector3(0f, 0f, -6f), 0f), ScarfRepeatedly());
             yield return Scenario("11 elwen et lumelin", () => Place(new Vector3(-1f, 0f, 8f), 0f), Wait(6f));
 
+            // Phase 2.5: the living village.
+            PlayerInteractor interactor = _motor.GetComponent<PlayerInteractor>();
+            Seat bench = FindObjectsByType<Seat>(FindObjectsInactive.Exclude).First(x => x.Id == "seat.bench.m4p6_2p8.right");
+            yield return Scenario("12 assis sur le banc", () => PlaceNear(bench.FocusPoint, bench.transform.forward, 1.1f), Sit(interactor));
+            WorldObject jar = FindObjectsByType<WorldObject>(FindObjectsInactive.Exclude).Where(o => o.Id.StartsWith("object.jar.", StringComparison.Ordinal))
+                .OrderBy(o => (o.transform.position - new Vector3(-6.6f, 0f, -3.6f)).sqrMagnitude).First();
+            yield return Scenario("13 porter une jarre", () => PlaceNear(jar.FocusPoint, Vector3.back, 1.2f), Carry(interactor));
+            WaterSpot stream = FindObjectsByType<WaterSpot>(FindObjectsInactive.Exclude).First(x => x.Id.StartsWith("water.stream.", StringComparison.Ordinal));
+            yield return Scenario("14 boire au ruisseau", () => PlaceNear(stream.Stand, -stream.transform.forward, 1.2f), Drink(interactor));
+            yield return Scenario("15 habitants sur la place", () => Place(new Vector3(2f, 0f, -7f), 0f), Wait(6f));
+            yield return Scenario("16 parcours du village", () => Place(new Vector3(-1.5f, 0f, -40f), 0f), Walkabout());
+
             File.WriteAllText(Path.Combine(s_folder, "benchmark.csv"), _report.ToString());
+            File.WriteAllText(Path.Combine(s_folder, "slow_frames.csv"), _slow.ToString());
             InputSystem.RemoveDevice(_keyboard);
             _gc.Dispose();
             _memory.Dispose();
             _draws.Dispose();
             _passes.Dispose();
             _triangles.Dispose();
+            _mainThread.Dispose();
             Application.Quit();
         }
 
@@ -175,6 +193,9 @@ namespace Aetherforge.Diagnostics
             yield return null;
             yield return null;
             var frames = new List<float>(4096);
+            var cpu = new List<float>(4096);
+            var gpu = new List<float>(4096);
+            string quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
             double garbage = 0;
             var steps = new Stack<IEnumerator>();
             steps.Push(script);
@@ -195,12 +216,30 @@ namespace Aetherforge.Diagnostics
                 }
                 yield return null;
                 AsyncGPUReadback.Request(_target, 0, 0, 1, 0, 1, 0, 1).WaitForCompletion();
-                frames.Add((float)clock.Elapsed.TotalMilliseconds);
+                float elapsed = (float)clock.Elapsed.TotalMilliseconds;
+                frames.Add(elapsed);
                 clock.Restart();
                 garbage += _gc.LastValue;
+                // Frame timings arrive a few frames late; they describe the same steady scenario.
+                FrameTimingManager.CaptureFrameTimings();
+                bool timed = FrameTimingManager.GetLatestTimings(1, _timing) > 0;
+                if (timed && _timing[0].gpuFrameTime > 0)
+                {
+                    cpu.Add((float)_timing[0].cpuMainThreadFrameTime);
+                    gpu.Add((float)_timing[0].gpuFrameTime);
+                }
+                int ran = GC.CollectionCount(0) - collections;
+                if (elapsed > 33f && frames.Count > 1)
+                    _slow.AppendLine(FormattableString.Invariant($"{quality},{scenario},{frames.Count - 1},{elapsed:F1},{_mainThread.LastValue / 1e6:F1},{(timed ? _timing[0].cpuMainThreadFrameTime : -1):F1},{(timed ? _timing[0].cpuRenderThreadFrameTime : -1):F1},{(timed ? _timing[0].gpuFrameTime : -1):F1},{ran}"));
             }
             int count = frames.Count;
             int spikes = frames.Count(f => f > 50f);
+            // The first frame pays for switching the camera to the measurement texture: steady state starts after it.
+            List<float> steady = frames.Skip(1).OrderBy(f => f).ToList();
+            float Pick(List<float> list, float q) => list.Count == 0 ? -1f : list[Math.Min(list.Count - 1, (int)(list.Count * q))];
+            cpu.Sort();
+            gpu.Sort();
+            string extra = FormattableString.Invariant($",{steady.Average():F2},{Pick(steady, 0.99f):F2},{steady.Count(f => f > 33f)},{steady.Count(f => f > 100f)},{Pick(cpu, 0.5f):F2},{Pick(cpu, 0.95f):F2},{Pick(gpu, 0.5f):F2},{Pick(gpu, 0.95f):F2}");
             int worst = frames.IndexOf(frames.Max());
             collections = GC.CollectionCount(0) - collections;
             frames.Sort();
@@ -217,7 +256,7 @@ namespace Aetherforge.Diagnostics
             yield return null;
             _report.AppendLine(FormattableString.Invariant(
                 $"{QualitySettings.names[QualitySettings.GetQualityLevel()]},{scenario},{count},{frames[count / 2]:F2},{frames[(int)(count * 0.95f)]:F2},{frames[count - 1]:F2},{spikes},{garbage / count:F0},{_draws.LastValue},{_passes.LastValue},{_triangles.LastValue},{_memory.LastValue / 1048576}") + "," + FormattableString.Invariant(
-                $"{Resources.FindObjectsOfTypeAll<GameObject>().Length - objects},{Resources.FindObjectsOfTypeAll<Material>().Length - materials},{Resources.FindObjectsOfTypeAll<Mesh>().Length - meshes},{FindObjectsByType<CharacterView>(FindObjectsInactive.Include).Length},{worst}/{count},{collections},{_check}"));
+                $"{Resources.FindObjectsOfTypeAll<GameObject>().Length - objects},{Resources.FindObjectsOfTypeAll<Material>().Length - materials},{Resources.FindObjectsOfTypeAll<Mesh>().Length - meshes},{FindObjectsByType<CharacterView>(FindObjectsInactive.Include).Length},{worst}/{count},{collections},{_check}") + extra);
             _check = "";
         }
 
@@ -239,6 +278,52 @@ namespace Aetherforge.Diagnostics
             int solid = Physics.DefaultRaycastLayers & ~(1 << _motor.gameObject.layer);
             bool deck = Physics.Raycast(_motor.transform.position + Vector3.up, Vector3.down, out RaycastHit hit, 3f, solid, QueryTriggerInteraction.Ignore) && !(hit.collider is TerrainCollider);
             _check = (deck ? "on " : "off ") + hit.collider?.name;
+        }
+
+        private IEnumerator Sit(PlayerInteractor interactor)
+        {
+            yield return Tap(Key.E);
+            yield return Wait(4f);
+            _check = "seated " + interactor.IsSeated;
+            yield return Tap(Key.Space);
+            yield return Wait(1.2f);
+        }
+
+        private IEnumerator Carry(PlayerInteractor interactor)
+        {
+            yield return Tap(Key.E);
+            bool carrying = interactor.Carrier.IsCarrying;
+            Press(Key.W);
+            yield return Wait(3f);
+            Release(Key.W);
+            _check = "carrying " + carrying;
+            interactor.Carrier.Cancel();
+        }
+
+        private IEnumerator Drink(PlayerInteractor interactor)
+        {
+            yield return Tap(Key.E);
+            bool drank = false;
+            for (float end = Time.realtimeSinceStartup + 5f; Time.realtimeSinceStartup < end;)
+            {
+                drank |= interactor.IsGathering;
+                yield return null;
+            }
+            _check = "drank " + drank;
+        }
+
+        /// <summary>A walk through the village with the camera turning, the way a player looks around.</summary>
+        private IEnumerator Walkabout()
+        {
+            Vector3 start = _motor.transform.position;
+            Press(Key.W);
+            for (float t = 0f; t < 14f; t += Time.unscaledDeltaTime)
+            {
+                _orbit.HorizontalAxis.Value = Mathf.Sin(t * 0.5f) * 70f;
+                yield return null;
+            }
+            Release(Key.W);
+            _check = FormattableString.Invariant($"walked {Vector3.Distance(start, _motor.transform.position):F1} m");
         }
 
         private IEnumerator Sprint()

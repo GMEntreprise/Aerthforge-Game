@@ -299,6 +299,92 @@ def face_field(p, marks, kind):
 FACES = ("Soft", "Angular", "Slender", "Broad", "Marked")
 
 
+def protect_eyes(p, marks, d):
+    """The eyeballs do not move, so neither does the skin right around them."""
+    eye = marks["eye"]
+    for s in (1, -1):
+        d *= 1 - np.exp(-(((p - np.array((s * eye[0], eye[1], eye[2]))) / np.array((0.019, 0.03, 0.011))) ** 2).sum(1) / 2)[:, None]
+    return d
+
+
+def feature_fields(p, marks):
+    """One unit of each facial proportion, for the sliders of the character creator. Same falloffs as the face shapes."""
+    eye, nose, chin = marks["eye"], marks["nose"], marks["chin"]
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    side = np.sign(x)
+    ball = lambda c, r: np.exp(-((p - np.array(c)) ** 2).sum(1) / (2 * r * r))
+    front = smooth(-y, -(eye[1] + 0.075), -(eye[1] + 0.02))
+    jaw = np.exp(-((z - (chin[2] + 0.032)) / 0.026) ** 2 / 2) * front * smooth(abs(x), 0.012, 0.045)
+    cheek = np.exp(-((z - (eye[2] - 0.038)) / 0.017) ** 2 / 2) * front * smooth(abs(x), 0.022, 0.052)
+    chin_ball, nose_ball = ball(chin, 0.020), ball(nose, 0.013)
+    lip = ball((0, nose[1] + 0.013, (nose[2] + chin[2]) / 2 + 0.004), 0.016)
+    fields = {}
+    d = np.zeros_like(p); d[:, 0] = side * jaw * 0.008; fields["Jaw_Wide"] = d
+    d = np.zeros_like(p); d[:, 2] = -chin_ball * 0.008; d[:, 1] = -chin_ball * 0.003; fields["Chin_Long"] = d
+    d = np.zeros_like(p); d[:, 0] = x * nose_ball * 0.35; fields["Nose_Wide"] = d
+    d = np.zeros_like(p); d[:, 1] = -nose_ball * 0.007; fields["Nose_Long"] = d
+    d = np.zeros_like(p); d[:, 0] = side * cheek * 0.006; d[:, 2] = cheek * 0.003; fields["Cheeks_High"] = d
+    d = np.zeros_like(p); d[:, 1] = -lip * 0.0045; fields["Lips_Full"] = d
+    return {k: protect_eyes(p, marks, v) for k, v in fields.items()}
+
+
+def expression_fields(p, marks, lashes_only=False):
+    """Blinking and a few expressions, added on top of the chosen face so that it is never lost."""
+    eye, nose, chin = marks["eye"], marks["nose"], marks["chin"]
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    mouth = (nose[2] + chin[2]) / 2
+    ball = lambda c, r: np.exp(-((p - np.array(c)) ** 2).sum(1) / (2 * r * r))
+    fields = {k: np.zeros_like(p) for k in ("Blink", "Smile", "Surprise", "Curious")}
+    for s in (1, -1):
+        wx = np.exp(-((x - s * eye[0]) / 0.013) ** 2)
+        before = (y < eye[1] + 0.006).astype(float)
+        upper = smooth(z, eye[2] - 0.001, eye[2] + 0.003) * (1 - smooth(z, eye[2] + 0.010, eye[2] + 0.018)) * before * wx
+        lower = smooth(z, eye[2] - 0.013, eye[2] - 0.008) * (1 - smooth(z, eye[2] - 0.004, eye[2] - 0.001)) * before * wx
+        fields["Blink"][:, 2] += -(z - (eye[2] - 0.0065)) * upper + (eye[2] - 0.0055 - z) * 0.45 * lower
+        fields["Blink"][:, 1] += -0.0018 * upper
+        fields["Surprise"][:, 2] += 0.0016 * upper
+    if lashes_only:
+        keep_lashes = (z < eye[2] + 0.0135).astype(float)[:, None]
+        fields["Blink"] *= keep_lashes
+    brow = np.exp(-((z - (eye[2] + 0.022)) / 0.010) ** 2 / 2) * smooth(0.058 - abs(x), 0, 0.02) * (y < eye[1] + 0.02)
+    fields["Surprise"][:, 2] += 0.004 * brow
+    jaw = smooth(mouth - 0.002 - z, 0.0, 0.006) * smooth(0.045 - abs(x), 0.0, 0.015) * (y < chin[1] + 0.03)
+    fields["Surprise"][:, 2] -= 0.0028 * jaw
+    fields["Curious"][:, 2] += 0.0045 * brow * (x > 0)
+    for s in (1, -1):
+        corner = ball((s * 0.021, nose[1] + 0.016, mouth), 0.011)
+        fields["Smile"][:, 2] += 0.0058 * corner
+        fields["Smile"][:, 1] += 0.0032 * corner
+        fields["Smile"][:, 0] += s * 0.0026 * corner
+        fields["Smile"][:, 2] += 0.0024 * ball((s * 0.032, nose[1] + 0.006, eye[2] - 0.032), 0.014)
+    return fields
+
+
+def add_features(o, marks):
+    p = coords(o.data.vertices)
+    for name, field in feature_fields(p, marks).items():
+        add_key(o, name, field)
+
+
+def add_expressions(o, marks, lashes_only=False):
+    p = coords(o.data.vertices)
+    for name, field in expression_fields(p, marks, lashes_only).items():
+        add_key(o, name, field)
+
+
+def add_brow_shapes(o, marks):
+    """Arched brows rise towards the outer third; straight brows lose their curve."""
+    p = coords(o.data.vertices)
+    brow = (p[:, 2] > marks["eye"][2] + 0.0135).astype(float)
+    ax = abs(p[:, 0])
+    d = np.zeros_like(p)
+    d[:, 2] = 0.0048 * np.exp(-((ax - 0.032) / 0.011) ** 2) * brow
+    add_key(o, "Brow_Arched", d)
+    d = np.zeros_like(p)
+    d[:, 2] = -0.0028 * smooth(ax, 0.026, 0.05) * brow + 0.0012 * (1 - smooth(ax, 0.012, 0.03)) * brow
+    add_key(o, "Brow_Straight", d)
+
+
 def add_key(o, name, offset):
     if not o.data.shape_keys:
         o.shape_key_add(name="Basis", from_mix=False)
@@ -723,6 +809,10 @@ def build_body(body, donors):
     bpy.data.objects.remove(sleeves, do_unlink=True)
     parts.append(join("Apprentice_Torso", part("Ranger_Body", "Ranger_Body_Belts") + [sleeves_only]))
     parts.append(join("Gloves", part("Ranger_Arms_Bracer") + [gloves]))
+    # Two lighter styles cut from the same gloves: the fingerless mitts alone, or the bracers alone.
+    gp = coords(parts[-1].data.vertices)
+    parts.append(keep(parts[-1], abs(gp[:, 0]) > spec["wrist"] - 0.012, "Gloves_Mitts"))
+    parts.append(keep(parts[-2], abs(gp[:, 0]) < spec["wrist"] + 0.012, "Gloves_Bracers"))
     parts.append(join("Apprentice_Legs", part("Ranger_Legs")))
     parts.append(join("Apprentice_Feet", part("Ranger_Feet_Boots", "Ranger_" + spec["kneepads"])))
     parts.append(join("Hood", part("Ranger_Head_Hood")))
@@ -792,7 +882,21 @@ def build_body(body, donors):
 
     for o in (head, brows, beard):
         add_faces(o, marks)
+        add_features(o, marks)
     add_brows(brows, marks)
+    add_brow_shapes(brows, marks)
+    add_expressions(head, marks)
+    add_expressions(brows, marks, lashes_only=True)
+    add_expressions(beard, marks)
+
+    # Beard styles cut from the licensed beard, keeping its shapes and weights.
+    bq = coords(beard.data.vertices)
+    mouth = (marks["nose"][2] + marks["chin"][2]) / 2
+    goatee = keep(beard, (abs(bq[:, 0]) < 0.03) & (bq[:, 2] < mouth + 0.003), "Beard_Goatee")
+    moustache = keep(beard, (bq[:, 2] > mouth - 0.003) & (bq[:, 2] < marks["nose"][2] - 0.006) & (abs(bq[:, 0]) < 0.042), "Beard_Moustache")
+    stubble = keep(beard, np.ones(len(bq), dtype=bool), "Beard_Stubble")
+    inflate(stubble, -0.0058)
+    parts += [goatee, moustache, stubble]
 
     # Original accessories, with their own bones.
     k = spec["scarf"]

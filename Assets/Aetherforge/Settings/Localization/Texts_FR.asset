@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: Texts_FR
   m_EditorClassIdentifier: Aetherforge.Runtime::Aetherforge.Localization.TextTable
   _entries:
+  - Key: interaction.sit
+    Text: S'asseoir
+  - Key: interaction.stand
+    Text: Se lever
   - Key: hud.region
-    Text: Brumeval
+    Text: "B\xE9thel"
   - Key: hud.hints
     Text: "{Move}  se d\xE9placer  \xB7  {Sprint}  sprinter  \xB7  {Crouch}  s'accroupir  \xB7  {Jump}  sauter\n{Inventory}  inventaire  \xB7  {QuestJournal}  journal  \xB7  {Pause}  pause"
   - Key: key.none
@@ -200,7 +204,7 @@ MonoBehaviour:
   - Key: dialog.ok
     Text: Compris
   - Key: title.subtitle
-    Text: "La vall\xE9e de Brumeval"
+    Text: "B\xE9thel, vall\xE9e de la Promesse"
   - Key: title.continue
     Text: Continuer
   - Key: title.new_game
@@ -355,7 +359,7 @@ MonoBehaviour:
     Text: "Accessibilit\xE9"
   - Key: settings.tab.Interface
     Text: Interface
-  - Key: settings.English
+  - Key: settings.Language
     Text: Langue
   - Key: settings.Hints
     Text: Aide des commandes
@@ -433,6 +437,8 @@ MonoBehaviour:
     Text: "Fran\xE7ais"
   - Key: language.en
     Text: English
+  - Key: language.es
+    Text: "Espa\xF1ol"
   - Key: choice.yes
     Text: Oui
   - Key: choice.no
@@ -619,12 +625,34 @@ MonoBehaviour:
     Text: "\xC9pais"
   - Key: face.brows.thin
     Text: Fins
+  - Key: face.brows.arched
+    Text: "Arqu\xE9s"
+  - Key: face.brows.straight
+    Text: Droits
+  - Key: face.jaw
+    Text: "Largeur de la m\xE2choire"
+  - Key: face.chin
+    Text: Menton
+  - Key: face.cheeks
+    Text: Pommettes
+  - Key: face.nose_width
+    Text: Largeur du nez
+  - Key: face.nose_length
+    Text: Longueur du nez
+  - Key: face.lips
+    Text: "L\xE8vres"
   - Key: face.beard
     Text: Barbe
   - Key: face.beard.none
     Text: Aucune
   - Key: face.beard.full
     Text: Courte
+  - Key: face.beard.goatee
+    Text: Bouc
+  - Key: face.beard.moustache
+    Text: Moustache
+  - Key: face.beard.stubble
+    Text: Barbe naissante
   - Key: hair.style
     Text: Coiffure
   - Key: hair.style.short
@@ -808,7 +836,7 @@ MonoBehaviour:
   - Key: outfit.back
     Text: Sac
   - Key: preset.brumeval
-    Text: Apprenti de Brumeval
+    Text: "Apprenti de B\xE9thel"
   - Key: preset.workshop
     Text: Mains d'atelier
   - Key: preset.autumn
@@ -822,7 +850,7 @@ MonoBehaviour:
   - Key: equipment.torso.apprentice.description
     Text: "Une tunique bleue, solide et bien coup\xE9e."
   - Key: equipment.torso.apprentice.lore
-    Text: "Le bleu de Brumeval se tire d'une fleur qui ne pousse qu'au bord du ruisseau. On l'offre \xE0 ceux qui commencent leur apprentissage."
+    Text: "Le bleu de B\xE9thel se tire d'une fleur qui ne pousse qu'au bord du ruisseau. On l'offre \xE0 ceux qui commencent leur apprentissage."
   - Key: equipment.torso.artisan
     Text: Chemise de l'artisan
   - Key: equipment.torso.artisan.description
@@ -859,6 +887,18 @@ MonoBehaviour:
     Text: "Des gants de cuir \xE0 boucles, us\xE9s juste ce qu'il faut."
   - Key: equipment.hands.artisan.lore
     Text: "Une initiale est grav\xE9e \xE0 l'int\xE9rieur du poignet gauche. Elle est devenue illisible."
+  - Key: equipment.hands.mitts
+    Text: Mitaines de cuir
+  - Key: equipment.hands.mitts.description
+    Text: Des mitaines souples qui laissent les poignets libres.
+  - Key: equipment.hands.mitts.lore
+    Text: "Taill\xE9es dans les chutes des gants de l'atelier."
+  - Key: equipment.hands.bracers
+    Text: Brassards de voyage
+  - Key: equipment.hands.bracers.description
+    Text: "Des brassards lac\xE9s qui prot\xE8gent les avant-bras."
+  - Key: equipment.hands.bracers.lore
+    Text: "Les passeurs du col les portent pour \xE9carter les ronces."
   - Key: equipment.head.hood
     Text: Capuche de voyage
   - Key: equipment.head.hood.description
@@ -872,7 +912,7 @@ MonoBehaviour:
   - Key: equipment.scarf.traveler.lore
     Text: "Elle a travers\xE9 plus de cols que son propri\xE9taire."
   - Key: equipment.scarf.brumeval
-    Text: "\xC9charpe de Brumeval"
+    Text: "\xC9charpe de B\xE9thel"
   - Key: equipment.scarf.brumeval.description
     Text: "Une \xE9charpe bleue bord\xE9e de fil d'or, offerte par Elwen."
   - Key: equipment.scarf.brumeval.lore
@@ -883,3 +923,378 @@ MonoBehaviour:
     Text: "Un sac de cuir port\xE9 sur la hanche."
   - Key: equipment.back.satchel.lore
     Text: "Il reste dans le fond une carte pli\xE9e en huit, trop us\xE9e pour \xEAtre lue."
+  - Key: fish.roach
+    Text: Gardon
+  - Key: fish.roach.description
+    Text: "Un petit poisson argent\xE9, commun dans les eaux calmes."
+  - Key: fish.perch
+    Text: Perche
+  - Key: fish.perch.description
+    Text: "Ray\xE9e de vert, elle aime le courant."
+  - Key: fish.carp
+    Text: Carpe
+  - Key: fish.carp.description
+    Text: Lourde et patiente, elle tire fort.
+  - Key: fish.trout
+    Text: Truite
+  - Key: fish.trout.description
+    Text: "Tachet\xE9e, vive, elle remonte le Jabbok."
+  - Key: fish.pike
+    Text: Brochet
+  - Key: fish.pike.description
+    Text: "Il chasse au cr\xE9puscule, pr\xE8s des herbes."
+  - Key: fish.golden_trout
+    Text: "Truite dor\xE9e"
+  - Key: fish.golden_trout.description
+    Text: On ne la voit qu'aux sources, au lever du jour.
+  - Key: fish.silverfish
+    Text: Poisson d'argent
+  - Key: fish.silverfish.description
+    Text: "Il luit faiblement, comme l'\xC9clat d'Aether."
+  - Key: tool.fishing_rod
+    Text: "Canne \xE0 p\xEAche"
+  - Key: tool.fishing_rod.description
+    Text: Une canne de noisetier et une ligne de lin. Elle sert au bord de l'eau.
+  - Key: interaction.seat_taken
+    Text: "Place occup\xE9e"
+  - Key: interaction.blocked
+    Text: "Passage bloqu\xE9"
+  - Key: interaction.move_chair
+    Text: "D\xE9placer"
+  - Key: interaction.put_down
+    Text: Poser
+  - Key: interaction.rotate
+    Text: Tourner
+  - Key: interaction.put_back
+    Text: Remettre en place
+  - Key: interaction.refused.no_room
+    Text: Pas de place ici
+  - Key: interaction.refused.uneven
+    Text: Sol trop en pente
+  - Key: interaction.refused.water
+    Text: Pas dans l'eau
+  - Key: interaction.refused.blocked
+    Text: "Quelque chose g\xEAne"
+  - Key: interaction.refused.doorway
+    Text: Le passage doit rester libre
+  - Key: interaction.drink
+    Text: Boire
+  - Key: interaction.knock
+    Text: Frapper
+  - Key: interaction.mirror
+    Text: Modifier mon apparence
+  - Key: interaction.take.jar
+    Text: Ramasser la jarre
+  - Key: interaction.take.pot
+    Text: Ramasser le pot
+  - Key: interaction.take.mug
+    Text: Ramasser la chope
+  - Key: interaction.take.book
+    Text: Ramasser le livre
+  - Key: interaction.take.bucket
+    Text: Ramasser le seau
+  - Key: interaction.take.apples
+    Text: Soulever la caisse de pommes
+  - Key: interaction.take.bottle
+    Text: Ramasser la bouteille
+  - Key: interaction.take.basket
+    Text: Soulever le cageot
+  - Key: action.Secondary
+    Text: Action secondaire
+  - Key: action.Rotate
+    Text: "Tourner l'objet port\xE9"
+  - Key: action.Greet
+    Text: Saluer
+  - Key: settings.ResidentGreetings
+    Text: Salutations des habitants
+  - Key: settings.GreetingInterval
+    Text: "D\xE9lai entre deux salutations"
+  - Key: settings.Subtitles
+    Text: Sous-titres
+  - Key: settings.VoiceVolume
+    Text: Volume des voix
+  - Key: npc.greeting.hello
+    Text: Bonjour !
+  - Key: npc.greeting.good_morning
+    Text: "Bonjour, quelle belle matin\xE9e !"
+  - Key: npc.greeting.good_evening
+    Text: Bonsoir !
+  - Key: npc.greeting.welcome_back
+    Text: Heureux de te revoir !
+  - Key: npc.greeting.enjoy_walk
+    Text: Bonne promenade !
+  - Key: npc.greeting.goodbye
+    Text: "\xC0 bient\xF4t !"
+  - Key: npc.knock.answer
+    Text: J'arrive !
+  - Key: npc.knock.nobody
+    Text: "Personne ne r\xE9pond."
+  - Key: resident.mael.name
+    Text: "Ma\xEBl"
+  - Key: resident.mael.role
+    Text: Artisan
+  - Key: resident.lina.name
+    Text: Lina
+  - Key: resident.lina.role
+    Text: Fleuriste
+  - Key: resident.orin.name
+    Text: Orin
+  - Key: resident.orin.role
+    Text: Marchand
+  - Key: resident.alba.name
+    Text: Alba
+  - Key: resident.alba.role
+    Text: Habitante
+  - Key: resident.tobias.name
+    Text: Tobias
+  - Key: resident.tobias.role
+    Text: Charpentier
+  - Key: resident.mira.name
+    Text: Mira
+  - Key: resident.mira.role
+    Text: "Boulang\xE8re"
+  - Key: resident.elian.name
+    Text: Elian
+  - Key: resident.elian.role
+    Text: Voyageur
+  - Key: resident.neria.name
+    Text: "N\xE9ria"
+  - Key: resident.neria.role
+    Text: Herboriste
+  - Key: resident.mael.talk
+    Text: "Parler \xE0 Ma\xEBl"
+  - Key: resident.lina.talk
+    Text: "Parler \xE0 Lina"
+  - Key: resident.orin.talk
+    Text: "Parler \xE0 Orin"
+  - Key: resident.alba.talk
+    Text: "Parler \xE0 Alba"
+  - Key: resident.tobias.talk
+    Text: "Parler \xE0 Tobias"
+  - Key: resident.mira.talk
+    Text: "Parler \xE0 Mira"
+  - Key: resident.elian.talk
+    Text: "Parler \xE0 Elian"
+  - Key: resident.neria.talk
+    Text: "Parler \xE0 N\xE9ria"
+  - Key: resident.mael.reply
+    Text: Le bois du pont a bien tenu cet hiver.
+  - Key: resident.lina.reply
+    Text: "Les fleurs bleues pr\xE9f\xE8rent l'ombre du matin."
+  - Key: resident.orin.reply
+    Text: Les pommes viennent du verger en amont.
+  - Key: resident.alba.reply
+    Text: "Il y a encore de la place \xE0 c\xF4t\xE9 de moi."
+  - Key: resident.tobias.reply
+    Text: "Ces planches s\xE8chent depuis le printemps."
+  - Key: resident.mira.reply
+    Text: "La premi\xE8re fourn\xE9e est pour les l\xE8ve-t\xF4t."
+  - Key: resident.elian.reply
+    Text: "Ce sentier rejoint la vieille arche, para\xEEt-il."
+  - Key: resident.neria.reply
+    Text: "La menthe sauvage pousse pr\xE8s de l'eau."
+  - Key: region.promise.name
+    Text: "Vall\xE9e de la Promesse"
+  - Key: place.bethel.name
+    Text: "B\xE9thel"
+  - Key: place.ancient_arch.name
+    Text: Guilgal, l'arche ancienne
+  - Key: place.jabbok_bridge.name
+    Text: Pont du Jabbok
+  - Key: place.watchers_path.name
+    Text: Sentier des Veilleurs
+  - Key: place.heights.name
+    Text: "Hauts de la Lumi\xE8re"
+  - Key: place.inn.name
+    Text: Auberge
+  - Key: place.workshop.name
+    Text: Atelier de l'artisan
+  - Key: place.weaver.name
+    Text: Maison du tisserand
+  - Key: place.miller.name
+    Text: Maison du meunier
+  - Key: place.gatehouse.name
+    Text: Maison de garde
+  - Key: place.fishing.bridge.name
+    Text: Remous du pont
+  - Key: place.fishing.rapids.name
+    Text: Rapides du Jabbok
+  - Key: place.fishing.spring.name
+    Text: Sources de Vie
+  - Key: place.discovered
+    Text: "Lieu d\xE9couvert"
+  - Key: river.jabbok
+    Text: "Rivi\xE8re du Jabbok"
+  - Key: hud.day
+    Text: "Jour {0} \xB7 {1}"
+  - Key: journal.track
+    Text: Suivre l'objectif
+  - Key: journal.tracked
+    Text: Objectif suivi
+  - Key: hud.discovered
+    Text: "Lieu d\xE9couvert"
+  - Key: weather.Clear
+    Text: "Temps d\xE9gag\xE9"
+  - Key: weather.Cloudy
+    Text: Ciel couvert
+  - Key: weather.LightFog
+    Text: "Brume l\xE9g\xE8re"
+  - Key: weather.LightRain
+    Text: Pluie fine
+  - Key: hud.objective
+    Text: "Objectif \xB7 {0} m"
+  - Key: hud.waypoint
+    Text: "Rep\xE8re \xB7 {0} m"
+  - Key: map.title
+    Text: Carte
+  - Key: map.centre
+    Text: Centrer sur moi
+  - Key: map.waypoint_set
+    Text: "Poser un rep\xE8re"
+  - Key: map.waypoint_clear
+    Text: "Retirer le rep\xE8re"
+  - Key: map.track
+    Text: Suivre l'objectif
+  - Key: map.filter.places
+    Text: Lieux
+  - Key: map.filter.people
+    Text: Habitants
+  - Key: map.filter.fishing
+    Text: "P\xEAche"
+  - Key: map.legend.player
+    Text: Vous
+  - Key: map.legend.quest
+    Text: "Qu\xEAte"
+  - Key: map.legend.waypoint
+    Text: "Rep\xE8re"
+  - Key: map.unexplored
+    Text: "Territoire inexplor\xE9"
+  - Key: action.Map
+    Text: Carte
+  - Key: book.Map
+    Text: Carte
+  - Key: tutorial.move.title
+    Text: Premiers pas
+  - Key: tutorial.move.text
+    Text: "{Move}  se d\xE9placer"
+  - Key: tutorial.camera.title
+    Text: Regarder autour
+  - Key: tutorial.camera.text
+    Text: "{Look}  orienter la cam\xE9ra"
+  - Key: tutorial.zoom.title
+    Text: Distance
+  - Key: tutorial.zoom.text
+    Text: "{Zoom}  rapprocher ou \xE9loigner la cam\xE9ra"
+  - Key: tutorial.interact.title
+    Text: Agir
+  - Key: tutorial.interact.text
+    Text: "{Interact}  pr\xE8s d'un objet ou d'une personne"
+  - Key: tutorial.map.title
+    Text: La carte
+  - Key: tutorial.map.text
+    Text: "{Map}  ouvrir la carte de la vall\xE9e"
+  - Key: tutorial.greet.title
+    Text: Saluer
+  - Key: tutorial.greet.text
+    Text: '{Greet}  saluer un habitant'
+  - Key: tutorial.sit.title
+    Text: Se reposer
+  - Key: tutorial.sit.text
+    Text: '{Interact}  s''asseoir sur un banc'
+  - Key: tutorial.carry.title
+    Text: Porter
+  - Key: tutorial.carry.text
+    Text: '{Interact}  ramasser une jarre, {Interact}  la poser'
+  - Key: tutorial.journal.title
+    Text: Le journal
+  - Key: tutorial.journal.text
+    Text: '{QuestJournal}  ouvrir le journal'
+  - Key: tutorial.fish.title
+    Text: "La p\xEAche"
+  - Key: tutorial.fish.text
+    Text: '{Interact}  lancer, attendre que le bouchon plonge, {Interact}  ferrer, puis maintenir pour remonter sans trop tendre la ligne'
+  - Key: tutorial.skip
+    Text: Passer
+  - Key: key.mouse
+    Text: Souris
+  - Key: key.wheel
+    Text: Molette
+  - Key: key.RS
+    Text: Stick droit
+  - Key: key.dpad_vertical
+    Text: Croix haut/bas
+  - Key: settings.Tutorials
+    Text: Tutoriels
+  - Key: settings.ReplayTutorials
+    Text: Revoir les tutoriels
+  - Key: settings.HudMode
+    Text: Interface en jeu
+  - Key: settings.MinimapRotation
+    Text: Mini-carte tournante
+  - Key: settings.SubtitleBackground
+    Text: Fond des sous-titres
+  - Key: settings.FishingAssist
+    Text: "P\xEAche assist\xE9e"
+  - Key: choice.full
+    Text: "Compl\xE8te"
+  - Key: choice.minimal
+    Text: Minimale
+  - Key: choice.hidden
+    Text: "Masqu\xE9e"
+  - Key: interaction.fish
+    Text: "P\xEAcher"
+  - Key: interaction.take_rod
+    Text: "Prendre la canne \xE0 p\xEAche"
+  - Key: interaction.need_rod
+    Text: "Il faut une canne \xE0 p\xEAche"
+  - Key: fishing.cast
+    Text: Lancer
+  - Key: fishing.strike
+    Text: Ferrer
+  - Key: fishing.collect
+    Text: Ranger le poisson
+  - Key: fishing.waiting
+    Text: "Attendre la touche\u2026"
+  - Key: fishing.bite
+    Text: "\xC7a mord ! Ferrer"
+  - Key: fishing.reel
+    Text: Maintenir pour remonter
+  - Key: fishing.tension
+    Text: Tension de la ligne
+  - Key: fishing.tension.low
+    Text: faible
+  - Key: fishing.tension.good
+    Text: bonne
+  - Key: fishing.tension.high
+    Text: trop forte !
+  - Key: fishing.caught
+    Text: 'Pris : {0}'
+  - Key: fishing.escaped
+    Text: "Le poisson s'est \xE9chapp\xE9."
+  - Key: fishing.snapped
+    Text: "La ligne a cass\xE9."
+  - Key: fishing.nothing
+    Text: "Rien ne vit ici \xE0 cette heure."
+  - Key: fishing.full
+    Text: 'Sac plein : le poisson reste au bout de la ligne.'
+  - Key: fishing.stop
+    Text: Ranger la canne
+  - Key: resident.about_bethel
+    Text: "Parle-moi de B\xE9thel."
+  - Key: resident.where_fish
+    Text: "O\xF9 puis-je p\xEAcher ?"
+  - Key: resident.need_help
+    Text: As-tu besoin d'aide ?
+  - Key: resident.goodbye
+    Text: "\xC0 bient\xF4t."
+  - Key: resident.ask_more
+    Text: J'ai une autre question.
+  - Key: resident.greeting
+    Text: Que puis-je faire pour toi ?
+  - Key: resident.bethel_answer
+    Text: "B\xE9thel, la maison de Dieu, disaient les anciens. On y arrive fatigu\xE9, on en repart le c\u0153ur l\xE9ger."
+  - Key: resident.fish_answer
+    Text: "Au remous sous le pont, l'eau est calme. Les rapides, \xE0 l'ouest, sont pour les truites. Une canne attend pr\xE8s du ponton."
+  - Key: resident.help_answer
+    Text: Pas pour l'instant, merci. Mais Elwen, au pont, cherche quelqu'un de curieux.
+  Fallback: {fileID: 0}

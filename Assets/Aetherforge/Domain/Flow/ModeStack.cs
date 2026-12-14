@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Aetherforge.Domain.Flow
 {
-    public enum GameMode { Exploring, Inventory, Character, Journal, Dialogue, Paused, Settings, Rebinding }
+    public enum GameMode { Exploring, Inventory, Character, Journal, Dialogue, Paused, Settings, Rebinding, Map }
 
     /// <summary>Nested control contexts. Leaving one always restores the one underneath.</summary>
     public sealed class ModeStack
@@ -35,7 +35,7 @@ namespace Aetherforge.Domain.Flow
             return true;
         }
 
-        public static bool IsPanel(GameMode mode) => mode == GameMode.Inventory || mode == GameMode.Character || mode == GameMode.Journal;
+        public static bool IsPanel(GameMode mode) => mode == GameMode.Inventory || mode == GameMode.Character || mode == GameMode.Journal || mode == GameMode.Map;
 
         private static bool CanEnter(GameMode from, GameMode to)
         {
@@ -47,7 +47,8 @@ namespace Aetherforge.Domain.Flow
                 case GameMode.Settings: return from == GameMode.Paused || IsPanel(from);
                 case GameMode.Inventory:
                 case GameMode.Character:
-                case GameMode.Journal: return from == GameMode.Exploring || IsPanel(from);
+                case GameMode.Journal:
+                case GameMode.Map: return from == GameMode.Exploring || IsPanel(from);
                 default: return from == GameMode.Exploring;
             }
         }

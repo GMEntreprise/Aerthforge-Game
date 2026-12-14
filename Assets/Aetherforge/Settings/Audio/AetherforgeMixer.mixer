@@ -80,6 +80,25 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!243 &-4999014495869118849
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Voices
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 2f3c5a16eae12419a99b5b107d1e693a
+  m_Children: []
+  m_Volume: 47798f3bb0021425db64448fdd1059e1
+  m_Pitch: 3eadd891909a741898a179055849c8f3
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 4713465276410160989}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!243 &-995771425753882989
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -125,6 +144,8 @@ AudioMixerController:
     name: MusicVolume
   - guid: 0337c593e5f924edc993ce6647c1563d
     name: UIVolume
+  - guid: 47798f3bb0021425db64448fdd1059e1
+    name: VoicesVolume
   m_AudioMixerGroupViews: []
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -142,6 +163,7 @@ AudioMixerGroupController:
   - {fileID: -5652245371376502164}
   - {fileID: 4983364275525090383}
   - {fileID: -5142935115816783217}
+  - {fileID: -4999014495869118849}
   m_Volume: 3873a8b65d37d41f18217eb05c6b5b8c
   m_Pitch: d9127483c091847ba99801eb3a637f61
   m_Send: 00000000000000000000000000000000
@@ -176,6 +198,20 @@ AudioMixerSnapshotController:
   m_SnapshotID: e6acb2d8b46234af18a6d8615b5fe5dc
   m_FloatValues: {}
   m_TransitionOverrides: {}
+--- !u!244 &4713465276410160989
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 5e188198a13454c0aaf19bc76b553b87
+  m_EffectName: Attenuation
+  m_MixLevel: 7c4657c9244ae43248e980c0adf328c3
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &4983364275525090383
 AudioMixerGroupController:
   m_ObjectHideFlags: 0

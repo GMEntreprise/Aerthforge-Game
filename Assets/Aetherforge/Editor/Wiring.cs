@@ -30,9 +30,12 @@ namespace Aetherforge.EditorTools
                     break;
                 case Object reference: property.objectReferenceValue = reference; break;
                 case string text: property.stringValue = text; break;
+                case bool flag: property.boolValue = flag; break;
+                case int number when property.propertyType == SerializedPropertyType.Boolean: property.boolValue = number != 0; break;
                 case int number: property.intValue = number; break;
                 case float number: property.floatValue = number; break;
                 case UnityEngine.Vector3 vector: property.vector3Value = vector; break;
+                case UnityEngine.Quaternion rotation: property.quaternionValue = rotation; break;
                 default: throw new NotSupportedException(value.GetType().Name);
             }
         }

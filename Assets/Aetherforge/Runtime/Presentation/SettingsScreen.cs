@@ -165,7 +165,7 @@ namespace Aetherforge.Presentation
 
         private string Describe(SettingDefinition definition, float value)
         {
-            CultureInfo culture = CultureInfo.GetCultureInfo(Settings.IsOn(SettingId.English) ? "en-GB" : "fr-FR");
+            CultureInfo culture = CultureInfo.GetCultureInfo(Settings.Index(SettingId.Language) switch { 2 => "es-ES", 1 => "en-GB", _ => "fr-FR" });
             switch (definition.Format)
             {
                 case "%": return Mathf.RoundToInt(value * 100f) + " %";

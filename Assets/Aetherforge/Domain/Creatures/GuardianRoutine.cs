@@ -7,11 +7,12 @@ namespace Aetherforge.Domain.Creatures
     /// <summary>Daily routine of a villager. Walking is done elsewhere; this only decides what comes next.</summary>
     public sealed class GuardianRoutine
     {
-        private const float GreetDistance = 4.5f, CompanyDistance = 2.8f, ForgetDistance = 7f, GreetCooldown = 25f, MaxWalk = 30f;
+        private const float GreetDistance = 4.5f, CompanyDistance = 2.8f, ForgetDistance = 7f, GreetCooldown = 75f, MaxWalk = 30f;
 
         private readonly int _waypoints;
         private readonly Random _random;
         private float _left, _cooldown;
+        private bool _greetedThisVisit;
 
         public GuardianRoutine(int waypoints, Random random)
         {
@@ -38,14 +39,16 @@ namespace Aetherforge.Domain.Creatures
             if (Phase == GuardianPhase.Dialogue) return;
             _left -= deltaTime;
             _cooldown -= deltaTime;
+            if (playerDistance > ForgetDistance) _greetedThisVisit = false;
 
             if (Phase == GuardianPhase.GreetPlayer)
             {
                 if (_left <= 0f || playerDistance > ForgetDistance) Enter(GuardianPhase.ReturnToRoutine, 1f);
                 return;
             }
-            if (playerDistance < GreetDistance && _cooldown <= 0f)
+            if (!_greetedThisVisit && playerDistance < GreetDistance && _cooldown <= 0f)
             {
+                _greetedThisVisit = true;
                 _cooldown = GreetCooldown;
                 Enter(GuardianPhase.GreetPlayer, 6f);
                 return;

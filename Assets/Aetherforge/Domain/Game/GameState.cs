@@ -20,12 +20,31 @@ namespace Aetherforge.Domain.Game
             Equipment = new EquipmentState(Inventory, catalog, EquipmentSlot.Torso, EquipmentSlot.Legs);
             World = new WorldState();
             Quests = new QuestLog(quests, Inventory, World);
+            Objects = new WorldObjects();
+            Places = new Reservations();
+            Greetings = new GreetingDirector(new GreetingRules());
+            Clock = new WorldClock();
+            Weather = new WeatherState(new Random());
+            Locations = new PlaceRegistry();
+            Tutorials = new Activities.TutorialTracker(Activities.TutorialTracker.Standard);
         }
 
         public InventoryState Inventory { get; }
         public EquipmentState Equipment { get; }
         public WorldState World { get; }
         public QuestLog Quests { get; }
+        /// <summary>Furniture and portable objects the player can move.</summary>
+        public WorldObjects Objects { get; }
+        /// <summary>Seats and spots held by the player or a resident. Not saved: nobody sits after loading.</summary>
+        public Reservations Places { get; }
+        public GreetingDirector Greetings { get; }
+        public WorldClock Clock { get; }
+        public WeatherState Weather { get; }
+        /// <summary>Named places, discoveries and the waypoint.</summary>
+        public PlaceRegistry Locations { get; }
+        public Activities.TutorialTracker Tutorials { get; }
+        /// <summary>The quest whose objective the HUD, the journal and the map all show.</summary>
+        public string TrackedQuest { get; set; }
 
         public void Explore(string place) => World.Set(WorldFact.Explored, place);
 
@@ -49,6 +68,13 @@ namespace Aetherforge.Domain.Game
             data.OpenedChests = World.All(WorldFact.ChestOpened);
             data.OpenDoors = World.All(WorldFact.DoorOpen);
             data.ExploredPlaces = World.All(WorldFact.Explored);
+            Objects.WriteTo(data);
+            Greetings.WriteTo(data);
+            Clock.WriteTo(data);
+            Weather.WriteTo(data);
+            Locations.WriteTo(data);
+            Tutorials.WriteTo(data);
+            data.TrackedQuest = TrackedQuest;
         }
 
         /// <summary>Loads a save. Entries that no longer exist in the game are skipped instead of failing the load.</summary>
@@ -58,6 +84,13 @@ namespace Aetherforge.Domain.Game
             World.Restore(WorldFact.ChestOpened, data.OpenedChests);
             World.Restore(WorldFact.DoorOpen, data.OpenDoors);
             World.Restore(WorldFact.Explored, data.ExploredPlaces);
+            Objects.ReadFrom(data);
+            Greetings.ReadFrom(data);
+            Clock.ReadFrom(data);
+            Weather.ReadFrom(data);
+            Locations.ReadFrom(data);
+            Tutorials.ReadFrom(data);
+            TrackedQuest = data.TrackedQuest;
 
             Inventory.Clear();
             Equipment.Clear();

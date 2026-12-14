@@ -12,7 +12,7 @@ namespace Aetherforge.Character
     /// <summary>The only component that reads named input actions.</summary>
     public sealed class PlayerInputReader : MonoBehaviour
     {
-        private InputAction _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _inventory, _character, _journal, _pause, _toggleWalk, _autoWalk;
+        private InputAction _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _inventory, _character, _journal, _pause, _toggleWalk, _autoWalk, _secondary, _rotate, _greet, _map;
         private readonly List<(InputAction action, Action<InputAction.CallbackContext> handler)> _handlers = new List<(InputAction, Action<InputAction.CallbackContext>)>();
         private InputAction _cancel, _nextTab, _previousTab;
         private InputActionMap _ui;
@@ -22,6 +22,7 @@ namespace Aetherforge.Character
 
         public event Action JumpPressed, InteractPressed, InventoryPressed, CharacterPressed, JournalPressed, PausePressed, CancelPressed, NextTabPressed, PreviousTabPressed;
         public event Action CrouchPressed, CrouchReleased, SprintPressed;
+        public event Action SecondaryPressed, RotatePressed, GreetPressed, MapPressed;
         public event Action DeviceChanged;
 
         public bool GameplayEnabled { get; private set; }
@@ -44,6 +45,9 @@ namespace Aetherforge.Character
         public Gait Gait => Sprint ? Gait.Sprint : WalkToggled || AutoWalking ? Gait.SlowWalk : _settings.IsOn(SettingId.WalkByDefault) ? Gait.Walk : Gait.Run;
 
         /// <summary>Mouse motion is a per-frame distance; the stick is a rate.</summary>
+        /// <summary>The interact control is held down, for actions that last (reeling a fish).</summary>
+        public bool InteractHeld => GameplayEnabled && _interact.IsPressed();
+
         public Vector2 Look
         {
             get
@@ -88,6 +92,10 @@ namespace Aetherforge.Character
             _pause = gameplay.FindAction("Pause", true);
             _toggleWalk = gameplay.FindAction("ToggleWalk", true);
             _autoWalk = gameplay.FindAction("AutoWalk", true);
+            _secondary = gameplay.FindAction("Secondary", true);
+            _rotate = gameplay.FindAction("Rotate", true);
+            _greet = gameplay.FindAction("Greet", true);
+            _map = gameplay.FindAction("Map", true);
             _cancel = _ui.FindAction("Cancel", true);
             _nextTab = _ui.FindAction("NextTab", true);
             _previousTab = _ui.FindAction("PreviousTab", true);
@@ -99,6 +107,10 @@ namespace Aetherforge.Character
             Listen(_sprint, OnSprint);
             Listen(_toggleWalk, () => WalkToggled = !WalkToggled);
             Listen(_autoWalk, () => AutoWalking = !AutoWalking);
+            Listen(_secondary, () => SecondaryPressed?.Invoke());
+            Listen(_rotate, () => RotatePressed?.Invoke());
+            Listen(_greet, () => GreetPressed?.Invoke());
+            Listen(_map, () => MapPressed?.Invoke());
             Listen(_inventory, () => InventoryPressed?.Invoke());
             Listen(_character, () => CharacterPressed?.Invoke());
             Listen(_journal, () => JournalPressed?.Invoke());
@@ -151,7 +163,7 @@ namespace Aetherforge.Character
         public void SetGameplayEnabled(bool value)
         {
             GameplayEnabled = value;
-            foreach (InputAction action in new[] { _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _toggleWalk, _autoWalk }) Enable(action, value);
+            foreach (InputAction action in new[] { _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _toggleWalk, _autoWalk, _secondary, _rotate, _greet }) Enable(action, value);
             if (value)
             {
                 _ui.Disable();
@@ -168,7 +180,7 @@ namespace Aetherforge.Character
         /// <summary>These keys also close their own panel, so they stay active while one is open.</summary>
         public void SetPanelKeysEnabled(bool value)
         {
-            foreach (InputAction action in new[] { _inventory, _character, _journal, _pause }) Enable(action, value);
+            foreach (InputAction action in new[] { _inventory, _character, _journal, _pause, _map }) Enable(action, value);
         }
 
         private static void Enable(InputAction action, bool value)

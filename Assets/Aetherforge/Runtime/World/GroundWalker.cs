@@ -6,6 +6,7 @@ namespace Aetherforge.World
     public sealed class GroundWalker
     {
         private static readonly Collider[] Hits = new Collider[8];
+        private static readonly float[] Sidesteps = { 40f, -40f, 80f, -80f };
 
         private readonly Transform _body;
         private readonly LayerMask _ground;
@@ -27,11 +28,14 @@ namespace Aetherforge.World
         public float Speed { get; private set; }
         public float TurnRate { get; private set; }
         public bool HasArrived => !_destination.HasValue;
+        /// <summary>The last destination was abandoned because something stood in the way.</summary>
+        public bool GaveUp { get; private set; }
 
         public void GoTo(Vector3 destination)
         {
             _destination = destination;
             _stuck = 0f;
+            GaveUp = false;
         }
 
         public void Stop() => _destination = null;
@@ -62,33 +66,59 @@ namespace Aetherforge.World
             Speed = Mathf.MoveTowards(Speed, target, (target > Speed ? 4f : 7f) * deltaTime);
             if (Speed < 0.01f) return;
             Vector3 next = _body.position + _body.forward * (Speed * deltaTime);
-            if (CanStand(next, out RaycastHit hit)) _body.position = hit.point;
-            else
+            // A long step (distant residents are updated rarely) ends on the destination instead of overshooting it.
+            if (_destination.HasValue)
             {
-                // Something is in the way: give up on this point instead of pushing against it forever.
-                Speed = 0f;
-                if ((_stuck += deltaTime) > 0.4f) _destination = null;
+                Vector3 left = _destination.Value - _body.position;
+                left.y = 0f;
+                if (Speed * deltaTime >= left.magnitude)
+                {
+                    next = new Vector3(_destination.Value.x, _body.position.y, _destination.Value.z);
+                    _destination = null;
+                }
+            }
+            if (CanStand(next, out RaycastHit hit))
+            {
+                _body.position = hit.point;
+                _stuck = 0f;
+                return;
+            }
+            // Someone in the way: step around them, slower, before considering the place unreachable.
+            Vector3 travel = next - _body.position;
+            foreach (float angle in Sidesteps)
+            {
+                Vector3 around = _body.position + Quaternion.Euler(0f, angle, 0f) * travel * 0.7f;
+                if (!CanStand(around, out hit)) continue;
+                _body.position = hit.point;
+                _stuck += deltaTime * 0.25f;
+                return;
+            }
+            Speed = 0f;
+            if ((_stuck += deltaTime) > 1.5f)
+            {
+                _destination = null;
+                GaveUp = true;
             }
         }
 
-        /// <summary>Dry, gentle, unobstructed ground.</summary>
-        public bool CanStand(Vector3 position, out RaycastHit hit)
+        /// <summary>Dry, gentle, unobstructed ground; people count as obstacles unless only the layout matters.</summary>
+        public bool CanStand(Vector3 position, out RaycastHit hit, bool countBodies = true)
         {
             if (!TryGround(position, out hit) || hit.normal.y < 0.8f || hit.point.y < _waterLevel) return false;
-            int count = Physics.OverlapSphereNonAlloc(hit.point + Vector3.up * (_radius + 0.35f), _radius, Hits, _ground | _bodies, QueryTriggerInteraction.Ignore);
+            int count = Physics.OverlapSphereNonAlloc(hit.point + Vector3.up * (_radius + 0.35f), _radius, Hits, countBodies ? _ground | _bodies : (int)_ground, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
                 if (!(Hits[i] is TerrainCollider) && !Hits[i].transform.IsChildOf(_body)) return false;
             return true;
         }
 
-        /// <summary>Checks a straight walk, metre by metre.</summary>
+        /// <summary>Checks a straight walk against the layout, metre by metre. People move, so they are not counted.</summary>
         public bool IsPathClear(Vector3 destination)
         {
             Vector3 start = _body.position, offset = destination - start;
             offset.y = 0f;
             int steps = Mathf.Max(1, Mathf.CeilToInt(offset.magnitude / 0.8f));
             for (int i = 1; i <= steps; i++)
-                if (!CanStand(start + offset * ((float)i / steps), out _)) return false;
+                if (!CanStand(start + offset * ((float)i / steps), out _, false)) return false;
             return true;
         }
 

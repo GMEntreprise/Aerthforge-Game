@@ -82,11 +82,32 @@ Label { padding: 0; margin: 0; }
     -unity-text-align: middle-center;
 }
 .prompt-text { font-size: var(--lead); }
+.prompt-row { flex-direction: row; align-items: center; }
+.prompt-more { flex-direction: row; align-items: center; }
+.prompt-more > .prompt-row { margin-left: 18px; }
+.prompt-more .prompt-text { font-size: var(--body); opacity: 0.86; }
+.prompt-refused .prompt-text { -unity-font-style: italic; opacity: 0.8; }
+.prompt-refused .key { display: none; }
+
+/* Words spoken by residents: under the action line, never over the centre of the screen. */
+.subtitle {
+    position: absolute;
+    bottom: 17%;
+    align-self: center;
+    max-width: 60%;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 16px;
+    background-color: rgba(10, 14, 22, 0.55);
+    border-radius: 4px;
+}
+.subtitle-speaker { color: rgb(226, 196, 132); margin-right: 10px; font-size: var(--body); -unity-font-style: bold; }
+.subtitle-text { color: rgb(240, 234, 220); font-size: var(--body); white-space: normal; }
 
 .toast {
     position: absolute;
-    top: 11%;
-    align-self: center;
+    top: 48px;
+    right: 48px;
     flex-direction: row;
     align-items: center;
     padding: 10px 26px 10px 16px;
@@ -309,3 +330,111 @@ Label { padding: 0; margin: 0; }
 .dialogue-text { white-space: pre-wrap; font-size: var(--lead); margin-bottom: 18px; min-height: 70px; }
 .dialogue-choice { -unity-text-align: middle-left; min-height: 48px; margin: 4px 0; font-size: var(--body); }
 .dialogue-choice:disabled { opacity: 0.75; }
+
+
+/* ---------------------------------------------------------------- phase 2.6: world status, minimap, map, tutorials */
+
+/* Controls reminder: bottom right, small; the place name now lives with the minimap. */
+.hints { left: auto; right: 48px; bottom: 40px; align-items: flex-end; }
+.hints .region, .hints .rule { display: none; }
+.hint-text { -unity-text-align: upper-right; font-size: var(--small); }
+
+.world-status {
+    position: absolute;
+    left: 40px; bottom: 36px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.status-lines { margin-bottom: 10px; padding: 6px 12px; background-color: rgba(10, 16, 28, 0.42); border-left-width: 2px; border-left-color: rgb(198, 164, 106); }
+.status-line { font-size: var(--small); color: rgb(232, 223, 200); text-shadow: 0 1px 4px rgba(8, 13, 26, 0.9); white-space: normal; max-width: 320px; }
+.status-place { font-size: var(--lead); color: rgb(198, 164, 106); -unity-font-style: bold; }
+.status-goal { color: rgb(240, 200, 120); }
+.minimap {
+    width: 200px; height: 200px;
+    border-radius: 100px;
+    overflow: hidden;
+    border-width: 3px;
+    border-color: rgb(198, 164, 106);
+    background-color: rgb(48, 75, 60);
+}
+.minimap-map { position: absolute; -unity-background-scale-mode: stretch-to-fill; }
+.minimap-markers { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.minimap-player {
+    position: absolute; left: 100px; top: 100px;
+    width: 16px; height: 16px;
+    translate: -50% -50%;
+    border-top-width: 4px; border-left-width: 4px;
+    border-color: rgb(255, 255, 255);
+    rotate: 45deg;
+}
+.minimap-north { position: absolute; translate: -50% -50%; color: rgb(232, 223, 200); font-size: 16px; -unity-font-style: bold; text-shadow: 0 1px 3px rgb(0, 0, 0); }
+
+.marker { position: absolute; width: 10px; height: 10px; translate: -50% -50%; border-radius: 5px; }
+.marker-quest { width: 14px; height: 14px; border-radius: 0; rotate: 45deg; background-color: rgb(240, 196, 96); border-width: 2px; border-color: rgb(40, 30, 10); }
+.marker-waypoint { width: 14px; height: 14px; border-radius: 7px; border-width: 3px; border-color: rgb(255, 255, 255); background-color: rgb(196, 70, 60); }
+.marker-place { width: 9px; height: 9px; border-radius: 0; background-color: rgb(232, 223, 200); border-width: 1px; border-color: rgb(30, 30, 30); }
+.marker-building { width: 8px; height: 8px; border-radius: 0; background-color: rgb(150, 100, 60); border-width: 1px; border-color: rgb(240, 230, 210); }
+.marker-person { width: 8px; height: 8px; background-color: rgb(110, 200, 190); border-width: 1px; border-color: rgb(20, 40, 40); }
+.marker-fishing { width: 11px; height: 11px; background-color: rgb(69, 108, 121); border-width: 2px; border-color: rgb(232, 223, 200); }
+.marker-player { width: 14px; height: 14px; background-color: rgb(255, 255, 255); border-width: 3px; border-color: rgb(23, 44, 64); }
+.marker-pinned { opacity: 0.85; scale: 0.85 0.85; }
+
+.map-screen {
+    position: absolute;
+    left: 6%; right: 6%; top: 6%; bottom: 6%;
+    padding: 22px 26px;
+    background-color: rgba(232, 223, 200, 0.97);
+    border-width: 3px;
+    border-color: rgb(120, 90, 50);
+    border-radius: 6px;
+}
+.map-title { font-size: var(--head); color: rgb(60, 40, 20); -unity-font-style: bold; margin-bottom: 10px; }
+.map-frame { flex-grow: 1; overflow: hidden; border-width: 2px; border-color: rgb(120, 90, 50); background-color: rgb(200, 188, 160); }
+.map-image { position: absolute; -unity-background-scale-mode: stretch-to-fill; -unity-background-image-tint-color: rgb(236, 220, 186); }
+.map-markers { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.map-marker { scale: 1.3 1.3; }
+.map-label { position: absolute; left: 12px; top: -8px; font-size: var(--small); color: rgb(40, 28, 14); white-space: nowrap; -unity-font-style: bold; text-shadow: 0 0 3px rgb(240, 232, 214); }
+.map-cross { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; translate: -50% -50%; border-width: 1px; border-color: rgba(60, 40, 20, 0.6); }
+.map-bar { flex-direction: row; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.map-bar .action { min-height: 40px; margin: 0 8px 0 0; }
+.map-filter { opacity: 0.6; }
+.map-filter.selected { opacity: 1; }
+.map-legend { flex-direction: row; align-items: center; margin-left: 16px; }
+.legend-swatch { position: relative; translate: 0 0; margin: 0 6px 0 14px; }
+.legend-label { color: rgb(40, 28, 14); font-size: var(--small); }
+
+.tutorial {
+    position: absolute;
+    left: 40px; top: 40px;
+    max-width: 460px;
+    padding: 10px 16px 12px 14px;
+    background-color: rgba(10, 16, 28, 0.55);
+    border-left-width: 3px;
+    border-left-color: rgb(198, 164, 106);
+}
+.tutorial-title { font-size: var(--body); color: rgb(198, 164, 106); -unity-font-style: bold; }
+.tutorial-text { font-size: var(--body); color: rgb(232, 223, 200); white-space: normal; }
+
+/* In-game interface: minimal keeps the minimap and the actions; hidden keeps only the actions and the words. */
+.hud-minimal .status-lines, .hud-minimal .tutorial, .hud-minimal .hints { display: none; }
+.hud-hidden .world-status, .hud-hidden .tutorial, .hud-hidden .hints { display: none; }
+.subtitle-plain .subtitle { background-color: rgba(0, 0, 0, 0); }
+
+/* Fishing gauge. */
+.fishing { position: absolute; bottom: 24%; align-self: center; width: 420px; padding: 10px 16px; background-color: rgba(10, 16, 28, 0.6); border-radius: 4px; }
+.fishing-state { color: rgb(232, 223, 200); font-size: var(--body); -unity-text-align: middle-center; }
+.fishing-gauge { height: 14px; margin-top: 8px; background-color: rgba(232, 223, 200, 0.25); border-width: 1px; border-color: rgb(232, 223, 200); }
+.fishing-fill { height: 100%; background-color: rgb(110, 200, 140); }
+.fishing-fill.high { background-color: rgb(220, 90, 70); }
+.fishing-tension { color: rgb(232, 223, 200); font-size: var(--small); margin-top: 4px; -unity-text-align: middle-center; }
+.fishing-progress { height: 6px; margin-top: 6px; background-color: rgb(198, 164, 106); }
+
+/* Buttons on the parchment of the map: dark, readable. */
+.map-screen .action { background-color: rgba(48, 34, 18, 0.9); border-color: rgb(120, 90, 50); }
+.map-screen .action Label, .map-screen .action { color: rgb(246, 235, 212); }
+.map-screen .map-filter.selected { border-color: rgb(217, 173, 88); border-width: 2px; }
+
+/* Discovery banner: a name, set like a chapter title, under a thin gold rule. */
+.discovery { position: absolute; top: 12%; align-self: center; align-items: center; transition-property: opacity; transition-duration: 0.8s; }
+.discovery-caption { font-size: var(--small); color: rgb(217, 173, 88); letter-spacing: 3px; -unity-text-align: middle-center; }
+.discovery-name { font-size: 44px; color: rgb(246, 235, 212); -unity-font-style: bold; text-shadow: 0 2px 8px rgba(8, 13, 26, 0.9); border-top-width: 1px; border-top-color: rgba(217, 173, 88, 0.7); padding-top: 4px; -unity-text-align: middle-center; }

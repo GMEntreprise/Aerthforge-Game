@@ -34,6 +34,31 @@ Cinzel (titres) et Alegreya Sans (texte), depuis https://github.com/google/fonts
 
 Aucun nouvel asset tiers : tout le contenu ajouté vient des packs ci-dessus (CC0) ou des scripts du projet.
 
+## Phase 02.5
+
+Aucun nouvel asset tiers. Ajouts dérivés ou originaux :
+
+| Contenu | Origine | Licence | Modification |
+|---|---|---|---|
+| Formes du visage (réglages, clignement, expressions), sourcils arqués et droits | sculptées par `build_characters.py` | création du projet | — |
+| Bouc, moustache, barbe naissante | découpés dans la barbe Universal Base Characters | CC0 | découpe, épaisseur |
+| Mitaines, brassards | découpés dans les gants Modular Character Outfits | CC0 | découpe |
+| Pose « à genoux pour boire » | image la plus basse de `Farm_Harvest` (UAL2) | CC0 | figée en pose |
+| Coups à la porte, eau puisée, fontaine, prise et pose d'objet, chaise posée | `Tools/Blender/build_village_audio.py` | création du projet | — |
+| Mains détendues, prise, respiration | courbes musculaires humanoïdes générées par `ContentSetup` | création du projet | — |
+
+## Phase 02.6
+
+Aucun nouvel asset tiers.
+
+| Contenu | Origine | Licence |
+|---|---|---|
+| Carte de la vallée `Content/UI/Map_Valley.png` | rendue depuis la scène par `MapBaker` | création du projet |
+| Canne, bouchon, ligne, râtelier, pierres des postes | primitives Unity + matériaux du projet (`FishingBuilder`) | création du projet |
+| Icônes des 7 poissons et de la canne | procédurales (`WorldContent`) | création du projet |
+| Sons de pêche (lancer, touche, moulinet, prise), pluie | `Tools/Blender/build_village_audio.py` | création du projet |
+| Textes des lieux, tutoriels, dialogues d'habitants (FR/EN/ES) | écrits pour le projet | création du projet |
+
 ## Créations originales du projet
 
 | Contenu | Généré par |

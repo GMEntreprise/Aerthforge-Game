@@ -21,12 +21,16 @@ namespace Aetherforge.Flow
         /// <summary>Lets a screen keep itself open, for instance to ask about unsaved changes.</summary>
         public Func<GameMode, bool> MayLeave { get; set; }
 
+        /// <summary>Escape while exploring first stops what the player is doing (carrying, sitting, drinking). True when it did.</summary>
+        public Func<bool> CancelActivity { get; set; }
+
         private void OnEnable()
         {
             _modes.Changed += Apply;
             _input.InventoryPressed += ToggleInventory;
             _input.CharacterPressed += ToggleCharacter;
             _input.JournalPressed += ToggleJournal;
+            _input.MapPressed += ToggleMap;
             _input.PausePressed += OnPausePressed;
             _input.CancelPressed += OnCancel;
             InputSystem.onDeviceChange += OnDeviceChange;
@@ -40,6 +44,7 @@ namespace Aetherforge.Flow
             _input.InventoryPressed -= ToggleInventory;
             _input.CharacterPressed -= ToggleCharacter;
             _input.JournalPressed -= ToggleJournal;
+            _input.MapPressed -= ToggleMap;
             _input.PausePressed -= OnPausePressed;
             _input.CancelPressed -= OnCancel;
             InputSystem.onDeviceChange -= OnDeviceChange;
@@ -66,6 +71,7 @@ namespace Aetherforge.Flow
         public void ToggleInventory() => Toggle(GameMode.Inventory);
         public void ToggleCharacter() => Toggle(GameMode.Character);
         public void ToggleJournal() => Toggle(GameMode.Journal);
+        public void ToggleMap() => Toggle(GameMode.Map);
 
         private void Toggle(GameMode panel)
         {
@@ -77,7 +83,10 @@ namespace Aetherforge.Flow
         private void OnPausePressed()
         {
             if (!Claim()) return;
-            if (Mode == GameMode.Exploring) Enter(GameMode.Paused);
+            if (Mode == GameMode.Exploring)
+            {
+                if (CancelActivity == null || !CancelActivity()) Enter(GameMode.Paused);
+            }
             else Back();
         }
 

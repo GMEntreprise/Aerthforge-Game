@@ -31,6 +31,7 @@ namespace Aetherforge.Tests
         {
             SaveFolder = Path.Combine(Application.temporaryCachePath, "AetherforgeTests", Path.GetRandomFileName());
             Store = new MemoryStore();
+            Store.SetNumber(SettingsCatalog.Of(SettingId.Language).StoreKey, 0f);
             GameContext.Isolate(SaveFolder, Store);
             _devices.Setup();
             Keys = InputSystem.AddDevice<Keyboard>();

@@ -1,3 +1,55 @@
+# Rapport de tests — Phase 02.6, 14 décembre 2026
+
+| Suite | Résultat |
+|---|---|
+| Domaine (`Tools/DomainTests`, dotnet) | 181 / 181 |
+| EditMode (Unity) | 191 / 191 |
+| PlayMode (Unity) | 86 / 86, 12 captures explicites lancées à part |
+
+## Nouveaux tests
+
+- Domaine / EditMode : horloge et périodes, météo (Markov, fondu, sauvegarde), registre des lieux (découverte unique, repère, persistance), projection carte/minicarte, migrations de sauvegarde 1→2→3, tutoriels (action requise, passer, revoir), pêche (lancer, touche, ferrage, tension bornée, casse, mode assisté, prise unique, poisson gardé si sac plein, 1,5 s de lecture de jauge), conversation d'habitant (questions, retours, au revoir), mode Carte dans la pile de modes, couverture des traductions FR/EN/ES.
+- PlayMode `WorldTests` : le temps passe et s'arrête en pause ; découverte de Béthel une fois avec bannière ; carte, repère, minicarte ; tutoriel terminé seulement par l'action ; statut traduit ; habitants rentrés la nuit hors de vue, Elian dehors, retour à l'aube ; journal « Objectif suivi » et objectif dans le statut.
+- PlayMode `FishingTests` : poste sans canne refusé ; canne prise une fois, poisson pris une fois, Échap range la canne sans menu pause.
+- PlayMode `VillageTests` : conversation d'habitant (questions, caméra rendue, retour au travail).
+
+## Tests adaptés
+
+- Salutations : l'heure est fixée à midi (les mots du matin et du soir sont testés dans le domaine).
+
+## Non vérifié
+
+- Manette physique, Windows (BLOCKED : pas de machine), voix enregistrées (BLOCKED : aucune voix sous licence compatible).
+- Benchmark dédié de la carte ouverte, de la pêche et de la pluie.
+
+# Rapport de tests — Phase 02.5, 14 décembre 2026
+
+| Suite | Résultat |
+|---|---|
+| Domaine (`dotnet test`) | **PASS** 145/145 |
+| EditMode | **PASS** 155/155 |
+| PlayMode | **PASS** 76/76 ; 10 outils de capture explicites ignorés |
+| Validateurs (projet, contenu, trois langues, scènes, routines des habitants) | **PASS** |
+
+État de départ de la phase 2.5 (travail de l'autre agent, non modifié) : domaine 118, EditMode 128, PlayMode 64 réussis
+et **2 échecs** (porte de l'auberge masquée par un habitant ; salut resté en français), corrigés.
+
+## Nouveaux tests
+
+- Domaine : `VillageLifeTests` (réservations, objets portés, sauvegarde v2, salutations), `ResidentRoutineTests`.
+- PlayMode : `VillageTests` (assise à côté d'Alba, margelle, chaise déplacée et rechargée, chaise occupée, jarre sur la
+  table et rechargée, refus de pose, boire au ruisseau et à la fontaine, mains pleines, meubles non escaladés,
+  salutations en trois langues, salut, frapper).
+- Outils explicites : `VillageCapture`, `FaceCapture`, `VillageTests.TraceResidents`.
+
+Méthode : les tests attendent un état du jeu (`Until`) et non une durée ; les sous-titres suivent le temps réel.
+Les tests de rechargement créent un profil, sauvegardent sur le disque d'un dossier temporaire, quittent, relisent.
+
+## Non vérifié
+
+Partie de quinze minutes jouée à la main, manette et AZERTY physiques, écoute des sons : **NOT RUN**.
+Build Windows : **BLOCKED** (module absent).
+
 # Rapport de tests — Phase 02, 13 décembre 2026
 
 Unity 6000.7.0f1, macOS, Apple M5. Commandes : `cd Tools/DomainTests && dotnet test`, `Tools/unity.sh test EditMode`,

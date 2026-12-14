@@ -327,6 +327,19 @@ namespace Aetherforge.Presentation
                 VisualElement entry = _kit.Box(_quests, "quest");
                 _kit.Text(entry, quest.Id + ".title", "quest-title");
                 _kit.Text(entry, quest.Id + ".summary", "quest-summary");
+                QuestStatus status = State.Quests.StatusOf(quest.Id);
+                if (status == QuestStatus.Active || status == QuestStatus.ReadyToTurnIn)
+                {
+                    // The objective shown on the HUD, the minimap and the map.
+                    bool tracked = World.QuestTracking.Current(State) == quest;
+                    Button track = _kit.Button(entry, tracked ? "journal.tracked" : "journal.track", () =>
+                    {
+                        State.TrackedQuest = quest.Id;
+                        Refresh();
+                    }, "track");
+                    track.name = "track-" + quest.Id;
+                    track.SetEnabled(!tracked);
+                }
                 _kit.Text(entry, "journal.objective", "field-label");
                 foreach (QuestStep step in new[] { QuestStep.Explore, QuestStep.Collect, QuestStep.Return })
                 {

@@ -22,12 +22,15 @@ namespace Aetherforge.EditorTools
         {
             foreach (string guid in AssetDatabase.FindAssets("t:AudioClip", new[] { Paths.Content + "/Audio" })) Import(AssetDatabase.GUIDToAssetPath(guid));
             if (AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath) == null) CreateMixer();
+            AddGroup("Voices");
             ExposeVolumes();
 
             SoundBank bank = Paths.LoadOrCreate(BankPath, ScriptableObject.CreateInstance<SoundBank>);
             bank.Mixer = Mixer;
             bank.Effects = Group("Effects");
             bank.Interface = Group("UI");
+            bank.Ambience = Group("Ambience");
+            bank.Voices = Group("Voices");
             bank.Footsteps = ((GroundSurface[])Enum.GetValues(typeof(GroundSurface))).Select(s => new SoundBank.FootstepSet
             {
                 Surface = s,
@@ -82,6 +85,20 @@ namespace Aetherforge.EditorTools
             AssetDatabase.SaveAssets();
         }
     
+        /// <summary>Adds a group under the master when the mixer predates it. Safe to run again.</summary>
+        private static void AddGroup(string name)
+        {
+            if (Mixer.FindMatchingGroups("Master/" + name).Length > 0) return;
+            const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+            object mixer = Mixer;
+            Type controllerType = mixer.GetType();
+            object master = controllerType.GetProperty("masterGroup", any).GetValue(mixer);
+            object group = controllerType.GetMethod("CreateNewGroup", any).Invoke(mixer, new object[] { name, false });
+            controllerType.GetMethod("AddChildToParent", any).Invoke(mixer, new[] { group, master });
+            EditorUtility.SetDirty(Mixer);
+            AssetDatabase.SaveAssets();
+        }
+
         /// <summary>Opens one volume per group to the settings screen. Safe to run again.</summary>
         private static void ExposeVolumes()
         {
@@ -89,7 +106,7 @@ namespace Aetherforge.EditorTools
             Assembly editor = typeof(AudioImporter).Assembly;
             Type pathType = editor.GetType("UnityEditor.Audio.AudioGroupParameterPath", true);
             AudioMixer mixer = Mixer;
-            foreach ((string name, string exposed) in new[] { ("Master", "MasterVolume"), ("Music", "MusicVolume"), ("Ambience", "AmbienceVolume"), ("Effects", "EffectsVolume"), ("UI", "UIVolume") })
+            foreach ((string name, string exposed) in new[] { ("Master", "MasterVolume"), ("Music", "MusicVolume"), ("Ambience", "AmbienceVolume"), ("Effects", "EffectsVolume"), ("UI", "UIVolume"), ("Voices", "VoicesVolume") })
             {
                 if (mixer.GetFloat(exposed, out _)) continue;
                 object group = Group(name);

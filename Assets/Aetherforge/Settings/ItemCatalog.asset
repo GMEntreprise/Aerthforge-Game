@@ -85,6 +85,24 @@ MonoBehaviour:
     LoreKey: equipment.hands.artisan.lore
     Wearable: 1
     Slot: 4
+  - Id: equipment.hands.mitts
+    NameKey: equipment.hands.mitts
+    DescriptionKey: equipment.hands.mitts.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 2bd1f13bde86d4dea858124ee41daad1, type: 3}
+    Rarity: 0
+    LoreKey: equipment.hands.mitts.lore
+    Wearable: 1
+    Slot: 4
+  - Id: equipment.hands.bracers
+    NameKey: equipment.hands.bracers
+    DescriptionKey: equipment.hands.bracers.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 2bd1f13bde86d4dea858124ee41daad1, type: 3}
+    Rarity: 0
+    LoreKey: equipment.hands.bracers.lore
+    Wearable: 1
+    Slot: 4
   - Id: equipment.head.hood
     NameKey: equipment.head.hood
     DescriptionKey: equipment.head.hood.description
@@ -121,4 +139,76 @@ MonoBehaviour:
     LoreKey: equipment.back.satchel.lore
     Wearable: 1
     Slot: 6
+  - Id: fish.roach
+    NameKey: fish.roach
+    DescriptionKey: fish.roach.description
+    MaxStack: 20
+    Icon: {fileID: 2800000, guid: 996f4c37cb74a4904a88367713f07b27, type: 3}
+    Rarity: 0
+    LoreKey: fish.roach.description
+    Wearable: 0
+    Slot: 0
+  - Id: fish.perch
+    NameKey: fish.perch
+    DescriptionKey: fish.perch.description
+    MaxStack: 20
+    Icon: {fileID: 2800000, guid: 48a0806ad357a4098bb5ac84a5e57828, type: 3}
+    Rarity: 0
+    LoreKey: fish.perch.description
+    Wearable: 0
+    Slot: 0
+  - Id: fish.carp
+    NameKey: fish.carp
+    DescriptionKey: fish.carp.description
+    MaxStack: 20
+    Icon: {fileID: 2800000, guid: 098a4414f967543929fe12b9031b54a8, type: 3}
+    Rarity: 1
+    LoreKey: fish.carp.description
+    Wearable: 0
+    Slot: 0
+  - Id: fish.trout
+    NameKey: fish.trout
+    DescriptionKey: fish.trout.description
+    MaxStack: 20
+    Icon: {fileID: 2800000, guid: 37d7b829a815148b987971016f644e51, type: 3}
+    Rarity: 1
+    LoreKey: fish.trout.description
+    Wearable: 0
+    Slot: 0
+  - Id: fish.pike
+    NameKey: fish.pike
+    DescriptionKey: fish.pike.description
+    MaxStack: 20
+    Icon: {fileID: 2800000, guid: 9d1e2f5eb783b47e798cb646558fa596, type: 3}
+    Rarity: 2
+    LoreKey: fish.pike.description
+    Wearable: 0
+    Slot: 0
+  - Id: fish.golden_trout
+    NameKey: fish.golden_trout
+    DescriptionKey: fish.golden_trout.description
+    MaxStack: 20
+    Icon: {fileID: 2800000, guid: 9b487def080da4611b2bc1828dbb2f5f, type: 3}
+    Rarity: 2
+    LoreKey: fish.golden_trout.description
+    Wearable: 0
+    Slot: 0
+  - Id: fish.silverfish
+    NameKey: fish.silverfish
+    DescriptionKey: fish.silverfish.description
+    MaxStack: 20
+    Icon: {fileID: 2800000, guid: bb1bc50774b1e410986ce3e7ccd6a567, type: 3}
+    Rarity: 2
+    LoreKey: fish.silverfish.description
+    Wearable: 0
+    Slot: 0
+  - Id: tool.fishing_rod
+    NameKey: tool.fishing_rod
+    DescriptionKey: tool.fishing_rod.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 9981156b6aa044a24b221043ab0267f7, type: 3}
+    Rarity: 0
+    LoreKey: tool.fishing_rod.description
+    Wearable: 0
+    Slot: 0
   _inventorySlots: 12

@@ -29,17 +29,19 @@ namespace Aetherforge.Presentation
             _choices = kit.Box(_panel, "dialogue-choices");
             _choices.name = "choices";
             conversation.Started += OnStarted;
-            conversation.Runner.NodeEntered += Show;
-            conversation.Runner.Ended += Hide;
+            conversation.NodeEntered += Show;
+            conversation.Ended += Hide;
         }
 
         public bool IsOpen => UiKit.IsVisible(_panel);
         public string Text => _text.text;
 
-        private void OnStarted(BridgeGuardian guardian)
+        private void OnStarted(ISpeaker speaker)
         {
-            _speaker.text = _kit[guardian.NameKey + ".name"];
-            _role.text = _kit[guardian.NameKey + ".role"];
+            // Residents' names are keys of their own ("resident.lina.name"); the guardian's are a stem.
+            string stem = speaker.NameKey.EndsWith(".name", System.StringComparison.Ordinal) ? speaker.NameKey.Substring(0, speaker.NameKey.Length - 5) : speaker.NameKey;
+            _speaker.text = _kit[stem + ".name"];
+            _role.text = _kit[stem + ".role"];
             UiKit.SetVisible(_panel, true);
         }
 

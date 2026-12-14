@@ -44,6 +44,17 @@ namespace Aetherforge.Flow
             _game.State.Equipment.Changed += OnEquipmentChanged;
             _game.State.Quests.Changed += OnQuestChanged;
             _game.State.World.Changed += OnWorldChanged;
+            _game.State.Objects.Changed += OnObjectChanged;
+            foreach (PlaceEntry place in _assets.Places) _game.State.Locations.Add(place.Build());
+            _game.State.Locations.Discovered += OnDiscovered;
+            // Escape first stops what the player is doing: carrying, sitting, drinking.
+            GetComponent<GameFlow>().CancelActivity = _interactor.CancelActivity;
+        }
+
+        /// <summary>A piece of furniture or an object set down somewhere new is saved; one still in hand is not.</summary>
+        private void OnObjectChanged(Domain.World.ObjectState state)
+        {
+            if (state.Holder == null && state.Moved) _pending = true;
         }
 
         private void Start()
@@ -65,6 +76,30 @@ namespace Aetherforge.Flow
             _game.State.Equipment.Changed -= OnEquipmentChanged;
             _game.State.Quests.Changed -= OnQuestChanged;
             _game.State.World.Changed -= OnWorldChanged;
+            _game.State.Objects.Changed -= OnObjectChanged;
+            _game.State.Locations.Discovered -= OnDiscovered;
+        }
+
+        /// <summary>The world's own time runs with the game: it stops in the pause menu, like everything else.</summary>
+        private void Update()
+        {
+            _game.State.Clock.Advance(Time.deltaTime);
+            _game.State.Weather.Advance(Time.deltaTime);
+            if ((_nextPlaceCheck -= Time.deltaTime) > 0f) return;
+            _nextPlaceCheck = 0.25f;
+            Vector3 at = _player.transform.position;
+            _game.State.Locations.Enter(at.x, at.z);
+        }
+
+        private float _nextPlaceCheck;
+
+        /// <summary>Raised once per place, ever: crossing its edge again announces nothing.</summary>
+        public event System.Action<Domain.World.PlaceDefinition> PlaceDiscovered;
+
+        private void OnDiscovered(Domain.World.PlaceDefinition place)
+        {
+            _pending = true;
+            PlaceDiscovered?.Invoke(place);
         }
 
         /// <summary>One save per frame at most, after every listener of a transaction has run.</summary>

@@ -16,6 +16,7 @@ namespace Aetherforge.Localization
         }
 
         [SerializeField] private Entry[] _entries = Array.Empty<Entry>();
+        public TextTable Fallback;
         private Dictionary<string, string> _lookup;
 
         public bool TryGet(string key, out string text)
@@ -25,7 +26,7 @@ namespace Aetherforge.Localization
                 _lookup = new Dictionary<string, string>(StringComparer.Ordinal);
                 foreach (Entry entry in _entries) _lookup.Add(entry.Key, entry.Text);
             }
-            return _lookup.TryGetValue(key, out text);
+            return _lookup.TryGetValue(key, out text) || Fallback && Fallback.TryGet(key, out text);
         }
 
         public string Get(string key)

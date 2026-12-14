@@ -28,19 +28,41 @@ namespace Aetherforge.Presentation
         [SerializeField] private PreviewStage _mirror;
         [SerializeField] private AudioSource _source;
         [SerializeField] private float _hintDuration = 18f;
+        [SerializeField] private Transform _player;
+        [SerializeField] private Transform _view;
+        [SerializeField] private ObjectiveLocator _objective;
+        [SerializeField] private VillageLife _village;
+        [SerializeField] private PlayerCarrier _carrier;
+        [SerializeField] private FishingController _fishing;
 
         private readonly List<(string text, Texture2D icon)> _pending = new List<(string, Texture2D)>();
         private UiKit _kit;
         private VisualElement _prompt, _toast, _toastIcon, _pause, _scrim, _hints, _tracker;
         private Label _promptKey, _promptText, _toastText, _hintText, _trackerTitle, _trackerText;
         private float _toastLeft;
+        private InteractionOffer _offer;
+        private VisualElement _promptMain, _promptMore, _subtitle;
+        private Label _subtitleSpeaker, _subtitleText;
+        private float _subtitleUntil;
 
         public bool IsPromptVisible => UiKit.IsVisible(_prompt);
         public bool IsInventoryVisible => Book.IsOpen && Book.Page == GameMode.Inventory;
-        public string PromptText => _promptKey.text + " " + _promptText.text;
+        public string PromptText => _offer.PrimaryRefused ? _promptText.text : _promptKey.text + " " + _promptText.text;
+        public InteractionOffer Offer => _offer;
+        public string SubtitleText => UiKit.IsVisible(_subtitle) ? _subtitleSpeaker.text + " " + _subtitleText.text : string.Empty;
         public string ToastText => UiKit.IsVisible(_toast) ? _toastText.text : string.Empty;
         public UiKit Kit => _kit;
         public BookScreen Book { get; private set; }
+        public WorldStatusView Status { get; private set; }
+        public MapScreen Map { get; private set; }
+        public TutorialView Tutorial { get; private set; }
+        public FishingView Fishing { get; private set; }
+        /// <summary>The name of the place just discovered, while its banner shows.</summary>
+        public string DiscoveryText => UiKit.IsVisible(_discovery) ? _discoveryName.text : string.Empty;
+
+        private VisualElement _discovery;
+        private Label _discoveryName;
+        private float _discoveryLeft;
         public DialogueScreen Dialogue { get; private set; }
         public SettingsScreen Settings { get; private set; }
 
@@ -57,6 +79,11 @@ namespace Aetherforge.Presentation
             _hints = root.Q("hints");
             _hintText = root.Q<Label>("hint-text");
             _prompt = root.Q("prompt");
+            _promptMain = root.Q("prompt-main");
+            _promptMore = root.Q("prompt-more");
+            _subtitle = root.Q("subtitle");
+            _subtitleSpeaker = root.Q<Label>("subtitle-speaker");
+            _subtitleText = root.Q<Label>("subtitle-text");
             _promptKey = root.Q<Label>("prompt-key");
             _promptText = root.Q<Label>("prompt-text");
             _toast = root.Q("toast");
@@ -67,12 +94,23 @@ namespace Aetherforge.Presentation
             _trackerText = root.Q<Label>("tracker-text");
 
             Book = new BookScreen(_kit, _mirror, _flow, Notify, () => LeaveRequested?.Invoke(true));
+            VillageResident[] residents = _village != null ? _village.Residents : null;
+            Status = new WorldStatusView(_kit, root, game.Assets.Map, game.Assets.BuildProjection(), _player, _view, _objective, residents);
+            Map = new MapScreen(_kit, root, game.Assets.Map, game.Assets.BuildProjection(), _player, _objective, residents);
+            Tutorial = new TutorialView(_kit, root, TutorialKey);
+            Fishing = new FishingView(_kit, root, _fishing);
+            BuildDiscovery(root);
+            game.State.Locations.Discovered += OnDiscovered;
+            if (_fishing != null) _fishing.Ended += OnFishingEnded;
+            _interactor.Started += OnStarted;
+            _interactor.Greeted += OnGreetedTutorial;
+            game.State.Tutorials.Changed += RefreshOverlay;
             Dialogue = new DialogueScreen(_kit, _conversation);
             BuildPause();
             Settings = new SettingsScreen(_kit, () => _flow.Back(), OnListening);
             _toast.BringToFront();
 
-            _interactor.TargetChanged += ShowPrompt;
+            _interactor.OfferChanged += ShowOffer;
             _interactor.Completed += OnInteractionCompleted;
             _conversation.Refused += OnRefused;
             _input.DeviceChanged += RefreshBindings;
@@ -84,13 +122,18 @@ namespace Aetherforge.Presentation
             game.State.Quests.Changed += OnQuestChanged;
             _kit.Refreshed += RefreshBindings;
             RefreshBindings();
-            ShowPrompt(null);
+            ShowOffer(_interactor.Offer);
         }
 
         private void OnDestroy()
         {
             if (_kit == null) return;
-            _interactor.TargetChanged -= ShowPrompt;
+            Game.State.Tutorials.Changed -= RefreshOverlay;
+            _interactor.Started -= OnStarted;
+            _interactor.Greeted -= OnGreetedTutorial;
+            if (_fishing != null) _fishing.Ended -= OnFishingEnded;
+            Game.State.Locations.Discovered -= OnDiscovered;
+            _interactor.OfferChanged -= ShowOffer;
             _interactor.Completed -= OnInteractionCompleted;
             _conversation.Refused -= OnRefused;
             _input.DeviceChanged -= RefreshBindings;
@@ -103,8 +146,16 @@ namespace Aetherforge.Presentation
             _kit.Dispose();
         }
 
+        private float _moved, _looked;
+
         private void Update()
         {
+            bool exploring = _flow.Mode == GameMode.Exploring;
+            if (Status != null && exploring) Status.Update();
+            if (Map != null && Map.IsOpen) Map.Update();
+            Fishing?.Update();
+            if (_discoveryLeft > 0f && (_discoveryLeft -= Time.unscaledDeltaTime) <= 0f) UiKit.SetVisible(_discovery, false);
+            if (exploring && _kit != null) ReportTutorials();
             if (_toastLeft > 0f && (_toastLeft -= Time.unscaledDeltaTime) <= 0f) UiKit.SetVisible(_toast, false);
             else if (_toastLeft <= 0f && _pending.Count > 0) ShowNextToast();
             if (_hintDuration > 0f && (_hintDuration -= Time.deltaTime) <= 0f) RefreshOverlay();
@@ -178,8 +229,19 @@ namespace Aetherforge.Presentation
             if (previous == GameMode.Exploring && mode != GameMode.Dialogue) _kit.Play(_kit.Sounds.Open);
             else if (mode == GameMode.Exploring && previous != GameMode.Dialogue) _kit.Play(_kit.Sounds.Close);
 
-            if (ModeStack.IsPanel(mode)) Book.Show(mode);
-            else if (Book.IsOpen) Book.Hide();
+            if (mode == GameMode.Map)
+            {
+                if (Book.IsOpen) Book.Hide();
+                Map.Show();
+                Game.State.Tutorials.Report(Domain.Activities.TutorialAction.OpenedMap);
+            }
+            else
+            {
+                if (Map.IsOpen) Map.Hide();
+                if (ModeStack.IsPanel(mode)) Book.Show(mode);
+                else if (Book.IsOpen) Book.Hide();
+            }
+            if (mode == GameMode.Journal) Game.State.Tutorials.Report(Domain.Activities.TutorialAction.OpenedJournal);
             if (mode == GameMode.Settings) Settings.Open();
             else if (Settings.IsOpen) Settings.Hide();
             UiKit.SetVisible(_pause, mode == GameMode.Paused);
@@ -199,17 +261,55 @@ namespace Aetherforge.Presentation
 
         // ------------------------------------------------------------ overlay
 
-        private void ShowPrompt(IInteractable target)
+        /// <summary>One line per action available now; a refused main action shows its reason without a control.</summary>
+        private void ShowOffer(InteractionOffer offer)
         {
-            if (target != null) _promptText.text = _kit[target.PromptKey];
-            UiKit.SetVisible(_prompt, target != null);
+            _offer = offer;
+            UiKit.SetVisible(_prompt, !offer.IsEmpty);
+            if (offer.IsEmpty) return;
+            _promptKey.text = KeyName("Interact");
+            _promptText.text = offer.Primary != null ? _kit[offer.Primary] : string.Empty;
+            _promptMain.EnableInClassList("prompt-refused", offer.PrimaryRefused);
+            UiKit.SetVisible(_promptMain, offer.Primary != null);
+            _promptMore.Clear();
+            void Row(string action, string key)
+            {
+                if (key == null) return;
+                var row = new VisualElement { pickingMode = PickingMode.Ignore };
+                row.AddToClassList("prompt-row");
+                row.Add(new Label(KeyName(action)) { pickingMode = PickingMode.Ignore });
+                row[0].AddToClassList("key");
+                var text = new Label(_kit[key]) { pickingMode = PickingMode.Ignore };
+                text.AddToClassList("prompt-text");
+                row.Add(text);
+                _promptMore.Add(row);
+            }
+            Row("Secondary", offer.Secondary);
+            Row("Rotate", offer.Rotate);
+            Row("Pause", offer.Cancel);
+        }
+
+        /// <summary>Words said aloud by someone in the world, shown for a few seconds of real time.</summary>
+        public void Say(string speaker, string text, float seconds = 3.6f)
+        {
+            if (_flow.Mode == GameMode.Dialogue) return;
+            _subtitleSpeaker.text = speaker;
+            _subtitleText.text = text;
+            UiKit.SetVisible(_subtitle, true);
+            _subtitleUntil = Time.unscaledTime + seconds;
+        }
+
+        private void LateUpdate()
+        {
+            // Passers-by fall silent while the player is in a conversation.
+            if (_subtitle != null && UiKit.IsVisible(_subtitle) && (Time.unscaledTime > _subtitleUntil || _flow.Mode == GameMode.Dialogue)) UiKit.SetVisible(_subtitle, false);
         }
 
         /// <summary>Control names always come from the active device, its layout and the player's own bindings.</summary>
         private void RefreshBindings()
         {
             _promptKey.text = KeyName("Interact");
-            if (_interactor.Target != null) _promptText.text = _kit[_interactor.Target.PromptKey];
+            ShowOffer(_interactor.Offer);
             string hints = _kit["hud.hints"];
             foreach (string action in HintedActions) hints = hints.Replace("{" + action + "}", KeyName(action));
             _hintText.text = hints;
@@ -217,6 +317,26 @@ namespace Aetherforge.Presentation
         }
 
         private string KeyName(string action) => _kit.Key(_input.BindingOf(action));
+
+        /// <summary>The camera has no binding to rebind: its control is named by device.</summary>
+        private string TutorialKey(string action) => action == "Look" ? _kit[_input.IsGamepad ? "key.RS" : "key.mouse"]
+            : action == "Zoom" ? _kit[_input.IsGamepad ? "key.dpad_vertical" : "key.wheel"] : KeyName(action);
+
+        // ------------------------------------------------------------ tutorials
+
+        /// <summary>Each tutorial completes with the action it teaches, measured, never by being shown.</summary>
+        private void ReportTutorials()
+        {
+            var tutorials = Game.State.Tutorials;
+            if (_input.Move.sqrMagnitude > 0.25f && (_moved += Time.deltaTime) > 1f) tutorials.Report(Domain.Activities.TutorialAction.Moved);
+            if (_input.Look.sqrMagnitude > 0.25f && (_looked += Time.deltaTime) > 0.6f) tutorials.Report(Domain.Activities.TutorialAction.TurnedCamera);
+            if (Mathf.Abs(_input.Zoom) > 0.01f) tutorials.Report(Domain.Activities.TutorialAction.Zoomed);
+            if (_interactor.IsSeated) tutorials.Report(Domain.Activities.TutorialAction.Sat);
+            if (_carrier != null && _carrier.IsCarrying) tutorials.Report(Domain.Activities.TutorialAction.PickedUp);
+        }
+
+        private void OnStarted(IInteractable target) => Game.State.Tutorials.Report(Domain.Activities.TutorialAction.Interacted);
+        private void OnGreetedTutorial() => Game.State.Tutorials.Report(Domain.Activities.TutorialAction.Greeted);
 
         private void RefreshOverlay()
         {
@@ -227,7 +347,14 @@ namespace Aetherforge.Presentation
             QuestDefinition active = null;
             foreach (QuestDefinition quest in Game.State.Quests.All)
                 if (Game.State.Quests.StatusOf(quest.Id) is QuestStatus status && (status == QuestStatus.Active || status == QuestStatus.ReadyToTurnIn)) active = quest;
-            UiKit.SetVisible(_tracker, exploring && active != null && Game.Settings.IsOn(SettingId.QuestTracker));
+            // The objective now lives in the status block, with the map: the old tracker stays hidden.
+            UiKit.SetVisible(_tracker, false);
+            int mode = Game.Settings.Index(SettingId.HudMode);
+            _kit.Root.EnableInClassList("hud-minimal", mode == 1);
+            _kit.Root.EnableInClassList("hud-hidden", mode == 2);
+            _kit.Root.EnableInClassList("subtitle-plain", !Game.Settings.IsOn(SettingId.SubtitleBackground));
+            if (Status != null) UiKit.SetVisible(Status.Root, exploring && mode != 2);
+            Tutorial?.Refresh(exploring && mode == 0);
             if (active == null) return;
             _trackerTitle.text = _kit[active.Id + ".title"];
             _trackerText.text = _kit[active.Id + ".step." + Game.State.Quests.StepOf(active.Id)];
@@ -253,6 +380,7 @@ namespace Aetherforge.Presentation
 
         private void OnInteractionCompleted(IInteractable target, InteractionReport report)
         {
+            if (target is AppearanceMirror && report.Success) LeaveRequested?.Invoke(true);
             if (report.Gained != null)
                 foreach (ItemAmount gain in report.Gained)
                 {
@@ -260,6 +388,39 @@ namespace Aetherforge.Presentation
                     Notify("+" + gain.Quantity + "  " + _kit[item.NameKey], item.Icon);
                 }
             if (report.MessageKey != null) Notify(_kit[report.MessageKey], null);
+        }
+
+        /// <summary>A banner at the top: the place's name, once, the first time the player enters it.</summary>
+        private void BuildDiscovery(VisualElement root)
+        {
+            _discovery = new VisualElement { name = "discovery", pickingMode = PickingMode.Ignore };
+            _discovery.AddToClassList("discovery");
+            var caption = new Label { pickingMode = PickingMode.Ignore };
+            caption.AddToClassList("discovery-caption");
+            caption.name = "discovery-caption";
+            _discoveryName = new Label { pickingMode = PickingMode.Ignore };
+            _discoveryName.AddToClassList("discovery-name");
+            _discovery.Add(caption);
+            _discovery.Add(_discoveryName);
+            root.Add(_discovery);
+            UiKit.SetVisible(_discovery, false);
+        }
+
+        private void OnDiscovered(Domain.World.PlaceDefinition place)
+        {
+            _discovery.Q<Label>("discovery-caption").text = _kit["hud.discovered"];
+            _discoveryName.text = _kit[place.Id + ".name"];
+            UiKit.SetVisible(_discovery, true);
+            _discoveryLeft = 4.5f;
+            _kit.Play(_kit.Sounds.Confirm, 0.5f);
+        }
+
+        private void OnFishingEnded(string key, ItemId? fish)
+        {
+            ItemEntry item = fish.HasValue ? Game.Assets.Items.Entry(fish.Value) : null;
+            string text = _kit[key];
+            if (item != null) text = string.Format(text, _kit[item.NameKey]);
+            Notify(text, key == "fishing.caught" && item != null ? item.Icon : null);
         }
 
         private void OnRefused(string key)

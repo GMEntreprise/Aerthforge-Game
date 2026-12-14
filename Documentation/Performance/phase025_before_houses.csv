@@ -1,0 +1,24 @@
+quality,scenario,frames,median_ms,p95_ms,max_ms,frames_over_50ms,gc_bytes_per_frame,draw_calls,setpass,triangles,memory_mb,objects_added,materials_added,meshes_added,characters,worst_frame_at,gc_runs,check
+Low,arrivee,576,7.21,7.56,28.76,0,29,2783,68,5093839,451,0,0,0,3,0/576,0,
+Low,place,732,5.83,6.09,29.28,0,23,2615,75,5246260,455,0,0,0,3,0/732,0,
+Low,foret,969,3.98,4.51,25.26,0,17,553,55,2652304,415,0,0,0,3,0/969,0,
+Low,point de vue,666,5.92,6.81,10.60,0,25,2924,68,5066098,418,0,0,0,3,335/666,0,
+Medium,arrivee,383,10.28,11.11,17.72,0,44,6550,125,13959429,576,0,0,0,3,0/383,0,
+Medium,place,433,9.14,10.27,15.86,0,253,10648,262,26865686,574,0,0,0,3,0/433,0,
+Medium,foret,690,5.70,6.70,10.08,0,24,2410,196,10520770,561,0,0,0,3,0/690,0,
+Medium,point de vue,386,10.31,10.80,17.93,0,43,0,0,0,579,0,0,0,3,0/386,0,
+High,arrivee,315,12.63,13.08,19.80,0,53,9316,157,19237293,624,0,0,0,3,0/315,0,
+High,place,407,9.81,10.40,15.42,0,41,7055,158,15539804,624,0,0,0,3,0/407,0,
+High,foret,665,5.80,7.18,12.42,0,25,1995,123,5958028,607,0,0,0,3,1/665,0,
+High,point de vue,278,14.24,16.37,23.07,0,60,9821,162,22675894,625,0,0,0,3,0/278,0,
+High,01 pont immobile,600,6.64,7.25,13.86,0,28,1924,107,6603562,606,0,0,0,3,0/600,0,on Bridge_Collision
+High,02 sprint vers l'arche,518,7.79,9.08,14.23,0,69,1561,113,4724653,607,0,0,0,3,0/518,0,travelled 25.1 m at 6.5 m/s
+High,03 accroupi debout,499,9.55,10.80,15.34,0,221,6122,154,14811389,625,0,0,0,3,0/499,0,crouched 4/4 standing True
+High,04 course par la porte,552,8.68,9.89,15.23,0,222,5856,117,11213471,617,0,0,0,3,1/552,0,door Open inside 2.7 m
+High,05 inventaire ouvert ferme,398,10.08,11.45,23.56,0,1385,6122,154,14811347,630,0,0,0,3,1/398,0,inventory open 6/12
+High,06 vingt coiffures,281,11.24,12.37,23.90,0,877,6362,154,15065199,628,0,0,0,3,0/281,0,shown medium
+High,07 vingt teintures,393,7.41,11.90,24.71,0,672,3721,105,6725771,611,0,0,0,3,0/393,0,shown plum
+High,09 dialogue ouvert ferme,876,8.37,14.08,16.22,0,112,5221,109,13695072,620,0,0,0,3,838/876,0,dialogues 2/3 closed True elwen ReturnToRoutine
+High,10 quete terminee,1076,4.76,13.04,42.78,0,430,5181,109,13974431,622,0,0,0,3,1/1076,0,quest Completed scarves 1
+High,08 echarpe equipee retiree,409,9.90,10.78,18.50,0,5483,5859,136,15221993,638,0,0,0,3,0/409,2,scarf equipment.scarf.brumeval inventory 1
+High,11 elwen et lumelin,754,7.89,8.69,14.44,0,22,0,133,0,613,0,0,0,3,1/754,0,
