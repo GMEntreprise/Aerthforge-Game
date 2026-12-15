@@ -82,5 +82,38 @@ namespace Aetherforge.Tests
                     Assert.That(ValleyLayout.StreamDistance(Vector2.Lerp(from, to, t)), Is.GreaterThan(ValleyLayout.StreamHalfWidth),
                         "No stretch of solid wall stands in the water");
         }
+    
+        [Test]
+        public void EveryHalfMetreOfWallStopsSomethingCrossingItAtFootKneeAndHeadHeight()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(Paths.Scene, UnityEditor.SceneManagement.OpenSceneMode.Single);
+            Physics.SyncTransforms();
+            Terrain terrain = Terrain.activeTerrain;
+            Transform walls = GameObject.Find("World/Village/Remparts").transform;
+            var gaps = new System.Collections.Generic.List<string>();
+            int checks = 0;
+            foreach ((Vector2 from, Vector2 to) in CityWalls.Stretches())
+            {
+                Vector2 along = (to - from).normalized, normal = new Vector2(-along.y, along.x);
+                float length = Vector2.Distance(from, to);
+                for (float d = 0.25f; d < length - 0.25f; d += 0.5f)
+                {
+                    Vector2 p = from + along * d;
+                    float ground = terrain.SampleHeight(new Vector3(p.x, 0f, p.y)) + terrain.transform.position.y;
+                    foreach (float height in new[] { 0.3f, 1f, 1.7f })
+                    {
+                        checks++;
+                        Vector3 start = new Vector3(p.x - normal.x * 3f, ground + height, p.y - normal.y * 3f);
+                        Vector3 direction = new Vector3(normal.x, 0f, normal.y);
+                        bool stopped = false;
+                        foreach (RaycastHit hit in Physics.RaycastAll(start, direction, 6f, ~0, QueryTriggerInteraction.Ignore))
+                            if (hit.collider.transform.IsChildOf(walls)) stopped = true;
+                        if (!stopped) gaps.Add(p + " at " + height + " m");
+                    }
+                }
+            }
+            Assert.That(checks, Is.GreaterThan(1000));
+            Assert.That(gaps, Is.Empty, gaps.Count + " gaps of " + checks + " checks: " + string.Join("; ", gaps.Take(10)));
+        }
     }
 }

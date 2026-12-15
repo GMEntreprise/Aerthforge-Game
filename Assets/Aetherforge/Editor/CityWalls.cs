@@ -298,7 +298,9 @@ namespace Aetherforge.EditorTools
         private static void Solid(Transform root, string name, Vector3 center, Vector2 along, Vector3 size)
         {
             Transform t = WorldBuilder.Group(root, name);
-            t.SetPositionAndRotation(center, Quaternion.LookRotation(new Vector3(-along.y, 0f, along.x)) * Quaternion.Euler(0f, 90f, 0f));
+            // LookRotation(normal) already lays the local X axis along the wall: the box is length x height x thickness.
+            // An extra quarter turn here once laid every box across the wall, leaving 27% of it open (wall audit test).
+            t.SetPositionAndRotation(center, Quaternion.LookRotation(new Vector3(-along.y, 0f, along.x)));
             t.gameObject.AddComponent<BoxCollider>().size = new Vector3(size.x, size.y, size.z);
         }
 
