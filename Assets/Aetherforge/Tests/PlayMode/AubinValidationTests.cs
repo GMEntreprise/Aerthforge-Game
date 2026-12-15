@@ -32,7 +32,15 @@ namespace Aetherforge.Tests
             yield return null;
         }
 
-        private static Animator Aubin => GameObject.Find("Aubin_V2").GetComponent<Animator>();
+        /// <summary>Both candidates: the modular MPFB build and the studio's Tripo generation on the same skeleton.</summary>
+        private static readonly string[] Candidates = { "Aubin_V2", "Aubin_Tripo" };
+
+        private static Animator Find(string name)
+        {
+            GameObject found = GameObject.Find(name);
+            if (found == null) Assert.Ignore(name + " is not built in the lab (its source model is missing)");
+            return found.GetComponent<Animator>();
+        }
 
         /// <summary>A motion of the game: how to start it on the animator, and where its hips may be.</summary>
         private sealed class Motion
@@ -65,27 +73,29 @@ namespace Aetherforge.Tests
         }
 
         [UnityTest, Timeout(180000)]
-        public IEnumerator AubinV2IsAHumanoidOf183cmWithHisFeetOnTheGround()
+        public IEnumerator AubinIsAHumanoidOf183cmWithHisFeetOnTheGround([ValueSource(nameof(Candidates))] string name)
         {
             yield return Load();
-            Animator aubin = Aubin;
-            Assert.That(aubin.isHuman && aubin.avatar.isValid, "Aubin V2 maps to Unity's humanoid");
+            Animator aubin = Find(name);
+            Assert.That(aubin.isHuman && aubin.avatar.isValid, name + " maps to Unity's humanoid");
             yield return new WaitForSeconds(1f);
-            Renderer body = aubin.GetComponentsInChildren<SkinnedMeshRenderer>().First(r => r.name == "Human_export" || r.name.StartsWith("Human_export"));
-            float top = aubin.GetComponentsInChildren<SkinnedMeshRenderer>().Where(r => r.name.Contains("short02")).Max(r => r.bounds.max.y);
-            Debug.Log("AUBIN top " + top + " body " + body.bounds.size);
+            // V2's separate pieces keep generous skinned bounds: its height is read on the hair; Tripo is one body.
+            SkinnedMeshRenderer[] parts = aubin.GetComponentsInChildren<SkinnedMeshRenderer>();
+            float top = (parts.Any(r => r.name.Contains("short02")) ? parts.Where(r => r.name.Contains("short02")) : parts).Max(r => r.bounds.max.y);
+            Debug.Log("AUBIN " + name + " top " + top);
             Assert.That(top, Is.InRange(1.78f, 1.9f), "About 1.83 m standing, hair included");
             float foot = Mathf.Min(aubin.GetBoneTransform(HumanBodyBones.LeftFoot).position.y, aubin.GetBoneTransform(HumanBodyBones.RightFoot).position.y);
             Assert.That(foot, Is.InRange(0.03f, 0.16f), "Ankles just above the ground at rest");
+            if (name != "Aubin_V2") yield break;   // the Tripo body is one fused mesh
             foreach (string piece in new[] { "tunic_skirt", "hood", "scarf", "belt", "pouch", "wrist_wrap_l", "wrist_wrap_r", "sweater", "pants", "boots" })
                 Assert.That(aubin.GetComponentsInChildren<SkinnedMeshRenderer>().Any(r => r.name.Contains(piece)), "Separate garment: " + piece);
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator EveryGameMotionKeepsABelievableBody()
+        public IEnumerator EveryGameMotionKeepsABelievableBody([ValueSource(nameof(Candidates))] string name)
         {
             yield return Load();
-            Animator aubin = Aubin;
+            Animator aubin = Find(name);
             var problems = new List<string>();
             foreach (Motion motion in Motions)
             {
@@ -105,7 +115,7 @@ namespace Aetherforge.Tests
                     worstElbow = Mathf.Min(worstElbow, Joint(aubin, HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand), Joint(aubin, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand));
                     if (aubin.GetComponentsInChildren<Transform>().Any(b => float.IsNaN(b.position.x))) problems.Add(motion.Name + ": a bone was lost (NaN)");
                 }
-                Debug.Log("AUBIN " + motion.Name + " hips " + hipsLow.ToString("F2") + "-" + hipsHigh.ToString("F2") + " foot " + lowFoot.ToString("F2") + " knee " + worstKnee.ToString("F0") + " elbow " + worstElbow.ToString("F0"));
+                Debug.Log("AUBIN " + name + " " + motion.Name + " hips " + hipsLow.ToString("F2") + "-" + hipsHigh.ToString("F2") + " foot " + lowFoot.ToString("F2") + " knee " + worstKnee.ToString("F0") + " elbow " + worstElbow.ToString("F0"));
                 if (hipsLow < motion.LowHips || hipsHigh > motion.HighHips) problems.Add(motion.Name + ": hips at " + hipsLow.ToString("F2") + "-" + hipsHigh.ToString("F2") + " m");
                 // The lab has no foot placement (in game BodyPlacement plants the feet): the run's toe-off dips the
                 // ball of the foot 5 cm under, measured; beyond 6 cm the retarget itself would be wrong.
@@ -128,28 +138,30 @@ namespace Aetherforge.Tests
         }
 
         [UnityTest, Explicit, Timeout(300000)]
-        public IEnumerator Capture()
+        public IEnumerator Capture([ValueSource(nameof(Candidates))] string name)
         {
             yield return Load();
-            Directory.CreateDirectory(Folder);
-            Animator aubin = Aubin;
+            string folder = name == "Aubin_V2" ? Folder : Folder + "/Tripo";
+            Directory.CreateDirectory(folder);
+            Animator aubin = Find(name);
             GameObject.Find("Candidate").SetActive(false);
+            foreach (string other in Candidates.Where(c => c != name)) GameObject.Find(other)?.SetActive(false);
             Camera view = Camera.main;
             view.fieldOfView = 28f;
             Vector3 centre = aubin.transform.position;
             yield return new WaitForSeconds(0.8f);
-            foreach ((string name, Vector3 offset) in new[] { ("00_face", new Vector3(0f, 1.05f, 4.4f)), ("00_dos", new Vector3(0f, 1.05f, -4.4f)), ("00_profil", new Vector3(4.4f, 1.05f, 0f)) })
+            foreach ((string shot, Vector3 offset) in new[] { ("00_face", new Vector3(0f, 1.05f, 4.4f)), ("00_dos", new Vector3(0f, 1.05f, -4.4f)), ("00_profil", new Vector3(4.4f, 1.05f, 0f)) })
             {
                 view.transform.position = centre + offset;
                 view.transform.LookAt(centre + Vector3.up * 0.95f);
-                Shoot(view, name);
+                Shoot(view, folder, shot);
             }
             Transform head = aubin.GetBoneTransform(HumanBodyBones.Head);
             view.fieldOfView = 24f;
             // Aubin V2 faces +Z, the game's forward.
             view.transform.position = head.position + new Vector3(0.3f, 0.06f, 0.95f);
             view.transform.LookAt(head.position + Vector3.up * 0.07f);
-            Shoot(view, "00_portrait");
+            Shoot(view, folder, "00_portrait");
             view.fieldOfView = 30f;
             foreach (Motion motion in Motions)
             {
@@ -159,11 +171,11 @@ namespace Aetherforge.Tests
                 yield return new WaitForSeconds(1.4f);
                 view.transform.position = centre + new Vector3(-2.4f, 1.2f, 3.6f);
                 view.transform.LookAt(aubin.GetBoneTransform(HumanBodyBones.Hips).position + Vector3.up * 0.1f);
-                Shoot(view, motion.Name);
+                Shoot(view, folder, motion.Name);
             }
         }
 
-        private static void Shoot(Camera view, string name)
+        private static void Shoot(Camera view, string folder, string name)
         {
             var target = new RenderTexture(1200, 1200, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             view.targetTexture = target;
@@ -171,7 +183,7 @@ namespace Aetherforge.Tests
             RenderTexture.active = target;
             var image = new Texture2D(1200, 1200, TextureFormat.RGB24, false);
             image.ReadPixels(new Rect(0, 0, 1200, 1200), 0, 0);
-            File.WriteAllBytes(Folder + "/" + name + ".png", image.EncodeToPNG());
+            File.WriteAllBytes(folder + "/" + name + ".png", image.EncodeToPNG());
             RenderTexture.active = null;
             view.targetTexture = null;
             UnityEngine.Object.Destroy(image);

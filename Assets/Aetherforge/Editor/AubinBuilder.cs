@@ -17,6 +17,9 @@ namespace Aetherforge.EditorTools
         public const string Folder = Paths.Content + "/Characters/Aubin/";
         public const string Model = Folder + "Aubin.fbx";
         public const string Prefab = Folder + "Aubin_V2.prefab";
+
+        /// <summary>The studio's Tripo generation, rebuilt on V2's skeleton by Tools/Blender/build_aubin_tripo.py.</summary>
+        public const string TripoModel = Folder + "AubinTripo.fbx", TripoPrefab = Folder + "Aubin_Tripo.prefab";
         private const string Textures = Folder + "Textures/";
 
         /// <summary>The official palette, as the final average colour of each surface (sRGB hex).</summary>
@@ -36,9 +39,17 @@ namespace Aetherforge.EditorTools
         {
             MaterialLibrary.Build();
             Configure();
-            var model = Paths.Require<GameObject>(Model);
+            SavePrefab(Model, Prefab, "Aubin_V2");
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(TripoModel) == null) return;
+            ConfigureTripo();
+            SavePrefab(TripoModel, TripoPrefab, "Aubin_Tripo");
+        }
+
+        private static void SavePrefab(string modelPath, string prefabPath, string name)
+        {
+            var model = Paths.Require<GameObject>(modelPath);
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(model);
-            instance.name = "Aubin_V2";
+            instance.name = name;
             var animator = instance.GetComponent<Animator>() ?? instance.AddComponent<Animator>();
             animator.runtimeAnimatorController = Paths.Require<AnimatorController>(ContentSetup.Animator);
             animator.applyRootMotion = false;
@@ -48,8 +59,46 @@ namespace Aetherforge.EditorTools
                 r.updateWhenOffscreen = false;
                 r.skinnedMotionVectors = false;
             }
-            PrefabUtility.SaveAsPrefabAsset(instance, Prefab);
+            PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
             Object.DestroyImmediate(instance);
+        }
+
+        /// <summary>One fused body with baked PBR maps (colour, OpenGL normal, occlusion-roughness-metal).</summary>
+        private static void ConfigureTripo()
+        {
+            foreach ((string map, bool colour) in new[] { ("AubinTripo_BaseColor", true), ("AubinTripo_Normal", false), ("AubinTripo_ORM", false) })
+            {
+                var texture = (TextureImporter)AssetImporter.GetAtPath(Textures + map + ".png");
+                bool normal = map.EndsWith("Normal");
+                TextureImporterType type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                if (texture.textureType == type && texture.sRGBTexture == colour && texture.maxTextureSize == 2048) continue;
+                texture.textureType = type;
+                texture.sRGBTexture = colour;
+                texture.maxTextureSize = 2048;
+                texture.SaveAndReimport();
+            }
+            Material body = Paths.LoadOrCreate(Paths.Materials + "/AU_TripoBody.mat", () => new Material(Shader.Find("Aetherforge/Character")));
+            body.SetTexture("_BaseMap", Paths.Require<Texture2D>(Textures + "AubinTripo_BaseColor.png"));
+            body.SetTexture("_BumpMap", Paths.Require<Texture2D>(Textures + "AubinTripo_Normal.png"));
+            body.SetTexture("_OrmMap", Paths.Require<Texture2D>(Textures + "AubinTripo_ORM.png"));
+            body.SetVector("_Tint", Vector4.one);
+            body.SetFloat("_Roughness", 1f);
+            body.SetFloat("_Metallic", 1f);
+            body.SetFloat("_Occlusion", 1f);
+            body.SetFloat("_Scatter", 0.12f);
+            body.SetFloat("_Rim", 0.1f);
+            EditorUtility.SetDirty(body);
+            var importer = (ModelImporter)AssetImporter.GetAtPath(TripoModel);
+            importer.animationType = ModelImporterAnimationType.Human;
+            importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            importer.importAnimation = false;
+            importer.importCameras = importer.importLights = false;
+            importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+            foreach (Material embedded in AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Material>())
+                importer.AddRemap(new AssetImporter.SourceAssetIdentifier(embedded), body);
+            importer.SaveAndReimport();
+            var avatar = AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Avatar>().FirstOrDefault();
+            if (avatar == null || !avatar.isHuman || !avatar.isValid) throw new System.InvalidOperationException("Aubin (Tripo) did not map to a valid humanoid avatar");
         }
 
         private static void Configure()
@@ -58,6 +107,7 @@ namespace Aetherforge.EditorTools
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var texture = (TextureImporter)AssetImporter.GetAtPath(path);
+                if (System.IO.Path.GetFileName(path).StartsWith("AubinTripo")) continue;   // ConfigureTripo
                 bool mask = path.EndsWith("Aubin_Beard.png");
                 bool cut = path.Contains("eyebrow") || path.Contains("eyelash") || path.Contains("short02");
                 if (texture.sRGBTexture == !mask && texture.alphaIsTransparency == cut && texture.maxTextureSize == 2048) continue;

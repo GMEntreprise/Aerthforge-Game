@@ -49,6 +49,11 @@ namespace Aetherforge.EditorTools
             AubinBuilder.Build();
             var aubin = (GameObject)PrefabUtility.InstantiatePrefab(Paths.Require<GameObject>(AubinBuilder.Prefab));
             aubin.transform.SetPositionAndRotation(new Vector3(0.75f, 0f, 0f), Quaternion.identity);
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(AubinBuilder.TripoPrefab) != null)
+            {
+                var tripo = (GameObject)PrefabUtility.InstantiatePrefab(Paths.Require<GameObject>(AubinBuilder.TripoPrefab));
+                tripo.transform.SetPositionAndRotation(new Vector3(2.25f, 0f, 0f), Quaternion.identity);
+            }
 
             var camera = new GameObject("LabCamera", typeof(Camera)).GetComponent<Camera>();
             camera.tag = "MainCamera";

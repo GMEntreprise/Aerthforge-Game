@@ -18,3 +18,6 @@
 !/Tools/**/*.csproj
 /Tools/**/bin/
 /Tools/**/obj/
+
+# Local source library (Tripo exports, references): large, licence to verify, never committed. Only what the game uses is imported into Assets.
+/AetherforgeAssets/
