@@ -19,8 +19,8 @@ namespace Aetherforge.EditorTools
             data.baseMapResolution = 1024;
             data.terrainLayers = new[]
             {
-                Layer("Grass", "T_Ground_Grass", 5f), Layer("Dirt", "T_Ground_Dirt", 4f), Layer("Cobble", "T_Ground_Cobble", 4.5f),
-                Layer("Forest", "T_Ground_Forest", 4.5f), Layer("Rock", "T_Ground_Rock", 7f)
+                Layer("Grass", "Ground037", 4f), Layer("Dirt", "brown_mud_dry", 3f), Layer("Cobble", "cobblestone_floor_05", 3.5f),
+                Layer("Forest", "forest_ground_04", 3.5f), Layer("Rock", "rock_face_03", 6f)
             };
             Sculpt(data);
             Paint(data);
@@ -41,16 +41,22 @@ namespace Aetherforge.EditorTools
             return terrain;
         }
 
-        private static TerrainLayer Layer(string name, string texture, float tile) => Paths.LoadOrCreate(Paths.Materials + "/TL_" + name + ".terrainlayer", () => new TerrainLayer
+        /// <summary>A ground layer on a photographed CC0 scan, at its real-world size. The maps are always re-applied.</summary>
+        private static TerrainLayer Layer(string name, string scan, float metres)
         {
-            diffuseTexture = MaterialLibrary.Texture(Paths.Environments + "/Textures/" + texture),
-            normalMapTexture = MaterialLibrary.Texture(Paths.Environments + "/Textures/" + texture + "_Normal"),
-            tileSize = new Vector2(tile, tile),
-            smoothness = 0f,
-            smoothnessSource = TerrainLayerSmoothnessSource.ConstantOnly,
-            diffuseRemapMax = name == "Rock" ? new Vector4(0.70f, 0.72f, 0.70f, 1f) : Vector4.one,
-            normalScale = 0.8f
-        });
+            TerrainLayer layer = Paths.LoadOrCreate(Paths.Materials + "/TL_" + name + ".terrainlayer", () => new TerrainLayer());
+            (Texture2D albedo, Texture2D normal, _) = MaterialLibrary.Scan(scan);
+            layer.diffuseTexture = albedo;
+            layer.normalMapTexture = normal;
+            layer.maskMapTexture = null;
+            layer.tileSize = new Vector2(metres, metres);
+            layer.smoothness = name == "Rock" ? 0.12f : 0.04f;
+            layer.smoothnessSource = TerrainLayerSmoothnessSource.ConstantOnly;
+            layer.diffuseRemapMax = Vector4.one;
+            layer.normalScale = 1f;
+            EditorUtility.SetDirty(layer);
+            return layer;
+        }
 
         private static void Sculpt(TerrainData data)
         {
@@ -84,7 +90,7 @@ namespace Aetherforge.EditorTools
             data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
             data.detailPrototypes = new[]
             {
-                Prototype("Grass_Common_Short", 0.30f, 0.52f), Prototype("Grass_Common_Tall", 0.28f, 0.46f), Prototype("Grass_Wispy_Short", 0.30f, 0.50f)
+                Prototype("GrassClump_1", 0.85f, 1.25f), Prototype("GrassClump_2", 0.8f, 1.35f), Prototype("GrassClump_3", 0.75f, 1.2f)
             };
             var random = new System.Random(11);
             var layers = new[] { new int[n, n], new int[n, n], new int[n, n] };
@@ -128,7 +134,8 @@ namespace Aetherforge.EditorTools
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (existing != null) return existing;
             Paths.EnsureFolder(Paths.Generated + "/Details");
-            var source = Paths.Require<GameObject>(Paths.Quaternius + "/Nature/Models/" + model + ".fbx");
+            string folder = model.StartsWith("GrassClump") ? WorldBuilder.Vegetation : Paths.Quaternius + "/Nature/Models/";
+            var source = Paths.Require<GameObject>(folder + model + ".fbx");
             var filter = source.GetComponentInChildren<MeshFilter>();
             var mesh = new Mesh { name = model };
             mesh.CombineMeshes(new[] { new CombineInstance { mesh = filter.sharedMesh, transform = filter.transform.localToWorldMatrix } }, true, true);

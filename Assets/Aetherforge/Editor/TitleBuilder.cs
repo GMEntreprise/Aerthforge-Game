@@ -77,9 +77,12 @@ namespace Aetherforge.EditorTools
             Put(root, Props + "Vase_2", 6.2f, 0f, -3.2f, 0f);
             Put(root, Props + "Vase_4", 5.9f, 0f, -2.4f, 60f);
             foreach ((string plant, float x, float z, float scale) in new[] { ("Bush_Common_Flowers", 3.3f, -3.3f, 0.55f), ("Bush_Common", 6.5f, -1.8f, 0.7f), ("Fern_1", -4.9f, -3.6f, 0.22f), ("Flower_3_Group", 4.1f, -2.4f, 0.35f), ("Flower_4_Group", -2.5f, -3.75f, 0.2f) })
-                Put(root, Nature + plant, x, 0f, z, x * 40f, scale);
+            {
+                string real = WorldBuilder.RealisticPlant(plant);
+                Put(root, real != null ? WorldBuilder.Vegetation + real : Nature + plant, x, 0f, z, x * 40f, real != null ? scale * 1.6f + 0.2f : scale);
+            }
             foreach ((string tree, float x, float z, float scale) in new[] { ("CommonTree_1", -5.5f, -9f, 1f), ("CommonTree_3", 5.5f, -10f, 1.1f), ("CommonTree_2", 0.8f, -13f, 1.2f), ("CommonTree_1", 10f, -8f, 0.9f), ("CommonTree_3", -10.5f, -8f, 1f) })
-                Put(root, Nature + tree, x, -0.1f, z, x * 33f, scale);
+                Put(root, WorldBuilder.Vegetation + WorldBuilder.RealisticPlant(tree), x, -0.1f, z, x * 33f, scale * 0.9f);
         }
 
         private static Camera BuildCamera()

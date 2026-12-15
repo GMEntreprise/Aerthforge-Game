@@ -24,6 +24,8 @@ namespace Aetherforge.Session
     {
         private static Func<SaveVault> s_vault;
         private static Func<ISettingsStore> s_store;
+        /// <summary>The player's local time drives the world. Isolated tests run the accelerated day instead.</summary>
+        private static Func<DateTime> s_realTime = () => DateTime.Now;
 
         private readonly SaveVault _vault;
 
@@ -66,6 +68,7 @@ namespace Aetherforge.Session
             Release();
             s_vault = () => new SaveVault(folder, "profile");
             s_store = () => store;
+            s_realTime = null;
         }
 
         public static void Release()
@@ -74,6 +77,7 @@ namespace Aetherforge.Session
             Current = null;
             s_vault = null;
             s_store = null;
+            s_realTime = () => DateTime.Now;
         }
 
         public static GameContext Ensure(GameAssets assets) => Current ??= new GameContext(assets,
@@ -170,6 +174,11 @@ namespace Aetherforge.Session
                 .Select(s => starting.TryGet(s, out ItemId item) ? item : throw new InvalidOperationException("The default outfit has no " + s)));
         }
 
-        private GameState NewState() => new GameState(Catalog, Assets.Items.InventorySlots, Assets.BuildQuests());
+        private GameState NewState()
+        {
+            var state = new GameState(Catalog, Assets.Items.InventorySlots, Assets.BuildQuests());
+            state.Clock.RealTime = s_realTime;
+            return state;
+        }
     }
 }

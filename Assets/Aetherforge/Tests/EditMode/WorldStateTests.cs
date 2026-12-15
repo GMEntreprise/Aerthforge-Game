@@ -23,6 +23,45 @@ namespace Aetherforge.Tests
         }
 
         [Test]
+        public void AClockOnRealTimeShowsTheLocalHourWhateverTheFrameTime()
+        {
+            var now = new DateTime(2026, 12, 15, 21, 37, 30);
+            var clock = new WorldClock(1f) { MinuteOfDay = 8 * 60, RealTime = () => now };
+            clock.Advance(0.016f);
+            Assert.That(clock.Time, Is.EqualTo("21:37"));
+            Assert.That(clock.Period, Is.EqualTo(DayPeriod.Night));
+            now = now.AddMinutes(10);
+            clock.Advance(500f);
+            Assert.That(clock.Time, Is.EqualTo("21:47"), "Real time, not the accelerated rate");
+        }
+
+        [Test]
+        public void AClockOnRealTimeCountsTheNewDayAtMidnightAndAnnouncesTheHour()
+        {
+            var now = new DateTime(2026, 12, 15, 23, 59, 50);
+            var clock = new WorldClock(1f) { Day = 3, RealTime = () => now };
+            clock.Advance(0.016f);
+            int announced = -1;
+            clock.HourChanged += h => announced = h;
+            now = now.AddSeconds(20);
+            clock.Advance(0.016f);
+            Assert.That(clock.Day, Is.EqualTo(4));
+            Assert.That(clock.Hour, Is.EqualTo(0));
+            Assert.That(announced, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void AClockOnRealTimeIgnoresTheSavedHourAndStillKeepsTheDay()
+        {
+            var data = new SaveData();
+            new WorldClock(1f) { Day = 6, MinuteOfDay = 300 }.WriteTo(data);
+            var clock = new WorldClock(1f) { RealTime = () => new DateTime(2026, 12, 15, 14, 5, 0) };
+            clock.ReadFrom(data);
+            Assert.That(clock.Time, Is.EqualTo("14:05"));
+            Assert.That(clock.Day, Is.EqualTo(6));
+        }
+
+        [Test]
         public void APausedClockDoesNotMove()
         {
             var clock = new WorldClock(1f) { MinuteOfDay = 600 };

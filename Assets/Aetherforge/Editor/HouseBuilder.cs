@@ -159,13 +159,16 @@ namespace Aetherforge.EditorTools
             }
         }
 
-        private static Material Tinted(Material source, string hex) =>
-            Paths.LoadOrCreate(Paths.Materials + "/" + source.name + "_" + hex.Substring(1) + ".mat", () =>
-            {
-                var copy = new Material(source);
-                copy.SetColor("_BaseColor", MaterialLibrary.Hex(hex));
-                return copy;
-            });
+        /// <summary>A per-house variant that always follows its source material, only the tint differs.</summary>
+        private static Material Tinted(Material source, string hex)
+        {
+            Material copy = Paths.LoadOrCreate(Paths.Materials + "/" + source.name + "_" + hex.Substring(1) + ".mat", () => new Material(source));
+            copy.shader = source.shader;
+            copy.CopyPropertiesFromMaterial(source);
+            copy.SetColor("_BaseColor", source.GetColor("_BaseColor") * MaterialLibrary.Hex(hex));
+            EditorUtility.SetDirty(copy);
+            return copy;
+        }
 
         private static void FlowerBox(Transform root, Vector3 position, float yaw, System.Random random)
         {
@@ -173,9 +176,10 @@ namespace Aetherforge.EditorTools
             Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
             for (int i = 0; i < 4; i++)
             {
-                string flower = random.Next(2) == 0 ? "Flower_3_Group" : "Flower_4_Group";
-                GameObject go = Part(root, "../../Nature/Models/" + flower, position + turn * new Vector3(-0.36f + i * 0.24f, 0.05f, 0f), random.Next(360));
-                go.transform.localScale = Vector3.one * (0.15f + 0.04f * (float)random.NextDouble());
+                // Photographed wildflowers (phase 2.8) in place of the stylised ones.
+                string flower = WorldBuilder.Vegetation + (random.Next(2) == 0 ? "Wildflower_1" : "Wildflower_2");
+                GameObject go = WorldBuilder.Place(flower + ".fbx", root, root.TransformPoint(position + turn * new Vector3(-0.36f + i * 0.24f, 0.05f, 0f)),
+                    root.rotation * Quaternion.Euler(0f, random.Next(360), 0f), 0.7f + 0.15f * (float)random.NextDouble());
             }
         }
 

@@ -1,0 +1,4 @@
+quality,scenario,frame,frame_ms,main_thread_ms,cpu_main_ms,cpu_render_ms,gpu_ms,gc_ran
+High,05 inventaire ouvert ferme,78,36.3,24.0,13.0,0.3,7.6,0
+High,05 inventaire ouvert ferme,82,33.7,18.8,35.3,0.1,10.4,0
+High,10 quete terminee,581,36.0,19.1,6.9,0.1,4.8,0

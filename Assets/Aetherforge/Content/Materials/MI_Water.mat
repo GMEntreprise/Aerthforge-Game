@@ -33,13 +33,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Depth: 0.7
+    - _Depth: 0.9
     - _Flow: 0.35
-    - _Foam: 0.14
-    - _Ripple: 0.35
+    - _Foam: 0.1
+    - _Ripple: 0.22
     m_Colors:
-    - _DeepColor: {r: 0.059999965, g: 0.23999995, b: 0.33999997, a: 1}
-    - _FoamColor: {r: 0.95, g: 0.96999997, b: 0.94, a: 1}
-    - _ShallowColor: {r: 0.34999996, g: 0.68, b: 0.65999997, a: 1}
+    - _DeepColor: {r: 0.18431373, g: 0.2901961, b: 0.22745098, a: 1}
+    - _FoamColor: {r: 0.9098039, g: 0.93333334, b: 0.91764706, a: 1}
+    - _ShallowColor: {r: 0.43137255, g: 0.54901963, b: 0.47058824, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

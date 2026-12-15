@@ -7,15 +7,15 @@ TerrainLayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TL_Forest
-  m_DiffuseTexture: {fileID: 2800000, guid: 556eaf3c276724ee38e31f0e08d13feb, type: 3}
-  m_NormalMapTexture: {fileID: 2800000, guid: 90ce7454b3af2460d87052b52de813f9, type: 3}
+  m_DiffuseTexture: {fileID: 2800000, guid: 4ad16d682bd69492b96bd45e94a208a6, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: c76c384e6747d47db98eb501a5646fa9, type: 3}
   m_MaskMapTexture: {fileID: 0}
-  m_TileSize: {x: 4.5, y: 4.5}
+  m_TileSize: {x: 3.5, y: 3.5}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0, g: 0, b: 0, a: 0}
   m_Metallic: 0
-  m_Smoothness: 0
-  m_NormalScale: 0.8
+  m_Smoothness: 0.04
+  m_NormalScale: 1
   m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
   m_DiffuseRemapMax: {x: 1, y: 1, z: 1, w: 1}
   m_MaskMapRemapMin: {x: 0, y: 0, z: 0, w: 0}

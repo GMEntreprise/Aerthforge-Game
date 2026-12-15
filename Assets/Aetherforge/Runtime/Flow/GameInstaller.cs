@@ -80,7 +80,7 @@ namespace Aetherforge.Flow
             _game.State.Locations.Discovered -= OnDiscovered;
         }
 
-        /// <summary>The world's own time runs with the game: it stops in the pause menu, like everything else.</summary>
+        /// <summary>The world follows the player's local time (accelerated in isolated tests); its display stops in the pause menu.</summary>
         private void Update()
         {
             _game.State.Clock.Advance(Time.deltaTime);

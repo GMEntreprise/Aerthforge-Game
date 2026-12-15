@@ -98,6 +98,8 @@ namespace Aetherforge.EditorTools
             s.FindProperty("m_ShadowCascadeCount").intValue = preset.Cascades;
             s.FindProperty("m_SoftShadowsSupported").boolValue = true;
             s.FindProperty("m_RequireDepthTexture").boolValue = true;
+            // The water refracts the river bed: it needs a copy of the opaque scene (downsampled, cheap).
+            s.FindProperty("m_RequireOpaqueTexture").boolValue = true;
             s.FindProperty("m_SupportsHDR").boolValue = true;
             s.FindProperty("m_AdditionalLightShadowsSupported").boolValue = false;
             s.ApplyModifiedPropertiesWithoutUndo();

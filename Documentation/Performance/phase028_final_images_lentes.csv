@@ -1,0 +1,6 @@
+quality,scenario,frame,frame_ms,main_thread_ms,cpu_main_ms,cpu_render_ms,gpu_ms,gc_ran
+Low,place,156,519.8,7.3,7.4,0.3,3.3,0
+High,place,248,495.9,13.2,13.6,0.4,8.4,0
+High,place,249,34.2,509.1,14.2,0.4,8.3,0
+High,06 vingt coiffures,230,502.3,11.5,11.0,0.2,7.8,0
+High,07 vingt teintures,135,495.0,11.0,12.0,0.2,7.5,0

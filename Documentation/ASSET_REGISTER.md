@@ -85,3 +85,44 @@ L’image de référence guide le traitement de la profondeur et de la maçonner
 ### Aubin, premier lot personnage 2.7
 
 Les deux corps, leurs tenues et leurs textures restent des dérivés des packs Quaternius Standard répertoriés. Les empreintes des archives ont été vérifiées avant génération. Les retouches de géométrie, le relief de peau, la trame des vêtements et les détails de l’iris sont produits par `Tools/Blender/build_characters.py` pour AETHERFORGE. [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters) · [Modular Character Outfits](https://quaternius.com/packs/modularcharacteroutfitsfantasy.html)
+
+## Phase 2.8 — scans CC0 (Poly Haven, ambientCG)
+
+Licence : CC0 1.0. Usage commercial autorisé, attribution non obligatoire. Chaque fichier est listé avec son URL et sa somme de contrôle dans `Content/ThirdParty/PolyHaven/MANIFEST.json` (MD5 Poly Haven) et `Content/ThirdParty/AmbientCG/MANIFEST.json` (SHA-256 de l'archive). Téléchargement reproductible : `Tools/fetch_cc0.py`.
+
+| Usage | Scan | Source |
+|---|---|---|
+| Pierre des murs, fontaine, porte, remparts | `castle_wall_varriation`, `old_stone_wall` | Poly Haven |
+| Plâtre des colombages | `plastered_wall_02` | Poly Haven |
+| Tuiles | `clay_roof_tiles_02` (teinte désaturée) | Poly Haven |
+| Bois des colombages, planches | `old_planks_02` | Poly Haven |
+| Écorce des feuillus, souches | `bark_brown_02` | Poly Haven |
+| Rochers, roche du terrain | `rock_face_03` | Poly Haven |
+| Montagnes lointaines | `rock_face_04` | Poly Haven |
+| Place et rues pavées | `cobblestone_floor_05` | Poly Haven |
+| Sol forestier | `forest_ground_04` | Poly Haven |
+| Chemins de terre | `brown_mud_dry` | Poly Haven |
+| Prairie | `Ground037` | ambientCG |
+| Sapins (écorce, atlas de rameaux) | cartes de `fir_tree_01` | Poly Haven |
+| Feuillus et arbustes (atlas de feuilles) | cartes de `tree_small_02` | Poly Haven |
+| Herbe (touffes) | cartes de `grass_medium_01` | Poly Haven |
+| Fougères | cartes de `fern_02` | Poly Haven |
+
+Dérivés du projet : les atlas `*_rgba.png` combinent la couleur et l'alpha listés d'un même modèle. Les cartes ARM ambientCG sont recomposées à partir de l'occlusion, de la rugosité et du métal de l'archive. Les arbres, arbustes, touffes et fougères sont construits par `Tools/Blender/build_vegetation.py`, les montagnes par `Tools/Blender/build_mountains.py`. Ces géométries sont des créations du projet.
+
+Non importés : les modèles de film Poly Haven (millions de triangles), les dépôts HDRP et les démos Unity. Voir `OPEN_SOURCE_ASSET_AUDIT.md`.
+
+## Phase 2.8 — décor, second lot
+
+| Contenu | Source | Licence |
+|---|---|---|
+| Fleurs sauvages (têtes, feuilles, tiges) | cartes de `flower_empodium` et `flower_stinkkruid` (Poly Haven), assemblées par `build_vegetation.py` | CC0 |
+| Tissu des bannières | `rough_linen` (Poly Haven), teint indigo dans le matériau | CC0 |
+| Bois du mobilier | `Generated/Trims/T_Trim_Furniture_Scan.png` : atlas Quaternius Fantasy Props (CC0), dont le bois est refait avec le grain de `old_planks_02` (CC0) par `Tools/rephotograph_trim.sh` | CC0 (dérivé) |
+| Vitres | shader du projet `Shaders/Window.shader` | création du projet |
+
+## Phase 2.8.2 — humain réaliste (laboratoire)
+
+| Contenu | Source | Licence |
+|---|---|---|
+| `Content/Characters/Human/Candidate.fbx` et ses textures (peau, yeux, sourcils, cils, cheveux, dents, langue) | Produit par MPFB2 v2.0.18 avec le pack `makehuman_system_assets_cc0.zip` (SHA-256 `b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107`), script `Tools/Blender/build_human_candidate.py` | Assets CC0 1.0. Le code MPFB, sous GPLv3, n'est ni copié ni distribué. Le personnage exporté appartient au projet (LICENSE.md de MPFB, section D). |

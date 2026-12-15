@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 17c2c3d08d5e041f6a35fbacdf44ca78, type: 3}
+        m_Texture: {fileID: 2800000, guid: c6ed60a227c7b4942ac5f62cfc184a4c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 99d3e1eeda7cf43008cbfe6072ce8a40, type: 3}
+        m_Texture: {fileID: 2800000, guid: d21dbbc578de64d7885e092e04490bfa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NoiseMap:
@@ -36,22 +36,22 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OrmMap:
-        m_Texture: {fileID: 2800000, guid: 23f18805fe61e41fbaa108c281667eb7, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6ce13b1e6f48840e28cc9c75e0718b29, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BumpScale: 1
-    - _Metallic: 0
-    - _Moss: 0.35
+    - _Metallic: 1
+    - _Moss: 0.12
     - _NearFade: 0
-    - _Occlusion: 0
+    - _Occlusion: 1
     - _Rim: 0
-    - _Roughness: 0.95
-    - _Variation: 0.12
+    - _Roughness: 1
+    - _Variation: 0.1
     - _VertexTint: 0
     m_Colors:
-    - _BaseColor: {r: 1, g: 0.95686275, b: 0.8862745, a: 1}
-    - _MossColor: {r: 0.3647059, g: 0.4392157, b: 0.20392157, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _MossColor: {r: 0.30588236, g: 0.36862746, b: 0.19215687, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

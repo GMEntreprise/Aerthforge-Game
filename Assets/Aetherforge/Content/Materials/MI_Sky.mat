@@ -31,6 +31,7 @@ Material:
     m_Floats:
     - _Coverage: 0.5
     - _Exposure: 1
+    - _Turbidity: 2.4
     - _Wind: 0.003
     m_Colors:
     - _CloudLight: {r: 1, g: 0.95, b: 0.86, a: 1}

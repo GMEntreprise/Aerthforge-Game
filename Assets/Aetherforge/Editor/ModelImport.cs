@@ -28,22 +28,26 @@ namespace Aetherforge.EditorTools
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Paths.Content }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (!(AssetImporter.GetAtPath(path) is TextureImporter importer) || importer.userData == "aetherforge") continue;
+                // CC0 scans (Poly Haven, ambientCG) follow their own naming: _diff, _nor, _arm.
+                bool scan = path.Contains("/PolyHaven/") || path.Contains("/AmbientCG/");
+                string version = scan ? "aetherforge-scan-1" : "aetherforge";
+                if (!(AssetImporter.GetAtPath(path) is TextureImporter importer) || importer.userData == version) continue;
                 string name = System.IO.Path.GetFileNameWithoutExtension(path);
-                bool normal = name.EndsWith("_Normal");
-                bool data = name.EndsWith("_ORM") || name.EndsWith("_Roughness") || name.EndsWith("_Mask") || name.Contains("Marks") || name.Contains("Noise");
+                bool normal = name.EndsWith("_Normal") || (scan && (name.EndsWith("_nor") || name.EndsWith("_nor_gl")));
+                bool data = (scan && name.EndsWith("_arm")) || name.EndsWith("_ORM") || name.EndsWith("_Roughness") || name.EndsWith("_Mask") || name.Contains("Marks") || name.Contains("Noise");
                 importer.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 importer.sRGBTexture = !data && !normal;
                 importer.mipmapEnabled = true;
-                importer.mipMapsPreserveCoverage = name.StartsWith("Lea") || name == "Flowers" || name == "T_VineLeaf";
+                importer.mipMapsPreserveCoverage = name.StartsWith("Lea") || name == "Flowers" || name == "T_VineLeaf" || name.EndsWith("_rgba");
                 bool sprite = path.Contains("/Icons/") || path.Contains("/VFX/");
                 importer.alphaTestReferenceValue = 0.4f;
                 importer.alphaIsTransparency = importer.mipMapsPreserveCoverage || sprite;
                 if (sprite) importer.wrapMode = TextureWrapMode.Clamp;
                 importer.anisoLevel = 4;
-                importer.maxTextureSize = path.Contains("/Hero/") || path.Contains("/Player/") ? 2048 : 1024;
+                importer.maxTextureSize = path.Contains("/Hero/") || path.Contains("/Player/") || scan ? 2048 : 1024;
+                if (scan) importer.anisoLevel = 8;
                 importer.textureCompression = TextureImporterCompression.CompressedHQ;
-                importer.userData = "aetherforge";
+                importer.userData = version;
                 importer.SaveAndReimport();
             }
         }
@@ -53,6 +57,8 @@ namespace Aetherforge.EditorTools
             foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { Paths.Content }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
+                // The realistic character candidate is configured by the character lab (humanoid, own materials).
+                if (path == CharacterLabBuilder.Candidate) continue;
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 bool staleMaterials = importer.GetExternalObjectMap().Values.Any(o => o == null);
                 bool creature = path == LumelinModel, library = Clips.ContainsKey(path) && !creature;

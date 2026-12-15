@@ -7,15 +7,15 @@ TerrainLayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TL_Dirt
-  m_DiffuseTexture: {fileID: 2800000, guid: e1cc7d844a8ce4c5cacf6eb350ea6ab9, type: 3}
-  m_NormalMapTexture: {fileID: 2800000, guid: 6506cea20ae64459dbefc15a5017e32a, type: 3}
+  m_DiffuseTexture: {fileID: 2800000, guid: 3c4fb6270cdf2460194b74bcb3ba2d65, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: 9bb61b5be9868455cabc8118ed35b883, type: 3}
   m_MaskMapTexture: {fileID: 0}
-  m_TileSize: {x: 4, y: 4}
+  m_TileSize: {x: 3, y: 3}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0, g: 0, b: 0, a: 0}
   m_Metallic: 0
-  m_Smoothness: 0
-  m_NormalScale: 0.8
+  m_Smoothness: 0.04
+  m_NormalScale: 1
   m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
   m_DiffuseRemapMax: {x: 1, y: 1, z: 1, w: 1}
   m_MaskMapRemapMin: {x: 0, y: 0, z: 0, w: 0}

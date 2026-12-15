@@ -15,17 +15,33 @@ namespace Aetherforge.EditorTools
         private const string Village = Paths.Quaternius + "/Village/Models/";
         private const string Nature = Paths.Quaternius + "/Nature/Models/";
         private const string Kit = Paths.Environments + "/Models/";
+        /// <summary>Trees, grass and ferns built from CC0 scans by Tools/Blender/build_vegetation.py (phase 2.8).</summary>
+        internal const string Vegetation = Paths.Environments + "/Vegetation/";
+
+        /// <summary>The scanned plant that replaces a stylised Quaternius one of the same role.</summary>
+        internal static string RealisticPlant(string model)
+        {
+            int n = model.Length > 0 && char.IsDigit(model[model.Length - 1]) ? model[model.Length - 1] - '0' : 1;
+            if (model.StartsWith("Pine")) return "Conifer_" + ((n - 1) % 4 + 1);
+            if (model.StartsWith("CommonTree") || model.StartsWith("TwistedTree")) return "Broadleaf_" + ((n - 1) % 3 + 1);
+            if (model.StartsWith("Fern")) return "Fern_" + ((n - 1) % 2 + 1);
+            if (model.StartsWith("Bush_Common")) return model.EndsWith("Flowers") ? "Shrub_2" : "Shrub_1";
+            if (model.StartsWith("Flower_3")) return "Wildflower_1";
+            if (model.StartsWith("Flower_4")) return "Wildflower_2";
+            if (model.StartsWith("Clover") || model.StartsWith("Plant_")) return "GrassClump_" + ((n - 1) % 3 + 1);
+            return null;
+        }
 
         private static readonly List<Vector3> Occupied = new List<Vector3>();
         private static Terrain _terrain;
 
         internal static readonly HouseSpec[] Houses =
         {
-            new HouseSpec { Name = "Inn", Position = new Vector2(-16.5f, 3f), Yaw = 96f, Width = 8, Depth = 10, Floors = 2, RoofTint = "#E9A98C", PlasterTint = "#FFF0D2", Dormer = true, Vines = true, Seed = 4 },
-            new HouseSpec { Name = "ArtisanWorkshop", Position = new Vector2(16.5f, 1.5f), Yaw = 264f, Width = 6, Depth = 8, Floors = 1, RoofTint = "#8FA9D8", PlasterTint = "#F4E3C4", Seed = 7 },
-            new HouseSpec { Name = "WeaverHouse", Position = new Vector2(-13.5f, 18f), Yaw = 140f, Width = 6, Depth = 8, Floors = 2, RoundOpenings = true, RoofTint = "#93B0DC", PlasterTint = "#F6DDBE", Vines = true, Seed = 3 },
-            new HouseSpec { Name = "MillerHouse", Position = new Vector2(17f, 17f), Yaw = 218f, Width = 6, Depth = 6, Floors = 2, RoofTint = "#FFC2A0", PlasterTint = "#FFF6E4", RoundOpenings = true, Dormer = true, Seed = 10 },
-            new HouseSpec { Name = "GateHouse", Position = new Vector2(16f, -17f), Yaw = 300f, Width = 6, Depth = 8, Floors = 2, BrickGround = false, RoofTint = "#E8B090", PlasterTint = "#FBE7C6", Vines = true, Seed = 12 }
+            new HouseSpec { Name = "Inn", Position = new Vector2(-16.5f, 3f), Yaw = 96f, Width = 8, Depth = 10, Floors = 2, RoofTint = "#F2E2D8", PlasterTint = "#FFF6E8", Dormer = true, Vines = true, Seed = 4 },
+            new HouseSpec { Name = "ArtisanWorkshop", Position = new Vector2(16.5f, 1.5f), Yaw = 264f, Width = 6, Depth = 8, Floors = 1, RoofTint = "#C8B6AA", PlasterTint = "#F2E8DA", Seed = 7 },
+            new HouseSpec { Name = "WeaverHouse", Position = new Vector2(-13.5f, 18f), Yaw = 140f, Width = 6, Depth = 8, Floors = 2, RoundOpenings = true, RoofTint = "#B8A296", PlasterTint = "#F7EBDA", Vines = true, Seed = 3 },
+            new HouseSpec { Name = "MillerHouse", Position = new Vector2(17f, 17f), Yaw = 218f, Width = 6, Depth = 6, Floors = 2, RoofTint = "#FFF0E6", PlasterTint = "#FFFAF2", RoundOpenings = true, Dormer = true, Seed = 10 },
+            new HouseSpec { Name = "GateHouse", Position = new Vector2(16f, -17f), Yaw = 300f, Width = 6, Depth = 8, Floors = 2, BrickGround = false, RoofTint = "#DCC8BC", PlasterTint = "#F5ECDF", Vines = true, Seed = 12 }
         };
 
         public static void Build()
@@ -493,7 +509,7 @@ namespace Aetherforge.EditorTools
 
             Transform plants = Group(root, "Plants");
             Scatter(plants, random, 130, 6f, 64f, 0.9f, 0.5f, 0.95f, p => p.magnitude > 12f, "Bush_Common", "Bush_Common_Flowers");
-            Scatter(plants, random, 130, 30f, 66f, 0.35f, 0.14f, 0.24f, p => p.y > 34f || ValleyLayout.StreamDistance(p) < 9f, "Fern_1");
+            Scatter(plants, random, 130, 30f, 66f, 0.35f, 0.14f, 0.24f, p => p.y > 34f || ValleyLayout.StreamDistance(p) < 9f, "Fern_1", "Fern_2");
             Scatter(plants, random, 420, 10f, 60f, 0.12f, 0.22f, 0.36f, p => ValleyLayout.Noise(p, 0.12f, 91f) > 0.52f && p.y < 40f, "Flower_3_Group", "Flower_4_Group", "Flower_3_Single", "Flower_4_Single");
             Scatter(plants, random, 130, 10f, 62f, 0.1f, 0.20f, 0.34f, p => true, "Clover_1", "Clover_2", "Plant_1");
             Scatter(plants, random, 45, 36f, 62f, 0.1f, 0.5f, 0.9f, p => p.y > 34f, "Mushroom_Common");
@@ -506,7 +522,18 @@ namespace Aetherforge.EditorTools
 
         private static void Tree(Transform parent, string model, Vector2 p, float scale, float yaw, bool shadow = true)
         {
-            GameObject go = Place(Nature + model + ".fbx", parent, OnGround(p) + Vector3.down * 0.05f, Quaternion.Euler(0f, yaw, 0f), scale);
+            string plant = RealisticPlant(model);
+            if (plant != null) scale *= plant.StartsWith("Conifer") ? 0.85f : 0.9f;
+            GameObject go = Place((plant != null ? Vegetation + plant : Nature + model) + ".fbx", parent, OnGround(p) + Vector3.down * 0.05f, Quaternion.Euler(0f, yaw, 0f), scale);
+            // Scanned trees carry two levels of detail: full crown close by, a lighter one beyond, culled when tiny.
+            if (go.GetComponent<LODGroup>() is LODGroup levels && levels.GetLODs().Length == 2)
+            {
+                LOD[] lods = levels.GetLODs();
+                lods[0].screenRelativeTransitionHeight = 0.14f;
+                lods[1].screenRelativeTransitionHeight = 0.012f;
+                levels.SetLODs(lods);
+                levels.fadeMode = LODFadeMode.None;
+            }
             // Trees beyond the rim only ever shade ground that nobody can see closely.
             if (!shadow) foreach (MeshRenderer r in go.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off;
             var trunk = new GameObject("Trunk", typeof(CapsuleCollider));
@@ -532,7 +559,9 @@ namespace Aetherforge.EditorTools
                 float scale = Mathf.Lerp(scaleMin, scaleMax, (float)random.NextDouble());
                 Vector3 normal = _terrain.terrainData.GetInterpolatedNormal(p.x / 500f + 0.5f, p.y / 500f + 0.5f);
                 Quaternion rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, normal), 0.7f) * Quaternion.Euler(0f, random.Next(360), 0f);
-                GameObject go = Place(Nature + model + ".fbx", parent, OnGround(p), rotation, scale);
+                string plant = RealisticPlant(model);
+                if (plant != null) scale = Mathf.Lerp(0.8f, 1.3f, Mathf.InverseLerp(scaleMin, scaleMax, scale));
+                GameObject go = Place((plant != null ? Vegetation + plant : Nature + model) + ".fbx", parent, OnGround(p), rotation, scale);
                 if (model.StartsWith("Rock_")) go.AddComponent<MeshCollider>().convex = true;
                 else if (!model.StartsWith("Bush")) foreach (MeshRenderer r in go.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off;
                 CullWhenTiny(go);

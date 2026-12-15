@@ -22,6 +22,12 @@ namespace Aetherforge.Domain.World
 
         public float Rate { get; set; }
         public bool Paused { get; set; }
+
+        /// <summary>
+        /// When set, the world shows the player's own local time: night in Bethel when it is night at home.
+        /// The rate is then ignored. Left empty, the day runs at <see cref="Rate"/> (tests and captures).
+        /// </summary>
+        public Func<DateTime> RealTime { get; set; }
         public int Day { get; set; } = 1;
 
         public float MinuteOfDay
@@ -58,6 +64,14 @@ namespace Aetherforge.Domain.World
         {
             if (Paused || !(realSeconds > 0f)) return;
             int hour = Hour;
+            if (RealTime != null)
+            {
+                float now = LocalMinute();
+                if (now < _minute - 12f * 60f) Day++;
+                _minute = now;
+                if (Hour != hour) HourChanged?.Invoke(Hour);
+                return;
+            }
             float next = _minute + realSeconds * Rate;
             while (next >= MinutesPerDay)
             {
@@ -79,6 +93,13 @@ namespace Aetherforge.Domain.World
             Day = data.Day >= 1 ? data.Day : 1;
             MinuteOfDay = data.MinuteOfDay;
             if (data.Day < 1) MinuteOfDay = StartHour * 60f;
+            if (RealTime != null) _minute = LocalMinute();
+        }
+
+        private float LocalMinute()
+        {
+            DateTime now = RealTime();
+            return now.Hour * 60f + now.Minute + now.Second / 60f;
         }
     }
 }

@@ -23,7 +23,8 @@ namespace Aetherforge.World
         [SerializeField] private LayerMask _roofs = 1;
 
         private static readonly int Zenith = Shader.PropertyToID("_ZenithColor"), Middle = Shader.PropertyToID("_MidColor"), Horizon = Shader.PropertyToID("_HorizonColor"),
-            CloudLight = Shader.PropertyToID("_CloudLight"), CloudShade = Shader.PropertyToID("_CloudShade"), Coverage = Shader.PropertyToID("_Coverage"), Exposure = Shader.PropertyToID("_Exposure");
+            CloudLight = Shader.PropertyToID("_CloudLight"), CloudShade = Shader.PropertyToID("_CloudShade"), Coverage = Shader.PropertyToID("_Coverage"), Exposure = Shader.PropertyToID("_Exposure"),
+            NightGlobal = Shader.PropertyToID("_AetherNight"), SunDirection = Shader.PropertyToID("_AetherSunDirection"), MoonDirection = Shader.PropertyToID("_AetherMoonDirection");
 
         private Material _skyInstance;
         private float[] _lanternPower, _interiorPower;
@@ -40,6 +41,9 @@ namespace Aetherforge.World
         private static readonly Color[] FogColour = { new Color(0.08f, 0.11f, 0.18f), new Color(0.85f, 0.75f, 0.68f), new Color(0.71f, 0.8f, 0.87f), new Color(0.78f, 0.6f, 0.5f) };
 
         public float Night { get; private set; }
+
+        /// <summary>Brings the physical sky radiance into the scene's light range (sun intensity about 2).</summary>
+        private const float SkyExposure = 0.9f;
 
         private static GameContext Game => GameContext.Current;
 
@@ -76,6 +80,11 @@ namespace Aetherforge.World
             float cloud = Cloudiness(weather);
             float fog = Mist(weather);
 
+            // The sky shader scatters the true sun and moon, also below the horizon (dawn glow, blue hour).
+            Vector3 towardsSun = Quaternion.Euler(elevation, clock.SunAzimuth, 0f) * Vector3.back;
+            Shader.SetGlobalVector(SunDirection, new Vector4(towardsSun.x, towardsSun.y, towardsSun.z, Mathf.Lerp(1f, 0.35f, cloud)));
+            Shader.SetGlobalVector(MoonDirection, new Vector4(-towardsSun.x, Mathf.Max(-towardsSun.y, 0.35f), -towardsSun.z, 0.025f * Mathf.Lerp(1f, 0.4f, cloud)));
+
             _sun.transform.rotation = Quaternion.Euler(Mathf.Max(elevation, -10f), clock.SunAzimuth, 0f);
             _sun.color = Pick(SunColour);
             _sun.intensity = Mathf.Lerp(0f, 2.1f, day) * Mathf.Lerp(1f, 0.45f, cloud);
@@ -92,7 +101,7 @@ namespace Aetherforge.World
             _skyInstance.SetColor(CloudLight, Color.Lerp(new Color(0.25f, 0.28f, 0.38f), new Color(1f, 0.95f, 0.86f), day));
             _skyInstance.SetColor(CloudShade, Color.Lerp(new Color(0.08f, 0.1f, 0.16f), new Color(0.6f, 0.66f, 0.8f), day));
             _skyInstance.SetFloat(Coverage, Mathf.Lerp(0.45f, 0.92f, cloud));
-            _skyInstance.SetFloat(Exposure, Mathf.Lerp(0.55f, 1f, day));
+            _skyInstance.SetFloat(Exposure, SkyExposure);
 
             Color ambient = Pick(AmbientSky) * Mathf.Lerp(1f, 0.75f, cloud);
             RenderSettings.ambientSkyColor = ambient;
@@ -102,6 +111,7 @@ namespace Aetherforge.World
             RenderSettings.fogDensity = _baseFogDensity * Mathf.Lerp(1f, 4.5f, fog) * Mathf.Lerp(1f, 1.6f, cloud);
 
             float lit = Mathf.Clamp01((Night - 0.25f) / 0.4f);
+            Shader.SetGlobalFloat(NightGlobal, lit);
             for (int i = 0; i < _lanterns.Length; i++)
             {
                 _lanterns[i].intensity = _lanternPower[i] * lit;

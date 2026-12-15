@@ -27,16 +27,25 @@ Material:
         m_Texture: {fileID: 2800000, guid: 27bc1d4a935214e8491fc82b040b9f07, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _RockMap:
+        m_Texture: {fileID: 2800000, guid: 41a0705044d7c4f35a16c20d21252715, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RockNormal:
+        m_Texture: {fileID: 2800000, guid: 49b1bec1c9787472f811495854a56769, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _HazeEnd: 1100
-    - _HazeMax: 0.85
-    - _HazeStart: 150
+    - _HazeEnd: 1400
+    - _HazeMax: 0.8
+    - _HazeStart: 120
+    - _RockScale: 26
     - _ValleyMist: 40
     m_Colors:
-    - _ForestColor: {r: 0.11999995, g: 0.23999995, b: 0.19999996, a: 1}
+    - _ForestColor: {r: 0.09019608, g: 0.14117648, b: 0.101960786, a: 1}
     - _HazeColor: {r: 0.54999995, g: 0.7, b: 0.85, a: 1}
-    - _RockColor: {r: 0.41999996, g: 0.45999992, b: 0.54999995, a: 1}
-    - _SnowColor: {r: 0.9, g: 0.93, b: 1, a: 1}
+    - _RockColor: {r: 0.7882353, g: 0.7607843, b: 0.7294118, a: 1}
+    - _SnowColor: {r: 0.8627451, g: 0.8745098, b: 0.89411765, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

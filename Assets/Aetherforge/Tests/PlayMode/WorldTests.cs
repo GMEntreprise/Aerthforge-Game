@@ -110,6 +110,22 @@ namespace Aetherforge.Tests
         }
     
         [UnityTest]
+        public IEnumerator OnRealTimeTheValleyShowsTheHourOfThePlayersClock()
+        {
+            DateTime home = new DateTime(2026, 12, 15, 22, 30, 0);
+            Context.State.Clock.RealTime = () => home;
+            yield return Seconds(1f);
+            yield return RealSeconds(0.4f); // the status line refreshes four times a second, in real time
+            Assert.That(Context.State.Clock.Time, Is.EqualTo("22:30"));
+            Assert.That(Hud.Status.TimeText, Does.Contain("22:30"));
+            Assert.That(UnityEngine.Object.FindAnyObjectByType<WorldAtmosphere>().Night, Is.GreaterThan(0.9f), "Night over the valley at half past ten in the evening");
+            home = home.AddHours(1);
+            yield return Seconds(0.1f);
+            yield return RealSeconds(0.4f);
+            Assert.That(Hud.Status.TimeText, Does.Contain("23:30"));
+        }
+
+        [UnityTest]
         public IEnumerator AtNightResidentsGoHomeUnseenAndTheWatchmanStaysOut()
         {
             VillageResident[] residents = UnityEngine.Object.FindAnyObjectByType<VillageLife>().Residents;

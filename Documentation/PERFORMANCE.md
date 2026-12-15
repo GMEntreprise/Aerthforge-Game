@@ -241,3 +241,32 @@ Méthode : `Aetherforge.app --args -benchmark <dossier>`. Pour chaque vue, 2,5 s
 - La première mesure, faite fenêtre masquée (images noires), a été écartée.
 
 Limites : mesuré sur cette seule machine. Le nombre de draw calls et de triangles en qualité Haute sera lourd pour un PC modeste ; prochaine optimisation utile : de vrais niveaux de détail pour les arbres et des maisons fusionnées.
+
+## Phase 2.8 — matériaux scannés, ciel physique, végétation, eau
+
+Build de développement, Apple M5, 16 Go, 1920×1080, même protocole `-benchmark` que la 2.7. Données : `Performance/phase028_graphismes.csv` et `phase028_graphismes_images_lentes.csv`. Référence 2.7 : `phase027_final.csv`.
+
+| Qualité | Vue | Médiane 2.7 | Médiane 2.8 | P95 2.7 | P95 2.8 |
+|---|---|---|---|---|---|
+| Basse | Arrivée | 10,30 | 8,64 | 13,37 | 9,86 |
+| Basse | Point de vue | 9,81 | 6,65 | 10,59 | 9,65 |
+| Moyenne | Arrivée | 13,92 | 10,30 | 14,58 | 10,86 |
+| Moyenne | Point de vue | 13,56 | 10,04 | 14,15 | 11,00 |
+| Élevée | Arrivée | 15,67 | 12,91 | 16,40 | 13,57 |
+| Élevée | Place | 11,86 | 10,41 | 12,56 | 11,21 |
+| Élevée | Forêt | 6,39 | 8,62 | 6,70 | 9,99 |
+| Élevée | Point de vue | 16,11 | 13,85 | 17,14 | 15,01 |
+| Élevée | Parcours du village | 11,38 | 9,80 | 14,93 | 14,00 |
+
+- **Pire P95 sur les 28 scénarios : 15,01 ms** (17,14 ms en 2.7), sous le budget de 16,67 ms à 60 FPS. La forêt coûte plus cher (+2,2 ms de médiane en Élevée) : les sapins scannés ont plus de cartes que les sapins Quaternius. Les vues larges coûtent moins, car les cartes remplacent des maillages plus lourds.
+- **Pire image : 72,2 ms** (376,77 ms en 2.7). 5 images dépassent 50 ms. Toutes sont la **première image mesurée** des trois premiers scénarios en qualité Moyenne et Élevée, juste après un changement de qualité. Hypothèse non vérifiée au profileur : envoi au GPU des textures 2K et des variantes de shaders du nouveau profil. Pas un pic de jeu courant.
+- **Mémoire : 525 à 972 Mo** (446 à 680 Mo en 2.7). Hausse due aux scans 2K (3 cartes par matériau). Piste si nécessaire : limiter les mips en qualité Basse.
+- Non mesuré : session continue de 30 minutes, profileur GPU image par image, Windows.
+
+### Mesure finale 2.8 (après l'eau réfractive)
+
+Données : `Performance/phase028_final.csv` et `phase028_final_images_lentes.csv`. Même build, même protocole.
+
+- **Pire P95 : 14,76 ms** sur les 28 scénarios. En Élevée : arrivée 13,87, place 14,64, forêt 10,53, point de vue 14,76, parcours du village 13,79. La copie opaque utilisée par l'eau ne dégrade pas le P95.
+- **4 images d'environ 500 ms** : place en Basse et en Élevée, vingt coiffures, vingt teintures. Sur ces images, le thread principal mesure 7 à 14 ms, le processeur 7 à 14 ms, le GPU 3 à 8 ms, et aucun GC n'a tourné. Le temps perdu se trouve donc **hors du travail du jeu**. C'est la même signature que le pic de 376,77 ms de la 2.7 (thread principal 8,2 ms, GPU 4,6 ms). Le premier passage 2.8 n'en montrait aucune. Cause non identifiée : attente de présentation macOS ou machine occupée sont des hypothèses non vérifiées. Il faut Instruments (Metal System Trace) pour trancher.
+- Mémoire : 589 à 1132 Mo.

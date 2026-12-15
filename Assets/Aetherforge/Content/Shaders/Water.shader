@@ -1,4 +1,6 @@
-// Shallow stylised stream. UV.x spans the width, UV.y follows the current in metres.
+// River water (phase 2.8): the bed seen through the surface, bent by the ripples and absorbed with depth
+// (red first, then green), the sky of the hour reflected at grazing angles, foam only where the water meets
+// the banks. UV.x spans the width, UV.y follows the current in metres.
 Shader "Aetherforge/Water"
 {
     Properties
@@ -31,6 +33,7 @@ Shader "Aetherforge/Water"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
             TEXTURE2D(_NormalMap); SAMPLER(sampler_NormalMap);
             TEXTURE2D(_NoiseMap); SAMPLER(sampler_NoiseMap);
             CBUFFER_START(UnityPerMaterial)
@@ -59,24 +62,33 @@ Shader "Aetherforge/Water"
 
                 float2 screen = GetNormalizedScreenSpaceUV(i.positionCS);
                 float behind = LinearEyeDepth(SampleSceneDepth(screen), _ZBufferParams) - i.positionCS.w;
-                half depth = 1 - exp(-max(behind, 0) / _Depth);
+                // Refraction: look through a surface bent by the ripples, but never at what stands in front of it.
+                float2 bent = screen + ripple * 0.035 * saturate(behind * 2);
+                float bentBehind = LinearEyeDepth(SampleSceneDepth(bent), _ZBufferParams) - i.positionCS.w;
+                if (bentBehind < 0) { bent = screen; bentBehind = behind; }
+                half3 bed = SampleSceneColor(bent);
+                float thickness = max(bentBehind, 0);
                 half3 view = GetWorldSpaceNormalizeViewDir(i.positionWS);
-                half fresnel = 0.03 + 0.97 * pow(1 - saturate(dot(n, view)), 5);
+                half fresnel = 0.02 + 0.98 * pow(1 - saturate(dot(n, view)), 5);
 
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.positionWS));
-                half3 light = sun.color * sun.shadowAttenuation * saturate(sun.direction.y) + SampleSH(half3(0, 1, 0));
-                half3 color = lerp(_ShallowColor.rgb, _DeepColor.rgb, depth) * light;
-                half3 sky = GlossyEnvironmentReflection(reflect(-view, n), 0.08, 1);
-                color = lerp(color, sky, fresnel * 0.8);
-                half glint = pow(saturate(dot(n, normalize(sun.direction + view))), 420);
-                color += sun.color * sun.shadowAttenuation * glint * 1.6;
+                half3 ambient = SampleSH(half3(0, 1, 0));
+                half3 light = sun.color * sun.shadowAttenuation * saturate(sun.direction.y) + ambient;
+                // Absorption per metre (red goes first) and light scattered back by the suspended silt.
+                half3 absorb = exp(-thickness * half3(1.6, 0.75, 0.55) / max(_Depth, 0.05));
+                half3 silt = _DeepColor.rgb * light;
+                half3 color = bed * absorb + silt * (1 - absorb);
+                // Reflection of the sky of this hour (the ambient light follows the clock, unlike a baked probe).
+                half3 r = reflect(-view, n);
+                half3 sky = SampleSH(r) * 1.25 + light * 0.08;
+                color = lerp(color, sky, fresnel * 0.9);
+                half glint = pow(saturate(dot(n, normalize(sun.direction + view))), 600);
+                color += sun.color * sun.shadowAttenuation * glint * 2.2;
 
                 half noise = SAMPLE_TEXTURE2D(_NoiseMap, sampler_NoiseMap, flow * float2(0.5, 0.35)).b;
-                half streak = SAMPLE_TEXTURE2D(_NoiseMap, sampler_NoiseMap, flow * float2(0.9, 0.12) + 0.4).g;
-                half foam = smoothstep(0.45, 0.6, (1 - saturate(behind / _Foam)) * 0.75 + noise * 0.35);
-                foam = saturate(foam + smoothstep(0.66, 0.74, streak) * 0.35);
-                color = lerp(color, _FoamColor.rgb * light, foam * 0.75);
-                half alpha = saturate(max(lerp(0.35, 0.94, depth), max(fresnel, foam))) * saturate(behind * 25);
+                half foam = smoothstep(0.55, 0.7, (1 - saturate(behind / _Foam)) * 0.8 + noise * 0.3);
+                color = lerp(color, _FoamColor.rgb * light, foam * 0.6);
+                half alpha = saturate(behind * 25);
                 return half4(BlendDistanceFog(color, i.positionCS) * GetPreExposureMultiplier(), alpha);
             }
             ENDHLSL

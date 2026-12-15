@@ -24,8 +24,8 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: b2a8beb7dae1741168c51cc9aa0ba22e, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Texture: {fileID: 2800000, guid: 9eb39a989514647fcb80686fbac24bba, type: 3}
+        m_Scale: {x: 3, y: 3}
         m_Offset: {x: 0, y: 0}
     - _NoiseMap:
         m_Texture: {fileID: 2800000, guid: 27bc1d4a935214e8491fc82b040b9f07, type: 3}
@@ -34,17 +34,18 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cutoff: 0
-    - _Flutter: 0.02
+    - _Flutter: 0.015
     - _HangsDown: 1
-    - _Sway: 0.16
+    - _NearFade: 0
+    - _Sway: 0.12
     - _SwayHeight: 2.2
     - _SwaySpeed: 1.3
     - _TipHeight: 2
-    - _Translucency: 0.4
+    - _Translucency: 0.3
     - _UpNormal: 0
     - _Variation: 0.05
     m_Colors:
-    - _BaseColor: {r: 0.37254903, g: 0.5254902, b: 0.78431374, a: 1}
-    - _TipColor: {r: 0.2901961, g: 0.43529412, b: 0.69803923, a: 1}
+    - _BaseColor: {r: 0.23137255, g: 0.30588236, b: 0.49411765, a: 1}
+    - _TipColor: {r: 0.2, g: 0.27058825, b: 0.43529412, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
