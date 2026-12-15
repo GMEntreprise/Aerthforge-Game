@@ -56,6 +56,7 @@ namespace Aetherforge.Presentation
         public WorldStatusView Status { get; private set; }
         public MapScreen Map { get; private set; }
         public TutorialView Tutorial { get; private set; }
+        public GestureWheelView Gestures { get; private set; }
         public FishingView Fishing { get; private set; }
         /// <summary>The name of the place just discovered, while its banner shows.</summary>
         public string DiscoveryText => UiKit.IsVisible(_discovery) ? _discoveryName.text : string.Empty;
@@ -98,6 +99,9 @@ namespace Aetherforge.Presentation
             Status = new WorldStatusView(_kit, root, game.Assets.Map, game.Assets.BuildProjection(), _player, _view, _objective, residents);
             Map = new MapScreen(_kit, root, game.Assets.Map, game.Assets.BuildProjection(), _player, _objective, residents);
             Tutorial = new TutorialView(_kit, root, TutorialKey);
+            Gestures = new GestureWheelView(_kit, root);
+            _input.GestureWheelOpened += OnGestureWheelOpened;
+            _input.GestureWheelClosed += OnGestureWheelClosed;
             Fishing = new FishingView(_kit, root, _fishing);
             BuildDiscovery(root);
             game.State.Locations.Discovered += OnDiscovered;
@@ -107,6 +111,7 @@ namespace Aetherforge.Presentation
             game.State.Tutorials.Changed += RefreshOverlay;
             Dialogue = new DialogueScreen(_kit, _conversation);
             BuildPause();
+            BuildWelcome();
             Settings = new SettingsScreen(_kit, () => _flow.Back(), OnListening);
             _toast.BringToFront();
 
@@ -131,6 +136,11 @@ namespace Aetherforge.Presentation
             Game.State.Tutorials.Changed -= RefreshOverlay;
             _interactor.Started -= OnStarted;
             _interactor.Greeted -= OnGreetedTutorial;
+            if (_input != null)
+            {
+                _input.GestureWheelOpened -= OnGestureWheelOpened;
+                _input.GestureWheelClosed -= OnGestureWheelClosed;
+            }
             if (_fishing != null) _fishing.Ended -= OnFishingEnded;
             Game.State.Locations.Discovered -= OnDiscovered;
             _interactor.OfferChanged -= ShowOffer;
@@ -160,6 +170,7 @@ namespace Aetherforge.Presentation
             }
             if (Status != null && exploring && !fishing) Status.Update();
             if (Map != null && Map.IsOpen) Map.Update();
+            UpdateGestureWheel();
             Fishing?.Update();
             if (_discoveryLeft > 0f && (_discoveryLeft -= Time.unscaledDeltaTime) <= 0f) UiKit.SetVisible(_discovery, false);
             if (exploring && !fishing && _kit != null) ReportTutorials();
@@ -195,6 +206,50 @@ namespace Aetherforge.Presentation
         }
 
         // ------------------------------------------------------------ pause
+
+        // ------------------------------------------------------------ welcome (phase 2.8.3)
+
+        private void BuildWelcome()
+        {
+            _welcome = _kit.Box(_kit.Root, "surface", "panel", "welcome", "hidden");
+            _welcome.name = "welcome";
+            _kit.Text(_welcome, "welcome.title", "title");
+            _kit.Box(_welcome, "rule");
+            _kit.Text(_welcome, "welcome.text", "welcome-text");
+            var actions = _kit.Box(_welcome, "welcome-actions");
+            actions.name = "welcome-actions";
+            var buttons = _kit.Box(_welcome, "welcome-buttons");
+            _kit.Button(buttons, "welcome.start", CloseWelcome);
+            _kit.Button(buttons, "welcome.controls", () =>
+            {
+                CloseWelcome();
+                _flow.Enter(GameMode.Settings);
+            });
+            _kit.Button(buttons, "welcome.skip", CloseWelcome);
+        }
+
+        private void ShowWelcome()
+        {
+            if (_welcome == null) return;
+            VisualElement actions = _welcome.Q("welcome-actions");
+            actions.Clear();
+            foreach ((string action, string key) in new[] { ("Move", "welcome.move"), ("Look", "welcome.look"), ("Interact", "welcome.interact"),
+                         ("Greet", "welcome.greet"), ("GestureWheel", "welcome.gestures"), ("Map", "welcome.map") })
+            {
+                var line = new Label("[" + TutorialKey(action) + "]  " + _kit[key]);
+                line.AddToClassList("welcome-line");
+                actions.Add(line);
+            }
+            _flow.Enter(GameMode.Welcome);
+        }
+
+        private void CloseWelcome()
+        {
+            Game.Settings.SetFlag(WelcomeSeen);
+            if (_flow.Mode == GameMode.Welcome) _flow.Back();
+        }
+
+        public bool IsWelcomeVisible => _welcome != null && UiKit.IsVisible(_welcome);
 
         private void BuildPause()
         {
@@ -252,6 +307,13 @@ namespace Aetherforge.Presentation
             if (mode == GameMode.Settings) Settings.Open();
             else if (Settings.IsOpen) Settings.Hide();
             UiKit.SetVisible(_pause, mode == GameMode.Paused);
+            if (_welcome != null)
+            {
+                UiKit.SetVisible(_welcome, mode == GameMode.Welcome);
+                if (mode == GameMode.Welcome) UiKit.Focus(_welcome.Q<Button>("start"));
+                // Leaving it by Escape also counts as seen.
+                if (previous == GameMode.Welcome && mode != GameMode.Welcome) Game.Settings.SetFlag(WelcomeSeen);
+            }
             if (mode == GameMode.Paused) UiKit.Focus(_pause.Q<Button>("resume"));
             UiKit.SetVisible(_scrim, mode != GameMode.Exploring && mode != GameMode.Dialogue);
             RefreshOverlay();
@@ -351,6 +413,38 @@ namespace Aetherforge.Presentation
             RefreshOverlay();
         }
 
+        // ------------------------------------------------------------ gesture wheel
+
+        private void OnGestureWheelOpened()
+        {
+            // Only while exploring: never over a menu, a dialogue or the fishing gauge.
+            if (Gestures == null || _flow.Mode != GameMode.Exploring || _interactor.IsFishing || !_input.GameplayEnabled) return;
+            Gestures.Open();
+            _input.LookBlocked = true;
+        }
+
+        private void OnGestureWheelClosed()
+        {
+            if (Gestures == null || !Gestures.IsOpen) return;
+            _input.LookBlocked = false;
+            Domain.Activities.Gesture? chosen = Gestures.Close();
+            if (chosen.HasValue && !_interactor.PerformGesture(chosen.Value)) Notify(_kit["gesture.unavailable"], null);
+        }
+
+        private void UpdateGestureWheel()
+        {
+            if (Gestures == null || !Gestures.IsOpen) return;
+            if (_flow.Mode != GameMode.Exploring)
+            {
+                Gestures.Cancel();
+                _input.LookBlocked = false;
+                return;
+            }
+            // Mouse motion is in pixels per frame: about a hundred pixels reach the rim. A stick points directly.
+            Vector2 look = _input.RawLook;
+            Gestures.Aim(_input.LookIsRate ? look : look * 0.01f, _input.LookIsRate);
+        }
+
         private void ReportTutorials()
         {
             UpdateContexts();
@@ -434,8 +528,13 @@ namespace Aetherforge.Presentation
             UiKit.SetVisible(_discovery, false);
         }
 
+        /// <summary>Kept in the preferences: the welcome is shown once on this machine, at the first arrival in Bethel.</summary>
+        public const string WelcomeSeen = "onboarding.welcome";
+        private VisualElement _welcome;
+
         private void OnDiscovered(Domain.World.PlaceDefinition place)
         {
+            if (place.Id == "place.bethel" && !Game.Settings.HasFlag(WelcomeSeen)) ShowWelcome();
             _discovery.Q<Label>("discovery-caption").text = _kit["hud.discovered"];
             _discoveryName.text = _kit[place.Id + ".name"];
             UiKit.SetVisible(_discovery, true);

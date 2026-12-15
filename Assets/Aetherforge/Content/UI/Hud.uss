@@ -438,3 +438,59 @@ Label { padding: 0; margin: 0; }
 .discovery { position: absolute; top: 12%; align-self: center; align-items: center; transition-property: opacity; transition-duration: 0.8s; }
 .discovery-caption { font-size: var(--small); color: rgb(217, 173, 88); letter-spacing: 3px; -unity-text-align: middle-center; }
 .discovery-name { font-size: 44px; color: rgb(246, 235, 212); -unity-font-style: bold; text-shadow: 0 2px 8px rgba(8, 13, 26, 0.9); border-top-width: 1px; border-top-color: rgba(217, 173, 88, 0.7); padding-top: 4px; -unity-text-align: middle-center; }
+
+/* Gesture wheel (phase 2.8.3): deep midnight disc, antique gold for the chosen gesture, warm ivory text. */
+.gesture-wheel {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 0; height: 0;
+}
+.gesture-ring {
+    position: absolute;
+    left: -235px; top: -235px;
+    width: 470px; height: 470px;
+    border-radius: 235px;
+    background-color: rgba(16, 28, 43, 0.72);
+    border-width: 1px;
+    border-color: rgba(196, 165, 108, 0.45);
+}
+.gesture-centre {
+    position: absolute;
+    left: -90px; top: -16px;
+    width: 180px;
+    -unity-text-align: middle-center;
+    font-size: var(--lead);
+    color: rgb(196, 165, 108);
+    -unity-font-style: bold;
+}
+.gesture-item {
+    position: absolute;
+    width: 132px;
+    margin-left: -66px; margin-top: -14px;
+    -unity-text-align: middle-center;
+    font-size: var(--body);
+    color: rgb(238, 230, 212);
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+.gesture-item-lit {
+    background-color: rgba(48, 68, 90, 0.95);
+    color: rgb(196, 165, 108);
+    -unity-font-style: bold;
+}
+
+/* Welcome at the first arrival in Bethel (phase 2.8.3). */
+.welcome {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 640px;
+    margin-left: -320px; margin-top: -250px;
+    background-color: rgba(16, 28, 43, 0.9);
+    border-width: 1px;
+    border-color: rgba(196, 165, 108, 0.55);
+}
+.welcome-text { font-size: var(--body); color: rgb(238, 230, 212); white-space: normal; margin: 6px 0 14px 0; }
+.welcome-actions { margin-bottom: 16px; }
+.welcome-line { font-size: var(--body); color: rgb(169, 168, 159); margin: 2px 0; }
+.welcome-buttons { flex-direction: row; justify-content: space-between; }
+.welcome-buttons > .action { flex-grow: 1; flex-basis: 0; margin: 0 4px; white-space: nowrap; }

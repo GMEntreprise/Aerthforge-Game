@@ -1135,6 +1135,56 @@ MonoBehaviour:
     Text: Objective tracked
   - Key: hud.discovered
     Text: Place discovered
+  - Key: gesture.title
+    Text: Gestures
+  - Key: action.GestureWheel
+    Text: Gesture wheel (hold)
+  - Key: welcome.title
+    Text: Welcome to Bethel
+  - Key: welcome.text
+    Text: Every road leads to a discovery. Explore the city, meet its people and learn the gestures that will bring your adventure to life.
+  - Key: welcome.move
+    Text: Move
+  - Key: welcome.look
+    Text: Look around
+  - Key: welcome.interact
+    Text: Interact
+  - Key: welcome.greet
+    Text: Greet
+  - Key: welcome.gestures
+    Text: Hold for the gesture wheel
+  - Key: welcome.map
+    Text: Open the map
+  - Key: welcome.start
+    Text: Begin the adventure
+  - Key: welcome.controls
+    Text: See the controls
+  - Key: welcome.skip
+    Text: Skip
+  - Key: gesture.Wave
+    Text: Wave
+  - Key: gesture.Thank
+    Text: Thank
+  - Key: gesture.Nod
+    Text: Nod
+  - Key: gesture.Refuse
+    Text: Refuse
+  - Key: gesture.Point
+    Text: Point
+  - Key: gesture.Clap
+    Text: Applaud
+  - Key: gesture.Stretch
+    Text: Stretch
+  - Key: gesture.Kneel
+    Text: Kneel
+  - Key: gesture.Pray
+    Text: Pray
+  - Key: gesture.Contemplate
+    Text: Look around
+  - Key: gesture.Call
+    Text: Call out
+  - Key: gesture.unavailable
+    Text: Not now
   - Key: weather.Clear
     Text: Clear sky
   - Key: weather.Cloudy

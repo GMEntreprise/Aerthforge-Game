@@ -183,12 +183,35 @@ namespace Aetherforge.Interaction
             if (_input.GameplayEnabled) _carrier.Rotate();
         }
 
-        private void OnGreet()
+        private void OnGreet() => PerformGesture(Domain.Activities.Gesture.Wave);
+
+        /// <summary>What the player is busy with, for the gesture rules.</summary>
+        public Domain.Activities.PlayerBusy Busy
         {
-            if (!_input.GameplayEnabled || _active != null || _carrier.IsCarrying) return;
-            _animation.Wave();
-            Greeted?.Invoke();
+            get
+            {
+                var busy = Domain.Activities.PlayerBusy.None;
+                if (!_input.GameplayEnabled) busy |= Domain.Activities.PlayerBusy.Menu;
+                if (_carrier != null && _carrier.IsCarrying) busy |= Domain.Activities.PlayerBusy.Carrying;
+                if (IsFishing) busy |= Domain.Activities.PlayerBusy.Fishing;
+                if (IsSeated) busy |= Domain.Activities.PlayerBusy.Seated;
+                if (_active != null || _approachSpot != null) busy |= Domain.Activities.PlayerBusy.Interacting;
+                if (!_motor.IsGrounded) busy |= Domain.Activities.PlayerBusy.Airborne;
+                return busy;
+            }
         }
+
+        /// <summary>A social gesture (G, or the wheel). Refused while the hands or the body are taken; the wave also greets.</summary>
+        public bool PerformGesture(Domain.Activities.Gesture gesture)
+        {
+            if (!Domain.Activities.GestureRules.CanStart(gesture, Busy)) return false;
+            _animation.PlayGesture(gesture);
+            if (gesture == Domain.Activities.Gesture.Wave) Greeted?.Invoke();
+            Gestured?.Invoke(gesture);
+            return true;
+        }
+
+        public event Action<Domain.Activities.Gesture> Gestured;
 
         private void OnJump()
         {

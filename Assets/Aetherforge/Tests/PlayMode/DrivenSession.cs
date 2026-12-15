@@ -32,6 +32,8 @@ namespace Aetherforge.Tests
             SaveFolder = Path.Combine(Application.temporaryCachePath, "AetherforgeTests", Path.GetRandomFileName());
             Store = new MemoryStore();
             Store.SetNumber(SettingsCatalog.Of(SettingId.Language).StoreKey, 0f);
+            // Sessions start as a returning player who has seen the welcome; the onboarding tests clear it.
+            Store.SetNumber(Aetherforge.Presentation.GameHud.WelcomeSeen, 1f);
             GameContext.Isolate(SaveFolder, Store);
             _devices.Setup();
             Keys = InputSystem.AddDevice<Keyboard>();
@@ -59,6 +61,8 @@ namespace Aetherforge.Tests
         protected void Release(ButtonControl button) => _devices.Release(button);
         protected void Set(StickControl stick, Vector2 value) => _devices.Set(stick, value);
         protected void MovePointer(Vector2 delta) => _devices.Move(Pointer.position, Pointer.position.ReadValue() + delta, delta);
+        /// <summary>The mouse moved by this many pixels during the current frame (what the look action reads).</summary>
+        protected void SetPointerDelta(Vector2 delta) => _devices.Set(Pointer.delta, delta);
         protected void SetWheel(float value) => _devices.Set(Pointer.scroll, new Vector2(0f, value));
         protected void Unplug(InputDevice device) => InputSystem.RemoveDevice(device);
 

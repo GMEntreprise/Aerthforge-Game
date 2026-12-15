@@ -1133,6 +1133,56 @@ MonoBehaviour:
     Text: Objetivo seguido
   - Key: hud.discovered
     Text: Lugar descubierto
+  - Key: gesture.title
+    Text: Gestos
+  - Key: action.GestureWheel
+    Text: Rueda de gestos (mantener)
+  - Key: welcome.title
+    Text: Bienvenido a Betel
+  - Key: welcome.text
+    Text: "Cada camino lleva a un descubrimiento. Explora la ciudad, conoce a sus habitantes y descubre los gestos que dar\xE1n vida a tu aventura."
+  - Key: welcome.move
+    Text: Moverse
+  - Key: welcome.look
+    Text: Mirar alrededor
+  - Key: welcome.interact
+    Text: Interactuar
+  - Key: welcome.greet
+    Text: Saludar
+  - Key: welcome.gestures
+    Text: Mantener para la rueda de gestos
+  - Key: welcome.map
+    Text: Abrir el mapa
+  - Key: welcome.start
+    Text: Comenzar la aventura
+  - Key: welcome.controls
+    Text: Ver los controles
+  - Key: welcome.skip
+    Text: Omitir
+  - Key: gesture.Wave
+    Text: Saludar
+  - Key: gesture.Thank
+    Text: Agradecer
+  - Key: gesture.Nod
+    Text: Asentir
+  - Key: gesture.Refuse
+    Text: Negar
+  - Key: gesture.Point
+    Text: "Se\xF1alar"
+  - Key: gesture.Clap
+    Text: Aplaudir
+  - Key: gesture.Stretch
+    Text: Estirarse
+  - Key: gesture.Kneel
+    Text: Arrodillarse
+  - Key: gesture.Pray
+    Text: Rezar
+  - Key: gesture.Contemplate
+    Text: Contemplar
+  - Key: gesture.Call
+    Text: Llamar
+  - Key: gesture.unavailable
+    Text: Ahora no
   - Key: weather.Clear
     Text: Cielo despejado
   - Key: weather.Cloudy

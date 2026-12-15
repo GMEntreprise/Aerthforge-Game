@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Aetherforge.Domain.Flow
 {
-    public enum GameMode { Exploring, Inventory, Character, Journal, Dialogue, Paused, Settings, Rebinding, Map }
+    public enum GameMode { Exploring, Inventory, Character, Journal, Dialogue, Paused, Settings, Rebinding, Map, Welcome }
 
     /// <summary>Nested control contexts. Leaving one always restores the one underneath.</summary>
     public sealed class ModeStack

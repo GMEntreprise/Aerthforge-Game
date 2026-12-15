@@ -51,6 +51,7 @@ namespace Aetherforge.EditorTools
             AddHandsAndBreath();
             AddDrinkingPose();
             AddGreetingWave();
+            AddGestures();
             CreateLumelinAnimator();
             CreateGameAssets();
         }
@@ -303,6 +304,48 @@ namespace Aetherforge.EditorTools
                 End(wave, rest, 0.86f, 0.3f);
             }
             wave.motion = ModelImport.MixamoClip("Waving_2");
+            EditorUtility.SetDirty(controller);
+        }
+
+        /// <summary>Gesture of the wheel (Domain.Activities.Gesture) and its Mixamo clip; the wave lives on the arms layer.</summary>
+        public static readonly (Domain.Activities.Gesture gesture, string clip, float enter)[] GestureClips =
+        {
+            (Domain.Activities.Gesture.Thank, "Thankful", 0.3f), (Domain.Activities.Gesture.Nod, "Head_Nod_Yes", 0.25f),
+            (Domain.Activities.Gesture.Refuse, "Shaking_Head_No", 0.25f), (Domain.Activities.Gesture.Point, "Pointing", 0.3f),
+            (Domain.Activities.Gesture.Clap, "Standing_Clap", 0.3f), (Domain.Activities.Gesture.Stretch, "Arm_Stretching", 0.35f),
+            (Domain.Activities.Gesture.Kneel, "Kneel", 0.35f), (Domain.Activities.Gesture.Pray, "Praying", 0.7f),
+            (Domain.Activities.Gesture.Contemplate, "Looking_Around", 0.35f), (Domain.Activities.Gesture.Call, "Calling", 0.3f)
+        };
+
+        /// <summary>
+        /// Phase 2.8.3 social gestures, full body on the base layer: "Gesture" trigger with "GestureId". Moving cancels a
+        /// gesture at once; otherwise it plays to its end and blends back to the walk. Idempotent.
+        /// </summary>
+        private static void AddGestures()
+        {
+            var controller = Paths.Require<AnimatorController>(Animator);
+            if (controller.parameters.All(p => p.name != "GestureId")) controller.AddParameter("GestureId", AnimatorControllerParameterType.Int);
+            if (controller.parameters.All(p => p.name != "Gesture")) controller.AddParameter("Gesture", AnimatorControllerParameterType.Trigger);
+            AnimatorStateMachine body = controller.layers[0].stateMachine;
+            AnimatorState locomotion = body.states.Select(s => s.state).First(s => s.name == "Locomotion");
+            // An earlier attempt used dotted names, which Unity refuses: those states were left unnamed. Remove them.
+            foreach (ChildAnimatorState orphan in body.states.Where(s => s.state.name == "New State" || string.IsNullOrEmpty(s.state.name)).ToArray())
+                body.RemoveState(orphan.state);
+            foreach ((Domain.Activities.Gesture gesture, string clip, float enter) in GestureClips)
+            {
+                string name = "Gesture_" + gesture;
+                AnimatorState state = body.states.Select(s => s.state).FirstOrDefault(s => s.name == name);
+                if (state == null)
+                {
+                    state = body.AddState(name);
+                    AnimatorStateTransition start = Transition(locomotion, state, enter);
+                    start.AddCondition(AnimatorConditionMode.If, 0f, "Gesture");
+                    start.AddCondition(AnimatorConditionMode.Equals, (int)gesture, "GestureId");
+                    End(state, locomotion, 0.94f, 0.35f);
+                    Transition(state, locomotion, 0.25f).AddCondition(AnimatorConditionMode.Greater, 0.6f, "Speed");
+                }
+                state.motion = ModelImport.MixamoClip(clip);
+            }
             EditorUtility.SetDirty(controller);
         }
 

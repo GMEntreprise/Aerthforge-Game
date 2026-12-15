@@ -4,14 +4,29 @@
   "status": "REQUIRES_VERIFICATION",
   "before_release": "Re-download each clip below by its Mixamo name from the studio's own Mixamo account (same motion_id), replace the file at the same path, and change this status to AUTHORISED. Never publish these FBX files in a public repository.",
   "clips": {
+    "Arm_Stretching": {
+      "file": "Arm_Stretching.fbx",
+      "mixamo_name": "Arm Stretching",
+      "description": "Stretching Arms By Pushing The Elbows",
+      "frames": 267,
+      "motion_id": "c9c90cbb-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "090d08959ead715e94bbf329364221dc4e3e9e4ca8d3f888fd853cfbdf5d23e3"
+    },
+    "Calling": {
+      "file": "Calling.fbx",
+      "mixamo_name": "Calling",
+      "description": "Calling For Help In A Sneaky Position",
+      "frames": 81,
+      "motion_id": "c9c82503-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "0c9cad546654b7dfb95f2929c849547fec8d2bf6dea79afa92c9990e3241c025"
+    },
     "Fishing_Cast": {
       "file": "Fishing_Cast.fbx",
       "mixamo_name": "Fishing Cast",
       "description": "Fishing Cast And Reel In",
       "frames": 264,
       "motion_id": "c9c9d6d5-b96c-11e4-a802-0aaa78deedf9",
-      "sha256": "38b36ef06038224ae77edda7e0415e2e9e4a15e3be0a5d1bd8d2465bdf6703d0",
-      "loop": false
+      "sha256": "38b36ef06038224ae77edda7e0415e2e9e4a15e3be0a5d1bd8d2465bdf6703d0"
     },
     "Fishing_Idle": {
       "file": "Fishing_Idle.fbx",
@@ -19,8 +34,71 @@
       "description": "",
       "frames": 107,
       "motion_id": "c9c9d55d-b96c-11e4-a802-0aaa78deedf9",
-      "sha256": "5fa6e6392a93fc116084d83a05a512386e6cfc373ac49664d2a6b8339216aca4",
-      "loop": true
+      "sha256": "5fa6e6392a93fc116084d83a05a512386e6cfc373ac49664d2a6b8339216aca4"
+    },
+    "Head_Nod_Yes": {
+      "file": "Head_Nod_Yes.fbx",
+      "mixamo_name": "Head Nod Yes",
+      "description": "Nodding Head Yes",
+      "frames": 79,
+      "motion_id": "c9c90d7b-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "4eea04aa9bdf415db6b3c55b91d3347492b976f68e1c3a3fb5e537a0a4a0ed4d"
+    },
+    "Kneel": {
+      "file": "Kneel.fbx",
+      "mixamo_name": "Kneel",
+      "description": "Kneeling Warming Hands Over Campfire",
+      "frames": 325,
+      "motion_id": "c9c6ceb1-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "9d1db67e95d34e11a7742dbf58279b2a1c3a71b9ebda34e64adbca7564814066"
+    },
+    "Looking_Around": {
+      "file": "Looking_Around.fbx",
+      "mixamo_name": "Looking Around",
+      "description": "Idle Stand Looking Around",
+      "frames": 191,
+      "motion_id": "c9c6cdf7-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "3e7e0dcc66bba50261e92314959337c2af42c2ceb10554f614442ed7fde55fbc"
+    },
+    "Pointing": {
+      "file": "Pointing.fbx",
+      "mixamo_name": "Pointing",
+      "description": "Pointing Behind With Thumb",
+      "frames": 109,
+      "motion_id": "c9c693bf-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "8a0586a49286c5f9f62afc3ae2c05c1a0f05481721fce645ca537bd34c7e15fa"
+    },
+    "Praying": {
+      "file": "Praying.fbx",
+      "mixamo_name": "Praying",
+      "description": "Kneeling In Prayer To Standing Up",
+      "frames": 207,
+      "motion_id": "c9c6a14d-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "7767baa6fe2fda503274cc4b420f6631d6598cb50c621397ae60c61ed043c264"
+    },
+    "Shaking_Head_No": {
+      "file": "Shaking_Head_No.fbx",
+      "mixamo_name": "Shaking Head No",
+      "description": "Shaking Head No Dismissively",
+      "frames": 55,
+      "motion_id": "c9c90b3c-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "ce91e270536d65b385e47acc1e96a3bd952bcafb87266c4975458a408dc389ad"
+    },
+    "Standing_Clap": {
+      "file": "Standing_Clap.fbx",
+      "mixamo_name": "Standing Clap",
+      "description": "Sitting To Standing Wide Clap",
+      "frames": 144,
+      "motion_id": "c9cb6b49-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "a5ac0452c3a300dc3714f62709c0a6d7ad898c05bbefc4b108d2c2d260e610fd"
+    },
+    "Thankful": {
+      "file": "Thankful.fbx",
+      "mixamo_name": "Thankful",
+      "description": "Being Thankful While Standing",
+      "frames": 91,
+      "motion_id": "c9c9959c-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "958717e20e25cc7cefa6149b6b9a90368bebe80deeb91dbab502634dddfb9a2c"
     },
     "Waving_2": {
       "file": "Waving_2.fbx",
@@ -28,8 +106,7 @@
       "description": "Waving With Both Hands",
       "frames": 96,
       "motion_id": "c9c8ee63-b96c-11e4-a802-0aaa78deedf9",
-      "sha256": "410bba6a18832b08ee59f180d515f593f9a963f6860f83f128e33c2be91963d5",
-      "loop": false
+      "sha256": "410bba6a18832b08ee59f180d515f593f9a963f6860f83f128e33c2be91963d5"
     },
     "Waving_Gesture": {
       "file": "Waving_Gesture.fbx",
@@ -37,8 +114,7 @@
       "description": "Aj Waving Gesture",
       "frames": 45,
       "motion_id": "c9cd99fc-b96c-11e4-a802-0aaa78deedf9",
-      "sha256": "f0c26b24af20705819f7ad47653129344ffe47f3a51bc62527e5e9ef9174280e",
-      "loop": false
+      "sha256": "f0c26b24af20705819f7ad47653129344ffe47f3a51bc62527e5e9ef9174280e"
     }
   }
 }

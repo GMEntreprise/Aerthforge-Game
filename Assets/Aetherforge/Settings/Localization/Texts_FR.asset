@@ -1133,6 +1133,56 @@ MonoBehaviour:
     Text: Objectif suivi
   - Key: hud.discovered
     Text: "Lieu d\xE9couvert"
+  - Key: gesture.title
+    Text: Gestes
+  - Key: action.GestureWheel
+    Text: Roue des gestes (maintenir)
+  - Key: welcome.title
+    Text: "Bienvenue \xE0 B\xE9thel"
+  - Key: welcome.text
+    Text: "Chaque chemin m\xE8ne \xE0 une d\xE9couverte. Explore la cit\xE9, rencontre ses habitants et d\xE9couvre les gestes qui donneront vie \xE0 ton aventure."
+  - Key: welcome.move
+    Text: "Se d\xE9placer"
+  - Key: welcome.look
+    Text: Regarder autour de soi
+  - Key: welcome.interact
+    Text: Interagir
+  - Key: welcome.greet
+    Text: Saluer
+  - Key: welcome.gestures
+    Text: Maintenir pour la roue des gestes
+  - Key: welcome.map
+    Text: Ouvrir la carte
+  - Key: welcome.start
+    Text: Commencer l'aventure
+  - Key: welcome.controls
+    Text: Voir les commandes
+  - Key: welcome.skip
+    Text: Passer
+  - Key: gesture.Wave
+    Text: Saluer
+  - Key: gesture.Thank
+    Text: Remercier
+  - Key: gesture.Nod
+    Text: Acquiescer
+  - Key: gesture.Refuse
+    Text: Refuser
+  - Key: gesture.Point
+    Text: Montrer
+  - Key: gesture.Clap
+    Text: Applaudir
+  - Key: gesture.Stretch
+    Text: "S'\xE9tirer"
+  - Key: gesture.Kneel
+    Text: S'agenouiller
+  - Key: gesture.Pray
+    Text: Prier
+  - Key: gesture.Contemplate
+    Text: Contempler
+  - Key: gesture.Call
+    Text: Appeler
+  - Key: gesture.unavailable
+    Text: Pas maintenant
   - Key: weather.Clear
     Text: "Temps d\xE9gag\xE9"
   - Key: weather.Cloudy

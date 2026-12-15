@@ -48,6 +48,15 @@ namespace Aetherforge.Tests
         }
 
         [Test]
+        public void ATapAndAHoldShareAButtonButAPlainPressDoesNot()
+        {
+            BindingSlot greet = Slot("Greet", InputBindings.Gamepad), wheel = Slot("GestureWheel", InputBindings.Gamepad);
+            Assert.That(greet.Path, Is.EqualTo(wheel.Path), "Tap the left trigger to greet, hold it for the gesture wheel");
+            Assert.That(_controls.ConflictOf(greet, greet.Path), Is.Null);
+            Assert.That(_controls.ConflictOf(Slot("Jump", InputBindings.Gamepad), greet.Path), Is.Not.Null, "A plain press on that trigger would clash");
+        }
+
+        [Test]
         public void PauseCannotBeTakenByAnotherCommand()
         {
             BindingSlot? conflict = _controls.ConflictOf(Slot("Jump"), "<Keyboard>/escape");

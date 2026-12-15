@@ -12,7 +12,7 @@ namespace Aetherforge.Character
     /// <summary>The only component that reads named input actions.</summary>
     public sealed class PlayerInputReader : MonoBehaviour
     {
-        private InputAction _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _inventory, _character, _journal, _pause, _toggleWalk, _autoWalk, _secondary, _rotate, _greet, _map;
+        private InputAction _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _inventory, _character, _journal, _pause, _toggleWalk, _autoWalk, _secondary, _rotate, _greet, _map, _gestureWheel;
         private readonly List<(InputAction action, Action<InputAction.CallbackContext> handler)> _handlers = new List<(InputAction, Action<InputAction.CallbackContext>)>();
         private InputAction _cancel, _nextTab, _previousTab;
         private InputActionMap _ui;
@@ -24,6 +24,11 @@ namespace Aetherforge.Character
         public event Action CrouchPressed, CrouchReleased, SprintPressed;
         public event Action SecondaryPressed, RotatePressed, GreetPressed, MapPressed;
         public event Action DeviceChanged;
+        /// <summary>The gesture wheel is held open (V, or a long press of the left trigger), then released.</summary>
+        public event Action GestureWheelOpened, GestureWheelClosed;
+
+        /// <summary>While the gesture wheel is open, the look input aims at the wheel instead of turning the camera.</summary>
+        public bool LookBlocked { get; set; }
 
         public bool GameplayEnabled { get; private set; }
         public bool IsGamepad { get; private set; }
@@ -48,7 +53,10 @@ namespace Aetherforge.Character
         /// <summary>The interact control is held down, for actions that last (reeling a fish).</summary>
         public bool InteractHeld => GameplayEnabled && _interact.IsPressed();
 
-        public Vector2 Look
+        public Vector2 Look => LookBlocked ? Vector2.zero : RawLook;
+
+        /// <summary>The look input as it is, for the gesture wheel.</summary>
+        public Vector2 RawLook
         {
             get
             {
@@ -96,6 +104,7 @@ namespace Aetherforge.Character
             _rotate = gameplay.FindAction("Rotate", true);
             _greet = gameplay.FindAction("Greet", true);
             _map = gameplay.FindAction("Map", true);
+            _gestureWheel = gameplay.FindAction("GestureWheel", true);
             _cancel = _ui.FindAction("Cancel", true);
             _nextTab = _ui.FindAction("NextTab", true);
             _previousTab = _ui.FindAction("PreviousTab", true);
@@ -119,12 +128,17 @@ namespace Aetherforge.Character
             Listen(_nextTab, () => NextTabPressed?.Invoke());
             Listen(_previousTab, () => PreviousTabPressed?.Invoke());
             _crouch.canceled += OnCrouchReleased;
+            Listen(_gestureWheel, () => GestureWheelOpened?.Invoke());
+            _gestureWheel.canceled += OnGestureWheelReleased;
         }
+
+        private void OnGestureWheelReleased(InputAction.CallbackContext context) => GestureWheelClosed?.Invoke();
 
         private void OnDestroy()
         {
             foreach ((InputAction action, Action<InputAction.CallbackContext> handler) in _handlers) action.performed -= handler;
             _crouch.canceled -= OnCrouchReleased;
+            _gestureWheel.canceled -= OnGestureWheelReleased;
         }
 
         private void Listen(InputAction action, Action respond)
@@ -163,7 +177,7 @@ namespace Aetherforge.Character
         public void SetGameplayEnabled(bool value)
         {
             GameplayEnabled = value;
-            foreach (InputAction action in new[] { _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _toggleWalk, _autoWalk, _secondary, _rotate, _greet }) Enable(action, value);
+            foreach (InputAction action in new[] { _move, _look, _zoom, _jump, _sprint, _crouch, _interact, _toggleWalk, _autoWalk, _secondary, _rotate, _greet, _gestureWheel }) Enable(action, value);
             if (value)
             {
                 _ui.Disable();

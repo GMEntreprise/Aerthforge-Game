@@ -11,7 +11,8 @@ namespace Aetherforge.Character
         private static readonly int Speed = Animator.StringToHash("Speed"), Crouch = Animator.StringToHash("Crouch"), CycleRate = Animator.StringToHash("CycleRate"),
             Grounded = Animator.StringToHash("Grounded"), VerticalVelocity = Animator.StringToHash("VerticalVelocity"), Jump = Animator.StringToHash("Jump"),
             Gathering = Animator.StringToHash("Gathering"), Use = Animator.StringToHash("Use"), Fidget = Animator.StringToHash("Fidget"), Drinking = Animator.StringToHash("Drinking"),
-            GripLeft = Animator.StringToHash("GripLeft"), GripRight = Animator.StringToHash("GripRight"), Greet = Animator.StringToHash("Greet");
+            GripLeft = Animator.StringToHash("GripLeft"), GripRight = Animator.StringToHash("GripRight"), Greet = Animator.StringToHash("Greet"),
+            GestureTrigger = Animator.StringToHash("Gesture"), GestureId = Animator.StringToHash("GestureId");
 
         [SerializeField] private CharacterView _view;
         [SerializeField] private Transform _pivot;
@@ -150,6 +151,20 @@ namespace Aetherforge.Character
             _gesture = null;
             Interest = null;
             SetGrip(0f, 0f);
+        }
+
+        /// <summary>A social gesture of the wheel: the wave on the arms layer, the others full body (Mixamo clips).</summary>
+        public void PlayGesture(Domain.Activities.Gesture gesture)
+        {
+            if (gesture == Domain.Activities.Gesture.Wave)
+            {
+                Wave();
+                return;
+            }
+            Animator.SetInteger(GestureId, (int)gesture);
+            Animator.SetTrigger(GestureTrigger);
+            if (_view.TryGetComponent(out CharacterFace face) && (gesture == Domain.Activities.Gesture.Thank || gesture == Domain.Activities.Gesture.Clap))
+                face.Show(Expression.Smile, 2f);
         }
 
         /// <summary>A wave of the right hand: the animator's "Wave" gesture on the arms layer (Mixamo Waving_2).</summary>

@@ -40,11 +40,21 @@ namespace Aetherforge.EditorTools
             float intensity = sun.intensity;
             Color ambient = RenderSettings.ambientSkyColor;
             RenderSettings.fog = false;
+            // A clean map (phase 2.8.3): every tree and bush as a dark blot made the minimap unreadable. Vegetation and
+            // grass are left out; forests still read by the colour of their ground. Walls, roads and houses stay.
+            GameObject vegetation = GameObject.Find("World/Vegetation");
+            bool vegetationShown = vegetation != null && vegetation.activeSelf;
+            if (vegetation != null) vegetation.SetActive(false);
+            Terrain terrain = Terrain.activeTerrain;
+            bool foliage = terrain != null && terrain.drawTreesAndFoliage;
+            if (terrain != null) terrain.drawTreesAndFoliage = false;
             sun.transform.rotation = Quaternion.Euler(80f, 30f, 0f);
             sun.intensity = 1.7f;
             RenderSettings.ambientSkyColor = ambient * 1.4f;
             camera.Render();
             RenderSettings.fog = fog;
+            if (vegetation != null) vegetation.SetActive(vegetationShown);
+            if (terrain != null) terrain.drawTreesAndFoliage = foliage;
             sun.transform.rotation = sunRotation;
             sun.intensity = intensity;
             RenderSettings.ambientSkyColor = ambient;

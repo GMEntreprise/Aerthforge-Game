@@ -17,6 +17,15 @@ namespace Aetherforge.Settings
         private readonly Dictionary<SettingId, float> _live = new Dictionary<SettingId, float>();
         private readonly Dictionary<SettingId, float> _saved = new Dictionary<SettingId, float>();
 
+        /// <summary>A one-time fact kept on this machine, such as the welcome having been seen (phase 2.8.3).</summary>
+        public bool HasFlag(string key) => _store.GetNumber(key, 0f) > 0.5f;
+
+        public void SetFlag(string key)
+        {
+            _store.SetNumber(key, 1f);
+            _store.Save();
+        }
+
         public GameSettings(AudioMixer mixer, ISettingsStore store = null)
         {
             _mixer = mixer;

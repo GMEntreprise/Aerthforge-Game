@@ -187,22 +187,22 @@ MonoBehaviour:
     Hidden: 0
   - Id: place.fishing.bridge
     Region: region.promise
-    X: 11.361035
-    Z: 23.108927
+    X: 11
+    Z: 23.5
     Radius: 4
     Kind: 4
     Hidden: 1
   - Id: place.fishing.rapids
     Region: region.promise
-    X: -11.477623
-    Z: 23.901344
+    X: -11
+    Z: 24
     Radius: 4
     Kind: 4
     Hidden: 1
   - Id: place.fishing.spring
     Region: region.promise
-    X: -30.594875
-    Z: 27.397781
+    X: -30
+    Z: 26
     Radius: 4
     Kind: 4
     Hidden: 1

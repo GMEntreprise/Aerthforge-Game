@@ -157,6 +157,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "GestureWheel",
+                    "type": "Button",
+                    "id": "596b01c6-9987-5162-896b-2044f4fbb47e",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -604,7 +613,7 @@
                     "name": "",
                     "id": "a20f9e2e-a9e4-4e18-bfea-d1819f2b68eb",
                     "path": "<Gamepad>/leftTrigger",
-                    "interactions": "",
+                    "interactions": "Tap(duration=0.3)",
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Greet",
@@ -630,6 +639,28 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Map",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5299b11a-bd17-51dc-b74d-716fcb6d86fd",
+                    "path": "<Keyboard>/v",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "GestureWheel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "975b67c7-788c-5f01-98d9-aa38bbe08d03",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "Hold(duration=0.35)",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "GestureWheel",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

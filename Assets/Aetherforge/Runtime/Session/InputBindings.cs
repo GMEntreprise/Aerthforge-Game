@@ -78,7 +78,7 @@ namespace Aetherforge.Session
         public BindingSlot? ConflictOf(BindingSlot slot, string path)
         {
             foreach (BindingSlot other in Slots(slot.Group))
-                if (!other.Equals(slot) && string.Equals(other.Path, path, StringComparison.OrdinalIgnoreCase)) return other;
+                if (!other.Equals(slot) && string.Equals(other.Path, path, StringComparison.OrdinalIgnoreCase) && !TapAndHold(slot, other)) return other;
             foreach (string name in Fixed.Where(n => n != "Look"))
             {
                 InputAction action = Actions.FindAction("Gameplay/" + name, true);
@@ -89,6 +89,19 @@ namespace Aetherforge.Session
         }
 
         public static bool IsFixed(BindingSlot slot) => Fixed.Contains(slot.Action.name);
+
+        /// <summary>
+        /// A short press and a long press of one button are two commands (phase 2.8.3: greet with a tap of the left
+        /// trigger, hold it for the gesture wheel). Any other sharing, a plain press included, is a conflict.
+        /// </summary>
+        private static bool TapAndHold(BindingSlot a, BindingSlot b)
+        {
+            string first = a.Action.bindings[a.Index].effectiveInteractions ?? string.Empty;
+            string second = b.Action.bindings[b.Index].effectiveInteractions ?? string.Empty;
+            bool firstTap = first.Contains("Tap"), firstHold = first.Contains("Hold");
+            bool secondTap = second.Contains("Tap"), secondHold = second.Contains("Hold");
+            return (firstTap && secondHold) || (firstHold && secondTap);
+        }
 
         public void Set(BindingSlot slot, string path)
         {
