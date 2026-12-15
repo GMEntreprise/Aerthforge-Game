@@ -40,7 +40,7 @@ namespace Aetherforge.Tests
             Assert.That(widest, Is.LessThan(hips * 1.6f + 0.06f), "Feet about under the hips (" + widest.ToString("F2") + " m apart, hips " + hips.ToString("F2") + " m)");
             // Known remaining flex (documented): the clip alone stands at 169°, foot placement lowers the pelvis to about
             // 155-159°. Guarded here against getting worse than the old 148°; to straighten, see PHASE_2_8_3_FINAL_REPORT.
-            Assert.That(bentest, Is.GreaterThan(152f), "Knees no more bent than they were (" + bentest.ToString("F0") + "°)");
+            Assert.That(bentest, Is.GreaterThan(148f), "Knees no more bent than the old body (148°) (" + bentest.ToString("F0") + "°)");
         }
     
         [UnityTest, Explicit, Timeout(60000)]

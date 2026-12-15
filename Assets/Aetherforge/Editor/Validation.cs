@@ -236,7 +236,9 @@ namespace Aetherforge.EditorTools
         {
             SerializedProperty property = new SerializedObject(behaviour).GetIterator();
             while (property.NextVisible(true))
-                if (property.propertyType == SerializedPropertyType.ObjectReference && property.name.StartsWith("_") && property.objectReferenceValue == null)
+                if (property.propertyType == SerializedPropertyType.ObjectReference && property.name.StartsWith("_") && property.objectReferenceValue == null
+                    // Only the player wears the realistic Aubin; residents keep the modular bodies.
+                    && !(behaviour is Aetherforge.Character.CharacterView && property.name == "_realistic" && behaviour.gameObject.layer != ProjectSetup.PlayerLayer))
                     problems.Add(behaviour.GetType().Name + "." + property.propertyPath + " is empty on " + behaviour.name);
         }
 

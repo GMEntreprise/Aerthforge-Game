@@ -27,6 +27,9 @@ namespace Aetherforge.Flow
         [SerializeField] private GraphicsApplier _graphics;
         [SerializeField] private float _interactionRange = 2f;
 
+        /// <summary>Settings flag that brings back the modular player body instead of the realistic Aubin.</summary>
+        public const string LegacyBody = "character.legacy_body";
+
         private GameContext _game;
         private bool _pending, _leaving;
         private float _sinceSave;
@@ -39,6 +42,7 @@ namespace Aetherforge.Flow
             _game = GameContext.Ensure(_assets);
             if (_game.State == null) _game.StartUnsaved();
             _interactor.Initialize(new GatherInteraction(Inventory, _interactionRange));
+            _body.UseRealistic = !_game.Settings.HasFlag(LegacyBody);
             _body.Apply(_game.CurrentLook);
             _game.State.Inventory.Changed += RequestSave;
             _game.State.Equipment.Changed += OnEquipmentChanged;

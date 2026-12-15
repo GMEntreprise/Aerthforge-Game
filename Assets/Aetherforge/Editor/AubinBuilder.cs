@@ -97,8 +97,23 @@ namespace Aetherforge.EditorTools
             foreach (Material embedded in AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Material>())
                 importer.AddRemap(new AssetImporter.SourceAssetIdentifier(embedded), body);
             importer.SaveAndReimport();
+            // Same skeleton as V2, whose automatic mapping found every finger; the Tripo import's did not (stiff
+            // hands, no finger poses): take V2's bone mapping, keep this model's own rest skeleton.
+            var v2 = (ModelImporter)AssetImporter.GetAtPath(Model);
+            HumanDescription description = importer.humanDescription;
+            HumanBone[] mapping = AssetDatabase.LoadAllAssetsAtPath(Model).OfType<Avatar>().First().humanDescription.human;
+            if (description.human == null || description.human.Length < mapping.Length)
+            {
+                description.human = mapping;
+                if (description.skeleton == null || description.skeleton.Length == 0)
+                    description.skeleton = AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Avatar>().First().humanDescription.skeleton;
+                importer.humanDescription = description;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.SaveAndReimport();
+            }
             var avatar = AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Avatar>().FirstOrDefault();
             if (avatar == null || !avatar.isHuman || !avatar.isValid) throw new System.InvalidOperationException("Aubin (Tripo) did not map to a valid humanoid avatar");
+            if (!avatar.humanDescription.human.Any(b => b.humanName == "Right Middle Proximal")) throw new System.InvalidOperationException("Aubin (Tripo) lost its fingers in the humanoid mapping");
         }
 
         private static void Configure()

@@ -24,6 +24,9 @@ namespace Aetherforge.Character
         [SerializeField] private CharacterLibrary _library;
         [SerializeField] private CharacterBody _broad;
         [SerializeField] private CharacterBody _slight;
+        // Player only (phase 2.8.3C): Aubin from Tripo on V2's skeleton, one fused body. The modular bodies remain for
+        // the residents, the creator and as the player's option (GameInstaller.LegacyBody).
+        [SerializeField] private CharacterBody _realistic;
 
         private readonly HashSet<string> _visible = new HashSet<string>(StringComparer.Ordinal);
         private MaterialPropertyBlock _block;
@@ -38,18 +41,35 @@ namespace Aetherforge.Character
         public CharacterLook Look { get; private set; }
         public CharacterLibrary Library => _library;
 
+        /// <summary>Shows the realistic Aubin when this view has one; false brings the modular body back.</summary>
+        public bool UseRealistic { get; set; } = true;
+
+        public bool IsRealistic => Body != null && Body == _realistic;
+
         public void Apply(CharacterLook look)
         {
             Look = look;
-            CharacterBody body = look.Appearance[Looks.Body] == "slight" ? _slight : _broad;
+            bool realistic = _realistic != null && UseRealistic;
+            CharacterBody body = realistic ? _realistic : look.Appearance[Looks.Body] == "slight" ? _slight : _broad;
             if (body != Body)
             {
                 CharacterBody previous = Body;
                 _broad.gameObject.SetActive(body == _broad);
                 _slight.gameObject.SetActive(body == _slight);
+                if (_realistic != null) _realistic.gameObject.SetActive(body == _realistic);
                 Body = body;
                 if (previous != null) body.MatchPose(previous);
                 BodyChanged?.Invoke(body);
+            }
+            if (realistic)
+            {
+                // A finished, fused character: its own height (1.83 m), colours and clothes.
+                transform.localScale = Vector3.one;
+                _visible.Clear();
+                foreach (SkinnedMeshRenderer part in body.Parts) _visible.Add(part.name);
+                body.Show(_visible);
+                Applied?.Invoke();
+                return;
             }
             transform.localScale = Vector3.one * look.Appearance.Amount(Looks.Height);
             SelectParts(look);

@@ -17,12 +17,16 @@ namespace Aetherforge.EditorTools
             view.SetParent(parent, false);
             view.localRotation = Quaternion.Euler(0f, 180f, 0f); // The humanoid clips face -Z.
             CharacterBody broad = Body(view, ModelImport.BroadBody, "Broad", layer, placement), slight = Body(view, ModelImport.SlightBody, "Slight", layer, placement);
+            // The player alone also wears the realistic Aubin (phase 2.8.3C), built from the Tripo generation.
+            CharacterBody realistic = layer == ProjectSetup.PlayerLayer && AssetDatabase.LoadAssetAtPath<GameObject>(AubinBuilder.TripoModel) != null
+                ? Body(view, AubinBuilder.TripoModel, "Realistic", layer, placement, modular: false) : null;
             CharacterView built = Wire(view.gameObject.AddComponent<CharacterView>(), ("_library", Paths.Require<CharacterLibrary>(CharacterContent.Library)), ("_broad", broad), ("_slight", slight));
+            if (realistic != null) Wire(built, ("_realistic", realistic));
             Wire(view.gameObject.AddComponent<CharacterFace>(), ("_view", built));
             return built;
         }
 
-        private static CharacterBody Body(Transform parent, string model, string name, int layer, bool placement)
+        private static CharacterBody Body(Transform parent, string model, string name, int layer, bool placement, bool modular = true)
         {
             var body = (GameObject)PrefabUtility.InstantiatePrefab(Paths.Require<GameObject>(model), parent);
             body.name = name;
@@ -37,7 +41,7 @@ namespace Aetherforge.EditorTools
             animator.cullingMode = layer == ProjectSetup.PlayerLayer ? AnimatorCullingMode.AlwaysAnimate
                 : layer == ProjectSetup.PreviewLayer ? AnimatorCullingMode.AlwaysAnimate : AnimatorCullingMode.CullCompletely;
             if (placement) body.AddComponent<BodyPlacement>();
-            Springs(body);
+            if (modular) Springs(body);
             CharacterBody result = Wire(body.AddComponent<CharacterBody>(), ("_parts", parts));
             body.SetActive(false);
             return result;

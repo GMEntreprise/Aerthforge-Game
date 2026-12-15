@@ -178,6 +178,7 @@ namespace Aetherforge.Interaction
             float breath = Mathf.Sin(Time.time * 1.65f) * 0.007f;
             Vector3 grip = _motor.transform.position + (Vector3.up * (1.13f + breath + swing * 0.12f)
                 + forward * (0.25f - swing * 0.14f) + right * 0.16f) * scale;
+            grip = WithinReach(grip);
             Vector3 along = (forward - right * 0.45f + Vector3.up * (0.24f + swing * 1.35f + pull * 0.18f + dip)).normalized;
             Quaternion hold = Quaternion.LookRotation(along, Vector3.up);
             _rod.SetPositionAndRotation(grip, hold);
@@ -187,6 +188,20 @@ namespace Aetherforge.Interaction
             _animation.Placement.LeftHand = new HandGoal(grip + along * (0.26f * scale));
             _animation.SetGrip(0.85f, 0.7f);
             _animation.FishingGaze = _spot.Target;
+        }
+
+        /// <summary>
+        /// Keeps the grip where this body's right hand can actually hold it: the realistic Aubin's arms are shorter
+        /// than the modular body's, and at the top of the cast the hand fell 14 cm short of the rod.
+        /// </summary>
+        private Vector3 WithinReach(Vector3 grip)
+        {
+            Animator body = _animation.Placement != null ? _animation.Placement.GetComponent<Animator>() : null;
+            if (body == null || !body.isHuman) return grip;
+            Transform shoulder = body.GetBoneTransform(HumanBodyBones.RightUpperArm), elbow = body.GetBoneTransform(HumanBodyBones.RightLowerArm), hand = body.GetBoneTransform(HumanBodyBones.RightHand);
+            float reach = (Vector3.Distance(shoulder.position, elbow.position) + Vector3.Distance(elbow.position, hand.position)) * 0.93f;
+            Vector3 offset = grip - shoulder.position;
+            return offset.magnitude <= reach ? grip : shoulder.position + offset.normalized * reach;
         }
 
         private void LateUpdate()

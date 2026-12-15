@@ -17,6 +17,10 @@ namespace Aetherforge.Tests
 {
     public sealed class CreatorTests : TitleSession
     {
+        // These tests watch the modular garments and hair of the creator on the player: they run on the modular body,
+        // which stays the player's option until the realistic Aubin learns modular clothing (phase 2.8.3D).
+        protected override void Prepare() => Store.SetNumber(Aetherforge.Flow.GameInstaller.LegacyBody, 1f);
+
         private CharacterView Shown => Title.Stage.View;
 
         private IEnumerator OpenCreator()
