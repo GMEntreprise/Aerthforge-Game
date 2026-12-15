@@ -45,6 +45,27 @@ namespace Aetherforge.EditorTools
             new Gate { Id = "gate.west", Center = Crossing(12, new Vector2(-32f, -13f), new Vector2(-36.5f, -17f)), HalfWidth = 3f }
         };
 
+        /// <summary>
+        /// Where the river crosses the perimeter: an arch over the water closed by an iron grate. The water flows on,
+        /// walkers and swimmers cannot pass. Found from the river's own course, so that it follows any change of it.
+        /// </summary>
+        public static readonly Gate[] WaterGates = FindWaterGates();
+
+        private static Gate[] FindWaterGates()
+        {
+            var found = new List<Gate>();
+            for (float x = -235f; x < 235f; x += 1f)
+            {
+                Vector2 a = new Vector2(x, ValleyLayout.StreamZ(x)), b = new Vector2(x + 1f, ValleyLayout.StreamZ(x + 1f));
+                foreach (Vector2 hit in Crossings(a, b))
+                    if (found.All(g => Vector2.Distance(g.Center, hit) > 3f))
+                        found.Add(new Gate { Id = hit.x > 0f ? "water.east" : "water.west", Center = hit, HalfWidth = ValleyLayout.StreamHalfWidth + 2.2f });
+            }
+            return found.ToArray();
+        }
+
+        private static IEnumerable<Gate> Openings => Gates.Concat(WaterGates);
+
         private static Vector2 OnSegment(int index, float t) => Vector2.Lerp(Perimeter[index], Perimeter[(index + 1) % Perimeter.Length], t);
 
         private static Vector2 Crossing(int index, Vector2 a, Vector2 b) =>
@@ -113,7 +134,7 @@ namespace Aetherforge.EditorTools
                 Vector2 a = Perimeter[i], b = Perimeter[(i + 1) % Perimeter.Length];
                 float length = Vector2.Distance(a, b);
                 var cuts = new List<(float start, float end)>();
-                foreach (Gate gate in Gates)
+                foreach (Gate gate in Openings)
                 {
                     float along = Vector2.Dot(gate.Center - a, (b - a) / length);
                     Vector2 foot = a + (b - a) / length * along;
@@ -207,6 +228,47 @@ namespace Aetherforge.EditorTools
                 }
             }
 
+            // Water arches: two piers, a vault over the river and an iron grate from the river bed to the vault.
+            var iron = new Mesher();
+            foreach (Gate arch in WaterGates)
+            {
+                int index = Enumerable.Range(0, Perimeter.Length).First(i => DistanceToSegment(arch.Center, i) < 0.1f);
+                Vector2 a = Perimeter[index], b = Perimeter[(index + 1) % Perimeter.Length], along = (b - a).normalized;
+                float bank = Mathf.Max(Ground(arch.Center + along * arch.HalfWidth), Ground(arch.Center - along * arch.HalfWidth));
+                float bed = ValleyLayout.WaterLevel - 2.5f, top = bank + Height, spring = ValleyLayout.WaterLevel + 2.6f;
+                foreach (int side in new[] { -1, 1 })
+                {
+                    Vector2 pier = arch.Center + along * side * (arch.HalfWidth - 0.6f);
+                    wall.Box(new Vector3(pier.x, (bed + top) / 2f, pier.y), along, 0.65f, (top - bed) / 2f, Thickness / 2f + 0.2f);
+                    Solid(root, "WaterPier", new Vector3(pier.x, (bed + top) / 2f, pier.y), along, new Vector3(1.3f, top - bed, Thickness + 0.4f));
+                }
+                // The vault: stones following a flat arch from pier to pier, then solid wall up to the walkway.
+                const int voussoirs = 11;
+                float span = arch.HalfWidth - 1.25f;
+                for (int i = 0; i < voussoirs; i++)
+                {
+                    float t0 = Mathf.PI * i / voussoirs, t1 = Mathf.PI * (i + 1) / voussoirs;
+                    Vector2 p0 = new Vector2(-Mathf.Cos(t0) * span, Mathf.Sin(t0) * 1.4f), p1 = new Vector2(-Mathf.Cos(t1) * span, Mathf.Sin(t1) * 1.4f);
+                    Vector2 mid = (p0 + p1) / 2f;
+                    Vector2 c = arch.Center + along * mid.x;
+                    float y = spring + mid.y;
+                    wall.Box(new Vector3(c.x, (y + top) / 2f, c.y), along, Mathf.Abs(p1.x - p0.x) / 2f + 0.02f, (top - y) / 2f, Thickness / 2f + 0.1f);
+                }
+                Solid(root, "WaterVault", new Vector3(arch.Center.x, (spring + 1.4f + top) / 2f, arch.Center.y), along, new Vector3(span * 2f, top - spring - 1.4f, Thickness));
+                // The grate: square iron bars every 22 cm, and two cross bars.
+                Vector2 normal = new Vector2(-along.y, along.x);
+                for (float x = -span + 0.11f; x < span; x += 0.22f)
+                {
+                    float height = spring + Mathf.Sqrt(Mathf.Max(0f, 1f - (x / span) * (x / span))) * 1.4f;
+                    Vector2 c = arch.Center + along * x;
+                    iron.Box(new Vector3(c.x, (bed + height) / 2f, c.y), along, 0.025f, (height - bed) / 2f, 0.025f);
+                }
+                foreach (float y in new[] { ValleyLayout.WaterLevel + 0.6f, ValleyLayout.WaterLevel + 1.8f })
+                    iron.Box(new Vector3(arch.Center.x, y, arch.Center.y), along, span, 0.035f, 0.035f);
+                Solid(root, "WaterGrate", new Vector3(arch.Center.x, (bed + spring + 1.4f) / 2f, arch.Center.y), along, new Vector3(span * 2f, spring + 1.4f - bed, 0.4f));
+            }
+            iron.Attach(root, "Grates", MaterialLibrary.Get("MI_Trim_Metal"), "BethelWaterGrates");
+
             wall.Attach(root, "Masonry", MaterialLibrary.Get("MI_BethelLimestone"));
         }
 
@@ -292,9 +354,9 @@ namespace Aetherforge.EditorTools
                 Box(new Vector3(bottom.x, bottom.y + height - 0.1f, bottom.z), Vector2.right, radius * 0.9f, 0.1f, radius * 0.9f);
             }
 
-            public void Attach(Transform root, string name, Material material)
+            public void Attach(Transform root, string name, Material material, string asset = "BethelWalls")
             {
-                var mesh = new Mesh { name = "BethelWalls", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                var mesh = new Mesh { name = asset, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
                 mesh.SetVertices(_vertices);
                 mesh.SetNormals(_normals);
                 mesh.SetUVs(0, _uv);
@@ -302,10 +364,10 @@ namespace Aetherforge.EditorTools
                 mesh.SetTriangles(_triangles, 0);
                 mesh.RecalculateTangents();
                 mesh.RecalculateBounds();
-                string path = Paths.Generated + "/BethelWalls.asset";
+                string path = Paths.Generated + "/" + asset + ".asset";
                 Mesh stored = Paths.LoadOrCreate(path, () => new Mesh());
                 EditorUtility.CopySerialized(mesh, stored);
-                stored.name = "BethelWalls";
+                stored.name = asset;
                 EditorUtility.SetDirty(stored);
                 var go = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
                 go.transform.SetParent(root, false);

@@ -43,6 +43,14 @@ namespace Aetherforge.Tests
         }
 
         [UnityTest, Timeout(90000)]
+        public IEnumerator WadingDownTheRiverStopsAtTheIronGrate()
+        {
+            // Reported 15/12: the river ran into a solid wall. It now flows through a grated arch at about x = 34.
+            yield return RunAt(26f, 28.5f, 70f, 5f);
+            Assert.That(Position.x, Is.LessThan(33.6f), "The grate keeps the player inside, in the water as on the bank");
+        }
+
+        [UnityTest, Timeout(90000)]
         public IEnumerator TheNorthGateLetsThePlayerIntoTown()
         {
             // From the road to the arch, south through the north gate, towards the bridge.

@@ -195,14 +195,29 @@ namespace Aetherforge.EditorTools
             return go;
         }
 
+        /// <summary>
+        /// Solid props collide with their own shape (phase 2.8.3). A bounding box made the player stand on top of a
+        /// wagon's sides, 1.5 m up, instead of on its planks (PropContactTests); every part of the prop now counts.
+        /// </summary>
         private static void AddBox(GameObject go)
         {
-            // Boxes are fitted in the object's own space so that they follow its rotation.
-            MeshFilter filter = go.GetComponentInChildren<MeshFilter>();
-            var box = filter.gameObject.AddComponent<BoxCollider>();
-            box.center = filter.sharedMesh.bounds.center;
-            box.size = filter.sharedMesh.bounds.size;
-            filter.gameObject.layer = ProjectSetup.PropsLayer;
+            // A table's top is the top of its box, and objects are set down on that box (PlacementSurface).
+            if (go.name.StartsWith("Table"))
+            {
+                MeshFilter top = go.GetComponentInChildren<MeshFilter>();
+                var box = top.gameObject.AddComponent<BoxCollider>();
+                box.center = top.sharedMesh.bounds.center;
+                box.size = top.sharedMesh.bounds.size;
+                top.gameObject.layer = ProjectSetup.PropsLayer;
+                return;
+            }
+            foreach (MeshFilter filter in go.GetComponentsInChildren<MeshFilter>())
+            {
+                if (filter.sharedMesh == null) continue;
+                var shape = filter.gameObject.AddComponent<MeshCollider>();
+                shape.sharedMesh = filter.sharedMesh;
+                filter.gameObject.layer = ProjectSetup.PropsLayer;
+            }
         }
 
         // ------------------------------------------------------------ village

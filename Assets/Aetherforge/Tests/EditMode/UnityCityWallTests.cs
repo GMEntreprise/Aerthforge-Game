@@ -65,5 +65,22 @@ namespace Aetherforge.Tests
             foreach (Vector2 outside in new[] { ValleyLayout.Spawn, ValleyLayout.Viewpoint, ValleyLayout.Arch, ValleyLayout.LumelinHome })
                 Assert.That(CityWalls.Contains(outside), Is.False, outside + " is outside the walls");
         }
+    
+        [Test]
+        public void WhereverTheRiverMeetsTheWallItFlowsThroughAGratedArch()
+        {
+            Assert.That(CityWalls.WaterGates.Length, Is.EqualTo(2), "East and west, where the Jabbok enters and leaves the town");
+            foreach (CityWalls.Gate arch in CityWalls.WaterGates)
+            {
+                Assert.That(CityWalls.DistanceToWallLine(arch.Center), Is.LessThan(0.05f), arch.Id + " sits on the wall line");
+                Assert.That(ValleyLayout.StreamDistance(arch.Center), Is.LessThan(0.5f), arch.Id + " sits on the river");
+                Assert.That(arch.HalfWidth, Is.GreaterThan(ValleyLayout.StreamHalfWidth + 1.3f), arch.Id + " spans the whole water");
+                Assert.That(CityWalls.GateAt(arch.Center), Is.Null, "A grated arch is not a way in for walkers");
+            }
+            foreach ((Vector2 from, Vector2 to) in CityWalls.Stretches())
+                for (float t = 0f; t <= 1f; t += 0.02f)
+                    Assert.That(ValleyLayout.StreamDistance(Vector2.Lerp(from, to, t)), Is.GreaterThan(ValleyLayout.StreamHalfWidth),
+                        "No stretch of solid wall stands in the water");
+        }
     }
 }
