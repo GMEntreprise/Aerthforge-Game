@@ -20,6 +20,26 @@
       "resolution": "2k",
       "type": "texture"
     },
+    "brown_leather": {
+      "files": {
+        "brown_leather_arm.jpg": {
+          "md5": "bf428c77f7e4ef4a1707e1f4896c20a7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_arm_2k.jpg"
+        },
+        "brown_leather_diff.jpg": {
+          "md5": "1bd381c43817743a2affdd1ce2d193c7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_albedo_2k.jpg"
+        },
+        "brown_leather_nor.png": {
+          "md5": "79e5a78506947a412d2b739a4bec34b4",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_leather/brown_leather_nor_gl_2k.png"
+        }
+      },
+      "name": "Brown Leather",
+      "page": "https://polyhaven.com/a/brown_leather",
+      "resolution": "2k",
+      "type": "texture"
+    },
     "brown_mud_dry": {
       "files": {
         "brown_mud_dry_arm.jpg": {

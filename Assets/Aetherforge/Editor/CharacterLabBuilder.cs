@@ -100,12 +100,34 @@ namespace Aetherforge.EditorTools
         {
             string key = embedded.ToLowerInvariant();
             if (key.Contains("body")) return Skin();
+            // Clothing (MakeHuman CC0 garments) wears photographed cloth and leather, dyed for the apprentice of Bethel.
+            if (key.Contains("sweater") || key.Contains("shirt")) return Cloth("HU_Tunic", "rough_linen", "#33476F", 7f);
+            if (key.Contains("pants")) return Cloth("HU_Trousers", "rough_linen", "#6B5640", 7f);
+            if (key.Contains("boot") || key.Contains("belt") || key.Contains("glove")) return Cloth("HU_Leather", "brown_leather", "#8A6A52", 3f);
             if (key.Contains("low-poly") || key.Contains("high-poly")) return Lit("HU_Eyes", "brown_eye", 0.85f, false);
             if (key.Contains("eyebrow")) return Lit("HU_Eyebrows", "eyebrow001", 0.2f, true);
             if (key.Contains("eyelash")) return Lit("HU_Eyelashes", "eyelashes01", 0.2f, true);
             if (key.Contains("short02") || key.Contains("hair")) return Lit("HU_Hair", "short02_diffuse", 0.32f, true);
             if (key.Contains("teeth")) return Lit("HU_Teeth", "teeth", 0.5f, false);
             return Lit("HU_Tongue", "tongue01_diffuse", 0.55f, false);
+        }
+
+        private static Material Cloth(string name, string scan, string tint, float tiling)
+        {
+            Material m = Paths.LoadOrCreate(Paths.Materials + "/" + name + ".mat", () => new Material(Shader.Find("Aetherforge/Surface")));
+            (Texture2D albedo, Texture2D normal, Texture2D orm) = MaterialLibrary.Scan(scan);
+            m.SetTexture("_BaseMap", albedo);
+            m.SetTextureScale("_BaseMap", new Vector2(tiling, tiling));
+            m.SetTexture("_BumpMap", normal);
+            m.SetTexture("_OrmMap", orm);
+            m.SetColor("_BaseColor", MaterialLibrary.Hex(tint));
+            m.SetFloat("_Roughness", 1f);
+            m.SetFloat("_Metallic", 0f);
+            m.SetFloat("_Occlusion", 1f);
+            m.SetFloat("_Variation", 0f);
+            m.SetFloat("_Moss", 0f);
+            EditorUtility.SetDirty(m);
+            return m;
         }
 
         private static Material Skin()

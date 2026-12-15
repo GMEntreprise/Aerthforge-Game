@@ -10,6 +10,8 @@ import bpy
 from mathutils import Vector
 
 OUT = sys.argv[-1]
+# Clothing (MakeHuman community packs, CC0): AETHERFORGE_OUTFIT="clothes/<item>.mhclo,..." or the apprentice's default.
+OUTFIT = [c for c in os.environ.get("AETHERFORGE_OUTFIT", "toigo_fisherman_sweater,toigo_wool_pants,culturalibre_hero_boots_2").split(",") if c]
 
 
 def mpfb(module, symbol):
@@ -43,11 +45,76 @@ def build():
         if path is None:
             raise RuntimeError("Missing MakeHuman asset " + subdir + "/" + name)
         HumanService.add_mhclo_asset(path, human, asset_type=kind, material_type="GAMEENGINE")
+    for item in OUTFIT:
+        path = AssetService.find_asset_absolute_path(item + ".mhclo", asset_subdir="clothes")
+        if path is None:
+            raise RuntimeError("Missing clothing " + item)
+        HumanService.add_mhclo_asset(path, human, asset_type="Clothes", material_type="GAMEENGINE")
     return human
+
+
+def belt(human):
+    """A leather belt over the hem of the tunic: it hides where tunic and trousers meet, as a real belt does.
+    Its ring follows the widest of the two garments at that height, 1.2 cm proud, 5.5 cm tall, skinned to the hips."""
+    import bmesh
+    from mathutils import Vector
+    def garment(word):
+        return next((o for o in bpy.data.objects if o.type == "MESH" and word in o.name.lower() and not o.name.endswith("_export")), None)
+    top_layer = garment("sweater") or garment("shirt")
+    pants = garment("pants")
+    if top_layer is None or pants is None:
+        return
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    def points(o):
+        m = o.evaluated_get(depsgraph).to_mesh()
+        result = [o.matrix_world @ v.co for v in m.vertices]
+        o.evaluated_get(depsgraph).to_mesh_clear()
+        return result
+    shirt = points(top_layer)
+    hip_band = [p for p in shirt if p.z < min(q.z for q in shirt) + 0.04]
+    hem = sum(p.z for p in hip_band) / len(hip_band)
+    centre = sum(hip_band, Vector()) / len(hip_band)
+    band = [p for p in shirt + points(pants) if abs(p.z - hem) < 0.04]
+    sectors = 48
+    radius = {}
+    for p in band:
+        a = round(math.atan2(p.y - centre.y, p.x - centre.x) / (math.tau / sectors)) % sectors
+        radius[a] = max(radius.get(a, 0.0), math.hypot(p.x - centre.x, p.y - centre.y))
+    mean = sum(radius.values()) / len(radius)
+    # The trousers' waistband goes under the tunic: pull it in where it would show through the hem.
+    for v in pants.data.vertices:
+        world = pants.matrix_world @ v.co
+        if world.z > hem - 0.045:
+            inward = Vector((centre.x - world.x, centre.y - world.y, 0.0))
+            if inward.length > 1e-4:
+                world += inward.normalized() * min(0.018, inward.length * 0.12)
+                v.co = pants.matrix_world.inverted() @ world
+    bm = bmesh.new()
+    rows = []
+    for z in (hem - 0.035, hem + 0.02):
+        row = []
+        for i in range(sectors):
+            a = i * math.tau / sectors
+            r = max(radius.get(i, mean), mean * 0.85) + 0.012
+            row.append(bm.verts.new((centre.x + math.cos(a) * r, centre.y + math.sin(a) * r, z)))
+        rows.append(row)
+    for i in range(sectors):
+        bm.faces.new((rows[0][i], rows[0][(i + 1) % sectors], rows[1][(i + 1) % sectors], rows[1][i]))
+    data = bpy.data.meshes.new("Belt")
+    bm.to_mesh(data)
+    data.materials.append(bpy.data.materials.new("Human.belt"))
+    obj = bpy.data.objects.new("Human.belt", data)
+    bpy.context.scene.collection.objects.link(obj)
+    rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    obj.parent = rig
+    for bone, weight in (("pelvis", 0.75), ("spine_01", 0.25)):
+        obj.vertex_groups.new(name=bone).add([v.index for v in data.vertices], weight, "REPLACE")
+    obj.modifiers.new("Armature", "ARMATURE").object = rig
 
 
 def export(human):
     root = ExportService.create_character_copy(human, name_suffix="_export")
+
     mesh = ObjectService.find_object_of_type_amongst_nearest_relatives(root, "Basemesh")
     ExportService.bake_modifiers_remove_helpers(mesh, bake_masks=True, bake_subdiv=False, remove_helpers=True, also_proxy=True)
     bpy.ops.object.select_all(action="DESELECT")
@@ -62,7 +129,28 @@ def export(human):
         o.hide_render = True
 
 
+def preview_colours():
+    """Flat stand-in colours for the review render only: linen blue tunic, brown wool, dark leather."""
+    for o in bpy.data.objects:
+        if o.type != "MESH" or not o.data.materials:
+            continue
+        name = o.name.lower()
+        colour = (0.10, 0.16, 0.32) if "sweater" in name or "shirt" in name else (0.25, 0.18, 0.12) if "pants" in name else (0.12, 0.08, 0.06) if "boot" in name or "glove" in name or "belt" in name else None
+        if colour is None:
+            continue
+        for m in o.data.materials:
+            if m is not None and not m.use_nodes:
+                m.use_nodes = True
+            bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m else None
+            if bsdf:
+                for link in list(bsdf.inputs["Base Color"].links):
+                    m.node_tree.links.remove(link)
+                bsdf.inputs["Base Color"].default_value = (*colour, 1)
+                bsdf.inputs["Roughness"].default_value = 0.85
+
+
 def portrait(human):
+    preview_colours()
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in {e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items} else "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1200, 900
@@ -93,5 +181,6 @@ def portrait(human):
 
 
 human = build()
+belt(human)
 export(human)
 portrait(human)

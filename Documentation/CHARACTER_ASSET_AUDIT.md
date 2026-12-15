@@ -41,3 +41,17 @@ Scène isolée `Scenes/Lab/CharacterLab.unity`, générée par `CharacterLabBuil
 2. **Personnalisation** : brancher le créateur et `CharacterView` sur ce corps, faire les deux morphologies et reporter les expressions faciales (formes MPFB en CC0).
 3. **Sauvegardes** : garder les identifiants d'apparence existants et prévoir une table de correspondance.
 4. **Animations** : nage, escalade, coffre, boire et porter sont disponibles en CC0. La pêche n'existe pas en clip gratuit : soit on la crée dans Blender, soit on la récupère sur Mixamo avec le compte de l'utilisateur.
+
+## Avancement de la phase 2.8.3
+
+- Le candidat MPFB porte maintenant la tenue « Apprenti de Béthel », faite de vêtements MakeHuman CC0 : pull long, pantalon de laine, bottes.
+  - Une ceinture de cuir est ajustée sur l'ourlet. Le haut du pantalon est rentré de 1,5 cm sous la tunique, pour ne plus traverser l'ourlet.
+  - Les matières sont scannées : lin teint bleu nuit, laine brune, cuir.
+  - Le maillage fait 43 000 triangles et le squelette compte 53 os.
+- Il marche avec l'animateur du jeu, pieds au sol (`CharacterLabTests`). Captures : `VisualQA/Phase0282/01_candidat_repos.png`, `03_candidat_marche.png`.
+- **Pas encore fait** :
+  - remplacer Aubin par ce corps dans `CharacterView`, avec la personnalisation (visage, coiffures, couleurs) et les deux morphologies ;
+  - garder la compatibilité des sauvegardes (table de correspondance des identifiants d'apparence) ;
+  - les cinq autres tenues ;
+  - les expressions faciales ;
+  - régler la teinte du pantalon, trop sombre sous la lumière du labo.

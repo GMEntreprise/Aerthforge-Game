@@ -126,3 +126,12 @@ Non importés : les modèles de film Poly Haven (millions de triangles), les dé
 | Contenu | Source | Licence |
 |---|---|---|
 | `Content/Characters/Human/Candidate.fbx` et ses textures (peau, yeux, sourcils, cils, cheveux, dents, langue) | Produit par MPFB2 v2.0.18 avec le pack `makehuman_system_assets_cc0.zip` (SHA-256 `b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107`), script `Tools/Blender/build_human_candidate.py` | Assets CC0 1.0. Le code MPFB, sous GPLv3, n'est ni copié ni distribué. Le personnage exporté appartient au projet (LICENSE.md de MPFB, section D). |
+
+## Phase 2.8.3 — vêtements de l'humain réaliste et bibliothèque Mixamo
+
+| Contenu | Source | Licence |
+|---|---|---|
+| Pull, pantalon de laine, bottes : `toigo_fisherman_sweater`, `toigo_wool_pants`, `culturalibre_hero_boots_2` | Packs communautaires MakeHuman `shirts01_cc0.zip` (SHA-256 a5a723b0e84a109b…), `pants01_cc0.zip` (e4e0ec60db34f279…), `shoes01_cc0.zip` (ded3f70428505eab…) | CC0. Ils sont intégrés dans `Candidate.fbx` ; leurs textures d'origine sont remplacées par des scans. |
+| Ceinture | Générée par `build_human_candidate.py` à partir du tour de taille réel | Création du projet |
+| Cuir des bottes et de la ceinture | `brown_leather` (Poly Haven) | CC0 |
+| Animations Mixamo | Voir `MIXAMO_LIBRARY.md` et `Content/ThirdParty/Mixamo/MANIFEST.json` | Conditions Adobe Mixamo. Statut **REQUIRES_VERIFICATION** : clips à retélécharger depuis le compte du studio avant une sortie commerciale. |
