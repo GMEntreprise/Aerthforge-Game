@@ -135,3 +135,14 @@ Non importés : les modèles de film Poly Haven (millions de triangles), les dé
 | Ceinture | Générée par `build_human_candidate.py` à partir du tour de taille réel | Création du projet |
 | Cuir des bottes et de la ceinture | `brown_leather` (Poly Haven) | CC0 |
 | Animations Mixamo | Voir `MIXAMO_LIBRARY.md` et `Content/ThirdParty/Mixamo/MANIFEST.json` | Conditions Adobe Mixamo. Statut **REQUIRES_VERIFICATION** : clips à retélécharger depuis le compte du studio avant une sortie commerciale. |
+
+### Aubin V2 (phase 2.8.3C)
+
+| Élément | Source | Licence |
+|---|---|---|
+| `Content/Characters/Aubin/Aubin.fbx` (corps, squelette, tenue) | Généré par `Tools/Blender/build_aubin.py` avec MPFB2 (MakeHuman pour Blender) | Corps de base MakeHuman et MPFB : CC0. Modèle final : création du projet. |
+| Peau `young_lightskinned_male_diffuse2`, yeux `brown_eye`, sourcils `eyebrow001`, cils `eyelashes01`, dents, langue, cheveux `short02` | `makehuman_system_assets` (MPFB) | CC0 |
+| Pull, pantalon, bottes | Les mêmes packs communautaires MakeHuman CC0 que le candidat 2.8.2 | CC0 |
+| Jupe de tunique, capuche, écharpe et broderies, ceinture, bourse, protège-poignets | Modélisés par `build_aubin.py` sur le corps mesuré | Création du projet |
+| Masque de barbe `Aubin_Beard.png` | Calculé par `build_aubin.py` dans l'espace UV du corps | Création du projet |
+| Trame neutre `AU_Weave.png`, cuir neutre `AU_Leather.png` | Désaturés et normalisés à partir de `rough_linen` et `brown_leather` (Poly Haven) | CC0 |

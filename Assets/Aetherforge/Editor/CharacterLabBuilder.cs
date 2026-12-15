@@ -44,7 +44,11 @@ namespace Aetherforge.EditorTools
 
             // The current player is compared through its in-game captures (VisualQA/Aubin): its modular body needs the
             // game's dressing code, which the lab does not run.
-            Stand(Candidate, "Candidate", Vector3.zero);
+            Stand(Candidate, "Candidate", new Vector3(-0.75f, 0f, 0f));
+            // Aubin V2 (phase 2.8.3C), the validation prefab, beside the 2.8.2 candidate.
+            AubinBuilder.Build();
+            var aubin = (GameObject)PrefabUtility.InstantiatePrefab(Paths.Require<GameObject>(AubinBuilder.Prefab));
+            aubin.transform.SetPositionAndRotation(new Vector3(0.75f, 0f, 0f), Quaternion.identity);
 
             var camera = new GameObject("LabCamera", typeof(Camera)).GetComponent<Camera>();
             camera.tag = "MainCamera";

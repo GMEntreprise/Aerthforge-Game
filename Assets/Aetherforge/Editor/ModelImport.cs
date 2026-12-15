@@ -93,7 +93,7 @@ namespace Aetherforge.EditorTools
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 // The realistic character candidate is configured by the character lab (humanoid, own materials).
-                if (path == CharacterLabBuilder.Candidate || path.StartsWith(Mixamo)) continue;
+                if (path == CharacterLabBuilder.Candidate || path == AubinBuilder.Model || path.StartsWith(Mixamo)) continue;
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 bool staleMaterials = importer.GetExternalObjectMap().Values.Any(o => o == null);
                 bool creature = path == LumelinModel, library = Clips.ContainsKey(path) && !creature;
