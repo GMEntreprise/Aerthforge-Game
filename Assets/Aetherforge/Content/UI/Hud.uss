@@ -421,7 +421,7 @@ Label { padding: 0; margin: 0; }
 .subtitle-plain .subtitle { background-color: rgba(0, 0, 0, 0); }
 
 /* Fishing gauge. */
-.fishing { position: absolute; bottom: 24%; align-self: center; width: 420px; padding: 10px 16px; background-color: rgba(10, 16, 28, 0.6); border-radius: 4px; }
+.fishing { position: absolute; bottom: 21%; align-self: center; width: 300px; padding: 5px 12px; background-color: rgba(10, 16, 28, 0.6); border-radius: 4px; }
 .fishing-state { color: rgb(232, 223, 200); font-size: var(--body); -unity-text-align: middle-center; }
 .fishing-gauge { height: 14px; margin-top: 8px; background-color: rgba(232, 223, 200, 0.25); border-width: 1px; border-color: rgb(232, 223, 200); }
 .fishing-fill { height: 100%; background-color: rgb(110, 200, 140); }

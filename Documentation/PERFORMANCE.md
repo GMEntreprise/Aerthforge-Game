@@ -1,5 +1,46 @@
 # Performances
 
+## Phase 02.7 — premier lot, 14 décembre 2026
+
+Les mesures utilisent le banc standalone macOS sur Apple M5, 16 Go, Metal, avec un rendu de 1920 × 1080. Chaque passage compte 28 scénarios après préchauffage. Les exports [avant](Performance/phase027_avant.csv) et [prototype](Performance/phase027_apres.csv) donnent les quantiles, les temps CPU et GPU, les allocations et la mémoire. L’éditeur avait une activité concurrente pendant le passage avant. Le passage prototype a été joué sans éditeur. Il précède le recalage de la porte sur son ancrage sud. Les écarts ne peuvent donc pas être attribués entièrement aux changements du jeu.
+
+| Vue Élevé | Médiane avant → prototype | P95 avant → prototype | P99 prototype | CPU principal médian prototype | GPU médian prototype |
+|---|---:|---:|---:|---:|---:|
+| Arrivée | 15,19 → 14,95 ms | 16,43 → 15,69 ms | 17,06 ms | 14,99 ms | 10,01 ms |
+| Place | 12,91 → 12,14 ms | 14,13 → 13,13 ms | 14,12 ms | 12,12 ms | 7,78 ms |
+| Point de vue | 16,15 → 15,17 ms | 17,82 → 15,93 ms | 16,39 ms | 15,19 ms | 10,07 ms |
+| Parcours du village | 12,89 → 11,69 ms | 17,36 → 15,25 ms | 16,39 ms | 11,68 ms | 8,01 ms |
+
+- Avant, 12 896 images, dont 4 au-dessus de 50 ms et 3 au-dessus de 100 ms. Maximum de 384,18 ms.
+- Sur le prototype, 14 105 images. Une image dépasse les seuils de 33, 50 et 100 ms. Elle atteint 363,10 ms pendant les changements d’écharpe. Deux collections sont comptées dans ce scénario. Les temps CPU/GPU sont remontés avec décalage, et le compteur de GC est cumulatif. La cause du blocage reste à établir.
+- Sur le prototype, mémoire d’environ 669 Mo sur la place. Le temps moyen de la vue du point de vue est de 15,23 ms, soit 65,7 im/s dans le protocole du banc.
+- Le premier lancement avec Metal Performance HUD a confirmé une surface de 1920 × 1080, puis s’est terminé sans export. Les mesures comparées proviennent du banc Unity réexécuté sans cette surimpression. Instruments Metal System Trace a atteint les 18 s de capture demandées, puis son export est resté bloqué. La trace interrompue n’est pas exploitable.
+- Le banc mesure les scènes au repos et les parcours après échauffement. Le démarrage à froid et un trajet dédié à la pêche restent à mesurer.
+
+### Build finale après correction de la position de la porte
+
+| Scénario Élevé | Médiane | P95 | P99 | CPU principal médian | GPU médian |
+|---|---:|---:|---:|---:|---:|
+| arrivee | 15,67 ms | 16,40 ms | 17,30 ms | 15,69 ms | 10,61 ms |
+| place | 11,86 ms | 12,56 ms | 13,12 ms | 11,87 ms | 7,59 ms |
+| point de vue | 16,11 ms | 17,14 ms | 18,58 ms | 16,10 ms | 10,83 ms |
+| 16 parcours du village | 11,38 ms | 14,93 ms | 16,21 ms | 11,40 ms | 7,84 ms |
+
+Le [CSV final](Performance/phase027_final.csv) couvre 28 scénarios et 13 816 images. Il compte une image au-delà de 33 ms après la première image de chaque scénario, 1 au-delà de 50 ms et 1 au-delà de 100 ms après la première image. Le maximum est de 376,77 ms dans « arrivee » (qualité Low). Le [détail des images lentes](Performance/phase027_final_images_lentes.csv) donne les compteurs relevés. La cause des pointes historiques reste ouverte.
+
+### Maillages et tenue d’Aubin
+
+Le banc standalone a rejoué les 28 scénarios sur le même Apple M5. La caméra rend dans la texture du banc à 1920 × 1080. La surface de la fenêtre a changé avec le lancement Finder et l’écran Retina, donc la comparaison inclut un contexte de présentation différent.
+
+| Scénario Élevé | P95 avant Aubin | P95 avec Aubin | Mémoire avec Aubin |
+|---|---:|---:|---:|
+| arrivee | 16,40 ms | 17,52 ms | 866 Mo |
+| place | 12,56 ms | 12,51 ms | 869 Mo |
+| point de vue | 17,14 ms | 17,08 ms | 867 Mo |
+| 16 parcours du village | 14,93 ms | 34,78 ms | 863 Mo |
+
+Le maximum est de 525,96 ms. Images au-dessus de 50 ms sur l’ensemble de la série — 31. [CSV](Performance/phase027_aubin.csv) · [Détail des images lentes](Performance/phase027_aubin_images_lentes.csv)
+
 ## Phase 02.6 — 14 décembre 2026
 
 Build de développement macOS, 1920×1080 fenêtrée, Mac M5 16 Go, même protocole que la 2.5 (`-benchmark`, sauvegarde isolée, échauffement). Données : `Performance/phase026_run1.csv`, images lentes : `phase026_run1_slow_frames.csv`.

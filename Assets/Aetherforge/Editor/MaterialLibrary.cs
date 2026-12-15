@@ -55,13 +55,13 @@ namespace Aetherforge.EditorTools
             Surface("MI_AgedGold", null, null, null, tint: "#D9AD58", metallic: 0.55f, roughness: 0.42f);
             Emissive("MI_AetherRune", "#1C4C7A", "#59C8F5", 1.8f);
 
-            Foliage("Leaves_NormalTree", Nature + "Leaves_NormalTree", "#5E8A36", "#A3BE50", 8.5f, 0.10f, 1.1f, 0.035f);
-            Foliage("Leaves_Pine", Nature + "Leaf_Pine", "#2F6149", "#6A9A5E", 8.5f, 0.07f, 0.9f, 0.018f);
-            Foliage("Leaves_TwistedTree", Nature + "Leaves_TwistedTree", "#3D7A50", "#93B95E", 16f, 0.14f, 0.8f, 0.035f);
+            Foliage("Leaves_NormalTree", Nature + "Leaves_NormalTree", "#536D3F", "#85A15A", 8.5f, 0.10f, 1.1f, 0.035f);
+            Foliage("Leaves_Pine", Nature + "Leaf_Pine", "#355743", "#61836C", 8.5f, 0.07f, 0.9f, 0.018f);
+            Foliage("Leaves_TwistedTree", Nature + "Leaves_TwistedTree", "#426B4E", "#7C9B65", 16f, 0.14f, 0.8f, 0.035f);
             Foliage("Material", Nature + "Leaves_NormalTree", "#3F6B2B", "#95B04A", 1.4f, 0.03f, 1.4f, 0.02f);
             Foliage("Leaves", Nature + "Leaves", "#B9CFA8", "#FFFFFF", 1.2f, 0.06f, 1.6f, 0.015f);
             Foliage("Flowers", Nature + "Flowers", "#F2ECE2", "#FFFFFF", 1.5f, 0.10f, 1.7f, 0.01f);
-            Foliage("Grass", Nature + "Grass", "#8DA06A", "#E4E6A8", 1.3f, 0.22f, 1.8f, 0.02f);
+            Foliage("Grass", Nature + "Grass", "#738653", "#A8AB76", 1.3f, 0.22f, 1.8f, 0.02f);
             Foliage("MI_Vine", Village + "T_VineLeaf", "#4C7330", "#7E9C43", 2f, 0.01f, 1.2f, 0.012f);
             Banner();
 
@@ -93,14 +93,14 @@ namespace Aetherforge.EditorTools
         {
             const string player = Paths.Player + "/Textures/";
             foreach (string body in new[] { "Male", "Female" })
-                Character("PC_MI_Skin_" + body, player + "T_Skin_" + body + "_BaseColor", player + "T_Skin_" + body + "_Normal", player + "T_Skin_" + body + "_Roughness", null, roughness: 0.95f, scatter: 0.35f, rim: 0.4f, occlusion: 0f)
+                Character("PC_MI_Skin_" + body, player + "T_Skin_" + body + "_BaseColor", player + "T_Skin_" + body + "_Normal", player + "T_Skin_" + body + "_Roughness", null, roughness: 0.97f, scatter: 0.27f, rim: 0.18f, occlusion: 0f)
                     .SetTexture("_MarkMap", Texture(player + "T_Marks_" + body));
             foreach (string hair in new[] { "1", "2" })
-                Character("PC_MI_Hair_" + hair, player + "T_Hair_" + hair + "_BaseColor", player + "T_Hair_" + hair + "_Normal", null, null, roughness: 0.8f, sheen: 0.55f, scatter: 0.15f, rim: 0.55f);
+                Character("PC_MI_Hair_" + hair, player + "T_Hair_" + hair + "_BaseColor", player + "T_Hair_" + hair + "_Normal", null, null, roughness: 0.84f, sheen: 0.35f, scatter: 0.10f, rim: 0.25f);
             foreach (string cloth in new[] { "Ranger", "Peasant" })
                 Character("PC_MI_" + cloth, player + "T_" + cloth + "_BaseColor", player + "T_" + cloth + "_Normal", player + "T_" + cloth + "_ORM", player + "T_" + cloth + "_Mask", metallic: 1f);
-            Character("PC_MI_Eyes", player + "T_Eye_BaseColor", null, null, player + "T_Eye_Mask", roughness: 0.22f, rim: 0.1f);
-            Character("PC_MI_Scarf", player + "T_Scarf_BaseColor", player + "T_Scarf_Normal", null, null, roughness: 0.95f, scatter: 0.3f, rim: 0.6f);
+            Character("PC_MI_Eyes", player + "T_Eye_BaseColor", null, null, player + "T_Eye_Mask", roughness: 0.28f, rim: 0.08f);
+            Character("PC_MI_Scarf", player + "T_Scarf_BaseColor", player + "T_Scarf_Normal", null, null, roughness: 0.98f, scatter: 0.18f, rim: 0.30f);
             Character("PC_MI_Leather", null, null, null, null, roughness: 0.65f, rim: 0.35f);
             Character("PC_MI_Gold", null, null, null, null, roughness: 0.38f, metallic: 1f).SetVector("_Tint", Hex("#D9AD58").linear);
 
@@ -148,6 +148,14 @@ namespace Aetherforge.EditorTools
         });
 
         private static void WorldShader(string name, string shader, System.Action<Material> configure) => Create(name, shader, configure);
+
+        internal static void BethelMasonry()
+        {
+            Surface("MI_BethelLimestone", World + "T_Ground_Rock", World + "T_Ground_Rock_Normal", null,
+                tint: "#D8CBB7", moss: 0.14f, variation: 0.16f, vertexTint: 1f);
+            Surface("MI_BethelDressedStone", World + "T_Ground_Rock", World + "T_Ground_Rock_Normal", null,
+                tint: "#EFE2C8", moss: 0.05f, variation: 0.09f, vertexTint: 1f);
+        }
 
         private static void Surface(string name, string albedo, string normal, string orm, string tint = "#FFFFFF", float metallic = 0,
             float roughness = 0.95f, float occlusion = 1, float moss = 0, float variation = 0.12f, float vertexTint = 0, float rim = 0)

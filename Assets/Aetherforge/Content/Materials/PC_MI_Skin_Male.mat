@@ -49,9 +49,9 @@ Material:
     - _Metallic: 0
     - _NearFade: 0
     - _Occlusion: 0
-    - _Rim: 0.4
-    - _Roughness: 0.95
-    - _Scatter: 0.35
+    - _Rim: 0.18
+    - _Roughness: 0.97
+    - _Scatter: 0.27
     - _Sheen: 0
     m_Colors:
     - _MarkTint: {r: 0.3, g: 0.12, b: 0.07, a: 1}

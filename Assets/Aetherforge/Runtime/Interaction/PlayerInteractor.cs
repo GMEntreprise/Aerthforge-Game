@@ -395,7 +395,8 @@ namespace Aetherforge.Interaction
                 Domain.Activities.FishingSession session = _fishing.Session;
                 string key = session.HasCatchOnLine ? "fishing.collect"
                     : session.Phase == Domain.Activities.FishingPhase.Reeling ? "fishing.reel"
-                    : session.Phase == Domain.Activities.FishingPhase.Waiting || session.Phase == Domain.Activities.FishingPhase.Bite ? "fishing.strike"
+                    : session.Phase == Domain.Activities.FishingPhase.Waiting ? null
+                    : session.Phase == Domain.Activities.FishingPhase.Bite ? "fishing.strike"
                     : "fishing.cast";
                 offer = new InteractionOffer(key, cancel: "fishing.stop");
             }

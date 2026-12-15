@@ -1,0 +1,207 @@
+AETHERFORGE-SAVE F25FBDA506A74BDBA4701ADFB4C6533C27311E72A9EE368F7B1F73A21153A87E
+{
+    "Version": 3,
+    "ProfileId": "9ded43e4556f4f4383ad8a8e6a440497",
+    "Name": "Banc",
+    "SavedAtUtc": "2026-12-14T10:39:13.9134710Z",
+    "Appearance": [
+        {
+            "Key": "skin.tone",
+            "Value": "wheat"
+        },
+        {
+            "Key": "skin.marks",
+            "Value": "none"
+        },
+        {
+            "Key": "face.shape",
+            "Value": "natural"
+        },
+        {
+            "Key": "face.brows",
+            "Value": "natural"
+        },
+        {
+            "Key": "face.jaw",
+            "Value": "0"
+        },
+        {
+            "Key": "face.chin",
+            "Value": "0"
+        },
+        {
+            "Key": "face.cheeks",
+            "Value": "0"
+        },
+        {
+            "Key": "face.nose_width",
+            "Value": "0"
+        },
+        {
+            "Key": "face.nose_length",
+            "Value": "0"
+        },
+        {
+            "Key": "face.lips",
+            "Value": "0"
+        },
+        {
+            "Key": "face.beard",
+            "Value": "none"
+        },
+        {
+            "Key": "hair.style",
+            "Value": "short"
+        },
+        {
+            "Key": "hair.colour",
+            "Value": "chestnut"
+        },
+        {
+            "Key": "eyes.colour",
+            "Value": "brown"
+        },
+        {
+            "Key": "body.type",
+            "Value": "broad"
+        },
+        {
+            "Key": "shape.height",
+            "Value": "1"
+        },
+        {
+            "Key": "shape.build",
+            "Value": "0"
+        },
+        {
+            "Key": "outfit.torso",
+            "Value": "equipment.torso.apprentice"
+        },
+        {
+            "Key": "dye.torso",
+            "Value": "original"
+        },
+        {
+            "Key": "outfit.legs",
+            "Value": "equipment.legs.apprentice"
+        },
+        {
+            "Key": "dye.legs",
+            "Value": "original"
+        },
+        {
+            "Key": "outfit.feet",
+            "Value": "equipment.feet.apprentice"
+        },
+        {
+            "Key": "dye.feet",
+            "Value": "original"
+        },
+        {
+            "Key": "outfit.scarf",
+            "Value": "equipment.scarf.traveler"
+        },
+        {
+            "Key": "dye.scarf",
+            "Value": "original"
+        },
+        {
+            "Key": "outfit.hands",
+            "Value": "none"
+        },
+        {
+            "Key": "outfit.head",
+            "Value": "none"
+        },
+        {
+            "Key": "outfit.back",
+            "Value": "none"
+        }
+    ],
+    "Inventory": [
+        {
+            "Slot": 1,
+            "Item": "equipment.scarf.traveler",
+            "Quantity": 1,
+            "Instance": "0f04ca335234436ab6e666d901725674"
+        }
+    ],
+    "Equipment": [
+        {
+            "Slot": 1,
+            "Item": "equipment.torso.apprentice",
+            "Quantity": 1,
+            "Instance": "9103ceddae6d4cf89090086b50d51ea1"
+        },
+        {
+            "Slot": 2,
+            "Item": "equipment.legs.apprentice",
+            "Quantity": 1,
+            "Instance": "8febe8cef6844b218dbf773f49808100"
+        },
+        {
+            "Slot": 3,
+            "Item": "equipment.feet.apprentice",
+            "Quantity": 1,
+            "Instance": "4221d0619fd2462985af2b6f14b278d7"
+        },
+        {
+            "Slot": 5,
+            "Item": "equipment.scarf.brumeval",
+            "Quantity": 1,
+            "Instance": "3e38751dd3dc4035ac7563494ae9fad8"
+        }
+    ],
+    "Quests": [
+        {
+            "Key": "quest.whispers_of_the_arch",
+            "Value": "completed"
+        }
+    ],
+    "CollectedNodes": [
+        "brumeval.arch.shard_01"
+    ],
+    "OpenedChests": [],
+    "OpenDoors": [
+        "brumeval.workshop.door"
+    ],
+    "ExploredPlaces": [
+        "place.ancient_arch"
+    ],
+    "Objects": [],
+    "MetResidents": [
+        "alba",
+        "elian",
+        "orin",
+        "tobias"
+    ],
+    "Day": 1,
+    "MinuteOfDay": 616.0827026367188,
+    "Weather": 0,
+    "Discovered": [
+        "place.ancient_arch",
+        "place.bethel",
+        "place.fishing.bridge",
+        "place.heights",
+        "place.jabbok_bridge",
+        "place.watchers_path",
+        "place.workshop",
+        "region.promise"
+    ],
+    "HasWaypoint": false,
+    "WaypointX": 0.0,
+    "WaypointZ": 0.0,
+    "Tutorials": [
+        "tutorial.carry",
+        "tutorial.interact",
+        "tutorial.move",
+        "tutorial.sit"
+    ],
+    "TutorialsOff": false,
+    "TrackedQuest": "",
+    "HasPosition": true,
+    "X": -0.40570470690727234,
+    "Y": -0.034536540508270264,
+    "Z": -9.955179214477539,
+    "Yaw": 43.373477935791016
+}

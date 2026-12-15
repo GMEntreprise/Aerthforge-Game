@@ -1,6 +1,6 @@
 """Builds the two modular Aetherforge bodies from CC0 parts plus original pieces.
 Every garment, hairstyle and skin region is its own skinned mesh on one shared skeleton.
-Usage: blender -b -P build_characters.py -- <packs dir> <output dir> <preview dir>"""
+Usage: blender -b -P build_characters.py -- <packs dir> <output dir> <preview dir or - to skip rendering>"""
 import bpy, bmesh, glob, math, os, sys
 import numpy as np
 from mathutils import Matrix, Vector
@@ -105,6 +105,92 @@ def inflate(o, amount):
     o.data.update()
 
 
+def refine_surface(o):
+    """Refine the silhouette before authoring expression keys on the resulting topology."""
+    assert o.data.shape_keys is None, o.name
+    modifier = o.modifiers.new("Close-up topology", "SUBSURF")
+    modifier.levels = 1
+    modifier.boundary_smooth = "PRESERVE_CORNERS"
+    with bpy.context.temp_override(object=o, active_object=o):
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+    for polygon in o.data.polygons:
+        polygon.use_smooth = True
+
+
+def refine_boot_toes(o):
+    """Taper the toe boxes without changing soles, ankle joints or medium-body morphs."""
+    original = coords(o.data.vertices)
+    p = original.copy()
+    front = smooth(-p[:, 1], 0.045, 0.16)
+    sole = smooth(p[:, 2], 0.01, 0.045)
+    toe = front * sole * (1 - smooth(p[:, 2], 0.09, 0.14))
+    side = np.sign(p[:, 0])
+    p[:, 0] += (side * 0.105 - p[:, 0]) * toe * 0.15
+    p[:, 2] -= 0.008 * toe
+    change_rest_shape(o, p - original)
+
+
+def change_rest_shape(o, delta):
+    """Move the rest mesh and every authored size key by the same amount."""
+    for block in (o.data.shape_keys.key_blocks if o.data.shape_keys else [None]):
+        points = block.data if block else o.data.vertices
+        points.foreach_set("co", (coords(points) + delta).ravel())
+    o.data.update()
+
+
+def travel_belt(o):
+    """Keep the lower functional belt and its hardware, grouped by the source mesh islands."""
+    p = coords(o.data.vertices)
+    cut = (p[:, 2].min() + p[:, 2].max()) / 2
+    neighbours = [[] for _ in p]
+    for edge in o.data.edges:
+        a, b = edge.vertices
+        neighbours[a].append(b)
+        neighbours[b].append(a)
+    visited = set()
+    lower = np.zeros(len(p), dtype=bool)
+    for vertex in range(len(p)):
+        if vertex in visited:
+            continue
+        visited.add(vertex)
+        island = [vertex]
+        for item in island:
+            for adjacent in neighbours[item]:
+                if adjacent not in visited:
+                    visited.add(adjacent)
+                    island.append(adjacent)
+        if p[island, 2].mean() < cut:
+            lower[island] = True
+    return keep(o, lower, "TravelBelt")
+
+
+def tailor_travel_tunic(o, rest):
+    """Give the travel coat a dropped shoulder and a longer opening over each leg."""
+    p = coords(o.data.vertices)
+    x, y, z = p.T
+    arm = rest["upperarm_l"].translation
+    pelvis = rest["pelvis"].translation
+    shoulder = np.exp(-0.5 * ((abs(x) - arm.x - 0.012) / 0.040) ** 2)
+    shoulder *= smooth(z - arm.z, 0.037, 0.095)
+    hem = 1 - smooth(z - pelvis.z, 0.015, 0.133)
+    folds = np.sin(abs(x) * 58 + (y - pelvis.y) * 18)
+    delta = np.zeros_like(p)
+    delta[:, 0] = np.sign(x) * (hem * 0.014 - shoulder * 0.007)
+    delta[:, 1] = hem * (y - pelvis.y) * 0.16
+    delta[:, 2] = -shoulder * 0.037 - hem * (0.100 + folds * 0.008)
+    change_rest_shape(o, delta)
+
+    # Each free side follows its own thigh through a step, while the seam stays on the pelvis.
+    skin = weights(o)
+    influence = hem * smooth(abs(x), 0.012, 0.091) * 0.68
+    left = influence * (x > 0)
+    right = influence * (x < 0)
+    groups = {g.name: skin[:, g.index] * (1 - influence) for g in o.vertex_groups}
+    for bone, fraction in (("thigh_l", left), ("thigh_r", right)):
+        groups[bone] = groups.get(bone, np.zeros(len(x))) + fraction
+    bind(o, None, groups)
+
+
 def bind(o, rig, assign):
     """assign: bone name -> array of weights."""
     o.vertex_groups.clear()
@@ -186,6 +272,23 @@ def neutral(px, region, name):
     return px
 
 
+def surface_axes(size):
+    axis = np.arange(size, dtype=np.float32) / size
+    return axis[None, :] * math.tau, axis[:, None] * math.tau
+
+
+def add_normal_relief(px, height, strength):
+    """Combine fine-height gradients with the existing Unity tangent-space normal map."""
+    n = px[..., :3] * 2 - 1
+    dx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * strength
+    dy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * strength
+    n[..., 0] -= dx * np.maximum(n[..., 2], 0)
+    n[..., 1] -= dy * np.maximum(n[..., 2], 0)
+    n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-5)
+    px[..., :3] = 0.5 + n * 0.5
+    return px
+
+
 def build_textures():
     os.makedirs(OUT + "/Textures", exist_ok=True)
     cloth = "modular-character-outfits-fantasy/*/Textures/%s/T_%s_%s.png"
@@ -205,10 +308,23 @@ def build_textures():
         px[..., :3] = px[..., :3] * (1 - metal[..., None]) + gold * metal[..., None]
         px = neutral(px, main, outfit + " cloth")
         px = neutral(px, leather, outfit + " leather")
+        # Warp and weft belong to dyed textile. Leather has a wider, irregular grain.
+        u, v = surface_axes(2048)
+        phase = np.sin(u * 5 + v * 3)
+        warp = np.sin(u * 285 + 1.65 * phase)
+        weft = np.sin(v * 260 + 1.10 * phase)
+        twill = warp * (0.65 + 0.35 * weft) + 0.45 * weft
+        grain = np.sin(u * 173 + v * 123 + phase * 7) * np.sin(u * 91 - v * 153)
+        fibres = main * twill + leather * grain * 0.38
+        mottling = np.sin(u * 12 + v * 19) * np.cos(u * 5 - v * 17)
+        px[..., :3] *= (1 + fibres * 0.018 + (main + leather) * mottling * 0.032)[..., None]
         write(f"T_{outfit}_BaseColor", px)
         write(f"T_{outfit}_Mask", np.stack([main, leather, metal, np.ones_like(main)], -1), False)
-        for kind in ("Normal", "ORM"):
-            write(f"T_{outfit}_{kind}", pixels(find(cloth % (outfit, outfit, kind)), 2048), False)
+        normal = pixels(find(cloth % (outfit, outfit, "Normal")), 2048)
+        write(f"T_{outfit}_Normal", add_normal_relief(normal, fibres, 0.065), False)
+        orm = pixels(find(cloth % (outfit, outfit, "ORM")), 2048)
+        orm[..., 1] = np.clip(orm[..., 1] + main * 0.12 + leather * mottling * 0.045, 0, 1)
+        write(f"T_{outfit}_ORM", orm, False)
 
     skins = BASE + "Base Characters/Textures/%s"
     for body, light, dark in (("Male", "T_Superhero_Male_Ligh.png", "T_Superhero_Male_Dark.png"), ("Female", "T_Superhero_Female_Light_BaseColor.png", "T_Superhero_Female_Dark_BaseColor.png")):
@@ -218,16 +334,25 @@ def build_textures():
         mean = np.median(face, 0)
         print("SKIN", body, "light", (mean ** (1 / 2.2)).round(3), "dark", np.median(pixels(find(skins % dark), 2048)[int(2048 * 0.70):int(2048 * 0.92), int(2048 * 0.08):int(2048 * 0.28), :3].reshape(-1, 3), 0).round(3))
         px[..., :3] = np.clip(linear / mean * 0.5, 0, 1) ** (1 / 2.2)
+        u, v = surface_axes(2048)
+        patches = np.sin(u * 19 + v * 13) * np.sin(u * 11 - v * 28)
+        pores = np.sin(u * 233 + np.cos(v * 149) * 2) * np.sin(v * 257 + np.sin(u * 161) * 1.5)
+        px[..., :3] *= 1 + patches[..., None] * np.array([0.030, 0.014, 0.009]) - pores[..., None] * 0.008
         write(f"T_Skin_{body}_BaseColor", px)
-        write(f"T_Skin_{body}_Normal", pixels(find(skins % f"Normals Unity*/T_Superhero_{body}_Normal.png")), False)
+        normal = pixels(find(skins % f"Normals Unity*/T_Superhero_{body}_Normal.png"), 2048)
+        write(f"T_Skin_{body}_Normal", add_normal_relief(normal, pores, 0.038), False)
         write(f"T_Skin_{body}_Roughness", pixels(find(skins % f"T_Superhero_{body}_Roughness.png"), 1024), False)
 
     for i in (1, 2):
         px = pixels(find(skins % f"T_Hair_{i}_BaseColor.png"), 1024)
         grey = px[..., :3] @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
-        px[..., :3] = grey[..., None]
+        u, v = surface_axes(1024)
+        locks = np.sin(u * 34 + np.cos(v * 3) * 1.75)
+        strands = np.sin(u * 197 + np.sin(v * 2) * 4 + locks * 0.62)
+        px[..., :3] = (grey * (1 + locks * 0.025 + strands * 0.065))[..., None]
         write(f"T_Hair_{i}_BaseColor", px)
-        write(f"T_Hair_{i}_Normal", pixels(find(skins % f"Normals Unity*/T_Hair_{i}_Normal.png"), 1024), False)
+        normal = pixels(find(skins % f"Normals Unity*/T_Hair_{i}_Normal.png"), 1024)
+        write(f"T_Hair_{i}_Normal", add_normal_relief(normal, strands, 0.080), False)
 
     px = pixels(find(skins % "T_Eye_Brown.png"))
     h, w = px.shape[:2]
@@ -235,7 +360,12 @@ def build_textures():
     radius = np.hypot((xx + 0.5) / w - 0.5, (yy + 0.5) / h - 0.5)
     top, low = px[..., :3].max(-1), px[..., :3].min(-1)
     iris = (radius < 0.105) * np.clip((top - low) / np.maximum(top, 1e-3) * 4 - 0.8, 0, 1)
-    write("T_Eye_BaseColor", neutral(px, iris, "iris"))
+    px = neutral(px, iris, "iris")
+    angle = np.arctan2((yy + 0.5) / h - 0.5, (xx + 0.5) / w - 0.5)
+    fibres = np.sin(angle * 47 + radius * 95) * np.sin(angle * 23 - radius * 53)
+    iris_edge = smooth(radius, 0.076, 0.105)
+    px[..., :3] *= (1 + iris * (0.10 * fibres - 0.18 * iris_edge))[..., None]
+    write("T_Eye_BaseColor", px)
     write("T_Eye_Mask", np.stack([iris, iris * 0, iris * 0, np.ones_like(iris)], -1), False)
 
     # Woven cloth for the original scarves.
@@ -264,6 +394,23 @@ def landmarks(head, eyes):
     chin = below[np.argmin(below[:, 2])]
     print("FACE eye", eye.round(3), "nose", nose.round(3), "chin", chin.round(3), "top", p[:, 2].max().round(3))
     return dict(eye=eye, nose=nose, chin=chin, top=p[:, 2].max())
+
+
+def define_face_planes(head, marks):
+    """Small rest-pose offsets on cheek, chin and lips, with the eye sockets protected."""
+    p = coords(head.data.vertices)
+    eye, nose, chin = marks["eye"], marks["nose"], marks["chin"]
+    x, y, z = p.T
+    near_front = smooth(-y, -eye[1] - 0.057, -eye[1] - 0.015)
+    cheek = np.exp(-0.5 * ((abs(x) - eye[0] - 0.010) / 0.015) ** 2
+                   -0.5 * ((z - eye[2] + 0.037) / 0.014) ** 2)
+    mouth_z = (nose[2] + chin[2]) / 2 + 0.006
+    lip = np.exp(-0.5 * (x / 0.023) ** 2 - 0.5 * ((z - mouth_z + 0.003) / 0.006) ** 2)
+    chin_round = np.exp(-0.5 * (x / 0.026) ** 2 - 0.5 * ((z - chin[2] - 0.012) / 0.015) ** 2)
+    d = np.zeros_like(p)
+    d[:, 1] = near_front * (0.0025 * cheek - 0.0015 * lip - 0.0015 * chin_round)
+    head.data.vertices.foreach_set("co", (p + protect_eyes(p, marks, d)).ravel())
+    head.data.update()
 
 
 def face_field(p, marks, kind):
@@ -796,7 +943,9 @@ def build_body(body, donors):
     use(eyes, "MI_Eyes")
     brows.name = brows.data.name = "Brows"
     use(brows, "MI_Hair_2" if body == "Female" else "MI_Hair_1")
+    refine_surface(head)
     marks = landmarks(head, eyes)
+    define_face_planes(head, marks)
     paint_marks(body, head, marks)
     parts += [head, chest, hands, arms, feet, eyes, brows]
 
@@ -807,14 +956,22 @@ def build_body(body, donors):
     inflate(gloves, 0.0025)
     sleeves_only = keep(sleeves, abs(ap[:, 0]) < spec["wrist"] + 0.012, "ApprenticeSleeves")
     bpy.data.objects.remove(sleeves, do_unlink=True)
-    parts.append(join("Apprentice_Torso", part("Ranger_Body", "Ranger_Body_Belts") + [sleeves_only]))
+    belts = part("Ranger_Body_Belts")[0]
+    belt = travel_belt(belts)
+    bpy.data.objects.remove(belts, do_unlink=True)
+    tunic = join("Apprentice_Torso", part("Ranger_Body") + [belt, sleeves_only])
+    tailor_travel_tunic(tunic, rest)
+    parts.append(tunic)
     parts.append(join("Gloves", part("Ranger_Arms_Bracer") + [gloves]))
     # Two lighter styles cut from the same gloves: the fingerless mitts alone, or the bracers alone.
     gp = coords(parts[-1].data.vertices)
     parts.append(keep(parts[-1], abs(gp[:, 0]) > spec["wrist"] - 0.012, "Gloves_Mitts"))
     parts.append(keep(parts[-2], abs(gp[:, 0]) < spec["wrist"] + 0.012, "Gloves_Bracers"))
     parts.append(join("Apprentice_Legs", part("Ranger_Legs")))
-    parts.append(join("Apprentice_Feet", part("Ranger_Feet_Boots", "Ranger_" + spec["kneepads"])))
+    boots = part("Ranger_Feet_Boots")
+    for boot in boots:
+        refine_boot_toes(boot)
+    parts.append(join("Apprentice_Feet", boots + part("Ranger_" + spec["kneepads"])))
     parts.append(join("Hood", part("Ranger_Head_Hood")))
     inflate(parts[-1], 0.009)
     artisan = part("Peasant_Arms")[0]
@@ -849,7 +1006,7 @@ def build_body(body, donors):
 
     style("Hair_Buzzed" if body == "Male" else "Hair_BuzzedFemale", "Hair_Shaved", body)
     inflate(styles["Hair_Shaved"], 0.0022)
-    style("Hair_SimpleParted", "Hair_Short", "Male")
+    refine_surface(style("Hair_SimpleParted", "Hair_Short", "Male"))
     style("Hair_Long", "Hair_Medium", "Female")
     style("Hair_Buns", "Hair_Buns", "Female")
     beard = style("Hair_Beard", "Beard", "Male")
@@ -1057,7 +1214,8 @@ def main():
         # Materials are assigned in Unity; only their names travel.
         bpy.ops.export_scene.fbx(filepath=f"{OUT}/Body_{body}.fbx", use_selection=True, object_types={"ARMATURE", "MESH"}, add_leaf_bones=False,
                                  bake_anim=False, apply_scale_options="FBX_SCALE_ALL", use_tspace=True, mesh_smooth_type="FACE")
-        preview(body, parts)
+        if PREVIEW != "-":
+            preview(body, parts)
         for o in parts + [rig]:
             bpy.data.objects.remove(o, do_unlink=True)
 

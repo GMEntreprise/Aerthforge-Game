@@ -17,7 +17,21 @@ namespace Aetherforge.Tests
     [Explicit]
     public sealed class WorldCapture : BrumevalSession
     {
-        private const string Folder = "Documentation/VisualQA/Phase026";
+        private static string Folder => System.Environment.GetEnvironmentVariable("AETHERFORGE_VISUAL_QA_FOLDER") ?? "Documentation/VisualQA/Phase026";
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator SouthGateView()
+        {
+            Context.State.Clock.Paused = true;
+            Context.State.Clock.MinuteOfDay = 15f * 60f;
+            yield return StandAt(-0.75f, -28f, 0f);
+            Look(0f, 9f);
+            yield return Seconds(0.5f);
+            var camera = new Photographer(Hud.GetComponent<UIDocument>(), Camera.main, Folder);
+            yield return camera.Shoot("entree_sud");
+            yield return StandAt(0f, -9.5f, 5f);
+            yield return camera.Shoot("place_bethel");
+        }
 
         [UnityTest, Timeout(900000)]
         public IEnumerator Capture()
@@ -104,6 +118,50 @@ namespace Aetherforge.Tests
             Context.Settings.Set(SettingId.Language, 0f);
         }
     
+        [UnityTest, Timeout(120000)]
+        public IEnumerator AubinAtTheSouthGate()
+        {
+            Context.State.Clock.Paused = true;
+            Context.State.Clock.MinuteOfDay = 15f * 60f;
+            Context.Settings.Set(SettingId.WalkByDefault, 1f);
+            yield return StandAt(-0.75f, -23.5f, 0f);
+            yield return Hold(1.6f, Keys.wKey);
+            Orbit.Radius = 2.45f;
+            Look(150f, 8f);
+            yield return Seconds(0.65f);
+            var camera = new Photographer(Hud.GetComponent<UIDocument>(), Camera.main, Folder);
+            yield return camera.Shoot("aubin_porte_des_veilleurs");
+            Press(Keys.wKey);
+            yield return camera.Film("phase027_aubin_marche", 0.75f);
+            Release(Keys.wKey);
+            yield return camera.Film("phase027_aubin_arret", 1f);
+
+            yield return StandAt(0.1f, -20.6f, 165f);
+            Camera main = Camera.main;
+            main.GetComponent<Unity.Cinemachine.CinemachineBrain>().enabled = false;
+            main.fieldOfView = 42f;
+            Vector3 eye = Position + Motor.transform.forward * 3.2f - Motor.transform.right * 0.55f + Vector3.up * 1.28f;
+            main.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(Position + Vector3.up * 0.95f - eye));
+            yield return camera.Shoot("aubin_portrait_en_jeu");
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator FishingMotion()
+        {
+            Context.State.Clock.Paused = true;
+            Context.State.Clock.MinuteOfDay = 17.5f * 60f;
+            Context.State.Inventory.Add(new ItemId(FishingSpot.Rod), 1);
+            FishingSpot spot = Object.FindObjectsByType<FishingSpot>(FindObjectsSortMode.None)
+                .Single(s => s.PlaceId == "place.fishing.bridge");
+            Vector3 at = spot.Stand - spot.transform.forward * 0.5f;
+            yield return StandAt(at.x, at.z, Quaternion.LookRotation(spot.transform.forward).eulerAngles.y + 55f);
+            yield return Tap(Keys.eKey);
+            yield return Tap(Keys.eKey);
+            var camera = new Photographer(Hud.GetComponent<UIDocument>(), Camera.main, Folder);
+            yield return camera.Film("phase027_peche", 2f);
+            yield return Tap(Keys.escapeKey);
+        }
+
         [UnityTest, Timeout(600000)]
         public IEnumerator FishingCapture()
         {

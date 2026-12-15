@@ -1,0 +1,2 @@
+quality,scenario,frame,frame_ms,main_thread_ms,cpu_main_ms,cpu_render_ms,gpu_ms,gc_ran
+High,08 echarpe equipee retiree,405,363.1,10.8,14.5,0.3,7.2,2

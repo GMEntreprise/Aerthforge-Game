@@ -33,6 +33,7 @@ namespace Aetherforge.Character
         public Vector3? GazeTarget { get; set; }
         /// <summary>How much the spine follows the gaze, to lean over something; 0 turns the head only.</summary>
         public float LookBody { get; set; }
+        public bool HeadOnlyGaze { get; set; }
 
         /// <summary>Where each hand should go (carrying, drinking, a door handle), or null to follow the animation.</summary>
         public HandGoal? LeftHand { get; set; }
@@ -142,7 +143,7 @@ namespace Aetherforge.Character
             _gaze = Mathf.MoveTowards(_gaze, GazeTarget.HasValue ? 1f : 0f, Time.deltaTime * 2.2f);
             if (GazeTarget.HasValue) _gazePoint = _gaze < 0.02f ? GazeTarget.Value : Vector3.Lerp(_gazePoint, GazeTarget.Value, 1f - Mathf.Exp(-Time.deltaTime * 6f));
             float eased = _gaze * _gaze * (3f - 2f * _gaze);
-            _animator.SetLookAtWeight(eased, Mathf.Max(0.12f, LookBody), 0.75f, 0f, 0.62f);
+            _animator.SetLookAtWeight(eased, HeadOnlyGaze ? 0f : Mathf.Max(0.12f, LookBody), 0.75f, 0f, 0.62f);
             if (_gaze > 0f) _animator.SetLookAtPosition(_gazePoint);
         }
 

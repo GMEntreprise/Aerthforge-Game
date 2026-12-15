@@ -47,7 +47,9 @@ namespace Aetherforge.EditorTools
             Transform world = new GameObject("World").transform;
             _terrain = TerrainBuilder.Build(world);
             TerrainBuilder.BuildStream(world);
-            BuildVillage(Group(world, "Village"));
+            Transform village = Group(world, "Village");
+            BuildVillage(village);
+            BethelGateBuilder.Build(village, _terrain);
             BuildRuins(Group(world, "Ruins"));
             BuildVegetation(Group(world, "Vegetation"));
             BuildHorizon(Group(world, "Horizon"));

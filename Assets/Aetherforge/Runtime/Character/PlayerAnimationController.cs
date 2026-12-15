@@ -69,6 +69,7 @@ namespace Aetherforge.Character
 
         /// <summary>World point the head turns to, or null. Set by whoever finds something interesting.</summary>
         public Vector3? Interest { get; set; }
+        public Vector3? FishingGaze { get; set; }
 
         private Animator Animator => _view.Body.Animator;
 
@@ -202,7 +203,8 @@ namespace Aetherforge.Character
             Animator.SetFloat(GripLeft, _gripLeft, 0.1f, Time.deltaTime);
             Animator.SetFloat(GripRight, _gripRight, 0.1f, Time.deltaTime);
             _placement.Grounded = _motor.IsGrounded && !_seat.HasValue;
-            _placement.GazeTarget = _motor.Speed < 5f ? Interest : null;
+            _placement.HeadOnlyGaze = FishingGaze.HasValue;
+            _placement.GazeTarget = FishingGaze ?? (_motor.Speed < 5f ? Interest : null);
         }
 
         private void UpdateFidget()

@@ -1,0 +1,153 @@
+quality,scenario,frame,frame_ms,main_thread_ms,cpu_main_ms,cpu_render_ms,gpu_ms,gc_ran
+Low,arrivee,143,47.1,50.9,8.0,0.3,4.8,0
+Medium,foret,145,526.0,5.6,6.0,0.1,4.9,0
+Medium,foret,301,34.4,7.2,8.2,0.1,4.7,0
+High,05 inventaire ouvert ferme,280,36.6,45.2,12.1,0.3,7.5,0
+High,05 inventaire ouvert ferme,307,52.3,59.8,12.3,0.3,8.6,0
+High,05 inventaire ouvert ferme,328,39.2,47.0,11.7,0.3,7.8,0
+High,06 vingt coiffures,1,33.8,44.3,7.2,0.8,8.4,0
+High,06 vingt coiffures,34,36.8,44.5,10.7,0.4,7.8,0
+High,06 vingt coiffures,49,45.0,52.4,11.3,0.3,7.3,0
+High,06 vingt coiffures,55,37.2,45.4,11.3,0.3,7.4,0
+High,06 vingt coiffures,60,37.1,45.7,11.3,1.3,8.8,0
+High,06 vingt coiffures,64,49.8,59.9,10.1,0.3,8.2,0
+High,06 vingt coiffures,68,59.0,70.1,5.3,1.5,8.5,0
+High,06 vingt coiffures,80,47.1,55.3,12.7,0.3,7.3,0
+High,06 vingt coiffures,85,39.2,48.6,12.1,0.6,9.3,0
+High,06 vingt coiffures,103,97.2,110.1,12.8,0.3,8.3,0
+High,06 vingt coiffures,109,111.3,123.5,29.8,0.4,8.2,0
+High,06 vingt coiffures,110,34.9,16.3,18.7,0.5,9.2,0
+High,06 vingt coiffures,112,36.4,33.0,123.5,1.1,9.2,0
+High,06 vingt coiffures,113,63.7,54.6,16.3,0.7,8.7,0
+High,06 vingt coiffures,114,35.4,50.5,34.5,1.7,8.7,0
+High,06 vingt coiffures,164,42.3,50.3,11.5,0.3,7.4,0
+High,06 vingt coiffures,179,48.9,57.0,11.2,0.2,7.4,0
+High,07 vingt teintures,23,47.6,55.9,11.2,0.2,7.2,0
+High,07 vingt teintures,99,64.3,73.9,13.1,0.2,7.8,0
+High,07 vingt teintures,103,42.4,50.6,4.6,0.3,8.4,0
+High,07 vingt teintures,150,42.2,50.2,12.9,0.2,7.5,0
+High,07 vingt teintures,174,52.6,64.1,11.4,0.2,7.7,0
+High,07 vingt teintures,227,41.3,49.1,11.2,0.2,8.2,0
+High,07 vingt teintures,242,41.9,49.8,11.9,0.2,8.4,0
+High,09 dialogue ouvert ferme,20,61.0,68.0,8.9,0.1,7.4,0
+High,09 dialogue ouvert ferme,58,49.0,57.3,11.6,0.1,7.9,0
+High,09 dialogue ouvert ferme,63,56.3,67.0,12.0,0.2,8.8,0
+High,09 dialogue ouvert ferme,67,61.7,71.7,4.3,0.3,8.6,0
+High,09 dialogue ouvert ferme,71,50.0,59.9,4.4,0.3,7.8,0
+High,09 dialogue ouvert ferme,76,40.1,48.2,12.7,0.2,8.3,0
+High,09 dialogue ouvert ferme,88,48.6,57.1,12.6,0.2,8.5,0
+High,09 dialogue ouvert ferme,93,50.8,60.7,11.6,0.3,8.0,0
+High,09 dialogue ouvert ferme,98,44.3,51.9,13.5,0.2,8.0,0
+High,09 dialogue ouvert ferme,104,36.1,43.8,11.1,0.2,7.9,0
+High,09 dialogue ouvert ferme,182,43.7,50.8,8.9,0.1,7.0,0
+High,09 dialogue ouvert ferme,240,41.6,49.2,11.4,0.2,7.5,0
+High,09 dialogue ouvert ferme,268,36.3,45.9,14.8,0.3,9.0,0
+High,09 dialogue ouvert ferme,293,36.9,43.7,10.2,0.1,6.7,0
+High,09 dialogue ouvert ferme,321,39.8,48.0,9.9,0.1,7.0,0
+High,09 dialogue ouvert ferme,355,49.2,58.5,11.9,0.2,8.5,0
+High,09 dialogue ouvert ferme,369,40.0,55.8,12.1,0.2,7.8,0
+High,09 dialogue ouvert ferme,391,36.2,44.3,11.3,0.2,9.2,0
+High,09 dialogue ouvert ferme,415,45.5,54.0,10.9,0.2,7.9,0
+High,10 quete terminee,77,44.0,52.8,11.6,0.2,7.8,0
+High,10 quete terminee,83,45.0,53.8,10.5,0.2,7.6,0
+High,10 quete terminee,89,34.5,42.5,11.2,0.2,7.9,0
+High,10 quete terminee,104,42.7,51.9,11.0,0.2,8.0,0
+High,10 quete terminee,110,38.3,47.4,11.5,0.2,8.3,0
+High,10 quete terminee,116,47.8,56.2,12.0,0.3,8.1,0
+High,10 quete terminee,770,34.0,40.2,8.6,0.1,7.5,0
+High,10 quete terminee,925,41.6,49.5,10.7,0.2,7.8,0
+High,10 quete terminee,980,43.3,51.8,11.6,0.2,7.8,1
+High,10 quete terminee,986,34.9,43.3,11.7,0.2,8.1,1
+High,10 quete terminee,1016,49.9,58.4,11.6,0.2,8.3,1
+High,10 quete terminee,1021,54.7,63.8,12.0,0.2,8.7,1
+High,08 echarpe equipee retiree,6,37.7,45.9,11.1,0.3,7.2,0
+High,08 echarpe equipee retiree,62,42.1,50.0,12.2,0.2,7.2,0
+High,08 echarpe equipee retiree,155,41.4,49.0,11.2,0.3,7.3,1
+High,08 echarpe equipee retiree,179,40.3,47.8,10.6,0.3,7.3,1
+High,08 echarpe equipee retiree,210,33.9,41.9,11.4,0.3,7.4,1
+High,08 echarpe equipee retiree,301,44.1,51.9,10.9,0.3,7.5,2
+High,08 echarpe equipee retiree,307,42.6,50.6,11.0,0.2,7.9,2
+High,11 elwen et lumelin,6,72.6,8.7,8.8,0.1,5.8,0
+High,11 elwen et lumelin,22,33.8,40.2,8.0,0.1,5.8,0
+High,11 elwen et lumelin,55,33.0,38.7,8.4,0.1,5.9,0
+High,11 elwen et lumelin,520,35.8,47.0,8.4,0.1,5.8,0
+High,11 elwen et lumelin,545,33.7,40.0,9.5,0.1,6.5,0
+High,11 elwen et lumelin,563,35.2,41.9,9.2,0.1,7.0,0
+High,12 assis sur le banc,174,33.0,38.5,7.9,0.1,5.9,0
+High,12 assis sur le banc,430,36.4,42.2,9.2,0.1,6.2,0
+High,12 assis sur le banc,530,33.9,40.6,9.2,0.1,6.3,0
+High,13 porter une jarre,92,35.1,42.3,10.5,0.2,7.0,0
+High,13 porter une jarre,109,39.5,47.3,10.2,0.2,7.3,0
+High,13 porter une jarre,116,38.6,45.4,9.7,0.2,6.3,0
+High,15 habitants sur la place,1,59.7,70.8,5.3,0.5,10.8,0
+High,15 habitants sur la place,14,38.7,47.0,11.4,0.3,7.5,0
+High,15 habitants sur la place,37,43.1,52.2,12.9,0.4,7.7,0
+High,15 habitants sur la place,59,39.1,47.0,10.8,0.4,7.7,0
+High,15 habitants sur la place,90,44.9,52.5,11.5,0.3,7.7,0
+High,15 habitants sur la place,96,40.7,48.7,12.1,0.3,7.2,0
+High,15 habitants sur la place,128,40.5,48.6,11.6,0.3,7.4,0
+High,15 habitants sur la place,152,42.9,50.8,10.8,0.3,7.6,0
+High,15 habitants sur la place,167,43.8,51.8,11.3,0.3,7.4,0
+High,15 habitants sur la place,182,39.2,47.6,11.4,0.3,7.7,0
+High,15 habitants sur la place,188,47.0,55.4,11.5,0.5,7.5,0
+High,15 habitants sur la place,227,41.8,49.8,11.1,0.3,7.5,0
+High,15 habitants sur la place,242,45.0,53.6,10.8,0.3,7.6,0
+High,15 habitants sur la place,255,39.3,47.5,11.2,0.3,8.2,0
+High,15 habitants sur la place,270,36.8,44.6,12.3,0.3,7.6,0
+High,15 habitants sur la place,285,35.9,43.5,11.9,0.3,8.3,0
+High,15 habitants sur la place,327,47.1,55.4,11.3,0.3,7.6,0
+High,15 habitants sur la place,340,38.3,47.1,12.4,0.3,7.8,0
+High,15 habitants sur la place,362,35.7,43.7,11.0,0.3,7.4,0
+High,15 habitants sur la place,395,42.7,50.4,10.8,0.3,8.2,0
+High,15 habitants sur la place,410,41.1,50.5,11.7,0.3,7.4,0
+High,16 parcours du village,13,40.3,52.5,16.3,0.3,10.8,0
+High,16 parcours du village,30,54.9,66.6,14.9,0.4,10.4,0
+High,16 parcours du village,34,50.7,61.8,4.1,0.3,10.5,0
+High,16 parcours du village,45,53.8,64.3,14.0,0.3,10.8,0
+High,16 parcours du village,49,62.0,73.8,4.3,0.3,10.2,0
+High,16 parcours du village,59,49.7,60.2,14.4,0.3,9.8,0
+High,16 parcours du village,85,47.6,56.8,12.6,0.3,9.0,0
+High,16 parcours du village,122,39.4,48.9,12.7,0.3,8.6,0
+High,16 parcours du village,128,34.8,43.8,11.8,0.2,8.3,0
+High,16 parcours du village,143,36.3,44.5,11.3,0.2,9.0,0
+High,16 parcours du village,203,33.9,41.7,10.8,0.1,7.6,0
+High,16 parcours du village,219,54.2,62.1,11.5,0.1,7.4,0
+High,16 parcours du village,292,42.4,50.9,16.1,0.7,7.8,0
+High,16 parcours du village,296,53.2,62.1,10.4,1.5,9.1,0
+High,16 parcours du village,305,57.4,68.6,15.8,0.8,9.2,0
+High,16 parcours du village,335,44.6,53.9,13.4,0.3,8.5,0
+High,16 parcours du village,364,39.1,48.1,12.9,0.3,8.9,0
+High,16 parcours du village,446,57.8,68.4,15.3,0.3,9.8,0
+High,16 parcours du village,450,47.3,58.7,3.8,0.3,10.4,0
+High,16 parcours du village,487,39.1,49.9,15.0,0.4,9.3,0
+High,16 parcours du village,492,45.7,55.9,14.9,0.4,9.7,0
+High,16 parcours du village,497,44.6,53.5,13.4,0.3,9.3,0
+High,16 parcours du village,511,42.1,50.3,11.5,0.2,8.8,0
+High,16 parcours du village,518,81.3,49.2,12.3,0.3,7.7,0
+High,16 parcours du village,519,71.4,104.5,11.5,0.2,8.0,0
+High,16 parcours du village,522,41.0,49.9,104.5,0.0,7.9,0
+High,16 parcours du village,543,43.4,51.1,11.2,0.2,7.6,0
+High,16 parcours du village,602,37.2,45.4,10.0,0.1,7.7,0
+High,16 parcours du village,609,41.7,49.8,9.8,0.1,7.5,0
+High,16 parcours du village,624,36.6,43.7,11.7,0.1,7.0,0
+High,16 parcours du village,662,36.1,43.7,9.6,0.1,6.8,0
+High,16 parcours du village,706,36.5,43.6,10.0,0.1,7.2,0
+High,16 parcours du village,713,33.3,40.6,11.1,0.2,7.4,0
+High,16 parcours du village,720,43.7,51.3,11.1,0.1,7.6,0
+High,16 parcours du village,744,46.9,55.0,10.6,0.1,7.7,0
+High,16 parcours du village,750,35.8,43.5,11.0,0.2,7.3,0
+High,16 parcours du village,765,35.6,42.9,11.1,0.2,7.3,0
+High,16 parcours du village,780,76.1,38.0,11.3,0.2,8.4,0
+High,16 parcours du village,781,52.8,76.1,11.6,0.4,8.6,0
+High,16 parcours du village,804,50.0,57.7,11.1,0.2,7.3,0
+High,16 parcours du village,809,39.6,48.1,12.9,0.5,9.3,0
+High,16 parcours du village,815,39.3,48.3,11.7,0.2,8.1,0
+High,16 parcours du village,827,54.4,62.8,14.0,0.3,8.1,0
+High,16 parcours du village,860,41.0,50.5,13.5,0.3,8.7,0
+High,16 parcours du village,873,40.4,49.6,13.4,0.4,8.8,0
+High,16 parcours du village,892,49.7,58.6,17.4,0.4,10.3,0
+High,16 parcours du village,897,34.7,43.9,12.5,0.3,9.3,0
+High,16 parcours du village,909,38.2,48.0,13.7,0.3,9.6,0
+High,16 parcours du village,946,44.0,52.8,11.5,0.3,7.5,0
+High,16 parcours du village,951,45.4,57.0,13.0,0.4,8.2,0
+High,16 parcours du village,955,51.6,60.6,6.0,0.5,8.5,0

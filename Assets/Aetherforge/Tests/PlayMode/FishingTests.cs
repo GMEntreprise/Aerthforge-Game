@@ -38,6 +38,28 @@ namespace Aetherforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator WaitingKeepsOnlyFishingInstructionsAndConnectsTheRodToTheFloat()
+        {
+            Game.Inventory.Add(Rod, 1);
+            yield return StandBefore(Spot("place.fishing.bridge"), 0.5f);
+            Assert.That(Hud.Tutorial.Text, Is.Not.Empty);
+            yield return Tap(Keys.eKey);
+            yield return Tap(Keys.eKey);
+            yield return Seconds(1f);
+            Assert.That(Fishing.Session.Phase, Is.EqualTo(FishingPhase.Waiting));
+            Assert.That(Hud.Tutorial.Text, Is.Empty, "Exploration tutorial during fishing");
+            Assert.That(Hud.PromptText, Does.Not.Contain("Ferrer"), "Strike is offered only on a bite");
+            Transform gear = Motor.transform.Find("FishingGear");
+            LineRenderer line = gear.GetComponent<LineRenderer>();
+            Assert.That(line.positionCount, Is.GreaterThan(2), "The slack line follows a curve");
+            Assert.That(Vector3.Distance(line.GetPosition(0), gear.Find("FishingRod/Tip").position), Is.LessThan(0.001f));
+            Assert.That(Vector3.Distance(line.GetPosition(line.positionCount - 1), gear.Find("Float").position), Is.LessThan(0.001f));
+            yield return Tap(Keys.escapeKey);
+            Assert.That(Hud.Tutorial.Text, Is.Not.Empty);
+            Assert.That(Motor.MovementLocked, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator WithoutARodTheBankSaysWhatIsMissing()
         {
             FishingSpot spot = Spot("place.fishing.bridge");

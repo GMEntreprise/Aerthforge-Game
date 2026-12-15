@@ -30,7 +30,10 @@ namespace Aetherforge.Interaction
         private FishingSession _session;
         private FishingSpot _spot;
         private float _sinceEnd = -1f, _reelSound;
-        private FishingPhase _lastPhase;
+        private const int LinePoints = 13;
+        private const float CastDuration = 0.6f;
+        private float _castTime;
+        private readonly Vector3[] _linePoints = new Vector3[LinePoints];
 
         /// <summary>The catch went to the bag (item), the fish escaped, or the line snapped: text keys for the HUD.</summary>
         public event Action<string, ItemId?> Ended;
@@ -41,7 +44,12 @@ namespace Aetherforge.Interaction
 
         private static GameContext Game => GameContext.Current;
 
-        private void Awake() => Show(false);
+        private void Awake()
+        {
+            _line.positionCount = LinePoints;
+            _line.widthMultiplier = 0.003f;
+            Show(false);
+        }
 
         /// <summary>Takes the rod out at the spot; nothing is cast yet.</summary>
         public void Begin(FishingSpot spot)
@@ -51,7 +59,8 @@ namespace Aetherforge.Interaction
             _session.PhaseChanged += OnPhase;
             _motor.MovementLocked = true;
             _motor.JumpLocked = true;
-            _lastPhase = FishingPhase.Idle;
+            _sinceEnd = -1f;
+            _castTime = CastDuration;
             Show(true);
             _float.gameObject.SetActive(false);
             _line.enabled = false;
@@ -79,11 +88,10 @@ namespace Aetherforge.Interaction
                         return;
                     }
                     Play(_cast);
-                    _animation.PlayUse();
+                    _castTime = 0f;
                     _float.gameObject.SetActive(true);
                     _line.enabled = true;
                     break;
-                case FishingPhase.Waiting:
                 case FishingPhase.Bite:
                     _session.Hook();
                     break;
@@ -103,6 +111,7 @@ namespace Aetherforge.Interaction
             _motor.MovementLocked = false;
             _motor.JumpLocked = false;
             _animation.Placement.LeftHand = _animation.Placement.RightHand = null;
+            _animation.FishingGaze = null;
             _animation.SetGrip(0f, 0f);
             return true;
         }
@@ -152,6 +161,30 @@ namespace Aetherforge.Interaction
                 _reelSound = 0.5f;
             }
             _motor.FaceTowards(_spot.Target);
+            _castTime += Time.deltaTime;
+            Vector3 forward = Vector3.ProjectOnPlane(_spot.Target - _motor.transform.position, Vector3.up).normalized;
+            if (forward == Vector3.zero) forward = _motor.transform.forward;
+            PoseRod(forward, Vector3.Cross(Vector3.up, forward));
+        }
+
+        // Called before Animator IK. The rod and grip targets share the same world pose.
+        private void PoseRod(Vector3 forward, Vector3 right)
+        {
+            float scale = _animation.View.transform.lossyScale.y;
+            float cast = Mathf.Clamp01(_castTime / CastDuration);
+            float swing = Mathf.Sin(cast * Mathf.PI * 2f) * (1f - cast);
+            float pull = _session.Phase == FishingPhase.Reeling ? _session.Tension : 0f;
+            float dip = _session.Phase == FishingPhase.Bite ? -0.07f : 0f;
+            float breath = Mathf.Sin(Time.time * 1.65f) * 0.007f;
+            Vector3 grip = _motor.transform.position + (Vector3.up * (1.13f + breath + swing * 0.12f)
+                + forward * (0.25f - swing * 0.14f) + right * 0.16f) * scale;
+            Vector3 along = (forward - right * 0.45f + Vector3.up * (0.24f + swing * 1.35f + pull * 0.18f + dip)).normalized;
+            Quaternion hold = Quaternion.LookRotation(along, Vector3.up);
+            _rod.SetPositionAndRotation(grip, hold);
+            _animation.Placement.RightHand = new HandGoal(grip, hold * Quaternion.Euler(0f, 0f, -90f));
+            _animation.Placement.LeftHand = new HandGoal(grip + along * (0.26f * scale), hold * Quaternion.Euler(0f, 0f, 90f));
+            _animation.SetGrip(0.85f, 0.7f);
+            _animation.FishingGaze = _spot.Target;
         }
 
         private void LateUpdate()
@@ -163,15 +196,6 @@ namespace Aetherforge.Interaction
             Vector3 forward = toWater.sqrMagnitude > 0.01f ? toWater.normalized : body.forward;
             Vector3 right = Vector3.Cross(Vector3.up, forward);
 
-            // The rod rises in front of the body, held by both hands along its butt.
-            Vector3 grip = body.position + Vector3.up * 1.0f + forward * 0.3f + right * 0.12f;
-            Vector3 along = (forward + Vector3.up * 0.75f).normalized;
-            _rod.SetPositionAndRotation(grip, Quaternion.LookRotation(along, Vector3.up));
-            Quaternion hold = Quaternion.LookRotation(along, Vector3.up);
-            _animation.Placement.RightHand = new HandGoal(grip, hold * Quaternion.Euler(0f, 0f, -90f));
-            _animation.Placement.LeftHand = new HandGoal(grip + along * 0.32f, hold * Quaternion.Euler(0f, 0f, 90f));
-            _animation.SetGrip(0.85f, 0.85f);
-
             if (!_float.gameObject.activeSelf) return;
             // The float rides the water, dips on a bite, and comes in as the fish is reeled.
             Vector3 target = _spot.Target;
@@ -180,8 +204,20 @@ namespace Aetherforge.Interaction
             if (phase == FishingPhase.Bite) bob -= 0.05f + Mathf.Sin(Time.time * 18f) * 0.02f;
             if (phase == FishingPhase.Reeling) target = Vector3.Lerp(_spot.Target, _spot.Stand + forward * 0.8f + Vector3.up * (_spot.Target.y - _spot.Stand.y), _session.Progress) + right * Mathf.Sin(Time.time * 3f) * 0.3f * _session.Tension;
             _float.position = target + Vector3.up * bob;
-            _line.SetPosition(0, _tip.position);
-            _line.SetPosition(1, _float.position);
+            Vector3 tip = _tip.position;
+            Vector3 bobber = _float.position;
+            float slack = Mathf.Min(0.35f, Vector3.Distance(tip, bobber) * 0.1f)
+                * (1f - (_session.Phase == FishingPhase.Reeling ? _session.Tension : 0f));
+            for (int i = 0; i < _linePoints.Length; i++)
+            {
+                float t = (float)i / (_linePoints.Length - 1);
+                Vector3 point = Vector3.Lerp(tip, bobber, t);
+                point.y = Mathf.Max(_spot.Target.y, point.y - slack * (4f * t * (1f - t)));
+                _linePoints[i] = point;
+            }
+            _linePoints[0] = tip;
+            _linePoints[^1] = bobber;
+            _line.SetPositions(_linePoints);
         }
 
         private void HideLine()

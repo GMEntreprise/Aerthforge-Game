@@ -42,13 +42,12 @@ namespace Aetherforge.Presentation
         public void Update()
         {
             FishingSession session = _fishing != null && _fishing.IsActive ? _fishing.Session : null;
-            UiKit.SetVisible(_panel, session != null && session.Phase != FishingPhase.Idle);
+            UiKit.SetVisible(_panel, session != null && (session.Phase == FishingPhase.Waiting || session.Phase == FishingPhase.Reeling));
             if (session == null) return;
             FishingPhase phase = session.Phase;
             _state.text = phase switch
             {
                 FishingPhase.Waiting => _kit["fishing.waiting"],
-                FishingPhase.Bite => _kit["fishing.bite"],
                 _ => string.Empty
             };
             // While reeling the prompt already says what to do: the gauge speaks alone.

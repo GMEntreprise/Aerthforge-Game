@@ -44,6 +44,17 @@ namespace Aetherforge.Tests
         // ------------------------------------------------------------ door and building
 
         [UnityTest]
+        public IEnumerator SouthGateLeavesTheMainRoadOpen()
+        {
+            GameObject gate = GameObject.Find("PorteDesVeilleurs");
+            Assert.That(gate, Is.Not.Null);
+            yield return StandAt(-0.75f, -23.5f, 0f);
+            yield return Hold(2f, Keys.wKey);
+            Assert.That(Position.z, Is.GreaterThan(-15f));
+            Assert.That(Motor.IsGrounded);
+        }
+
+        [UnityTest]
         public IEnumerator WorkshopMirrorEditsTheCurrentCharacterAndReturnsToTheSamePlace()
         {
             GameObject mirror = GameObject.Find("WorkshopMirror");

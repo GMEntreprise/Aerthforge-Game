@@ -18,3 +18,13 @@
 | Poisson d'argent | très rare | source | 21 h–4 h | 0,50 |
 
 Tirage pondéré 60/28/10/2. Sons : lancer, touche, moulinet, prise (synthétisés, `Tools/Blender/build_village_audio.py`). Visuel : canne procédurale tenue à deux mains par IK, ligne, bouchon, rides à la touche.
+
+## Phase 02.7 — posture, ligne et interface
+
+La canne et les prises IK sont calculées ensemble avant l’évaluation de l’Animator. La canne reste sous le joueur dans la hiérarchie. Les deux mains reçoivent leurs objectifs en espace monde à partir de la pose de la canne. L’animation de lancer utilise une trajectoire dédiée de la canne et le ferrage reprend le même système de prises. Le regard vers l’eau limite le mouvement à la tête pendant la pêche. Les appuis gardent leur passage IK habituel.
+
+La ligne repose sur treize échantillons, avec une flèche réduite par la tension et des extrémités au scion et au flotteur. La ligne utilise un matériau mat et une largeur de 3 mm. Le flotteur reste calculé à partir de la cote du poste, avec ses oscillations et sa plongée à la touche.
+
+L’attente montre une instruction courte et l’annulation. Le ferrage apparaît à la touche et la jauge reste limitée au moulinage. La minicarte, les aides et le tutoriel d’exploration reviennent après avoir rangé la canne. Le code de la carte utilise le chemin physique `<Keyboard>/m` et Unity traduit le libellé selon le clavier actif. La vérification sur un clavier AZERTY physique reste ouverte.
+
+L’équipement et les gestes dédiés de réception, d’inspection et de rangement du poisson restent à produire. Le suivi du flotteur utilise le repère du poste. La validation des variations de morphologie et de météo reste ouverte.

@@ -166,7 +166,7 @@ namespace Aetherforge.EditorTools
             line.sharedMaterial = Paths.LoadOrCreate(Paths.Materials + "/MI_FishingLine.mat", () =>
             {
                 var m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
-                m.SetColor("_BaseColor", new Color(0.92f, 0.9f, 0.84f));
+                m.SetColor("_BaseColor", new Color(0.38f, 0.39f, 0.35f));
                 return m;
             });
             ParticleSystem ripple = EffectsBuilder.Ripple(gear, Vector3.zero);

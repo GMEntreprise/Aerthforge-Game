@@ -158,6 +158,26 @@ namespace Aetherforge.Tests
         }
 
         [UnityTest, Timeout(120000)]
+        public IEnumerator PrePolishProfileKeepsItsHeroEquipmentAndCompletedQuest()
+        {
+            const string sample = "Assets/Aetherforge/Tests/PlayMode/Fixtures/Phase027-Benchmark.save";
+            Directory.CreateDirectory(SaveFolder);
+            File.Copy(sample, Path.Combine(SaveFolder, "profile.save"));
+            yield return OpenTitle();
+            Assert.That(Title.Profile, Is.EqualTo(ContinueResult.Ready));
+            Assert.That(Context.Profile.Name.Value, Is.EqualTo("Banc"));
+            Assert.That(Context.Look[Looks.Hair], Is.EqualTo("short"));
+            Assert.That(Context.State.Quests.StatusOf("quest.whispers_of_the_arch"),
+                Is.EqualTo(Aetherforge.Domain.Quests.QuestStatus.Completed));
+            Choose(Title.Kit, "continue");
+            yield return UntilScene("Brumeval");
+            var view = Object.FindAnyObjectByType<PlayerMotor>().GetComponentInChildren<CharacterView>();
+            Assert.That(view.Body.IsShown("Hair_Short"));
+            Assert.That(view.Body.IsShown("Scarf_Brumeval"));
+            Assert.That(view.Body.IsShown("Apprentice_Torso"));
+        }
+
+        [UnityTest, Timeout(120000)]
         public IEnumerator CancellingKeepsTheConfirmedCharacter()
         {
             CharacterName.TryParse("Nour", out CharacterName name);

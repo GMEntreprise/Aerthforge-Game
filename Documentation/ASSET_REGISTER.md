@@ -70,3 +70,18 @@ Aucun nouvel asset tiers.
 | Fontaine, pont, arche, cristal, flèche, montagnes, textures de sol | `Tools/Blender/build_world_kit.py` |
 | Musique, ambiances, pas, sons d'interface, porte, coffre, vêtements, quête, dialogue, cris du Lumelin, icône, particules | `Tools/Blender/build_audio.py` |
 | Shaders | `Content/Shaders` |
+
+## Phase 02.7 — premier lot
+
+| Contenu | Source | Licences |
+|---|---|---|
+| Porte des Veilleurs et deux maillages statiques | Géométrie originale générée par `BethelGateBuilder` | Création du projet |
+| Calcaire et pierre de taille | Matériaux originaux sur l’albédo et les normales de roche du kit AETHERFORGE | Création du projet |
+| Bannières | Modèle Quaternius déjà importé et matériau bleu existant | Voir le registre Quaternius |
+| Ligne et trajectoire de lancer | Matériau et animation procédurale du projet | Création du projet |
+
+L’image de référence guide le traitement de la profondeur et de la maçonnerie. Les ressources livrées proviennent du projet et de ses packs répertoriés.
+
+### Aubin, premier lot personnage 2.7
+
+Les deux corps, leurs tenues et leurs textures restent des dérivés des packs Quaternius Standard répertoriés. Les empreintes des archives ont été vérifiées avant génération. Les retouches de géométrie, le relief de peau, la trame des vêtements et les détails de l’iris sont produits par `Tools/Blender/build_characters.py` pour AETHERFORGE. [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters) · [Modular Character Outfits](https://quaternius.com/packs/modularcharacteroutfitsfantasy.html)

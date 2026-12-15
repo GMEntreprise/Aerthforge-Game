@@ -12,6 +12,26 @@ namespace Aetherforge.Tests
     [Explicit]
     public sealed class CreatorCapture : TitleSession
     {
+        [UnityTest, Timeout(120000)]
+        public IEnumerator AubinPortraitAndOutfit()
+        {
+            string folder = System.Environment.GetEnvironmentVariable("AETHERFORGE_VISUAL_QA_FOLDER") ?? "Documentation/VisualQA/Aubin";
+            var camera = new Photographer(Title.GetComponent<UIDocument>(), Camera.main, folder);
+            Choose(Title.Kit, "new-game");
+            yield return Seconds(1.2f);
+            Creator.ShowCategory(AppearanceCategory.Face);
+            yield return Seconds(1.2f);
+            yield return camera.Shoot("portrait");
+            Title.Stage.Turn(32f);
+            yield return Seconds(0.8f);
+            yield return camera.Shoot("portrait_trois_quarts");
+            Title.Stage.Turn(-32f);
+            Title.Stage.Frame(PreviewFraming.Full);
+            Title.Stage.SetOutdoor(true);
+            yield return Seconds(1.2f);
+            yield return camera.Shoot("tenue_lumiere_exterieure");
+        }
+
         [UnityTest, Timeout(600000)]
         public IEnumerator Capture()
         {

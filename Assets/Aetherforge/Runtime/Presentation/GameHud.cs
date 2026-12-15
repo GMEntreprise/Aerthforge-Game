@@ -147,15 +147,22 @@ namespace Aetherforge.Presentation
         }
 
         private float _moved, _looked;
+        private bool _fishingOverlay;
 
         private void Update()
         {
             bool exploring = _flow.Mode == GameMode.Exploring;
-            if (Status != null && exploring) Status.Update();
+            bool fishing = _interactor.IsFishing;
+            if (fishing != _fishingOverlay)
+            {
+                _fishingOverlay = fishing;
+                RefreshOverlay();
+            }
+            if (Status != null && exploring && !fishing) Status.Update();
             if (Map != null && Map.IsOpen) Map.Update();
             Fishing?.Update();
             if (_discoveryLeft > 0f && (_discoveryLeft -= Time.unscaledDeltaTime) <= 0f) UiKit.SetVisible(_discovery, false);
-            if (exploring && _kit != null) ReportTutorials();
+            if (exploring && !fishing && _kit != null) ReportTutorials();
             if (_toastLeft > 0f && (_toastLeft -= Time.unscaledDeltaTime) <= 0f) UiKit.SetVisible(_toast, false);
             else if (_toastLeft <= 0f && _pending.Count > 0) ShowNextToast();
             if (_hintDuration > 0f && (_hintDuration -= Time.deltaTime) <= 0f) RefreshOverlay();
@@ -292,7 +299,7 @@ namespace Aetherforge.Presentation
         /// <summary>Words said aloud by someone in the world, shown for a few seconds of real time.</summary>
         public void Say(string speaker, string text, float seconds = 3.6f)
         {
-            if (_flow.Mode == GameMode.Dialogue) return;
+            if (_flow.Mode == GameMode.Dialogue || _interactor.IsFishing) return;
             _subtitleSpeaker.text = speaker;
             _subtitleText.text = text;
             UiKit.SetVisible(_subtitle, true);
@@ -343,7 +350,7 @@ namespace Aetherforge.Presentation
             bool exploring = _flow.Mode == GameMode.Exploring;
             // Below the panels, so that it never hides their tabs.
             _toast.EnableInClassList("toast-low", !exploring && _flow.Mode != GameMode.Dialogue);
-            UiKit.SetVisible(_hints, exploring && _hintDuration > 0f && Game.Settings.IsOn(SettingId.Hints));
+            UiKit.SetVisible(_hints, exploring && !_fishingOverlay && _hintDuration > 0f && Game.Settings.IsOn(SettingId.Hints));
             QuestDefinition active = null;
             foreach (QuestDefinition quest in Game.State.Quests.All)
                 if (Game.State.Quests.StatusOf(quest.Id) is QuestStatus status && (status == QuestStatus.Active || status == QuestStatus.ReadyToTurnIn)) active = quest;
@@ -353,8 +360,9 @@ namespace Aetherforge.Presentation
             _kit.Root.EnableInClassList("hud-minimal", mode == 1);
             _kit.Root.EnableInClassList("hud-hidden", mode == 2);
             _kit.Root.EnableInClassList("subtitle-plain", !Game.Settings.IsOn(SettingId.SubtitleBackground));
-            if (Status != null) UiKit.SetVisible(Status.Root, exploring && mode != 2);
-            Tutorial?.Refresh(exploring && mode == 0);
+            if (Status != null) UiKit.SetVisible(Status.Root, exploring && !_fishingOverlay && mode != 2);
+            Tutorial?.Refresh(exploring && !_fishingOverlay && mode == 0);
+            if (_fishingOverlay) UiKit.SetVisible(_discovery, false);
             if (active == null) return;
             _trackerTitle.text = _kit[active.Id + ".title"];
             _trackerText.text = _kit[active.Id + ".step." + Game.State.Quests.StepOf(active.Id)];

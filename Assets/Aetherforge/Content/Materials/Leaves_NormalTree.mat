@@ -45,7 +45,7 @@ Material:
     - _UpNormal: 0.35
     - _Variation: 0.2
     m_Colors:
-    - _BaseColor: {r: 0.36862746, g: 0.5411765, b: 0.21176471, a: 1}
-    - _TipColor: {r: 0.6392157, g: 0.74509805, b: 0.3137255, a: 1}
+    - _BaseColor: {r: 0.3254902, g: 0.42745098, b: 0.24705882, a: 1}
+    - _TipColor: {r: 0.52156863, g: 0.63137255, b: 0.35294118, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,5 +1,40 @@
 # Rapport de tests — Phase 02.6, 14 décembre 2026
 
+## Phase 02.7 — finition d’Aubin
+
+| Vérification | Résultat |
+|---|---|
+| Domaine (.NET) | 181 réussis |
+| Unity EditMode | 195 réussis |
+| Unity PlayMode | 89 réussis, 16 scénarios explicites ignorés par la suite globale |
+| Lot explicite de captures et d’intégration | 5 réussis, dont le rechargement du profil précédent et l’assise auprès d’un habitant |
+| Import des deux avatars | Tests rouges sur les anciens maillages, puis verts avec les expressions faciales sur les nouvelles têtes |
+| Coupe de la tunique | Tests rouges sur la longueur précédente, puis verts sur les deux morphologies avec la forme de corpulence |
+| Build macOS Apple Silicon | Release et Development générées avec 0 erreur |
+
+La sauvegarde synthétique utilisée par `PrePolishProfileKeepsItsHeroEquipmentAndCompletedQuest` provient du benchmark macOS 2.7 précédant ces retouches. Le test ouvre le menu titre, continue la partie et contrôle la coiffure et les pièces équipées au chargement de la vallée. Les captures comparables et les vidéos sont dans [VisualQA/Aubin](VisualQA/Aubin).
+
+
+## Phase 02.7 — pêche et entrée sud
+
+| Vérification | Résultat observé |
+|---|---|
+| Référence du domaine | 181 réussis |
+| Référence EditMode | 191 réussis |
+| Référence PlayMode | 86 réussis, 12 captures explicites ignorées |
+| Pêche, test rouge | Échec attendu, tutoriel visible pendant l’attente |
+| Pêche, test vert | Les trois scénarios de jeu passent, avec une capture explicite de la pêche |
+| Porte, test rouge | Échec attendu, porte absente de la scène de référence |
+| Première régression PlayMode | 86 réussis, 2 échecs d’assise et 14 captures explicites ignorées |
+| Correction des repères locaux | 3 scénarios de jeu et 1 capture passent. Les tours ne gênent plus le banc ni le rebord de la fontaine. |
+| Domaine final | 181 réussis |
+| EditMode final | 191 réussis |
+| PlayMode final | 88 réussis, 14 captures explicites ignorées |
+| Captures explicites de la phase | Vues comparables de la place et de l’entrée, pêche, film du lancer et de l’attente |
+
+Les tests de pêche couvrent la présence de la canne, la prise unique, l’annulation et les instructions de la phase d’attente. Le nouveau test de traversée part de la route sud, passe sous la voûte avec les entrées de mouvement et vérifie l’appui en sortie. La régression d’assise a détecté le repère des colliders, que ce test de traversée ne couvrait pas. Unity a rejoué les scénarios d’assise après correction.
+
+
 | Suite | Résultat |
 |---|---|
 | Domaine (`Tools/DomainTests`, dotnet) | 181 / 181 |

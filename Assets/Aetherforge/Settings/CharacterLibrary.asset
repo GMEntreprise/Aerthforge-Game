@@ -651,8 +651,8 @@ MonoBehaviour:
     Reveals: []
     Hides: []
     HidesOnSlight: []
-    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
-    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+    Primary: {r: 0.321568627, g: 0.470588235, b: 0.635294118, a: 1}
+    Secondary: {r: 0.501960784, g: 0.368627451, b: 0.262745098, a: 1}
   - ItemId: equipment.torso.artisan
     Slot: 1
     Parts:
@@ -672,8 +672,8 @@ MonoBehaviour:
     Reveals: []
     Hides: []
     HidesOnSlight: []
-    Primary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
-    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+    Primary: {r: 0.501960784, g: 0.4, b: 0.31372549, a: 1}
+    Secondary: {r: 0.501960784, g: 0.4, b: 0.31372549, a: 1}
   - ItemId: equipment.legs.artisan
     Slot: 2
     Parts:
@@ -690,8 +690,8 @@ MonoBehaviour:
     Reveals: []
     Hides: []
     HidesOnSlight: []
-    Primary: {r: 0.32941177, g: 0.5686275, b: 1, a: 1}
-    Secondary: {r: 0.60784316, g: 0.42352942, b: 0.25882354, a: 1}
+    Primary: {r: 0.321568627, g: 0.470588235, b: 0.635294118, a: 1}
+    Secondary: {r: 0.466666667, g: 0.333333333, b: 0.235294118, a: 1}
   - ItemId: equipment.feet.artisan
     Slot: 3
     Parts:
@@ -748,8 +748,8 @@ MonoBehaviour:
     Reveals: []
     Hides: []
     HidesOnSlight: []
-    Primary: {r: 0.70980394, g: 0.3372549, b: 0.18431373, a: 1}
-    Secondary: {r: 0.70980394, g: 0.3372549, b: 0.18431373, a: 1}
+    Primary: {r: 0.650980392, g: 0.396078431, b: 0.239215686, a: 1}
+    Secondary: {r: 0.650980392, g: 0.396078431, b: 0.239215686, a: 1}
   - ItemId: equipment.scarf.brumeval
     Slot: 5
     Parts:
