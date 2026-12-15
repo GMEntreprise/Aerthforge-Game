@@ -52,6 +52,7 @@ namespace Aetherforge.EditorTools
             AddDrinkingPose();
             AddGreetingWave();
             AddGestures();
+            AddRelaxedIdle();
             CreateLumelinAnimator();
             CreateGameAssets();
         }
@@ -346,6 +347,25 @@ namespace Aetherforge.EditorTools
                 }
                 state.motion = ModelImport.MixamoClip(clip);
             }
+            EditorUtility.SetDirty(controller);
+        }
+
+        /// <summary>The relaxed standing pose (phase 2.8.3); the old idle spread the feet 54 cm apart (PostureIdleTests).</summary>
+        public const string RestClip = "Breathing_Idle";
+
+        /// <summary>Upgrades the standing rest of the locomotion tree in place, for the player and every resident.</summary>
+        private static void AddRelaxedIdle()
+        {
+            var controller = Paths.Require<AnimatorController>(Animator);
+            AnimatorState locomotion = controller.layers[0].stateMachine.states.Select(s => s.state).First(s => s.name == "Locomotion");
+            var posture = (BlendTree)locomotion.motion;
+            ChildMotion[] postures = posture.children;
+            var standing = (BlendTree)postures[0].motion;
+            ChildMotion[] gaits = standing.children;
+            gaits[0].motion = ModelImport.MixamoClip(RestClip);
+            gaits[0].timeScale = 1f;
+            standing.children = gaits;
+            EditorUtility.SetDirty(standing);
             EditorUtility.SetDirty(controller);
         }
 

@@ -12,6 +12,14 @@
       "motion_id": "c9c90cbb-b96c-11e4-a802-0aaa78deedf9",
       "sha256": "090d08959ead715e94bbf329364221dc4e3e9e4ca8d3f888fd853cfbdf5d23e3"
     },
+    "Breathing_Idle": {
+      "file": "Breathing_Idle.fbx",
+      "mixamo_name": "Breathing Idle",
+      "description": "",
+      "frames": 299,
+      "motion_id": "c9c6d0d5-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "7b3a548b065736c0901041e19c70c64ae03b09583471620454e847fbe3f5696c"
+    },
     "Calling": {
       "file": "Calling.fbx",
       "mixamo_name": "Calling",
@@ -59,6 +67,14 @@
       "frames": 191,
       "motion_id": "c9c6cdf7-b96c-11e4-a802-0aaa78deedf9",
       "sha256": "3e7e0dcc66bba50261e92314959337c2af42c2ceb10554f614442ed7fde55fbc"
+    },
+    "Neutral_Idle": {
+      "file": "Neutral_Idle.fbx",
+      "mixamo_name": "Neutral Idle",
+      "description": "",
+      "frames": 264,
+      "motion_id": "c9c80e28-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "d3781d07d44d26db1ed11e7f7a2121d2d39dadc53c909a76497bced4eab1f1bb"
     },
     "Pointing": {
       "file": "Pointing.fbx",
