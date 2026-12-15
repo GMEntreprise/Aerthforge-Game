@@ -89,6 +89,20 @@ namespace Aetherforge.EditorTools
                 foreach (Transform item in Named(world, kind.Key).ToArray())
                 {
                     Bounds bounds = Measure(item);
+                    // Jars and pots at the size of real ones (phase 2.8.3): the models came 70 cm wide, wider than
+                    // the shoulders, so no pair of hands could hold them. Scaled about their base, which stays put.
+                    if (kind.Value.key == "jar" || kind.Value.key == "pot")
+                    {
+                        float fit = Mathf.Min(1f, Mathf.Min(0.5f / bounds.size.y, 0.2f / Mathf.Max(bounds.extents.x, bounds.extents.z)));
+                        if (fit < 0.999f)
+                        {
+                            float floor = bounds.min.y;
+                            item.localScale *= fit;
+                            Bounds scaled = Measure(item);
+                            item.position += Vector3.up * (floor - scaled.min.y);
+                            bounds = Measure(item);
+                        }
+                    }
                     // One box on the object itself, on the interactable layer: solid, and found by the player's scan.
                     foreach (Collider old in item.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(old);
                     foreach (Transform part in item.GetComponentsInChildren<Transform>()) part.gameObject.layer = ProjectSetup.InteractableLayer;

@@ -189,17 +189,18 @@ namespace Aetherforge.Interaction
             BodyPlacement placement = _animation.Placement;
             Vector3 centre = middle + Vector3.up * (chair ? 0.1f : -0.05f);
             float half = chair ? Mathf.Min(0.26f, _held.Radius * 0.85f) : Mathf.Max(0.07f, _held.Radius * 0.95f);
-            Quaternion palmsIn = Quaternion.LookRotation(body.forward, Vector3.up);
+            // Positions only: the wrists follow the forearms. Imposed hand rotations (±90°) bent them by 51° beyond rest
+            // (JarCarryTests), the same fault as the old procedural wave.
             if (_held.TwoHanded || chair)
             {
-                placement.LeftHand = new HandGoal(centre - body.right * half, palmsIn * Quaternion.Euler(0f, 0f, 90f));
-                placement.RightHand = new HandGoal(centre + body.right * half, palmsIn * Quaternion.Euler(0f, 0f, -90f));
+                placement.LeftHand = new HandGoal(centre - body.right * half);
+                placement.RightHand = new HandGoal(centre + body.right * half);
                 _animation.SetGrip(0.85f, 0.85f);
             }
             else
             {
                 placement.LeftHand = null;
-                placement.RightHand = new HandGoal(centre + body.right * (half * 0.6f), palmsIn * Quaternion.Euler(0f, 0f, -90f));
+                placement.RightHand = new HandGoal(centre + body.right * (half * 0.6f));
                 _animation.SetGrip(0f, 0.9f);
             }
         }

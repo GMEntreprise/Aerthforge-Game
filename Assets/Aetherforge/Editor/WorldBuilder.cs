@@ -201,8 +201,9 @@ namespace Aetherforge.EditorTools
         /// </summary>
         private static void AddBox(GameObject go)
         {
-            // A table's top is the top of its box, and objects are set down on that box (PlacementSurface).
-            if (go.name.StartsWith("Table"))
+            // Tables, benches, chairs and stools keep a box: their top is the surface one sits or sets things on, and
+            // seats, placement surfaces and movable furniture are built from that box.
+            if (go.name.StartsWith("Table") || go.name.StartsWith("Bench") || go.name.StartsWith("Chair") || go.name.StartsWith("Stool"))
             {
                 MeshFilter top = go.GetComponentInChildren<MeshFilter>();
                 var box = top.gameObject.AddComponent<BoxCollider>();

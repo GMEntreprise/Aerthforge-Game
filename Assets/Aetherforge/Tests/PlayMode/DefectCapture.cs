@@ -37,6 +37,20 @@ namespace Aetherforge.Tests
             yield return Seconds(0.4f);
             yield return camera.Shoot("charrette");
             Debug.Log("DEFECT wagon feet " + Position.y + " wagon root " + w.y);
+            // The jar in both hands, from the front and from the side.
+            Aetherforge.Interaction.WorldObject jar = null;
+            foreach (Aetherforge.Interaction.WorldObject o in Object.FindObjectsByType<Aetherforge.Interaction.WorldObject>(FindObjectsSortMode.None))
+                if (o.Id.StartsWith("object.jar.") && (jar == null || (o.transform.position - new Vector3(-6.6f, 0f, -3.6f)).sqrMagnitude < (jar.transform.position - new Vector3(-6.6f, 0f, -3.6f)).sqrMagnitude)) jar = o;
+            Vector3 at = jar.transform.position + Vector3.back * 1.2f;
+            yield return StandAt(at.x, at.z, 0f);
+            yield return Tap(Keys.eKey);
+            yield return Seconds(1f);
+            foreach ((float yaw, string name) in new[] { (180f, "jarre_face"), (90f, "jarre_profil") })
+            {
+                Look(yaw, 10f);
+                yield return Seconds(0.6f);
+                yield return camera.Shoot(name);
+            }
         }
     }
 }
