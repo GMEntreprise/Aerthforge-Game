@@ -181,8 +181,10 @@ namespace Aetherforge.Interaction
             Vector3 along = (forward - right * 0.45f + Vector3.up * (0.24f + swing * 1.35f + pull * 0.18f + dip)).normalized;
             Quaternion hold = Quaternion.LookRotation(along, Vector3.up);
             _rod.SetPositionAndRotation(grip, hold);
-            _animation.Placement.RightHand = new HandGoal(grip, hold * Quaternion.Euler(0f, 0f, -90f));
-            _animation.Placement.LeftHand = new HandGoal(grip + along * (0.26f * scale), hold * Quaternion.Euler(0f, 0f, 90f));
+            // Hand positions only, on the grip: imposed ±90° hand rotations twisted the wrists (106° once the relaxed
+            // idle changed the arms' base pose). The wrists now follow the forearms.
+            _animation.Placement.RightHand = new HandGoal(grip);
+            _animation.Placement.LeftHand = new HandGoal(grip + along * (0.26f * scale));
             _animation.SetGrip(0.85f, 0.7f);
             _animation.FishingGaze = _spot.Target;
         }
