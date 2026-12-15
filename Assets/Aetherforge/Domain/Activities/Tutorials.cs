@@ -9,17 +9,23 @@ namespace Aetherforge.Domain.Activities
 
     public sealed class TutorialStep
     {
-        public TutorialStep(string id, TutorialAction action, string after = null)
+        public TutorialStep(string id, TutorialAction action, string after = null, string context = null)
         {
             Id = id;
             Action = action;
             After = after;
+            Context = context;
         }
 
         public string Id { get; }
         public TutorialAction Action { get; }
         /// <summary>Shown only once this other step is done.</summary>
         public string After { get; }
+        /// <summary>
+        /// A place or situation the lesson belongs to (for example "fishing-spot"): it is shown only there, and while
+        /// it waits it does not hold back the lessons after it. Null for lessons that apply anywhere.
+        /// </summary>
+        public string Context { get; }
     }
 
     /// <summary>
@@ -39,7 +45,7 @@ namespace Aetherforge.Domain.Activities
             new TutorialStep("tutorial.sit", TutorialAction.Sat, "tutorial.greet"),
             new TutorialStep("tutorial.carry", TutorialAction.PickedUp, "tutorial.sit"),
             new TutorialStep("tutorial.journal", TutorialAction.OpenedJournal, "tutorial.carry"),
-            new TutorialStep("tutorial.fish", TutorialAction.Fished, "tutorial.journal")
+            new TutorialStep("tutorial.fish", TutorialAction.Fished, "tutorial.journal", context: "fishing-spot")
         };
 
         private readonly TutorialStep[] _steps;
@@ -53,7 +59,23 @@ namespace Aetherforge.Domain.Activities
         public IEnumerable<TutorialStep> Steps => _steps;
         public bool IsDone(string id) => _done.Contains(id);
 
-        public TutorialStep Current => Enabled ? _steps.FirstOrDefault(s => !_done.Contains(s.Id) && (s.After == null || _done.Contains(s.After))) : null;
+        /// <summary>The lesson to show anywhere: lessons tied to a place are left out.</summary>
+        public TutorialStep Current => CurrentIn(Array.Empty<string>());
+
+        /// <summary>The lesson to show in the given situations (places or activities the player is in right now).</summary>
+        public TutorialStep CurrentIn(IReadOnlyCollection<string> contexts)
+        {
+            if (!Enabled) return null;
+            return _steps.FirstOrDefault(s => !_done.Contains(s.Id) && Ready(s) && (s.Context == null || contexts.Contains(s.Context)));
+        }
+
+        /// <summary>Its prerequisite is done, or is a place-bound lesson that must not hold back the others.</summary>
+        private bool Ready(TutorialStep step)
+        {
+            if (step.After == null || _done.Contains(step.After)) return true;
+            TutorialStep before = _steps.FirstOrDefault(s => s.Id == step.After);
+            return before != null && before.Context != null && Ready(before);
+        }
 
         public void Report(TutorialAction action)
         {

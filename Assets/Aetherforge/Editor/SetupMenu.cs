@@ -12,6 +12,7 @@ namespace Aetherforge.EditorTools
             ModelImport.ConfigureTextures();
             MaterialLibrary.Build();
             ModelImport.ConfigureModels();
+            ModelImport.ConfigureMixamo();
             AudioSetup.Configure();
             ContentSetup.Configure();
             AssetDatabase.SaveAssets();

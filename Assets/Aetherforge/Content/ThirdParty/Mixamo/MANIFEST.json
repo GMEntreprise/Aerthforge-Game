@@ -1,0 +1,44 @@
+{
+  "source": "Adobe Mixamo library, through the community mirror https://huggingface.co/datasets/Ayamkeren/Mixamo-Animations-Characters (folder animation_motion/)",
+  "rights": "Adobe Mixamo terms (https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html): royalty-free use in games for the holder of an Adobe ID. The community mirror's own redistribution is not covered by those terms.",
+  "status": "REQUIRES_VERIFICATION",
+  "before_release": "Re-download each clip below by its Mixamo name from the studio's own Mixamo account (same motion_id), replace the file at the same path, and change this status to AUTHORISED. Never publish these FBX files in a public repository.",
+  "clips": {
+    "Fishing_Cast": {
+      "file": "Fishing_Cast.fbx",
+      "mixamo_name": "Fishing Cast",
+      "description": "Fishing Cast And Reel In",
+      "frames": 264,
+      "motion_id": "c9c9d6d5-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "38b36ef06038224ae77edda7e0415e2e9e4a15e3be0a5d1bd8d2465bdf6703d0",
+      "loop": false
+    },
+    "Fishing_Idle": {
+      "file": "Fishing_Idle.fbx",
+      "mixamo_name": "Fishing Idle",
+      "description": "",
+      "frames": 107,
+      "motion_id": "c9c9d55d-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "5fa6e6392a93fc116084d83a05a512386e6cfc373ac49664d2a6b8339216aca4",
+      "loop": true
+    },
+    "Waving_2": {
+      "file": "Waving_2.fbx",
+      "mixamo_name": "Waving",
+      "description": "Waving With Both Hands",
+      "frames": 96,
+      "motion_id": "c9c8ee63-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "410bba6a18832b08ee59f180d515f593f9a963f6860f83f128e33c2be91963d5",
+      "loop": false
+    },
+    "Waving_Gesture": {
+      "file": "Waving_Gesture.fbx",
+      "mixamo_name": "Waving Gesture",
+      "description": "Aj Waving Gesture",
+      "frames": 45,
+      "motion_id": "c9cd99fc-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "f0c26b24af20705819f7ad47653129344ffe47f3a51bc62527e5e9ef9174280e",
+      "loop": false
+    }
+  }
+}

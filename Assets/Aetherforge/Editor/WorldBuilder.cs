@@ -59,6 +59,8 @@ namespace Aetherforge.EditorTools
             Occupy(ValleyLayout.Bridge + Vector2.down * 4.6f, 1.6f);
             foreach (Vector2 point in ValleyLayout.GuardianRound) Occupy(point, 1.4f);
             Occupy(ValleyLayout.LumelinHome, 2.2f);
+            // The town wall (phase 2.8.3): no tree, bush or grass grows in its stones.
+            foreach ((Vector2 point, float radius) in CityWalls.Footprint()) Occupy(point, radius);
 
             Transform world = new GameObject("World").transform;
             _terrain = TerrainBuilder.Build(world);
@@ -66,6 +68,7 @@ namespace Aetherforge.EditorTools
             Transform village = Group(world, "Village");
             BuildVillage(village);
             BethelGateBuilder.Build(village, _terrain);
+            CityWalls.Build(village, _terrain);
             BuildRuins(Group(world, "Ruins"));
             BuildVegetation(Group(world, "Vegetation"));
             BuildHorizon(Group(world, "Horizon"));

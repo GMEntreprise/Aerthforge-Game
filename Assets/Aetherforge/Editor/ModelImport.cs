@@ -52,13 +52,48 @@ namespace Aetherforge.EditorTools
             }
         }
 
+        public const string Mixamo = Paths.Content + "/ThirdParty/Mixamo/Animations/";
+
+        /// <summary>
+        /// Mixamo clips (phase 2.8.3): skeleton-only humanoid animations, one clip per file, named after the file.
+        /// Provenance and rights status in ThirdParty/Mixamo/MANIFEST.json.
+        /// </summary>
+        public static void ConfigureMixamo()
+        {
+            const string version = "aetherforge-mixamo-1";
+            foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { Mixamo.TrimEnd('/') }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+                if (importer.userData == version) continue;
+                string name = System.IO.Path.GetFileNameWithoutExtension(path);
+                importer.animationType = ModelImporterAnimationType.Human;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.importAnimation = true;
+                importer.importCameras = importer.importLights = false;
+                importer.materialImportMode = ModelImporterMaterialImportMode.None;
+                importer.SaveAndReimport();
+                ModelImporterClipAnimation clip = importer.defaultClipAnimations[0];
+                clip.name = name;
+                clip.loopTime = clip.loop = name.EndsWith("_Idle") || name.EndsWith("_Loop");
+                clip.lockRootRotation = clip.lockRootHeightY = clip.lockRootPositionXZ = true;
+                clip.keepOriginalOrientation = clip.keepOriginalPositionY = clip.keepOriginalPositionXZ = true;
+                importer.clipAnimations = new[] { clip };
+                importer.userData = version;
+                importer.SaveAndReimport();
+            }
+        }
+
+        public static AnimationClip MixamoClip(string name) =>
+            AssetDatabase.LoadAllAssetsAtPath(Mixamo + name + ".fbx").OfType<AnimationClip>().First(c => c.name == name);
+
         public static void ConfigureModels()
         {
             foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { Paths.Content }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 // The realistic character candidate is configured by the character lab (humanoid, own materials).
-                if (path == CharacterLabBuilder.Candidate) continue;
+                if (path == CharacterLabBuilder.Candidate || path.StartsWith(Mixamo)) continue;
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 bool staleMaterials = importer.GetExternalObjectMap().Values.Any(o => o == null);
                 bool creature = path == LumelinModel, library = Clips.ContainsKey(path) && !creature;

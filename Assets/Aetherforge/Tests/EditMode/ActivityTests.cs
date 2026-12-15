@@ -223,6 +223,23 @@ namespace Aetherforge.Tests
         }
 
         [Test]
+        public void ATutorialTiedToAPlaceOnlyShowsThereAndNeverBlocksTheOthers()
+        {
+            var tutorials = new TutorialTracker(new[]
+            {
+                new TutorialStep("tutorial.move", TutorialAction.Moved),
+                new TutorialStep("tutorial.fish", TutorialAction.Fished, after: "tutorial.move", context: "fishing-spot"),
+                new TutorialStep("tutorial.journal", TutorialAction.OpenedJournal, after: "tutorial.move")
+            });
+            tutorials.Report(TutorialAction.Moved);
+            Assert.That(tutorials.CurrentIn(new string[0])?.Id, Is.EqualTo("tutorial.journal"), "Away from the water, fishing waits and the next lesson shows");
+            Assert.That(tutorials.CurrentIn(new[] { "fishing-spot" })?.Id, Is.EqualTo("tutorial.fish"), "At a fishing spot, the fishing lesson comes first");
+            tutorials.Report(TutorialAction.OpenedJournal);
+            Assert.That(tutorials.CurrentIn(new string[0]), Is.Null, "Nothing to show far from the water once the rest is done");
+            Assert.That(tutorials.Current, Is.Null, "Without a context, a place-bound lesson is never shown");
+        }
+
+        [Test]
         public void TutorialsCanBeSkippedDisabledAndReplayed()
         {
             TutorialTracker tutorials = Tutorials();

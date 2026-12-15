@@ -59,6 +59,41 @@ namespace Aetherforge.Tests
             Assert.That(Motor.MovementLocked, Is.False);
         }
 
+        private static float WristBend(Animator body, bool right)
+        {
+            Vector3 elbow = body.GetBoneTransform(right ? HumanBodyBones.RightLowerArm : HumanBodyBones.LeftLowerArm).position;
+            Vector3 wrist = body.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand).position;
+            Vector3 knuckle = body.GetBoneTransform(right ? HumanBodyBones.RightMiddleProximal : HumanBodyBones.LeftMiddleProximal).position;
+            return Vector3.Angle(wrist - elbow, knuckle - wrist);
+        }
+
+        [UnityTest]
+        public IEnumerator TheRodRestsInTheRightHandWithNaturalWristsWhileCastingAndWaiting()
+        {
+            Game.Inventory.Add(Rod, 1);
+            yield return StandBefore(Spot("place.fishing.bridge"), 0.5f);
+            yield return Tap(Keys.eKey);
+            yield return Seconds(1.2f);
+            Animator body = Motor.GetComponentInChildren<Aetherforge.Character.CharacterView>().Body.Animator;
+            Transform grip = Motor.transform.Find("FishingGear/FishingRod");
+            yield return Tap(Keys.eKey);
+            float worstRight = 0f, worstLeft = 0f, worstGrip = 0f;
+            for (float t = 0f; t < 6f; t += 1f / 60f)
+            {
+                yield return null;
+                worstRight = Mathf.Max(worstRight, WristBend(body, true));
+                worstLeft = Mathf.Max(worstLeft, WristBend(body, false));
+                worstGrip = Mathf.Max(worstGrip, Vector3.Distance(grip.position, body.GetBoneTransform(HumanBodyBones.RightHand).position));
+            }
+            // A fish may bite and escape within these seconds: only the pose is checked here, not the catch.
+            Assert.That(Fishing.IsActive, "Still fishing");
+            Assert.That(worstGrip, Is.LessThan(0.12f), "The rod's grip stays in the right hand, through the cast and the wait");
+            // Measured in Blender on the source clips (Mixamo Fishing_Cast, Fishing_Idle): wrists bend up to 83° and 80°
+            // in the cast. The retargeted pose must stay within 10° of the captured motion.
+            Assert.That(worstRight, Is.LessThan(93f), "Right wrist follows the captured cast (" + worstRight.ToString("F0") + "°)");
+            Assert.That(worstLeft, Is.LessThan(90f), "Left wrist follows the captured cast (" + worstLeft.ToString("F0") + "°)");
+        }
+
         [UnityTest]
         public IEnumerator WithoutARodTheBankSaysWhatIsMissing()
         {

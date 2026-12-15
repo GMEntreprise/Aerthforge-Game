@@ -34,11 +34,12 @@ namespace Aetherforge.Presentation
         public string Text => UiKit.IsVisible(_panel) ? _title.text + " " + _text.text : string.Empty;
 
         /// <summary>Called when the step, the controls, the language or the context may have changed.</summary>
-        public void Refresh(bool exploring)
+        public void Refresh(bool exploring, System.Collections.Generic.IReadOnlyCollection<string> contexts = null)
         {
             TutorialTracker tutorials = _kit.Game.State.Tutorials;
             tutorials.Enabled = _kit.Game.Settings.IsOn(SettingId.Tutorials);
-            TutorialStep step = tutorials.Current;
+            // Lessons tied to a place (fishing) only show there: never during an unrelated greeting in the square.
+            TutorialStep step = tutorials.CurrentIn(contexts ?? System.Array.Empty<string>());
             UiKit.SetVisible(_panel, exploring && step != null);
             if (step == null) return;
             _shown = step.Id;

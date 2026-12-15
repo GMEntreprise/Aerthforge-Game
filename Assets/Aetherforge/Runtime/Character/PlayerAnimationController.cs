@@ -11,7 +11,7 @@ namespace Aetherforge.Character
         private static readonly int Speed = Animator.StringToHash("Speed"), Crouch = Animator.StringToHash("Crouch"), CycleRate = Animator.StringToHash("CycleRate"),
             Grounded = Animator.StringToHash("Grounded"), VerticalVelocity = Animator.StringToHash("VerticalVelocity"), Jump = Animator.StringToHash("Jump"),
             Gathering = Animator.StringToHash("Gathering"), Use = Animator.StringToHash("Use"), Fidget = Animator.StringToHash("Fidget"), Drinking = Animator.StringToHash("Drinking"),
-            GripLeft = Animator.StringToHash("GripLeft"), GripRight = Animator.StringToHash("GripRight");
+            GripLeft = Animator.StringToHash("GripLeft"), GripRight = Animator.StringToHash("GripRight"), Greet = Animator.StringToHash("Greet");
 
         [SerializeField] private CharacterView _view;
         [SerializeField] private Transform _pivot;
@@ -99,7 +99,7 @@ namespace Aetherforge.Character
 
         private Interaction.IInteractable _gesture;
         private bool _touched;
-        private float _gripLeft, _gripRight, _wave = -1f;
+        private float _gripLeft, _gripRight;
 
         public void BeginGesture(Interaction.IInteractable target)
         {
@@ -152,30 +152,11 @@ namespace Aetherforge.Character
             SetGrip(0f, 0f);
         }
 
-        /// <summary>A short wave of the right hand, at shoulder height.</summary>
+        /// <summary>A wave of the right hand: the animator's "Wave" gesture on the arms layer (Mixamo Waving_2).</summary>
         public void Wave()
         {
-            _wave = 0f;
+            Animator.SetTrigger(Greet);
             if (_view.TryGetComponent(out CharacterFace face)) face.Show(Expression.Smile, 2.2f);
-        }
-
-        private void UpdateWave()
-        {
-            if (_wave < 0f || _placement == null) return;
-            _wave += Time.deltaTime;
-            const float duration = 1.7f;
-            if (_wave >= duration)
-            {
-                _wave = -1f;
-                _placement.RightHand = null;
-                return;
-            }
-            Transform body = _motor.transform;
-            Transform shoulder = Animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
-            float lift = Mathf.InverseLerp(0f, 0.3f, _wave) * (1f - Mathf.InverseLerp(duration - 0.35f, duration, _wave));
-            float swing = Mathf.Sin((_wave - 0.3f) * 9f) * 0.09f * lift;
-            Vector3 hand = shoulder.position + Vector3.up * 0.34f + body.right * (0.2f + swing) + body.forward * 0.12f;
-            _placement.RightHand = new HandGoal(hand, Quaternion.LookRotation(body.forward, Vector3.up) * Quaternion.Euler(0f, 0f, -10f), lift);
         }
 
         private void OnBodyChanged(CharacterBody body) => _placement = body.GetComponent<BodyPlacement>();
@@ -199,7 +180,6 @@ namespace Aetherforge.Character
 
             UpdateFidget();
             UpdateLean();
-            UpdateWave();
             Animator.SetFloat(GripLeft, _gripLeft, 0.1f, Time.deltaTime);
             Animator.SetFloat(GripRight, _gripRight, 0.1f, Time.deltaTime);
             _placement.Grounded = _motor.IsGrounded && !_seat.HasValue;

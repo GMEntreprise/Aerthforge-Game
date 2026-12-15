@@ -54,6 +54,8 @@ namespace Aetherforge.Tests
         }
 
         protected void Press(ButtonControl button) => _devices.Press(button);
+        /// <summary>Changes the character a key types, as a different keyboard layout does (AZERTY, QWERTZ...).</summary>
+        protected void LabelKey(Key key, string character) => _devices.SetKeyInfo(key, character);
         protected void Release(ButtonControl button) => _devices.Release(button);
         protected void Set(StickControl stick, Vector2 value) => _devices.Set(stick, value);
         protected void MovePointer(Vector2 delta) => _devices.Move(Pointer.position, Pointer.position.ReadValue() + delta, delta);

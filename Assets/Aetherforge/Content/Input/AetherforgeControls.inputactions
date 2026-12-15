@@ -614,7 +614,7 @@
                 {
                     "name": "",
                     "id": "62e251f0-7a8c-49ee-b482-eed03e3f3951",
-                    "path": "<Keyboard>/m",
+                    "path": "<Keyboard>/#(m)",
                     "interactions": "",
                     "processors": "",
                     "groups": "KeyboardMouse",

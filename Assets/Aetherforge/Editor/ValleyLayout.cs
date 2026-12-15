@@ -44,6 +44,9 @@ namespace Aetherforge.EditorTools
             return Mathf.Abs(p.y - StreamZ(p.x)) / Mathf.Sqrt(1f + slope * slope);
         }
 
+        /// <summary>The roads of the valley, as polylines (the arrival road through the town to the arch, and the path to the heights).</summary>
+        internal static Vector2[][] Paths => new[] { MainPath, ViewpointPath };
+
         public static float PathDistance(Vector2 p) => Mathf.Min(Distance(MainPath, p), Distance(ViewpointPath, p));
 
         public static float Height(Vector2 p)

@@ -50,6 +50,7 @@ namespace Aetherforge.EditorTools
             AddSeatingAnimations();
             AddHandsAndBreath();
             AddDrinkingPose();
+            AddGreetingWave();
             CreateLumelinAnimator();
             CreateGameAssets();
         }
@@ -281,6 +282,30 @@ namespace Aetherforge.EditorTools
             EditorUtility.SetDirty(controller);
         }
 
+        /// <summary>
+        /// Phase 2.8.3 greeting: a real wave (Mixamo Waving_2) on the arms layer, so that the legs keep walking.
+        /// It replaces both the base-layer "Yes" state and the player's procedural IK wave, whose hard-coded hand
+        /// rotation bent the wrist by 118° (GreetingTests). Idempotent: an existing controller is upgraded in place.
+        /// </summary>
+        private static void AddGreetingWave()
+        {
+            var controller = Paths.Require<AnimatorController>(Animator);
+            AnimatorStateMachine body = controller.layers[0].stateMachine;
+            foreach (ChildAnimatorState old in body.states.Where(s => s.state.name == "Greet").ToArray()) body.RemoveState(old.state);
+            AnimatorControllerLayer armsLayer = controller.layers.First(l => l.name == "Arms");
+            AnimatorStateMachine arms = armsLayer.stateMachine;
+            AnimatorState wave = arms.states.Select(s => s.state).FirstOrDefault(s => s.name == "Wave");
+            if (wave == null)
+            {
+                wave = arms.AddState("Wave");
+                AnimatorState rest = arms.defaultState;
+                Transition(rest, wave, 0.2f).AddCondition(AnimatorConditionMode.If, 0f, "Greet");
+                End(wave, rest, 0.86f, 0.3f);
+            }
+            wave.motion = ModelImport.MixamoClip("Waving_2");
+            EditorUtility.SetDirty(controller);
+        }
+
         private static void CreateAnimator()
         {
             if (AssetDatabase.LoadAssetAtPath<AnimatorController>(Animator) != null) return;
@@ -317,7 +342,6 @@ namespace Aetherforge.EditorTools
             AnimatorState talking = State(machine, "Talking", ModelImport.Library1, "Idle_Talking_Loop", 1f);
             AnimatorState observing = State(machine, "Observing", ModelImport.Library2, "Idle_FoldArms_Loop", 1f);
             AnimatorState fidget = State(machine, "Fidget", ModelImport.Library2, "Idle_FoldArms_Loop", 1f);
-            AnimatorState greet = State(machine, "Greet", ModelImport.Library2, "Yes", 1f);
             machine.defaultState = locomotion;
 
             foreach (AnimatorState from in new[] { locomotion, landing, airborne, fidget })
@@ -338,10 +362,8 @@ namespace Aetherforge.EditorTools
             Transition(fidget, locomotion, 0.2f).AddCondition(AnimatorConditionMode.Greater, 0.05f, "Crouch");
             End(fidget, locomotion, 1.6f, 0.5f);
 
-            foreach (AnimatorState from in new[] { locomotion, observing, greet }) Transition(from, talking, 0.35f, ("Talking", true));
+            foreach (AnimatorState from in new[] { locomotion, observing }) Transition(from, talking, 0.35f, ("Talking", true));
             Transition(talking, locomotion, 0.4f, ("Talking", false));
-            foreach (AnimatorState from in new[] { locomotion, observing }) Transition(from, greet, 0.3f).AddCondition(AnimatorConditionMode.If, 0f, "Greet");
-            End(greet, locomotion, 0.85f, 0.3f);
             AnimatorStateTransition watch = Transition(locomotion, observing, 0.5f, ("Observing", true));
             watch.AddCondition(AnimatorConditionMode.Less, 0.1f, "Speed");
             Transition(observing, locomotion, 0.4f, ("Observing", false));

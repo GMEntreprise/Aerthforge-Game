@@ -332,8 +332,28 @@ namespace Aetherforge.Presentation
         // ------------------------------------------------------------ tutorials
 
         /// <summary>Each tutorial completes with the action it teaches, measured, never by being shown.</summary>
+        /// <summary>Situations the player is in, for place-bound lessons. Distance to the nearest fishing spot, for now.</summary>
+        private readonly System.Collections.Generic.List<string> _contexts = new System.Collections.Generic.List<string>();
+        private Interaction.FishingSpot[] _fishingSpots;
+        private float _nextContextCheck;
+        private const float FishingLessonRadius = 12f;
+
+        private void UpdateContexts()
+        {
+            if ((_nextContextCheck -= Time.deltaTime) > 0f || _player == null) return;
+            _nextContextCheck = 0.5f;
+            _fishingSpots ??= FindObjectsByType<Interaction.FishingSpot>(FindObjectsSortMode.None);
+            bool nearWater = false;
+            foreach (Interaction.FishingSpot spot in _fishingSpots)
+                if (spot != null && (spot.transform.position - _player.position).sqrMagnitude < FishingLessonRadius * FishingLessonRadius) nearWater = true;
+            if (nearWater == _contexts.Contains("fishing-spot")) return;
+            if (nearWater) _contexts.Add("fishing-spot"); else _contexts.Remove("fishing-spot");
+            RefreshOverlay();
+        }
+
         private void ReportTutorials()
         {
+            UpdateContexts();
             var tutorials = Game.State.Tutorials;
             if (_input.Move.sqrMagnitude > 0.25f && (_moved += Time.deltaTime) > 1f) tutorials.Report(Domain.Activities.TutorialAction.Moved);
             if (_input.Look.sqrMagnitude > 0.25f && (_looked += Time.deltaTime) > 0.6f) tutorials.Report(Domain.Activities.TutorialAction.TurnedCamera);
@@ -361,7 +381,7 @@ namespace Aetherforge.Presentation
             _kit.Root.EnableInClassList("hud-hidden", mode == 2);
             _kit.Root.EnableInClassList("subtitle-plain", !Game.Settings.IsOn(SettingId.SubtitleBackground));
             if (Status != null) UiKit.SetVisible(Status.Root, exploring && !_fishingOverlay && mode != 2);
-            Tutorial?.Refresh(exploring && !_fishingOverlay && mode == 0);
+            Tutorial?.Refresh(exploring && !_fishingOverlay && mode == 0, _contexts);
             if (_fishingOverlay) UiKit.SetVisible(_discovery, false);
             if (active == null) return;
             _trackerTitle.text = _kit[active.Id + ".title"];

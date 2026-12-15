@@ -58,6 +58,37 @@ namespace Aetherforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator OnAFrenchKeyboardTheMapIsTheKeyMarkedMAndIsShownAsM()
+        {
+            // AZERTY: the key that types "m" sits where QWERTY has ";", and the QWERTY "M" position types ",".
+            LabelKey(UnityEngine.InputSystem.Key.M, ",");
+            LabelKey(UnityEngine.InputSystem.Key.Semicolon, "m");
+            yield return StandAt(2f, -6f, 0f);
+            var input = UnityEngine.Object.FindAnyObjectByType<Aetherforge.Character.PlayerInputReader>();
+            Assert.That(input.BindingOf("Map"), Is.EqualTo("M"), "The hint names the key the player sees");
+            yield return Tap(Keys.semicolonKey);
+            Assert.That(Flow.Mode, Is.EqualTo(GameMode.Map), "The key marked M opens the map");
+            yield return Tap(Keys.semicolonKey);
+        }
+
+        [UnityTest]
+        public IEnumerator TheFishingLessonOnlyShowsAtAFishingSpot()
+        {
+            foreach (Aetherforge.Domain.Activities.TutorialAction action in System.Enum.GetValues(typeof(Aetherforge.Domain.Activities.TutorialAction)))
+                if (action != Aetherforge.Domain.Activities.TutorialAction.Fished) Context.State.Tutorials.Report(action);
+            yield return StandAt(0f, -9.5f, 5f);
+            yield return Seconds(1f);
+            yield return Tap(Keys.gKey);
+            yield return Seconds(0.6f);
+            Assert.That(Hud.Tutorial.Text, Does.Not.Contain(Hud.Kit["tutorial.fish.title"]), "No fishing lesson while greeting in the square");
+            Aetherforge.Interaction.FishingSpot spot = UnityEngine.Object.FindObjectsByType<Aetherforge.Interaction.FishingSpot>(FindObjectsSortMode.None)[0];
+            Vector3 at = spot.transform.position - spot.transform.forward * 2f;
+            yield return StandAt(at.x, at.z, spot.transform.eulerAngles.y);
+            yield return Seconds(1.2f);
+            Assert.That(Hud.Tutorial.Text, Does.Contain(Hud.Kit["tutorial.fish.title"]), "At the water, the fishing lesson shows");
+        }
+
+        [UnityTest]
         public IEnumerator TheMapOpensSetsAWaypointAndTheMinimapShowsIt()
         {
             yield return StandAt(2f, -6f, 0f);
