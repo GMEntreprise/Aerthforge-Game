@@ -45,6 +45,9 @@ namespace Aetherforge.EditorTools
                 return hinge;
             }
             Transform left = Leaf("GateLeft", -1f), right = Leaf("GateRight", 1f);
+            // Saved open, as by day: what the routes and the validator see is the gate as it is played.
+            left.localRotation = Quaternion.Euler(0f, -92f, 0f);
+            right.localRotation = Quaternion.Euler(0f, 92f, 0f);
             Transform focus = WorldBuilder.Group(gate, "GateFocus");
             focus.localPosition = new Vector3(0f, 1.6f, plane);
             var trigger = gate.gameObject.AddComponent<BoxCollider>();

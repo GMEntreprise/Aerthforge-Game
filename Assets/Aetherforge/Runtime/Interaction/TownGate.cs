@@ -36,8 +36,8 @@ namespace Aetherforge.Interaction
 
         private void Awake()
         {
-            _leftRest = _leftHinge.localRotation;
-            _rightRest = _rightHinge.localRotation;
+            // Closed is each hinge's own frame; the scene is saved with the leaves open, as they stand by day.
+            _leftRest = _rightRest = Quaternion.identity;
             _state = GameContext.Current.State.Life.Gate(_id, _duration, openByDefault: true);
             Pose(_state.Progress);
         }
