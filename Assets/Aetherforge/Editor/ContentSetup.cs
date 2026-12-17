@@ -53,6 +53,7 @@ namespace Aetherforge.EditorTools
             AddGreetingWave();
             AddGestures();
             AddRelaxedIdle();
+            AddAubinStates();
             CreateLumelinAnimator();
             CreateGameAssets();
         }
@@ -383,6 +384,111 @@ namespace Aetherforge.EditorTools
             gaits[0].timeScale = 1f;
             standing.children = gaits;
             EditorUtility.SetDirty(standing);
+            EditorUtility.SetDirty(controller);
+        }
+
+        /// <summary>
+        /// States for clips that only Aubin V3 brings (17/12): swimming (bool "Swimming", set by the player's animation
+        /// from PlayerMotor.Swim), climbing (bool "Climbing", no climbing yet) and a hit reaction (trigger "Hit", no
+        /// combat damage yet). Residents never set them. Idempotent; nothing happens until Aubin's clips exist.
+        /// </summary>
+        private static void AddAubinStates()
+        {
+            if (AubinBuilder.Clip("Swimming") == null) return;
+            var controller = Paths.Require<AnimatorController>(Animator);
+            void Parameter(string name, AnimatorControllerParameterType type)
+            {
+                if (controller.parameters.All(p => p.name != name)) controller.AddParameter(name, type);
+            }
+            foreach (string name in new[] { "Swimming", "Climbing", "Combat", "Block" }) Parameter(name, AnimatorControllerParameterType.Bool);
+            foreach (string name in new[] { "Hit", "Attack", "Impact", "Dodge", "Death" }) Parameter(name, AnimatorControllerParameterType.Trigger);
+            Parameter("DodgeSide", AnimatorControllerParameterType.Int);
+            AnimatorStateMachine body = controller.layers[0].stateMachine;
+            AnimatorState locomotion = body.states.Select(s => s.state).First(s => s.name == "Locomotion");
+            AnimatorState Find(string name) => body.states.Select(s => s.state).FirstOrDefault(s => s.name == name);
+            // Created once with its transitions; its motion is set again on every run.
+            AnimatorState Ensure(string name, Motion motion, System.Action<AnimatorState> wire)
+            {
+                AnimatorState state = Find(name);
+                if (state == null)
+                {
+                    state = body.AddState(name);
+                    wire(state);
+                }
+                state.motion = motion;
+                return state;
+            }
+
+            // Swimming: treading water at rest, swimming strokes when moving.
+            AnimatorState swim = Ensure("Swim", null, s =>
+            {
+                Transition(locomotion, s, 0.3f, ("Swimming", true));
+                Transition(s, locomotion, 0.3f, ("Swimming", false));
+            });
+            var strokes = new BlendTree { name = "Strokes", blendParameter = "Speed", useAutomaticThresholds = false, hideFlags = HideFlags.HideInHierarchy };
+            AssetDatabase.AddObjectToAsset(strokes, controller);
+            strokes.AddChild(AubinBuilder.Clip("Treading_Water"), 0f);
+            strokes.AddChild(AubinBuilder.Clip("Swimming"), 1.2f);
+            if (swim.motion is BlendTree old && AssetDatabase.IsSubAsset(old)) AssetDatabase.RemoveObjectFromAsset(old);
+            swim.motion = strokes;
+            Ensure("Climb", AubinBuilder.Clip("Climbing"), s =>
+            {
+                Transition(locomotion, s, 0.2f, ("Climbing", true));
+                Transition(s, locomotion, 0.25f, ("Climbing", false));
+            });
+            Ensure("Hit", AubinBuilder.Clip("Aubin_hit_to_side"), s =>
+            {
+                Transition(locomotion, s, 0.06f).AddCondition(AnimatorConditionMode.If, 0f, "Hit");
+                End(s, locomotion, 0.85f, 0.2f);
+            });
+
+            // Combat (no combat rules drive it yet): sword-and-shield guard, a three-slash combo, block, impact,
+            // dodges and death, all Mixamo.
+            AnimatorState guard = Ensure("Combat Idle", AubinBuilder.Clip("Sword_And_Shield_Idle"), s =>
+            {
+                AnimatorStateTransition enter = Transition(locomotion, s, 0.25f, ("Combat", true));
+                enter.AddCondition(AnimatorConditionMode.Less, 0.1f, "Speed");
+                Transition(s, locomotion, 0.25f, ("Combat", false));
+                Transition(s, locomotion, 0.2f).AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
+            });
+            AnimatorState previous = guard;
+            foreach (string slash in new[] { "Sword_And_Shield_Slash_2", "Sword_And_Shield_Slash_3", "Sword_And_Shield_Slash_4" })
+            {
+                AnimatorState from = previous;
+                previous = Ensure(slash, AubinBuilder.Clip(slash), s =>
+                {
+                    AnimatorStateTransition next = Transition(from, s, 0.08f);
+                    next.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
+                    if (from != guard)
+                    {
+                        next.hasExitTime = true;
+                        next.exitTime = 0.55f;
+                    }
+                    End(s, guard, 0.9f, 0.2f);
+                });
+            }
+            Ensure("Block", AubinBuilder.Clip("Sword_And_Shield_Block_Idle"), s =>
+            {
+                Transition(guard, s, 0.12f, ("Block", true));
+                Transition(s, guard, 0.15f, ("Block", false));
+            });
+            Ensure("Impact", AubinBuilder.Clip("Sword_And_Shield_Impact"), s =>
+            {
+                Transition(guard, s, 0.05f).AddCondition(AnimatorConditionMode.If, 0f, "Impact");
+                End(s, guard, 0.85f, 0.15f);
+            });
+            foreach ((string clip, int side) in new[] { ("Dodging_Back", 0), ("Dodging_Right", 1) })
+                Ensure(clip, AubinBuilder.Clip(clip), s =>
+                {
+                    AnimatorStateTransition dodge = Transition(guard, s, 0.06f);
+                    dodge.AddCondition(AnimatorConditionMode.If, 0f, "Dodge");
+                    dodge.AddCondition(AnimatorConditionMode.Equals, side, "DodgeSide");
+                    End(s, guard, 0.85f, 0.15f);
+                });
+            Ensure("Death", AubinBuilder.Clip("Sword_And_Shield_Death"), s =>
+            {
+                foreach (AnimatorState from in new[] { locomotion, guard }) Transition(from, s, 0.1f).AddCondition(AnimatorConditionMode.If, 0f, "Death");
+            });
             EditorUtility.SetDirty(controller);
         }
 

@@ -233,7 +233,16 @@ namespace Aetherforge.Presentation
             _kit.Text(_controls, "creator.name", "field-label");
             _controls.Add(_name);
             _controls.Add(_nameError);
-            if (Realistic) { RealisticNote(); return; }
+            if (Realistic)
+            {
+                // The realistic characters of the catalogue, as pictures (17/12): a choice shows at once in the preview.
+                LookField model = Library.Fields.FirstOrDefault(f => f.Id == Looks.Model);
+                if (model != null) BuildGallery(model);
+                LookField weapon = Library.Fields.FirstOrDefault(f => f.Id == Looks.Weapon);
+                if (weapon != null) BuildGallery(weapon);
+                RealisticNote();
+                return;
+            }
             _kit.Text(_controls, "creator.presets", "field-label");
             VisualElement cards = _kit.Box(_controls, "cards");
             foreach (LookPreset preset in Library.Presets)
@@ -245,6 +254,32 @@ namespace Aetherforge.Presentation
         }
 
         private void ApplyPreset(Appearance look) => _editor.Replace(look);
+
+        private void BuildGallery(LookField field)
+        {
+            VisualElement header = _kit.Box(_controls, "field-header");
+            _kit.Text(header, field.LabelKey, "field-label");
+            Label chosen = _kit.Raw(header, string.Empty, "field-value");
+            VisualElement grid = _kit.Box(_controls, "gallery");
+            foreach (LookOption option in field.Options)
+            {
+                Button card = _kit.Button(grid, option.LabelKey, () => Choose(field, option), "gallery-card");
+                card.name = field.Id + "=" + option.Id;
+                if (option.Thumbnail != null)
+                {
+                    VisualElement picture = _kit.Box(card, "gallery-picture");
+                    picture.style.backgroundImage = new StyleBackground(option.Thumbnail);
+                    picture.pickingMode = PickingMode.Ignore;
+                    picture.SendToBack();
+                }
+                _refresh.Add(() =>
+                {
+                    bool selected = _editor.Current.Entries.Any(e => e.Key == field.Id && e.Value == option.Id);
+                    card.EnableInClassList("selected", selected);
+                    if (selected) chosen.text = _kit[option.LabelKey];
+                });
+            }
+        }
 
         private void RealisticNote() => _kit.Text(_controls, "creator.realistic_note", "note").name = "realistic-note";
 

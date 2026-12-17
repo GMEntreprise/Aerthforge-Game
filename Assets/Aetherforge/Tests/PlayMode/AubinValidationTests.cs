@@ -72,6 +72,16 @@ namespace Aetherforge.Tests
             a.Play("Locomotion", 0);
         }
 
+        private static float PosedTop(SkinnedMeshRenderer part)
+        {
+            var baked = new Mesh();
+            part.BakeMesh(baked, true);
+            float top = float.MinValue;
+            foreach (Vector3 v in baked.vertices) top = Mathf.Max(top, part.transform.TransformPoint(v).y);
+            UnityEngine.Object.Destroy(baked);
+            return top;
+        }
+
         [UnityTest, Timeout(180000)]
         public IEnumerator AubinIsAHumanoidOf183cmWithHisFeetOnTheGround([ValueSource(nameof(Candidates))] string name)
         {
@@ -80,8 +90,10 @@ namespace Aetherforge.Tests
             Assert.That(aubin.isHuman && aubin.avatar.isValid, name + " maps to Unity's humanoid");
             yield return new WaitForSeconds(1f);
             // V2's separate pieces keep generous skinned bounds: its height is read on the hair; Tripo is one body.
+            // The posed body itself (17/12): its skinned vertices in the rest clip, not the renderer's bounds, which keep the
+            // margin of the bind pose (the V3 body read 1.96 m by its bounds and stands 1.80 m).
             SkinnedMeshRenderer[] parts = aubin.GetComponentsInChildren<SkinnedMeshRenderer>();
-            float top = (parts.Any(r => r.name.Contains("short02")) ? parts.Where(r => r.name.Contains("short02")) : parts).Max(r => r.bounds.max.y);
+            float top = (parts.Any(r => r.name.Contains("short02")) ? parts.Where(r => r.name.Contains("short02")) : parts).Max(PosedTop);
             Debug.Log("AUBIN " + name + " top " + top);
             Assert.That(top, Is.InRange(1.78f, 1.9f), "About 1.83 m standing, hair included");
             float foot = Mathf.Min(aubin.GetBoneTransform(HumanBodyBones.LeftFoot).position.y, aubin.GetBoneTransform(HumanBodyBones.RightFoot).position.y);

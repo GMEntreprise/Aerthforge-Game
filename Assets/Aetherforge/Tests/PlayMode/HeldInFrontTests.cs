@@ -88,8 +88,8 @@ namespace Aetherforge.Tests
                     Vector3 inward = Vector3.ProjectOnPlane(bounds.center - hand, Vector3.up).normalized;
                     worstPalm = Mathf.Min(worstPalm, Vector3.Dot(Palm(Body, right), inward));
                 }
-                Vector3 crown = Body.GetBoneTransform(HumanBodyBones.Head).up;
-                worstBow = Mathf.Max(worstBow, Mathf.Atan2(Vector3.Dot(crown, Motor.transform.forward), Vector3.Dot(crown, Vector3.up)) * Mathf.Rad2Deg);
+                // The face's drop from the eyes and the neck (PostureIdleTests.HeadDrop), not the head bone's own axis.
+                worstBow = Mathf.Max(worstBow, PostureIdleTests.HeadDrop(Body));
             }
             Debug.Log("HELD crate " + crate.name + ": palms towards it " + worstPalm.ToString("F2") + ", head bowed " + worstBow.ToString("F0") + " deg");
             Assert.That(worstPalm, Is.GreaterThan(0.5f), "Both palms face the crate's sides (" + worstPalm.ToString("F2") + ")");

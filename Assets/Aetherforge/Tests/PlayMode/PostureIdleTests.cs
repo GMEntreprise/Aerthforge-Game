@@ -14,6 +14,69 @@ namespace Aetherforge.Tests
     {
         private Animator Body => Motor.GetComponentInChildren<Aetherforge.Character.CharacterView>().Body.Animator;
 
+        /// <summary>
+        /// How far the face points below the horizon, in degrees (17/12, Aubin V3). The face's forward is made from the
+        /// line between the eyes and the neck-to-head line, not from the head bone's own axis, which differs from rig to
+        /// rig (the V3 rig read 51° bowed with the head upright). That line leans forward by build on every rig, so the
+        /// same measure taken on the body's own rest skeleton (the model's stored pose, head straight) is the zero.
+        /// </summary>
+        internal static float HeadDrop(Animator body) => FaceDrop(body.transform, body) - RestDrop(body);
+
+        private static readonly System.Collections.Generic.Dictionary<Avatar, float> Rest = new System.Collections.Generic.Dictionary<Avatar, float>();
+
+        private static float RestDrop(Animator body)
+        {
+            if (Rest.TryGetValue(body.avatar, out float zero)) return zero;
+            // A copy that never runs (instantiated under an inactive parent): its bones keep the stored pose.
+            var holder = new GameObject("RestPose");
+            holder.SetActive(false);
+            GameObject copy = Object.Instantiate(body.gameObject, holder.transform);
+            copy.transform.SetPositionAndRotation(body.transform.position, body.transform.rotation);
+            zero = FaceDrop(copy.transform, body);
+            Object.Destroy(holder);
+            Rest[body.avatar] = zero;
+            return zero;
+        }
+
+        /// <summary>The drop of the face of the skeleton under <paramref name="root"/>, its bones found by the body's mapping.</summary>
+        private static float FaceDrop(Transform root, Animator body)
+        {
+            Transform Bone(HumanBodyBones bone) => Find(root, body.GetBoneTransform(bone).name);
+            Vector3 across = (Bone(HumanBodyBones.RightEye).position - Bone(HumanBodyBones.LeftEye).position).normalized;
+            Vector3 up = Vector3.ProjectOnPlane(Bone(HumanBodyBones.Head).position - Bone(HumanBodyBones.Neck).position, across).normalized;
+            Vector3 face = Vector3.Cross(across, up).normalized;
+            return -Mathf.Asin(Mathf.Clamp(face.y, -1f, 1f)) * Mathf.Rad2Deg;
+        }
+
+        private static Transform Find(Transform root, string name)
+        {
+            if (root.name == name) return root;
+            foreach (Transform child in root)
+            {
+                Transform found = Find(child, name);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheHeadMeasureSeesARealBow()
+        {
+            yield return StandAt(0f, -9.5f, 0f);
+            yield return Seconds(1f);
+            Animator body = Body;
+            float upright = HeadDrop(body);
+            // A bow forced on the skeleton, the animation stopped: 50° forward about the shoulders' axis.
+            body.enabled = false;
+            Transform neck = body.GetBoneTransform(HumanBodyBones.Neck);
+            Vector3 shoulders = (body.GetBoneTransform(HumanBodyBones.RightUpperArm).position - body.GetBoneTransform(HumanBodyBones.LeftUpperArm).position).normalized;
+            neck.rotation = Quaternion.AngleAxis(50f, shoulders) * neck.rotation;
+            float bowed = HeadDrop(body);
+            body.enabled = true;
+            Assert.That(bowed - upright, Is.EqualTo(50f).Within(8f), $"A 50° bow reads as one (upright {upright:F0}°, bowed {bowed:F0}°)");
+            Assert.That(bowed, Is.GreaterThan(15f), "and fails the rest threshold");
+        }
+
         private static float Knee(Animator body, bool left)
         {
             Vector3 hip = body.GetBoneTransform(left ? HumanBodyBones.LeftUpperLeg : HumanBodyBones.RightUpperLeg).position;
@@ -56,11 +119,7 @@ namespace Aetherforge.Tests
                 if (t < 1.5f) continue;
                 Animator body = Body;
                 Transform frame = Motor.transform;
-                // The head bone's own axis, towards the top of the skull: tilted forward when he looks down. (The neck-to-head
-                // line leans 15-23 deg on this rig whatever the clip: it measured the skeleton, not the gaze.)
-                Vector3 crown = body.GetBoneTransform(HumanBodyBones.Head).up;
-                float drop = Mathf.Atan2(Vector3.Dot(crown, frame.forward), Vector3.Dot(crown, Vector3.up)) * Mathf.Rad2Deg;
-                worstDrop = Mathf.Max(worstDrop, drop);
+                worstDrop = Mathf.Max(worstDrop, HeadDrop(body));
                 Vector3 hips = body.GetBoneTransform(HumanBodyBones.Hips).position;
                 Vector3 l = body.GetBoneTransform(HumanBodyBones.LeftHand).position, r = body.GetBoneTransform(HumanBodyBones.RightHand).position;
                 closest = Mathf.Min(closest, Vector3.Distance(l, r));
@@ -115,8 +174,7 @@ namespace Aetherforge.Tests
             {
                 yield return null;
                 if (t < 1.5f) continue;
-                Vector3 crown = Body.GetBoneTransform(HumanBodyBones.Head).up;
-                worst = Mathf.Max(worst, Mathf.Atan2(Vector3.Dot(crown, Motor.transform.forward), Vector3.Dot(crown, Vector3.up)) * Mathf.Rad2Deg);
+                worst = Mathf.Max(worst, HeadDrop(Body));
                 Vector3 spine = Body.GetBoneTransform(HumanBodyBones.Neck).position - Body.GetBoneTransform(HumanBodyBones.Hips).position;
                 chest = Mathf.Max(chest, Vector3.Angle(spine, Vector3.up));
             }

@@ -178,6 +178,10 @@ namespace Aetherforge.Character
         private void OnBodyChanged(CharacterBody body) => _placement = body.GetComponent<BodyPlacement>();
         private void OnJumped() => Animator.SetTrigger(Jump);
 
+        private static readonly int Swimming = Animator.StringToHash("Swimming");
+        private bool _hasSwimming;
+        private RuntimeAnimatorController _checkedController;
+
         private void Update()
         {
             if (_view.Body == null || Time.deltaTime <= 0f) return;
@@ -189,6 +193,13 @@ namespace Aetherforge.Character
             Animator.SetFloat(Crouch, _motor.Crouch);
             Animator.SetFloat(VerticalVelocity, _motor.VerticalVelocity);
             Animator.SetBool(Grounded, _motor.IsGrounded);
+            // Aubin V3 (17/12): swimming at the surface or under water plays his own swim clip.
+            if (Animator.runtimeAnimatorController != _checkedController)
+            {
+                _checkedController = Animator.runtimeAnimatorController;
+                _hasSwimming = System.Array.Exists(Animator.parameters, p => p.nameHash == Swimming);
+            }
+            if (_hasSwimming) Animator.SetBool(Swimming, _motor.Swim.IsSwimming);
 
             // Shorter legs step faster; a long sprint leaves the character breathing hard for a moment.
             _effort = Mathf.MoveTowards(_effort, _motor.Speed > _motor.Settings.RunSpeed + 0.5f ? 1f : 0f, Time.deltaTime * (_motor.Speed > 5f ? 0.25f : 0.2f));

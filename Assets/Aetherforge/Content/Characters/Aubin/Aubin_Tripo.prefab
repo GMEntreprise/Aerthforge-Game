@@ -48,10 +48,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -582020251868377, guid: 63b06b40680ff4220a1888dfc3945c95, type: 3}
-      propertyPath: m_SkinnedMotionVectors
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 63b06b40680ff4220a1888dfc3945c95, type: 3}
       propertyPath: m_Name
       value: Aubin_Tripo
@@ -59,13 +55,17 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: 63b06b40680ff4220a1888dfc3945c95, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: a1cc759272caf4a1a9e8fde61ee036d6, type: 2}
+      objectReference: {fileID: 22100000, guid: 46f1c82352e574e5da2abe87cede2936, type: 2}
     - target: {fileID: 5866666021909216657, guid: 63b06b40680ff4220a1888dfc3945c95, type: 3}
       propertyPath: m_CullingMode
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 63b06b40680ff4220a1888dfc3945c95, type: 3}
       propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8051749877986165433, guid: 63b06b40680ff4220a1888dfc3945c95, type: 3}
+      propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

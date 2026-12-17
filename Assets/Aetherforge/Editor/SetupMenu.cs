@@ -12,11 +12,16 @@ namespace Aetherforge.EditorTools
             ModelImport.ConfigureTextures();
             TripoProps.Configure();
             AnimalImport.Configure();
+            AubinBuilder.ImportTripo();
             MaterialLibrary.Build();
             ModelImport.ConfigureModels();
             ModelImport.ConfigureMixamo();
             AudioSetup.Configure();
             ContentSetup.Configure();
+            AubinBuilder.Build();
+            TripoCharacters.Build();
+            CharacterModels.AddModelField();
+            CharacterModels.AddWeaponField();
             AssetDatabase.SaveAssets();
             Debug.Log("AETHERFORGE configuration ready");
         }

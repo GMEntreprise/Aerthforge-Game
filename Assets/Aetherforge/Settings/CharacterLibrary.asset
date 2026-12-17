@@ -22,45 +22,59 @@ MonoBehaviour:
     - Id: porcelain
       LabelKey: skin.tone.porcelain
       Colour: {r: 0.8784314, g: 0.7176471, b: 0.6117647, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ivory
       LabelKey: skin.tone.ivory
       Colour: {r: 0.827451, g: 0.64705884, b: 0.52156866, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: rose
       LabelKey: skin.tone.rose
       Colour: {r: 0.7882353, g: 0.5647059, b: 0.4745098, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: sand
       LabelKey: skin.tone.sand
       Colour: {r: 0.74509805, g: 0.56078434, b: 0.41568628, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: wheat
       LabelKey: skin.tone.wheat
       Colour: {r: 0.6627451, g: 0.4627451, b: 0.32156864, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: honey
       LabelKey: skin.tone.honey
       Colour: {r: 0.6509804, g: 0.43137255, b: 0.25882354, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: olive
       LabelKey: skin.tone.olive
       Colour: {r: 0.5764706, g: 0.4392157, b: 0.2901961, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: amber
       LabelKey: skin.tone.amber
       Colour: {r: 0.56078434, g: 0.3529412, b: 0.20784314, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: copper
       LabelKey: skin.tone.copper
       Colour: {r: 0.49411765, g: 0.2901961, b: 0.18039216, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: chestnut
       LabelKey: skin.tone.chestnut
       Colour: {r: 0.41960785, g: 0.2509804, b: 0.16078432, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: cocoa
       LabelKey: skin.tone.cocoa
       Colour: {r: 0.34117648, g: 0.2, b: 0.12941177, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: umber
       LabelKey: skin.tone.umber
       Colour: {r: 0.27450982, g: 0.16078432, b: 0.10980392, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ebony
       LabelKey: skin.tone.ebony
       Colour: {r: 0.20784314, g: 0.1254902, b: 0.09803922, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: night
       LabelKey: skin.tone.night
       Colour: {r: 0.15294118, g: 0.09411765, b: 0.08235294, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: skin.marks
     LabelKey: skin.marks
@@ -71,18 +85,23 @@ MonoBehaviour:
     - Id: none
       LabelKey: skin.marks.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: freckles
       LabelKey: skin.marks.freckles
       Colour: {r: 0.5411765, g: 0.2901961, b: 0.16470589, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: scar
       LabelKey: skin.marks.scar
       Colour: {r: 0.7882353, g: 0.5411765, b: 0.47058824, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: star
       LabelKey: skin.marks.star
       Colour: {r: 0.9098039, g: 0.8235294, b: 0.5411765, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: stripes
       LabelKey: skin.marks.stripes
       Colour: {r: 0.30980393, g: 0.6509804, b: 0.78431374, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: face.shape
     LabelKey: face.shape
@@ -93,21 +112,27 @@ MonoBehaviour:
     - Id: natural
       LabelKey: face.shape.natural
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: soft
       LabelKey: face.shape.soft
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: angular
       LabelKey: face.shape.angular
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: slender
       LabelKey: face.shape.slender
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: broad
       LabelKey: face.shape.broad
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: marked
       LabelKey: face.shape.marked
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: face.brows
     LabelKey: face.brows
@@ -118,18 +143,23 @@ MonoBehaviour:
     - Id: natural
       LabelKey: face.brows.natural
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: thick
       LabelKey: face.brows.thick
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: thin
       LabelKey: face.brows.thin
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: arched
       LabelKey: face.brows.arched
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: straight
       LabelKey: face.brows.straight
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: face.jaw
     LabelKey: face.jaw
@@ -182,18 +212,23 @@ MonoBehaviour:
     - Id: none
       LabelKey: face.beard.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: full
       LabelKey: face.beard.full
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: goatee
       LabelKey: face.beard.goatee
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: moustache
       LabelKey: face.beard.moustache
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: stubble
       LabelKey: face.beard.stubble
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: hair.style
     LabelKey: hair.style
@@ -204,30 +239,39 @@ MonoBehaviour:
     - Id: short
       LabelKey: hair.style.short
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: medium
       LabelKey: hair.style.medium
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: wavy
       LabelKey: hair.style.wavy
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: curly
       LabelKey: hair.style.curly
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: long
       LabelKey: hair.style.long
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ponytail
       LabelKey: hair.style.ponytail
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: buns
       LabelKey: hair.style.buns
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: shaved
       LabelKey: hair.style.shaved
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: bald
       LabelKey: hair.style.bald
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: hair.colour
     LabelKey: hair.colour
@@ -238,39 +282,51 @@ MonoBehaviour:
     - Id: ink
       LabelKey: hair.colour.ink
       Colour: {r: 0.13333334, g: 0.11764706, b: 0.13333334, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: brown
       LabelKey: hair.colour.brown
       Colour: {r: 0.2901961, g: 0.1882353, b: 0.13725491, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: chestnut
       LabelKey: hair.colour.chestnut
       Colour: {r: 0.41960785, g: 0.27450982, b: 0.1882353, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: hazel
       LabelKey: hair.colour.hazel
       Colour: {r: 0.5411765, g: 0.38431373, b: 0.25882354, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: auburn
       LabelKey: hair.colour.auburn
       Colour: {r: 0.4862745, g: 0.22745098, b: 0.13333334, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: copper
       LabelKey: hair.colour.copper
       Colour: {r: 0.6901961, g: 0.34509805, b: 0.17254902, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: honey
       LabelKey: hair.colour.honey
       Colour: {r: 0.7254902, g: 0.5411765, b: 0.30588236, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: wheat
       LabelKey: hair.colour.wheat
       Colour: {r: 0.8392157, g: 0.70980394, b: 0.4862745, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ash
       LabelKey: hair.colour.ash
       Colour: {r: 0.5529412, g: 0.52156866, b: 0.4862745, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: silver
       LabelKey: hair.colour.silver
       Colour: {r: 0.7882353, g: 0.8, b: 0.8235294, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: mist
       LabelKey: hair.colour.mist
       Colour: {r: 0.36862746, g: 0.4862745, b: 0.61960787, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: moss
       LabelKey: hair.colour.moss
       Colour: {r: 0.37254903, g: 0.4509804, b: 0.3137255, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: eyes.colour
     LabelKey: eyes.colour
@@ -281,33 +337,43 @@ MonoBehaviour:
     - Id: brown
       LabelKey: eyes.colour.brown
       Colour: {r: 0.5411765, g: 0.3137255, b: 0.13333334, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: hazel
       LabelKey: eyes.colour.hazel
       Colour: {r: 0.6627451, g: 0.47843137, b: 0.22745098, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: amber
       LabelKey: eyes.colour.amber
       Colour: {r: 0.8392157, g: 0.5686275, b: 0.16862746, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: green
       LabelKey: eyes.colour.green
       Colour: {r: 0.37254903, g: 0.6039216, b: 0.33333334, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: sage
       LabelKey: eyes.colour.sage
       Colour: {r: 0.56078434, g: 0.654902, b: 0.4862745, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: blue
       LabelKey: eyes.colour.blue
       Colour: {r: 0.30980393, g: 0.56078434, b: 0.79607844, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ice
       LabelKey: eyes.colour.ice
       Colour: {r: 0.64705884, g: 0.79607844, b: 0.8784314, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: grey
       LabelKey: eyes.colour.grey
       Colour: {r: 0.54901963, g: 0.59607846, b: 0.6392157, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: violet
       LabelKey: eyes.colour.violet
       Colour: {r: 0.54901963, g: 0.43529412, b: 0.7529412, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: aether
       LabelKey: eyes.colour.aether
       Colour: {r: 0.30980393, g: 0.8156863, b: 0.84705883, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: body.type
     LabelKey: body.type
@@ -318,9 +384,11 @@ MonoBehaviour:
     - Id: broad
       LabelKey: body.type.broad
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: slight
       LabelKey: body.type.slight
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: shape.height
     LabelKey: shape.height
@@ -345,9 +413,11 @@ MonoBehaviour:
     - Id: equipment.torso.apprentice
       LabelKey: equipment.torso.apprentice
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: equipment.torso.artisan
       LabelKey: equipment.torso.artisan
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: dye.torso
     LabelKey: dye.torso
@@ -358,36 +428,47 @@ MonoBehaviour:
     - Id: original
       LabelKey: dye.torso.original
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: midnight
       LabelKey: dye.torso.midnight
       Colour: {r: 0.29803923, g: 0.3882353, b: 0.65882355, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: teal
       LabelKey: dye.torso.teal
       Colour: {r: 0.30980393, g: 0.65882355, b: 0.63529414, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: forest
       LabelKey: dye.torso.forest
       Colour: {r: 0.43529412, g: 0.6392157, b: 0.36078432, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: moss
       LabelKey: dye.torso.moss
       Colour: {r: 0.6392157, g: 0.6392157, b: 0.34509805, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ochre
       LabelKey: dye.torso.ochre
       Colour: {r: 0.8784314, g: 0.627451, b: 0.2509804, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: rust
       LabelKey: dye.torso.rust
       Colour: {r: 0.8, g: 0.41568628, b: 0.23529412, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: burgundy
       LabelKey: dye.torso.burgundy
       Colour: {r: 0.6901961, g: 0.25490198, b: 0.30588236, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: plum
       LabelKey: dye.torso.plum
       Colour: {r: 0.5882353, g: 0.40784314, b: 0.61960787, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: slate
       LabelKey: dye.torso.slate
       Colour: {r: 0.5294118, g: 0.5803922, b: 0.65882355, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ivory
       LabelKey: dye.torso.ivory
       Colour: {r: 0.9372549, g: 0.8862745, b: 0.78431374, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: outfit.legs
     LabelKey: outfit.legs
@@ -398,9 +479,11 @@ MonoBehaviour:
     - Id: equipment.legs.apprentice
       LabelKey: equipment.legs.apprentice
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: equipment.legs.artisan
       LabelKey: equipment.legs.artisan
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: dye.legs
     LabelKey: dye.legs
@@ -411,36 +494,47 @@ MonoBehaviour:
     - Id: original
       LabelKey: dye.legs.original
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: midnight
       LabelKey: dye.legs.midnight
       Colour: {r: 0.29803923, g: 0.3882353, b: 0.65882355, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: teal
       LabelKey: dye.legs.teal
       Colour: {r: 0.30980393, g: 0.65882355, b: 0.63529414, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: forest
       LabelKey: dye.legs.forest
       Colour: {r: 0.43529412, g: 0.6392157, b: 0.36078432, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: moss
       LabelKey: dye.legs.moss
       Colour: {r: 0.6392157, g: 0.6392157, b: 0.34509805, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ochre
       LabelKey: dye.legs.ochre
       Colour: {r: 0.8784314, g: 0.627451, b: 0.2509804, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: rust
       LabelKey: dye.legs.rust
       Colour: {r: 0.8, g: 0.41568628, b: 0.23529412, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: burgundy
       LabelKey: dye.legs.burgundy
       Colour: {r: 0.6901961, g: 0.25490198, b: 0.30588236, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: plum
       LabelKey: dye.legs.plum
       Colour: {r: 0.5882353, g: 0.40784314, b: 0.61960787, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: slate
       LabelKey: dye.legs.slate
       Colour: {r: 0.5294118, g: 0.5803922, b: 0.65882355, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ivory
       LabelKey: dye.legs.ivory
       Colour: {r: 0.9372549, g: 0.8862745, b: 0.78431374, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: outfit.feet
     LabelKey: outfit.feet
@@ -451,12 +545,15 @@ MonoBehaviour:
     - Id: equipment.feet.apprentice
       LabelKey: equipment.feet.apprentice
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: equipment.feet.artisan
       LabelKey: equipment.feet.artisan
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: none
       LabelKey: option.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: dye.feet
     LabelKey: dye.feet
@@ -467,27 +564,35 @@ MonoBehaviour:
     - Id: original
       LabelKey: dye.feet.original
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: tan
       LabelKey: dye.feet.tan
       Colour: {r: 0.74509805, g: 0.5411765, b: 0.33333334, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: chestnut
       LabelKey: dye.feet.chestnut
       Colour: {r: 0.5411765, g: 0.32156864, b: 0.2, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: dark
       LabelKey: dye.feet.dark
       Colour: {r: 0.36078432, g: 0.2509804, b: 0.1882353, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: black
       LabelKey: dye.feet.black
       Colour: {r: 0.27058825, g: 0.25490198, b: 0.2901961, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: grey
       LabelKey: dye.feet.grey
       Colour: {r: 0.5803922, g: 0.5568628, b: 0.53333336, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: red
       LabelKey: dye.feet.red
       Colour: {r: 0.6039216, g: 0.26666668, b: 0.21960784, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: green
       LabelKey: dye.feet.green
       Colour: {r: 0.42352942, g: 0.5176471, b: 0.40784314, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: outfit.scarf
     LabelKey: outfit.scarf
@@ -498,9 +603,11 @@ MonoBehaviour:
     - Id: equipment.scarf.traveler
       LabelKey: equipment.scarf.traveler
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: none
       LabelKey: option.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: dye.scarf
     LabelKey: dye.scarf
@@ -511,36 +618,47 @@ MonoBehaviour:
     - Id: original
       LabelKey: dye.scarf.original
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: midnight
       LabelKey: dye.scarf.midnight
       Colour: {r: 0.29803923, g: 0.3882353, b: 0.65882355, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: teal
       LabelKey: dye.scarf.teal
       Colour: {r: 0.30980393, g: 0.65882355, b: 0.63529414, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: forest
       LabelKey: dye.scarf.forest
       Colour: {r: 0.43529412, g: 0.6392157, b: 0.36078432, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: moss
       LabelKey: dye.scarf.moss
       Colour: {r: 0.6392157, g: 0.6392157, b: 0.34509805, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ochre
       LabelKey: dye.scarf.ochre
       Colour: {r: 0.8784314, g: 0.627451, b: 0.2509804, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: rust
       LabelKey: dye.scarf.rust
       Colour: {r: 0.8, g: 0.41568628, b: 0.23529412, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: burgundy
       LabelKey: dye.scarf.burgundy
       Colour: {r: 0.6901961, g: 0.25490198, b: 0.30588236, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: plum
       LabelKey: dye.scarf.plum
       Colour: {r: 0.5882353, g: 0.40784314, b: 0.61960787, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: slate
       LabelKey: dye.scarf.slate
       Colour: {r: 0.5294118, g: 0.5803922, b: 0.65882355, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: ivory
       LabelKey: dye.scarf.ivory
       Colour: {r: 0.9372549, g: 0.8862745, b: 0.78431374, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: outfit.hands
     LabelKey: outfit.hands
@@ -551,15 +669,19 @@ MonoBehaviour:
     - Id: equipment.hands.artisan
       LabelKey: equipment.hands.artisan
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: equipment.hands.mitts
       LabelKey: equipment.hands.mitts
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: equipment.hands.bracers
       LabelKey: equipment.hands.bracers
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: none
       LabelKey: option.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: outfit.head
     LabelKey: outfit.head
@@ -570,9 +692,11 @@ MonoBehaviour:
     - Id: equipment.head.hood
       LabelKey: equipment.head.hood
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: none
       LabelKey: option.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     Range: {x: 0, y: 0, z: 0}
   - Id: outfit.back
     LabelKey: outfit.back
@@ -583,9 +707,77 @@ MonoBehaviour:
     - Id: equipment.back.satchel
       LabelKey: equipment.back.satchel
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
     - Id: none
       LabelKey: option.none
       Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: body.model
+    LabelKey: look.model
+    Category: 0
+    Control: 0
+    Default: aubin
+    Options:
+    - Id: aubin
+      LabelKey: look.model.aubin
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: c6563e4076d7a4c7cbe92aade4a10db6, type: 3}
+    - Id: assassin
+      LabelKey: look.model.assassin
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 47858867efb4343069c47f3f326ba82d, type: 3}
+    - Id: elderly_man
+      LabelKey: look.model.elderly_man
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 3ee5e6399814f40888a1da6a5fbb3269, type: 3}
+    Range: {x: 0, y: 0, z: 0}
+  - Id: start.weapon
+    LabelKey: look.weapon
+    Category: 0
+    Control: 0
+    Default: none
+    Options:
+    - Id: none
+      LabelKey: look.weapon.none
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 0}
+    - Id: longsword
+      LabelKey: look.weapon.longsword
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 0a368fdd029364871a526106a05244a2, type: 3}
+    - Id: short_sword
+      LabelKey: look.weapon.short_sword
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 7b0e4cc3bb6d64d869288e9f6d52fbbc, type: 3}
+    - Id: dagger
+      LabelKey: look.weapon.dagger
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 6610cea79dd994ea0930602639e60d05, type: 3}
+    - Id: axe
+      LabelKey: look.weapon.axe
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 88e4eeb89539a4230a686290783cce08, type: 3}
+    - Id: spear
+      LabelKey: look.weapon.spear
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 015f3b40ec87c4ec9ad5ca5258355d61, type: 3}
+    - Id: longbow
+      LabelKey: look.weapon.longbow
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 7028003f91e184209801c7fde3f0fb7a, type: 3}
+    - Id: recurve_bow
+      LabelKey: look.weapon.recurve_bow
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: e98ea885618d54370a25e022376bd40c, type: 3}
+    - Id: round_shield
+      LabelKey: look.weapon.round_shield
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 2c2982d0802404edcbee7341b11d9541, type: 3}
+    - Id: kite_shield
+      LabelKey: look.weapon.kite_shield
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 614343d5cacad4114b7469dca68237a1, type: 3}
     Range: {x: 0, y: 0, z: 0}
   _presets:
   - LabelKey: preset.brumeval

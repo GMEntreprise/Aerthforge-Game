@@ -82,8 +82,10 @@ namespace Aetherforge.Tests
             {
                 string[] prints = field.Options.Select(option =>
                 {
-                    Title.Stage.Open(CharacterLook.StartingOutfit(basis.With(field.Id, option.Id)), realistic: false);   // as the creator shows it
-                    return Fingerprint();
+                    // As the creator shows it: the character and weapon choices (17/12) belong to the realistic view.
+                    bool realistic = field.Id == Looks.Model || field.Id == Looks.Weapon;
+                    Title.Stage.Open(CharacterLook.StartingOutfit(basis.With(field.Id, option.Id)), realistic);
+                    return Fingerprint() + "|" + Object.FindAnyObjectByType<PreviewWeapon>()?.Held;
                 }).ToArray();
                 Assert.That(prints.Distinct().Count(), Is.EqualTo(prints.Length), "Two options of " + field.Id + " look the same");
             }

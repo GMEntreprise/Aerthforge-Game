@@ -1419,6 +1419,38 @@ MonoBehaviour:
     Text: Pet the dog
   - Key: animal.cat.pet
     Text: Stroke the cat
+  - Key: look.model
+    Text: Character
+  - Key: look.model.aubin
+    Text: Aubin
+  - Key: look.model.assassin
+    Text: The shadow
+  - Key: look.model.black_blacksmith
+    Text: The blacksmith
+  - Key: look.model.elderly_man
+    Text: The elder
+  - Key: look.weapon
+    Text: Starting weapon
+  - Key: look.weapon.none
+    Text: Bare hands
+  - Key: look.weapon.longsword
+    Text: Longsword
+  - Key: look.weapon.short_sword
+    Text: Short sword
+  - Key: look.weapon.dagger
+    Text: Dagger
+  - Key: look.weapon.axe
+    Text: Axe
+  - Key: look.weapon.spear
+    Text: Spear
+  - Key: look.weapon.longbow
+    Text: Longbow
+  - Key: look.weapon.recurve_bow
+    Text: Recurve bow
+  - Key: look.weapon.round_shield
+    Text: Round shield
+  - Key: look.weapon.kite_shield
+    Text: Bethel kite shield
   - Key: settings.BellVolume
     Text: Bell volume
   - Key: life.inn.musician.name

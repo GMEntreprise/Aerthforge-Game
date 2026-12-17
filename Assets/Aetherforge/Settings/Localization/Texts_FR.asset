@@ -1417,6 +1417,38 @@ MonoBehaviour:
     Text: Caresser le chien
   - Key: animal.cat.pet
     Text: Caresser le chat
+  - Key: look.model
+    Text: Personnage
+  - Key: look.model.aubin
+    Text: Aubin
+  - Key: look.model.assassin
+    Text: L'ombre
+  - Key: look.model.black_blacksmith
+    Text: Le forgeron
+  - Key: look.model.elderly_man
+    Text: L'ancien
+  - Key: look.weapon
+    Text: "Arme de d\xE9part"
+  - Key: look.weapon.none
+    Text: Mains nues
+  - Key: look.weapon.longsword
+    Text: "\xC9p\xE9e longue"
+  - Key: look.weapon.short_sword
+    Text: "\xC9p\xE9e courte"
+  - Key: look.weapon.dagger
+    Text: Dague
+  - Key: look.weapon.axe
+    Text: Hache
+  - Key: look.weapon.spear
+    Text: Lance
+  - Key: look.weapon.longbow
+    Text: Arc long
+  - Key: look.weapon.recurve_bow
+    Text: "Arc recourb\xE9"
+  - Key: look.weapon.round_shield
+    Text: Bouclier rond
+  - Key: look.weapon.kite_shield
+    Text: "\xC9cu de B\xE9thel"
   - Key: settings.BellVolume
     Text: Volume des cloches
   - Key: life.inn.musician.name
