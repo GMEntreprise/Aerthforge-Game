@@ -138,13 +138,29 @@ namespace Aetherforge.Character
             }
         }
 
+        /// <summary>
+        /// The point looked at, brought within a natural pitch of the eyes: 15° down to 20° up. He may turn his head
+        /// towards something at his feet, not stare down at it (17/12 13.53: head bowed 36°, PostureIdleTests).
+        /// </summary>
+        private Vector3 Comfortable(Vector3 point)
+        {
+            Transform head = _animator.GetBoneTransform(HumanBodyBones.Head);
+            if (head == null) return point;
+            Vector3 to = point - head.position;
+            Vector3 flat = Vector3.ProjectOnPlane(to, Vector3.up);
+            float distance = Mathf.Max(flat.magnitude, 0.5f);
+            float pitch = Mathf.Clamp(Mathf.Atan2(to.y, distance) * Mathf.Rad2Deg, -15f, 20f);
+            Vector3 along = flat.sqrMagnitude > 1e-4f ? flat.normalized : transform.forward;
+            return head.position + along * distance + Vector3.up * (Mathf.Tan(pitch * Mathf.Deg2Rad) * distance);
+        }
+
         private void Gaze()
         {
             _gaze = Mathf.MoveTowards(_gaze, GazeTarget.HasValue ? 1f : 0f, Time.deltaTime * 2.2f);
             if (GazeTarget.HasValue) _gazePoint = _gaze < 0.02f ? GazeTarget.Value : Vector3.Lerp(_gazePoint, GazeTarget.Value, 1f - Mathf.Exp(-Time.deltaTime * 6f));
             float eased = _gaze * _gaze * (3f - 2f * _gaze);
             _animator.SetLookAtWeight(eased, HeadOnlyGaze ? 0f : Mathf.Max(0.12f, LookBody), 0.75f, 0f, 0.62f);
-            if (_gaze > 0f) _animator.SetLookAtPosition(_gazePoint);
+            if (_gaze > 0f) _animator.SetLookAtPosition(Comfortable(_gazePoint));
         }
 
         private float SoleHeight(int foot) => (foot == 0 ? _animator.leftFeetBottomHeight : _animator.rightFeetBottomHeight) * transform.lossyScale.y;

@@ -198,9 +198,11 @@ namespace Aetherforge.EditorTools
         internal static void AddHandsAndBreath()
         {
             var controller = Paths.Require<AnimatorController>(Animator);
-            if (controller.parameters.Any(p => p.name == "GripLeft")) return;
             Paths.EnsureFolder(Paths.Player + "/Clips");
             // Stretched: 1 straight, -1 closed. Relaxed hands curl a little more towards the little finger.
+            // Kept close to the realistic Aubin's sculpted hand (fingers nearly straight, HandRestProbe: 0.3 / 0.6 / 0.8):
+            // curled further (17/12), its fused, loosely weighted fingers crumpled into lumps. Relaxed, curled hands
+            // need rebuilt hands (Documentation/Personnaliser/PLAN.md).
             var relaxed = new Dictionary<string, (float one, float two, float three, float spread)>
             {
                 ["Thumb"] = (0.3f, 0.25f, 0.2f, 0f), ["Index"] = (0.35f, 0.3f, 0.3f, 0.1f), ["Middle"] = (0.25f, 0.2f, 0.25f, 0f),
@@ -236,6 +238,16 @@ namespace Aetherforge.EditorTools
                 return mask;
             }
 
+            // The poses are rewritten on every build; the layers are made once.
+            if (controller.parameters.Any(p => p.name == "GripLeft"))
+            {
+                foreach (string side in new[] { "Left", "Right" })
+                {
+                    Pose("Hand_Relaxed_" + side, side, relaxed);
+                    Pose("Hand_Grip_" + side, side, grip);
+                }
+                return;
+            }
             foreach (string side in new[] { "Left", "Right" })
             {
                 string parameter = "Grip" + side;
@@ -351,11 +363,12 @@ namespace Aetherforge.EditorTools
         }
 
         /// <summary>
-        /// The relaxed standing pose (phase 2.8.3; the old idle spread the feet 54 cm apart). Neutral_Idle since 17/12:
-        /// Breathing_Idle held the hands 18 cm in front of the hips, Neutral_Idle 5 cm, the head level in both
-        /// (measured on the real Aubin, RestClipDiagnostic; PostureIdleTests).
+        /// The relaxed standing pose. Idle_17 ("Standing Idle") since 17/12, chosen among twelve Mixamo idles measured on
+        /// the real Aubin against Unreal's rest (hands 27-28 cm from the mid-plane, 51 cm below the shoulders): hands
+        /// 31 / 28 cm and 48 / 48 cm, elbows softly bent (170 / 166°), head level (2°). Neutral_Idle held one arm out
+        /// (34 / 27 cm) and Breathing_Idle the hands in front of the hips (RestClipDiagnostic).
         /// </summary>
-        public const string RestClip = "Neutral_Idle";
+        public const string RestClip = "Idle_17";
 
         /// <summary>Upgrades the standing rest of the locomotion tree in place, for the player and every resident.</summary>
         private static void AddRelaxedIdle()

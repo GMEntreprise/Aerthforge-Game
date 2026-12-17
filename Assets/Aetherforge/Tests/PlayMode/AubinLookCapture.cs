@@ -30,6 +30,15 @@ namespace Aetherforge.Tests
                 yield return Seconds(1f);
                 yield return camera.Shoot(name);
             }
+            // Beside something lying on the ground (17/12 13.53: head bowed, hunched), from the front.
+            Interaction.ResourcePickup pickup = Object.FindObjectsByType<Interaction.ResourcePickup>(FindObjectsSortMode.None)
+                .OrderBy(p => (p.transform.position - Motor.transform.position).sqrMagnitude).First();
+            Vector3 near = pickup.transform.position - Vector3.forward * 1.1f + Vector3.right * 0.4f;
+            yield return StandAt(near.x, near.z, 0f);
+            Look(180f, 6f);
+            yield return Seconds(2f);
+            yield return camera.Shoot("08_pres_objet_au_sol");
+
             // Carrying a stool (the 17/12 report: behind his back), seen from the side and the front.
             Interaction.WorldObject stool = Object.FindObjectsByType<Interaction.WorldObject>(FindObjectsInactive.Exclude)
                 .Where(o => o.Kind == Domain.World.ObjectKind.Movable && o.transform.position.y > -1f && o.GetComponentInChildren<Interaction.Seat>() != null)
