@@ -1,0 +1,939 @@
+[
+ {
+  "index": 1,
+  "file": "039837c2-b030-4e62-b7d6-64ce729493e2.glb",
+  "category": "hair",
+  "identification": "Coiffure courte ondulée (buste)",
+  "sha256": "07367132929266664dce36f95a58dd3f90828eaa1ae9d11beafa781d33bed686",
+  "size_m": [
+   0.644,
+   0.55,
+   0.987
+  ],
+  "triangles": 1407137,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 2,
+  "file": "'1aefec6e-6625-485c-bd7e-fd1e53fb72ae (1)'.glb",
+  "category": "hood",
+  "identification": "Capuche bleu nuit",
+  "sha256": null,
+  "size_m": null,
+  "triangles": null,
+  "rigged": null,
+  "status": "à intégrer"
+ },
+ {
+  "index": 3,
+  "file": "1aefec6e-6625-485c-bd7e-fd1e53fb72ae.glb",
+  "category": "hair",
+  "identification": "Coiffure bouclée (buste)",
+  "sha256": "dd5bd6d4e160a77e3399dd55157690884b5bbe9c52e19daec4459ea7ad5ae9b0",
+  "size_m": [
+   0.627,
+   1.0,
+   0.942
+  ],
+  "triangles": 1995552,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 4,
+  "file": "2e152b09-0245-4af3-9bf7-96941f36990e.glb",
+  "category": "hair",
+  "identification": "Coiffure bouclée + barbe (buste, proche d'Aubin)",
+  "sha256": "aed4916e7fb8a45a6fe42fd7e169b3aeb710bfcf4422420eaf3cc7cd6e4d9767",
+  "size_m": [
+   0.734,
+   0.78,
+   0.998
+  ],
+  "triangles": 1928434,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 5,
+  "file": "2ec74967-5cb1-4eb5-91da-ef3eb68f0c02.glb",
+  "category": "character",
+  "identification": "Personnage complet (à confirmer)",
+  "sha256": "62abf3313908794177d99894c4ecf9333791d438570f02a25d17772d8bb3ec0a",
+  "size_m": [
+   0.651,
+   0.562,
+   0.996
+  ],
+  "triangles": 1438408,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 6,
+  "file": "3b5d4abe-8d45-422f-89f0-a585a8f19d4b.glb",
+  "category": "hair",
+  "identification": "Rasée (buste)",
+  "sha256": "b319a38fec98e4ced9f27399bea8c1ecfeb90719721329daa75d16c9bb9d85a3",
+  "size_m": [
+   0.322,
+   0.627,
+   0.999
+  ],
+  "triangles": 1125458,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 7,
+  "file": "3d4b9197-4503-40cc-9ecb-65ac58195ade.glb",
+  "category": "hair",
+  "identification": "Longue tressée, féminine (buste)",
+  "sha256": "c0b285aa8a005406345c51f7f71e8cbe943a59412be9107bc92b06d8abbfea65",
+  "size_m": [
+   0.776,
+   0.499,
+   0.999
+  ],
+  "triangles": 1440298,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 8,
+  "file": "4a5d4175-5e69-4917-a764-c084c44cbfd4.glb",
+  "category": "base_body",
+  "identification": "Corps de base en sous-vêtements gris (à confirmer : carrure)",
+  "sha256": "fe7124cc7999a7f9bb813572fed02161564e892efc5b6295af45d85238f74eb9",
+  "size_m": [
+   0.852,
+   0.807,
+   0.991
+  ],
+  "triangles": 1844693,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 9,
+  "file": "4c3f0766-3bc1-4dc9-8b9f-7976e53a0709.glb",
+  "category": "hair",
+  "identification": "Bouclée avec capuche sur les épaules (buste)",
+  "sha256": "d916b1ed8dcc129bb56825b3538c17aa107aac67abc9b7fced0e6fb11ea258d4",
+  "size_m": [
+   0.212,
+   0.599,
+   0.996
+  ],
+  "triangles": 606444,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 10,
+  "file": "4c5a2f4b-593f-4f8d-9ae0-654c2d3183f1.glb",
+  "category": "scarf",
+  "identification": "Écharpe écrue / grise",
+  "sha256": "4cca95fc59eb587be87cf05f2826ad29577568febf2d40734f13fb1a344ba4cc",
+  "size_m": [
+   0.689,
+   0.998,
+   0.997
+  ],
+  "triangles": 1990299,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 11,
+  "file": "'4c793b73-c95e-4b69-8609-ed11270f06dc (1)'.glb",
+  "category": "legs",
+  "identification": "Pantalon",
+  "sha256": null,
+  "size_m": null,
+  "triangles": null,
+  "rigged": null,
+  "status": "à intégrer"
+ },
+ {
+  "index": 12,
+  "file": "5a766f21-ec80-4f4e-bef6-d8fca2936197.glb",
+  "category": "hair",
+  "identification": "Afro, vue de dos (buste)",
+  "sha256": "22c90f50188c574517cd62d9642e0a2ebe235fa31ddc11a319045804f0755193",
+  "size_m": [
+   1.0,
+   0.672,
+   0.693
+  ],
+  "triangles": 1609418,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 13,
+  "file": "6bfd8b75-a12f-4b37-9b7e-9df542a502b0.glb",
+  "category": "hair",
+  "identification": "Chignon féminin (buste)",
+  "sha256": "c9e39564c168769a5992711ca9ece6b797abac4d4bc5478c4b432fa1af99d06f",
+  "size_m": [
+   0.285,
+   0.455,
+   0.997
+  ],
+  "triangles": 1537600,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 14,
+  "file": "6cb22c98-e13a-4f5e-bbe6-c912fb021b1c.glb",
+  "category": "back",
+  "identification": "Sacoche en cuir",
+  "sha256": "d539bd67ae8d96c456da4fe90c7c156a177431104859069a31636b8430a4a129",
+  "size_m": [
+   0.87,
+   0.815,
+   0.998
+  ],
+  "triangles": 1952810,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 15,
+  "file": "6e57c7f1-28b0-4183-9412-d29bd0d1cf36.glb",
+  "category": "feet",
+  "identification": "Bottine en cuir (une chaussure)",
+  "sha256": "126fca0de696b46ee682cf622a4b6f56648cda69fac9f30ea12a8fab42ded035",
+  "size_m": [
+   0.732,
+   0.662,
+   0.986
+  ],
+  "triangles": 1842399,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 16,
+  "file": "7bb29e6b-2944-453d-b4d2-bec892bc21fb.glb",
+  "category": "character",
+  "identification": "Personnage complet tressé",
+  "sha256": "a2e598ec91eeed24b3e357d9a05e3d38ba85ed43b9fb5e10a82a4bd7f166df70",
+  "size_m": [
+   0.594,
+   1.0,
+   0.969
+  ],
+  "triangles": 1998878,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 17,
+  "file": "8f137e75-e77e-4bfd-bc22-d3a0acd7391d.glb",
+  "category": "hood",
+  "identification": "Capuche bleu nuit (variante)",
+  "sha256": "aab177bbc7218c9efe83b8bdb943a9c643fba8b8fd97ca6a5aaddcd428688ad8",
+  "size_m": [
+   0.95,
+   1.0,
+   0.698
+  ],
+  "triangles": 1997704,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 18,
+  "file": "8fc7e4e6-d1ed-478f-8815-a88cec3ed9a8.glb",
+  "category": "arms",
+  "identification": "Brassard lacé",
+  "sha256": "25d2f397456e5add2b9b0ef25f033958fdebc28cc84923810d0debd5a8bf101b",
+  "size_m": [
+   0.23,
+   0.544,
+   1.0
+  ],
+  "triangles": 652042,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 19,
+  "file": "9d84dcbd-b5b6-4ecc-9c9b-6ce6fc250055.glb",
+  "category": "hair",
+  "identification": "Afro court (buste)",
+  "sha256": "eb4fb98bae6b471b3af333e97eaaab15caa48aba2639044bee523afb7686472a",
+  "size_m": [
+   0.655,
+   0.999,
+   0.898
+  ],
+  "triangles": 1995782,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 20,
+  "file": "15ad1360-c1dd-4ff9-95f0-e703d6109993.glb",
+  "category": "hair",
+  "identification": "Carré féminin (buste)",
+  "sha256": "089d6b1f93e2261f93989ef2a3c7a1b8065377ad13bba899628263f242a662c5",
+  "size_m": [
+   0.68,
+   1.0,
+   0.76
+  ],
+  "triangles": 1996090,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 21,
+  "file": "17a22a87-5513-476f-9403-1b0e3350efc5.glb",
+  "category": "hair",
+  "identification": "Tresses attachées, vue de dos (buste)",
+  "sha256": "b1ded40c8cbcc6a7b3b82d971f27ae76e05c6011262dd3eab1d66561a0e2ce62",
+  "size_m": [
+   0.82,
+   0.876,
+   0.994
+  ],
+  "triangles": 1983566,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 22,
+  "file": "29bccb28-6cdd-432c-b1d3-e731217cb5d6.glb",
+  "category": "character",
+  "identification": "Personnage féminin complet",
+  "sha256": "72e08b7ce467abb476611da64db673fe9d687a6ffffe85ef686976ad0976fc42",
+  "size_m": [
+   0.77,
+   0.703,
+   0.986
+  ],
+  "triangles": 1845140,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 23,
+  "file": "33ab70d5-6a13-47dd-bbc7-5162cbebcb3b.glb",
+  "category": "hair",
+  "identification": "Mi-longue ondulée (buste)",
+  "sha256": "19a7328f91c1623325843f7d4365214ab7b706d5712d44d2fe548e0fee4290fd",
+  "size_m": [
+   0.622,
+   0.879,
+   0.997
+  ],
+  "triangles": 1958940,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 24,
+  "file": "45db8ddc-460e-4e06-a0ce-0a85bae57356.glb",
+  "category": "arms",
+  "identification": "Manchette / brassard (à confirmer)",
+  "sha256": "b429983158ca11c8569f55a0669510f66754718592ba76e0162a5497378c1cb3",
+  "size_m": [
+   0.216,
+   0.508,
+   1.0
+  ],
+  "triangles": 749949,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 25,
+  "file": "49ae73a9-718c-4cc9-8b37-386862c235bc.glb",
+  "category": "base_body",
+  "identification": "Corps de base en sous-vêtements gris",
+  "sha256": "5edf040d2e86b1cbfab740b6092a655ad57623315cc3140627fedf603d48c8e9",
+  "size_m": [
+   0.734,
+   0.644,
+   0.995
+  ],
+  "triangles": 1725162,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 26,
+  "file": "56bc2737-9ae1-4dac-9c2a-35f0a3f88e56.glb",
+  "category": "legs",
+  "identification": "Pantalon sombre",
+  "sha256": "948b8380a7e7698c6d2eaee6aac083bcd41d0377620c2dc018abed6d6be30800",
+  "size_m": [
+   0.811,
+   1.0,
+   0.468
+  ],
+  "triangles": 1993585,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 27,
+  "file": "58bc6169-d559-4c9a-a097-55b942644bad.glb",
+  "category": "hood",
+  "identification": "Capuche brune",
+  "sha256": "0e265c3b1f1d8592ddfae20df98a9c1f2d89472c673d63dfe8ee312942f839ac",
+  "size_m": [
+   0.172,
+   0.5,
+   0.997
+  ],
+  "triangles": 469552,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 28,
+  "file": "63ce19da-1aef-40ea-9c62-b4929b123086.glb",
+  "category": "base_body",
+  "identification": "Corps torse nu (à confirmer)",
+  "sha256": "448601e6601738919e4c2f28e6897793fa6f1c69bd4b11420ae45e5704d6f4c5",
+  "size_m": [
+   0.323,
+   0.438,
+   0.998
+  ],
+  "triangles": 1629490,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 29,
+  "file": "68ee8a3f-bba6-4bdb-af5d-6c29bf2068e3.glb",
+  "category": "character",
+  "identification": "Personnage encapuchonné (Veille de nuit ?)",
+  "sha256": "93fac3ad6baa7ccc49432c8270f19a71e62b2bdae8a3c4675865e14e337d90f6",
+  "size_m": [
+   0.676,
+   1.0,
+   0.909
+  ],
+  "triangles": 1934530,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 30,
+  "file": "84e815cb-5f37-41d0-8da9-30badf16dd00.glb",
+  "category": "hair",
+  "identification": "Queue de cheval, côtés rasés (buste)",
+  "sha256": "84ac9e1dcc7aeeaf54917e2ea83f7dc4777e194a84d29b3a9011ff2ad725b899",
+  "size_m": [
+   0.165,
+   0.626,
+   0.997
+  ],
+  "triangles": 543160,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 31,
+  "file": "86e0cdf6-c3b2-4a22-a395-a595ffac7e6b.glb",
+  "category": "unknown",
+  "identification": "À identifier",
+  "sha256": "1734b99c3e637135dbb5c80955f56a1c6d0adf1a202895935b4b0785bc3dd3d5",
+  "size_m": [
+   0.208,
+   0.598,
+   1.0
+  ],
+  "triangles": 699554,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 32,
+  "file": "92a72695-1216-4dcd-a8c4-a752774619ec.glb",
+  "category": "unknown",
+  "identification": "À identifier",
+  "sha256": "1513b6534d289a80e9110a51d8b5b7e1599a79a5fbd9c272075ec46232bd8eb2",
+  "size_m": [
+   0.829,
+   0.525,
+   0.991
+  ],
+  "triangles": 1902554,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 33,
+  "file": "201d3b38-1522-446c-8597-ebb7a8b3416b.glb",
+  "category": "hands",
+  "identification": "Gant de cuir",
+  "sha256": "2bc7c4eaf6a942497a2737c5a0fdb340b12801985d132eb3b547d3333192b477",
+  "size_m": [
+   0.494,
+   1.0,
+   0.797
+  ],
+  "triangles": 1560250,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 34,
+  "file": "291c0c62-f08b-43e9-947d-9eaf660b9a6b.glb",
+  "category": "hair",
+  "identification": "Queue de cheval (buste)",
+  "sha256": "0c22f0502b33100fc27a8214e3952942332a42254783662c63c45689973c95f9",
+  "size_m": [
+   0.657,
+   0.522,
+   0.988
+  ],
+  "triangles": 1462421,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 35,
+  "file": "299b118d-ef4f-4ebe-9099-7b9e15a6507c.glb",
+  "category": "back",
+  "identification": "Sac à dos",
+  "sha256": "46ac405261a1d8323659edb5b8bda706332a51220a68a504ce112cfb4062b21e",
+  "size_m": [
+   0.812,
+   0.936,
+   1.0
+  ],
+  "triangles": 1986992,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 36,
+  "file": "336ad856-ea46-482f-a465-06b528397001.glb",
+  "category": "hair",
+  "identification": "Boucles féminines (buste)",
+  "sha256": "621ba0fe8cb682fbd1473fef5498826dc2a71389a5378fa8c8681a0612f6707a",
+  "size_m": [
+   0.841,
+   1.0,
+   0.997
+  ],
+  "triangles": 1982396,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 37,
+  "file": "370da02a-a0a2-49c0-8511-e102fdaff356.glb",
+  "category": "character",
+  "identification": "Personnage féminin en robe",
+  "sha256": "99d843e187d5343cae7458b922bc5cabc2c22f9bfbffee382b4b3ab74f31ed59",
+  "size_m": [
+   0.269,
+   0.497,
+   1.0
+  ],
+  "triangles": 880386,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 38,
+  "file": "738ae528-10f4-426c-8b56-cbe89355cbf2.glb",
+  "category": "hair",
+  "identification": "Afro, vue de dos (buste)",
+  "sha256": "28946a32eb6fdc7cf42855a5b23ab77d04826ccf47a37d34d2da5b27f89d34f8",
+  "size_m": [
+   0.681,
+   0.737,
+   0.99
+  ],
+  "triangles": 1815617,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 39,
+  "file": "907ed810-f2ed-4c5d-b9b5-54607379c43f.glb",
+  "category": "hair",
+  "identification": "Sans cheveux (buste)",
+  "sha256": "6077182eefc1af512e3fef8ae07e915a85afdf067ec1c68e6ea01828cdbf952f",
+  "size_m": [
+   0.81,
+   0.656,
+   0.999
+  ],
+  "triangles": 1673072,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 40,
+  "file": "1098fa65-894b-4cd3-b360-78c4baaa09ca.glb",
+  "category": "hair",
+  "identification": "Boucles courtes féminines (buste)",
+  "sha256": "4d3389f05cb5c32eefcc4166cb0ba7de7c225c90462cb633dcec2efbed1c5dcf",
+  "size_m": [
+   0.753,
+   0.673,
+   1.0
+  ],
+  "triangles": 1785225,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 41,
+  "file": "4280d491-918a-4ae2-89c5-d805c92db660.glb",
+  "category": "hair",
+  "identification": "Tresses, côtés rasés (buste)",
+  "sha256": "a6821ced40841d0b60f9b08a659c01590436a423d8e2070a7ac09f5a42f44d76",
+  "size_m": [
+   0.716,
+   0.852,
+   0.999
+  ],
+  "triangles": 1869535,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 42,
+  "file": "46815e90-16cb-4c8f-91cd-41842e5bbcfb.glb",
+  "category": "back",
+  "identification": "Sacoche noire",
+  "sha256": "59fa903fc7f825dcf0ae9ed1b238c09fda87e2c8c35d9b5114d6262aa8870094",
+  "size_m": [
+   0.516,
+   1.0,
+   0.919
+  ],
+  "triangles": 1991982,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 43,
+  "file": "63139a22-9f4d-4a8e-8582-079cbd5db999.glb",
+  "category": "back",
+  "identification": "Sacoche verte",
+  "sha256": "827cf06c1ad088307e7dd4146e817ed3634d3d85baf693052030adeea4b3f017",
+  "size_m": [
+   0.576,
+   0.852,
+   1.0
+  ],
+  "triangles": 1986180,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 44,
+  "file": "385317df-c9b4-47f2-829b-b3b4b134a9e6.glb",
+  "category": "feet",
+  "identification": "Chaussure basse à boucle (Bottines d'atelier ?)",
+  "sha256": "5c9c3d79346fce0c7246b6edd5efdffe8e516b09be297fadb7210f89f14daeb3",
+  "size_m": [
+   1.0,
+   0.934,
+   0.433
+  ],
+  "triangles": 1991185,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 45,
+  "file": "406124fe-c76a-4076-a5bb-2ef78291c6f0.glb",
+  "category": "base_body",
+  "identification": "Corps de base gris (variante)",
+  "sha256": "a1d3ba06af2cf7ec2dacf3fb2182f5c892cd35f01f35fb17defbc1ea8ce326d9",
+  "size_m": [
+   0.228,
+   0.688,
+   0.997
+  ],
+  "triangles": 734328,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 46,
+  "file": "776261bc-d962-4d1f-b5c4-faf9c9cf5b4d.glb",
+  "category": "character",
+  "identification": "Personnage en tunique",
+  "sha256": "414a7c3c472766c05396318f237ef5e6461bc64bec7a4e9f16d3ee91e7070d3c",
+  "size_m": [
+   0.261,
+   0.571,
+   0.998
+  ],
+  "triangles": 895854,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 47,
+  "file": "797721b2-dc35-459e-8d1e-6dfeaa1c22d5.glb",
+  "category": "scarf",
+  "identification": "Écharpe bleue (Béthel ?)",
+  "sha256": "5d0cfd74eb8de19541ab6eb85fedd8f597967a4c910ee5fcb04167ff2742057b",
+  "size_m": [
+   0.529,
+   0.754,
+   1.0
+  ],
+  "triangles": 1534420,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 48,
+  "file": "16527288-b6c4-439c-afc7-865a61d7365e.glb",
+  "category": "hair",
+  "identification": "Tresses + capuche (buste, de dos)",
+  "sha256": "9e2ffc5ad5f5f940fc0b928a543d67c4d43980de0e3bea9a1fdac0ed8f416333",
+  "size_m": [
+   0.999,
+   0.743,
+   0.93
+  ],
+  "triangles": 1991008,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 49,
+  "file": "ac66eab2-050b-4e77-80ac-b7f784cf168e.glb",
+  "category": "arms",
+  "identification": "Brassard de cuir (à confirmer)",
+  "sha256": "d40f35346d7b04beccec39de33f4cd4af709a72d0a629fdb3c41291ff29919f9",
+  "size_m": [
+   0.317,
+   1.0,
+   0.602
+  ],
+  "triangles": 1745335,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 50,
+  "file": "ac826356-fadc-4dcc-b2cd-9b98ad26bf36.glb",
+  "category": "character",
+  "identification": "Personnage en armure, cheveux gris",
+  "sha256": "6998340314d17693bf1bde056c6e3609ea0c74b0d0d7c653d4cd619e96cef0e2",
+  "size_m": [
+   0.228,
+   0.561,
+   1.0
+  ],
+  "triangles": 804510,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 51,
+  "file": "b8459add-0176-4e7e-b239-206c437bb68c.glb",
+  "category": "hair",
+  "identification": "Ondulée bouclée (buste)",
+  "sha256": "ba26ff7f8280412b5117639d3b9ffb71fb937680d381e9218abefaf0faec1081",
+  "size_m": [
+   0.774,
+   0.715,
+   0.993
+  ],
+  "triangles": 1951004,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 52,
+  "file": "ba560943-e048-4147-abaa-87e38327a0fa.glb",
+  "category": "feet",
+  "identification": "Botte fourrée",
+  "sha256": "b5ef3c86008c03e7651577a2362c5bc5913290380dff722d4710029ec498be59",
+  "size_m": [
+   0.904,
+   0.981,
+   0.976
+  ],
+  "triangles": 1970554,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 53,
+  "file": "befcd456-7b73-4683-8a03-37f12f63c824.glb",
+  "category": "base_body",
+  "identification": "Corps de base gris (variante)",
+  "sha256": "e87a904f8cd5e750a6715ae3701177cc3dfc99704e585d58eb218cc9ee5b6023",
+  "size_m": [
+   0.2,
+   0.58,
+   0.994
+  ],
+  "triangles": 524036,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 54,
+  "file": "cacc1c12-c55e-4ff1-a901-4e5195f66b6b.glb",
+  "category": "base_body",
+  "identification": "Corps torse nu (variante)",
+  "sha256": "e967a5412c73ad185f26147270716448066f956752af7a2677ed4f28b4753b74",
+  "size_m": [
+   0.19,
+   0.579,
+   0.998
+  ],
+  "triangles": 520444,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 55,
+  "file": "ce796e80-609d-45d4-bccc-43b4bb0c769a.glb",
+  "category": "hands",
+  "identification": "Mitaine / gant (à confirmer)",
+  "sha256": "5862c4185895a6c34e2d4badc86bb53af3a98de3e307b573b33ff5b67f98731c",
+  "size_m": [
+   0.324,
+   0.999,
+   0.786
+  ],
+  "triangles": 1997028,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 56,
+  "file": "d5ed2fe7-f56e-4353-b39f-a0e2ed4e3a35.glb",
+  "category": "feet",
+  "identification": "Botte haute à revers (Bottes de l'apprenti ?)",
+  "sha256": "19eaa1f71de0623e901111cb14ce7e5f1b1bd701f08771706764514a067454f8",
+  "size_m": [
+   0.784,
+   1.0,
+   0.887
+  ],
+  "triangles": 1993330,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 57,
+  "file": "d35e7c3e-3d31-4765-82d2-6249088c3161.glb",
+  "category": "character",
+  "identification": "Personnage (à confirmer)",
+  "sha256": "bec98a61478cabda90dbfd152ca9921c03bc1f9fa995efc1f7eb72169aee3b22",
+  "size_m": [
+   0.226,
+   0.554,
+   0.998
+  ],
+  "triangles": 645509,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 58,
+  "file": "e0da2835-bde0-4e87-96f1-fd96f8e44e27.glb",
+  "category": "scarf",
+  "identification": "Écharpe rouille (du voyageur ?)",
+  "sha256": "a10c7a2306840eb325709235b92d71a8bf7620c83cbe1150860dfb2206164681",
+  "size_m": [
+   0.443,
+   0.548,
+   1.0
+  ],
+  "triangles": 1041164,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 59,
+  "file": "f25ae76a-c9c2-4182-89be-963fd5667206.glb",
+  "category": "hair",
+  "identification": "Longue ondulée (buste)",
+  "sha256": "7f58e25ac6d32a4da8b456c89fcb1e82118340d2053c63ce9fc7448194a7caab",
+  "size_m": [
+   0.809,
+   0.816,
+   0.993
+  ],
+  "triangles": 1858208,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 60,
+  "file": "f3238a13-e23f-4680-8ee7-549039dee236.glb",
+  "category": "hair",
+  "identification": "Courte (buste)",
+  "sha256": "551b318be25e7030f62b452a5b42a1d9c572a150896f7325c228c2481ad6ecd0",
+  "size_m": [
+   0.747,
+   0.574,
+   0.998
+  ],
+  "triangles": 1573558,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 61,
+  "file": "fc8bb8be-f9ed-440c-9e4b-366d363e3284.glb",
+  "category": "legs",
+  "identification": "Pantalon",
+  "sha256": "faff4c0e225b326d482e0b77af562ff458873c09e1776331e502fa09bf30c606",
+  "size_m": [
+   0.317,
+   0.462,
+   0.998
+  ],
+  "triangles": 1705606,
+  "rigged": false,
+  "status": "à intégrer"
+ },
+ {
+  "index": 62,
+  "file": "fcd77f57-0c1a-4e99-8e35-f7f1144bcc7f.glb",
+  "category": "character",
+  "identification": "Personnage féminin",
+  "sha256": "7cbade79aea66be5396c12022bbdf1a67e9de8c91da6e4333084fd3fa05a177a",
+  "size_m": [
+   0.204,
+   0.477,
+   0.999
+  ],
+  "triangles": 720910,
+  "rigged": false,
+  "status": "référence (personnage complet fusionné)"
+ },
+ {
+  "index": 63,
+  "file": "ff18e8cb-6608-4359-958e-907224c3f373.glb",
+  "category": "base_body",
+  "identification": "Corps de base gris (variante)",
+  "sha256": "dffd4b333886853345ce03c8d17222da2b82f4d5fa1eba84db182d128e912b61",
+  "size_m": [
+   0.198,
+   0.587,
+   0.999
+  ],
+  "triangles": 541282,
+  "rigged": false,
+  "status": "à intégrer"
+ }
+]
