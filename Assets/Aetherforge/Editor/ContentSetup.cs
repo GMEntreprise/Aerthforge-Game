@@ -350,8 +350,12 @@ namespace Aetherforge.EditorTools
             EditorUtility.SetDirty(controller);
         }
 
-        /// <summary>The relaxed standing pose (phase 2.8.3); the old idle spread the feet 54 cm apart (PostureIdleTests).</summary>
-        public const string RestClip = "Breathing_Idle";
+        /// <summary>
+        /// The relaxed standing pose (phase 2.8.3; the old idle spread the feet 54 cm apart). Neutral_Idle since 17/12:
+        /// Breathing_Idle held the hands 18 cm in front of the hips, Neutral_Idle 5 cm, the head level in both
+        /// (measured on the real Aubin, RestClipDiagnostic; PostureIdleTests).
+        /// </summary>
+        public const string RestClip = "Neutral_Idle";
 
         /// <summary>Upgrades the standing rest of the locomotion tree in place, for the player and every resident.</summary>
         private static void AddRelaxedIdle()

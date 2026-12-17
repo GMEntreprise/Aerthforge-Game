@@ -43,6 +43,63 @@ namespace Aetherforge.Tests
             Assert.That(bentest, Is.GreaterThan(148f), "Knees no more bent than the old body (148°) (" + bentest.ToString("F0") + "°)");
         }
     
+        [UnityTest, Timeout(60000)]
+        public IEnumerator AtRestHeLooksAheadWithHisHandsDownBesideHisThighs()
+        {
+            // 17/12 (captures 11.30, 11.58): head down towards the ground and the hands joined in front of the belly.
+            yield return StandAt(0f, -9.5f, 5f);
+            float worstDrop = 0f, closest = 10f, mostForward = -10f, narrowest = 10f;
+            for (float t = 0f; t < 5f; t += 1f / 60f)
+            {
+                yield return null;
+                if (t < 1.5f) continue;
+                Animator body = Body;
+                Transform frame = Motor.transform;
+                // The head bone's own axis, towards the top of the skull: tilted forward when he looks down. (The neck-to-head
+                // line leans 15-23 deg on this rig whatever the clip: it measured the skeleton, not the gaze.)
+                Vector3 crown = body.GetBoneTransform(HumanBodyBones.Head).up;
+                float drop = Mathf.Atan2(Vector3.Dot(crown, frame.forward), Vector3.Dot(crown, Vector3.up)) * Mathf.Rad2Deg;
+                worstDrop = Mathf.Max(worstDrop, drop);
+                Vector3 hips = body.GetBoneTransform(HumanBodyBones.Hips).position;
+                Vector3 l = body.GetBoneTransform(HumanBodyBones.LeftHand).position, r = body.GetBoneTransform(HumanBodyBones.RightHand).position;
+                closest = Mathf.Min(closest, Vector3.Distance(l, r));
+                mostForward = Mathf.Max(mostForward, Mathf.Max(Vector3.Dot(l - hips, frame.forward), Vector3.Dot(r - hips, frame.forward)));
+                narrowest = Mathf.Min(narrowest, Mathf.Min(Mathf.Abs(Vector3.Dot(l - hips, frame.right)), Mathf.Abs(Vector3.Dot(r - hips, frame.right))));
+            }
+            Debug.Log("POSTURE head bowed " + worstDrop.ToString("F1") + " deg, hands " + closest.ToString("F2") + " m apart, " + mostForward.ToString("F2")
+                + " m ahead of the hips, " + narrowest.ToString("F2") + " m from the mid-plane");
+            Assert.That(worstDrop, Is.LessThan(15f), "He looks ahead, not at the ground (head bowed " + worstDrop.ToString("F0") + "°)");
+            Assert.That(closest, Is.GreaterThan(0.35f), "Hands apart, not joined (" + closest.ToString("F2") + " m)");
+            Assert.That(mostForward, Is.LessThan(0.12f), "Hands beside the thighs, not in front of the belly (" + mostForward.ToString("F2") + " m ahead)");
+            Assert.That(narrowest, Is.GreaterThan(0.15f), "Hands at the sides (" + narrowest.ToString("F2") + " m from the mid-plane)");
+        }
+
+        /// <summary>Where the chest faces: perpendicular to the shoulders and the hips (left-handed: right x up = forward).</summary>
+        internal static Vector3 Chest(Animator body)
+        {
+            Vector3 across = body.GetBoneTransform(HumanBodyBones.RightUpperArm).position - body.GetBoneTransform(HumanBodyBones.LeftUpperArm).position
+                + body.GetBoneTransform(HumanBodyBones.RightUpperLeg).position - body.GetBoneTransform(HumanBodyBones.LeftUpperLeg).position;
+            return Vector3.Cross(Vector3.ProjectOnPlane(across, Vector3.up), Vector3.up).normalized;
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator AtRestAndWalkingHisChestFacesWhereHeGoes()
+        {
+            // 17/12: at rest the chest faced backwards (179 deg from the motor) while walking it faced ahead (21 deg):
+            // the Mixamo rest clip kept the original orientation of its files, half a turn from the body's.
+            // Everything aimed in front of the motor (carried stool, fishing rod, camera) ended behind him.
+            yield return StandAt(0f, -9.5f, 5f);
+            yield return Seconds(1.5f);
+            float rest = Vector3.Angle(Chest(Body), Motor.transform.forward);
+            Vector3 start = Motor.transform.position;
+            yield return Hold(1.2f, Keys.wKey);
+            Vector3 moved = Vector3.ProjectOnPlane(Motor.transform.position - start, Vector3.up);
+            float walking = Vector3.Angle(Chest(Body), moved);
+            Debug.Log("FACING chest at rest " + rest.ToString("F0") + " deg from the motor, walking " + walking.ToString("F0") + " deg from the way");
+            Assert.That(rest, Is.LessThan(25f), "At rest he faces the motor's forward (" + rest.ToString("F0") + "°)");
+            Assert.That(walking, Is.LessThan(30f), "Walking he faces where he goes (" + walking.ToString("F0") + "°)");
+        }
+
         [UnityTest, Explicit, Timeout(60000)]
         public IEnumerator DiagnoseKneesWithoutFootPlacement()
         {

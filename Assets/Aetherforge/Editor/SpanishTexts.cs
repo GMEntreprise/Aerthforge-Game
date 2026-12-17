@@ -62,7 +62,7 @@ namespace Aetherforge.EditorTools
             ["creator.name_error.Empty"] = "Elige un nombre.", ["creator.name_error.TooLong"] = "Este nombre es demasiado largo (24 caracteres como máximo).",
             ["creator.name_error.UnsupportedCharacter"] = "Este nombre contiene un carácter no admitido.",
             ["creator.randomize"] = "Aleatorio", ["creator.undo"] = "Deshacer", ["creator.redo"] = "Rehacer", ["creator.reset_all"] = "Restablecer todo", ["creator.reset"] = "Restablecer",
-            ["creator.lock"] = "Conservar al aleatorizar", ["creator.back"] = "Volver", ["creator.start"] = "Comenzar la aventura", ["creator.save"] = "Guardar los cambios",
+            ["creator.lock"] = "Conservar al aleatorizar", ["creator.realistic_note"] = "El nuevo Aubin es de una sola pieza: esta opción volverá cuando su ropa, su pelo y su rostro estén separados.", ["creator.back"] = "Volver", ["creator.start"] = "Comenzar la aventura", ["creator.save"] = "Guardar los cambios",
             ["creator.abandon"] = "¿Descartar los cambios?", ["creator.abandon_yes"] = "Descartar", ["creator.abandon_no"] = "Seguir editando",
             ["option.none"] = "Ninguno",
             ["preview.face"] = "Rostro", ["preview.upper"] = "Busto", ["preview.full"] = "Entero", ["preview.back"] = "Espalda", ["preview.reset"] = "Recentrar",

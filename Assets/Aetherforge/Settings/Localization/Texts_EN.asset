@@ -265,6 +265,8 @@ MonoBehaviour:
     Text: Reset
   - Key: creator.lock
     Text: Keep when randomising
+  - Key: creator.realistic_note
+    Text: 'The new Aubin is a single piece: this option comes back once his clothes, hair and face are separated.'
   - Key: creator.back
     Text: Back
   - Key: creator.start

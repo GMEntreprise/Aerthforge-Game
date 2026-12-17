@@ -265,6 +265,8 @@ MonoBehaviour:
     Text: Restablecer
   - Key: creator.lock
     Text: Conservar al aleatorizar
+  - Key: creator.realistic_note
+    Text: "El nuevo Aubin es de una sola pieza: esta opci\xF3n volver\xE1 cuando su ropa, su pelo y su rostro est\xE9n separados."
   - Key: creator.back
     Text: Volver
   - Key: creator.start
