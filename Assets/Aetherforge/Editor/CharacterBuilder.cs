@@ -11,7 +11,8 @@ namespace Aetherforge.EditorTools
     /// <summary>Assembles the two modular bodies into one dressable character: used by the player, Elwen and the menus.</summary>
     internal static class CharacterBuilder
     {
-        public static CharacterView Build(Transform parent, string name, int layer, bool placement)
+        /// <param name="model">3.1F: a resident wearing one rigged Tripo character (TripoCharacters name) instead of the modular body.</param>
+        public static CharacterView Build(Transform parent, string name, int layer, bool placement, string model = null)
         {
             var view = new GameObject(name).transform;
             view.SetParent(parent, false);
@@ -20,11 +21,13 @@ namespace Aetherforge.EditorTools
             // The player also wears the realistic Aubin (phase 2.8.3C), built from the Tripo generation; so does the
             // mirror of the menus and the book (17/12: they showed the old modular character), the creator choosing.
             bool aubin = layer == ProjectSetup.PlayerLayer || layer == ProjectSetup.PreviewLayer;
-            CharacterBody realistic = aubin && AssetDatabase.LoadAssetAtPath<GameObject>(AubinBuilder.TripoModel) != null
+            CharacterBody realistic = model != null && AssetDatabase.LoadAssetAtPath<GameObject>(TripoCharacters.Model(model)) != null
+                ? Body(view, TripoCharacters.Model(model), "Realistic", layer, placement, modular: false)
+                : aubin && AssetDatabase.LoadAssetAtPath<GameObject>(AubinBuilder.TripoModel) != null
                 ? Body(view, AubinBuilder.TripoModel, "Realistic", layer, placement, modular: false) : null;
             CharacterView built = Wire(view.gameObject.AddComponent<CharacterView>(), ("_library", Paths.Require<CharacterLibrary>(CharacterContent.Library)), ("_broad", broad), ("_slight", slight));
             if (realistic != null) Wire(built, ("_realistic", realistic));
-            if (realistic != null) Models(view, built, layer, placement);
+            if (realistic != null && model == null) Models(view, built, layer, placement);
             Wire(view.gameObject.AddComponent<CharacterFace>(), ("_view", built));
             return built;
         }

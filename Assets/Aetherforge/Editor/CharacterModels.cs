@@ -18,16 +18,16 @@ namespace Aetherforge.EditorTools
     {
         public const string AubinId = "aubin";
 
-        /// <summary>
-        /// Converted but not offered (17/12): the black blacksmith's export is bound in a crouch (his "dig" pose is his
-        /// bind pose), so every clip crumples him. He needs a new Tripo export standing in T or A pose.
-        /// </summary>
-        public static readonly string[] Blocked = { "BlackBlacksmith" };
+        /// <summary>Converted but not offered. Empty since the black blacksmith was re-exported standing (animation-2.0).</summary>
+        public static readonly string[] Blocked = { };
+
+        /// <summary>The user's PNJ folder (animation-2.0/PNJ): Béthel's guards and townsfolk, not offered as player looks.</summary>
+        public static readonly string[] ResidentsOnly = { "GuardKnight", "GuardFemale", "Fisherman", "MiddleAgedMan" };
 
         public static IEnumerable<(string id, string label, string model)> All()
         {
             yield return (AubinId, "look.model.aubin", AubinBuilder.TripoModel);
-            foreach (string name in TripoCharacters.Names.Except(Blocked))
+            foreach (string name in TripoCharacters.Names.Except(Blocked).Except(ResidentsOnly))
                 if (AssetDatabase.LoadAssetAtPath<GameObject>(TripoCharacters.Model(name)) != null)
                     yield return (Id(name), "look.model." + Id(name), TripoCharacters.Model(name));
         }

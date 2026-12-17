@@ -723,14 +723,102 @@ MonoBehaviour:
       LabelKey: look.model.aubin
       Colour: {r: 1, g: 1, b: 1, a: 1}
       Thumbnail: {fileID: 2800000, guid: c6563e4076d7a4c7cbe92aade4a10db6, type: 3}
+    - Id: archer_adventurer
+      LabelKey: look.model.archer_adventurer
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 9594bdbb8d55f48e198a6292947a9c89, type: 3}
+    - Id: archer_female
+      LabelKey: look.model.archer_female
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 2456254a4fb1743e291d7ee5d3171a29, type: 3}
     - Id: assassin
       LabelKey: look.model.assassin
       Colour: {r: 1, g: 1, b: 1, a: 1}
       Thumbnail: {fileID: 2800000, guid: 47858867efb4343069c47f3f326ba82d, type: 3}
+    - Id: athletic_male
+      LabelKey: look.model.athletic_male
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: a613da92eb725400da6a6c960fcba892, type: 3}
+    - Id: athletic_man
+      LabelKey: look.model.athletic_man
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: ef43bbac5f25744eab5a84945998bf06, type: 3}
+    - Id: black_blacksmith
+      LabelKey: look.model.black_blacksmith
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 33cc8b16f0b1e4c348eea7dbc29840fd, type: 3}
     - Id: elderly_man
       LabelKey: look.model.elderly_man
       Colour: {r: 1, g: 1, b: 1, a: 1}
       Thumbnail: {fileID: 2800000, guid: 3ee5e6399814f40888a1da6a5fbb3269, type: 3}
+    - Id: elderly_man2
+      LabelKey: look.model.elderly_man2
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 26b23297e9bdd41cf9690685f2e7e25f, type: 3}
+    - Id: female_adventurer
+      LabelKey: look.model.female_adventurer
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: fda1f19a016974573ba5ea9159f10aed, type: 3}
+    - Id: female_warrior
+      LabelKey: look.model.female_warrior
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: fcc4a2a02b0c64887b4149aa7a2e02ca, type: 3}
+    - Id: hooded_adventurer
+      LabelKey: look.model.hooded_adventurer
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 14c524da955564de681c68d8f770e485, type: 3}
+    - Id: knight_warrior
+      LabelKey: look.model.knight_warrior
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 7d1874a78c8484251bb195707ce62404, type: 3}
+    - Id: male_adventurer
+      LabelKey: look.model.male_adventurer
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: d7e0e7df19b4442eaa9cc0f4633beb93, type: 3}
+    - Id: male_adventurer2
+      LabelKey: look.model.male_adventurer2
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 04c6565c70cfd4809af741c95d8883a4, type: 3}
+    - Id: male_adventurer3
+      LabelKey: look.model.male_adventurer3
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 4a1cb3ac1763b43dcb9b0bcf58780bc6, type: 3}
+    - Id: male_character
+      LabelKey: look.model.male_character
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: ee135d48f12f84577b479db166eb94d1, type: 3}
+    - Id: man_character
+      LabelKey: look.model.man_character
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: cda2c16c254914385bd43a6c352dc921, type: 3}
+    - Id: man_character2
+      LabelKey: look.model.man_character2
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 24ce61c7df46047cba06fe72e8227b8d, type: 3}
+    - Id: man_in_grey
+      LabelKey: look.model.man_in_grey
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: f30e64f23d02c4a0199952aff06fd771, type: 3}
+    - Id: medieval_girl
+      LabelKey: look.model.medieval_girl
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: f636da5fc44c74dd88b17a35fcbc09f7, type: 3}
+    - Id: medieval_male
+      LabelKey: look.model.medieval_male
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: c9d48dd5def414af094b23dd9ea37ca3, type: 3}
+    - Id: medieval_woman
+      LabelKey: look.model.medieval_woman
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: a77291b89e4564ac8b66c475d83e6336, type: 3}
+    - Id: viking_warrior
+      LabelKey: look.model.viking_warrior
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 6189c6cad51974314ba40c6f393a44a8, type: 3}
+    - Id: warrior_character
+      LabelKey: look.model.warrior_character
+      Colour: {r: 1, g: 1, b: 1, a: 1}
+      Thumbnail: {fileID: 2800000, guid: 0f5897600f8e64f049de96605f054967, type: 3}
     Range: {x: 0, y: 0, z: 0}
   - Id: start.weapon
     LabelKey: look.weapon

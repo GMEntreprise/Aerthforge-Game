@@ -1059,6 +1059,18 @@ MonoBehaviour:
     Text: Elian
   - Key: resident.elian.role
     Text: Viajero
+  - Key: resident.aldric.name
+    Text: Aldric
+  - Key: resident.aldric.role
+    Text: Guardia de la puerta
+  - Key: resident.bastien.name
+    Text: "Basti\xE1n"
+  - Key: resident.bastien.role
+    Text: Guardia de la puerta
+  - Key: resident.corentin.name
+    Text: "Corent\xEDn"
+  - Key: resident.corentin.role
+    Text: Pescador
   - Key: resident.neria.name
     Text: "N\xE9ria"
   - Key: resident.neria.role
@@ -1079,6 +1091,12 @@ MonoBehaviour:
     Text: Hablar con Elian
   - Key: resident.neria.talk
     Text: "Hablar con N\xE9ria"
+  - Key: resident.aldric.talk
+    Text: Hablar con Aldric
+  - Key: resident.bastien.talk
+    Text: "Hablar con Basti\xE1n"
+  - Key: resident.corentin.talk
+    Text: "Hablar con Corent\xEDn"
   - Key: resident.mael.reply
     Text: "La madera del puente aguant\xF3 bien este invierno."
   - Key: resident.lina.reply
@@ -1095,6 +1113,12 @@ MonoBehaviour:
     Text: Dicen que este camino lleva al arco antiguo.
   - Key: resident.neria.reply
     Text: La menta silvestre crece cerca del agua.
+  - Key: resident.aldric.reply
+    Text: La puerta se cierra con el toque de queda. No te quedes fuera.
+  - Key: resident.bastien.reply
+    Text: "Los mercaderes llegan por el camino del sur, sobre todo por la ma\xF1ana."
+  - Key: resident.corentin.reply
+    Text: Las truchas suben bajo el puente cuando el agua se enturbia.
   - Key: region.promise.name
     Text: Valle de la Promesa
   - Key: place.bethel.name
@@ -1427,6 +1451,48 @@ MonoBehaviour:
     Text: El herrero
   - Key: look.model.elderly_man
     Text: El anciano
+  - Key: look.model.archer_adventurer
+    Text: El arquero
+  - Key: look.model.archer_female
+    Text: La arquera
+  - Key: look.model.athletic_male
+    Text: El atleta
+  - Key: look.model.athletic_man
+    Text: El luchador
+  - Key: look.model.elderly_man2
+    Text: El sabio
+  - Key: look.model.female_adventurer
+    Text: La aventurera
+  - Key: look.model.female_warrior
+    Text: La guerrera
+  - Key: look.model.hooded_adventurer
+    Text: El viajero encapuchado
+  - Key: look.model.knight_warrior
+    Text: El caballero
+  - Key: look.model.male_adventurer
+    Text: El aventurero
+  - Key: look.model.male_adventurer2
+    Text: El trotamundos
+  - Key: look.model.male_adventurer3
+    Text: El explorador
+  - Key: look.model.male_character
+    Text: El aldeano
+  - Key: look.model.man_character
+    Text: El oficial
+  - Key: look.model.man_character2
+    Text: El buhonero
+  - Key: look.model.man_in_grey
+    Text: El hombre de gris
+  - Key: look.model.medieval_girl
+    Text: La joven
+  - Key: look.model.medieval_male
+    Text: "El burgu\xE9s"
+  - Key: look.model.medieval_woman
+    Text: La dama
+  - Key: look.model.viking_warrior
+    Text: "El norte\xF1o"
+  - Key: look.model.warrior_character
+    Text: El soldado
   - Key: look.weapon
     Text: Arma inicial
   - Key: look.weapon.none

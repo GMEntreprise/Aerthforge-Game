@@ -123,7 +123,7 @@ namespace Aetherforge.EditorTools
             body.radius = 0.3f;
             var weight = elwen.AddComponent<Rigidbody>();
             weight.isKinematic = true;
-            CharacterView view = CharacterBuilder.Build(elwen.transform, "Character", ProjectSetup.InteractableLayer, true);
+            CharacterView view = CharacterBuilder.Build(elwen.transform, "Character", ProjectSetup.InteractableLayer, true, "GuardFemale");
             Vector3[] round = ValleyLayout.GuardianRound.Select(WorldBuilder.OnGround).ToArray();
             Vector3[] views = { new Vector3(-6f, 0f, 27f), new Vector3(8f, 0f, 40f), new Vector3(0f, 0f, 0f) };
             Wire(elwen.AddComponent<BridgeGuardian>(), ("_view", view), ("_player", player), ("_appearance", CharacterContent.Elwen), ("_waypoints", round), ("_views", views),

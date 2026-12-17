@@ -52,22 +52,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BlackBlacksmith
       objectReference: {fileID: 0}
-    - target: {fileID: 3088667073138442651, guid: 5f51d28af2e5642d5be48f8f650f2a13, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.6174987
-      objectReference: {fileID: 0}
-    - target: {fileID: 3088667073138442651, guid: 5f51d28af2e5642d5be48f8f650f2a13, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.16074155
-      objectReference: {fileID: 0}
-    - target: {fileID: 3088667073138442651, guid: 5f51d28af2e5642d5be48f8f650f2a13, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.061495442
-      objectReference: {fileID: 0}
-    - target: {fileID: 3088667073138442651, guid: 5f51d28af2e5642d5be48f8f650f2a13, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.7675127
-      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 5f51d28af2e5642d5be48f8f650f2a13, type: 3}
       propertyPath: m_Controller
       value: 

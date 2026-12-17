@@ -1061,6 +1061,18 @@ MonoBehaviour:
     Text: Elian
   - Key: resident.elian.role
     Text: Traveller
+  - Key: resident.aldric.name
+    Text: Aldric
+  - Key: resident.aldric.role
+    Text: Gate guard
+  - Key: resident.bastien.name
+    Text: Bastien
+  - Key: resident.bastien.role
+    Text: Gate guard
+  - Key: resident.corentin.name
+    Text: Corentin
+  - Key: resident.corentin.role
+    Text: Fisherman
   - Key: resident.neria.name
     Text: "N\xE9ria"
   - Key: resident.neria.role
@@ -1081,6 +1093,12 @@ MonoBehaviour:
     Text: Talk to Elian
   - Key: resident.neria.talk
     Text: "Talk to N\xE9ria"
+  - Key: resident.aldric.talk
+    Text: Talk to Aldric
+  - Key: resident.bastien.talk
+    Text: Talk to Bastien
+  - Key: resident.corentin.talk
+    Text: Talk to Corentin
   - Key: resident.mael.reply
     Text: The bridge timber held up well this winter.
   - Key: resident.lina.reply
@@ -1097,6 +1115,12 @@ MonoBehaviour:
     Text: They say this path leads to the old arch.
   - Key: resident.neria.reply
     Text: Wild mint grows by the water.
+  - Key: resident.aldric.reply
+    Text: The gate shuts at curfew. Don't linger outside.
+  - Key: resident.bastien.reply
+    Text: Merchants come up the south road, mostly in the morning.
+  - Key: resident.corentin.reply
+    Text: The trout come up under the bridge when the water clouds.
   - Key: region.promise.name
     Text: Valley of the Promise
   - Key: place.bethel.name
@@ -1429,6 +1453,48 @@ MonoBehaviour:
     Text: The blacksmith
   - Key: look.model.elderly_man
     Text: The elder
+  - Key: look.model.archer_adventurer
+    Text: The archer
+  - Key: look.model.archer_female
+    Text: The archeress
+  - Key: look.model.athletic_male
+    Text: The athlete
+  - Key: look.model.athletic_man
+    Text: The wrestler
+  - Key: look.model.elderly_man2
+    Text: The sage
+  - Key: look.model.female_adventurer
+    Text: The adventuress
+  - Key: look.model.female_warrior
+    Text: The warrior woman
+  - Key: look.model.hooded_adventurer
+    Text: The hooded traveller
+  - Key: look.model.knight_warrior
+    Text: The knight
+  - Key: look.model.male_adventurer
+    Text: The adventurer
+  - Key: look.model.male_adventurer2
+    Text: The rover
+  - Key: look.model.male_adventurer3
+    Text: The scout
+  - Key: look.model.male_character
+    Text: The villager
+  - Key: look.model.man_character
+    Text: The journeyman
+  - Key: look.model.man_character2
+    Text: The pedlar
+  - Key: look.model.man_in_grey
+    Text: The man in grey
+  - Key: look.model.medieval_girl
+    Text: The young woman
+  - Key: look.model.medieval_male
+    Text: The burgher
+  - Key: look.model.medieval_woman
+    Text: The lady
+  - Key: look.model.viking_warrior
+    Text: The northman
+  - Key: look.model.warrior_character
+    Text: The soldier
   - Key: look.weapon
     Text: Starting weapon
   - Key: look.weapon.none

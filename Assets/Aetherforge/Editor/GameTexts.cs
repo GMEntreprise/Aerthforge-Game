@@ -164,6 +164,9 @@ namespace Aetherforge.EditorTools
             ("resident.tobias.name", "Tobias", "Tobias", "Tobías"), ("resident.tobias.role", "Charpentier", "Carpenter", "Carpintero"),
             ("resident.mira.name", "Mira", "Mira", "Mira"), ("resident.mira.role", "Boulangère", "Baker", "Panadera"),
             ("resident.elian.name", "Elian", "Elian", "Elian"), ("resident.elian.role", "Voyageur", "Traveller", "Viajero"),
+            ("resident.aldric.name", "Aldric", "Aldric", "Aldric"), ("resident.aldric.role", "Garde de la porte", "Gate guard", "Guardia de la puerta"),
+            ("resident.bastien.name", "Bastien", "Bastien", "Bastián"), ("resident.bastien.role", "Garde de la porte", "Gate guard", "Guardia de la puerta"),
+            ("resident.corentin.name", "Corentin", "Corentin", "Corentín"), ("resident.corentin.role", "Pêcheur", "Fisherman", "Pescador"),
             ("resident.neria.name", "Néria", "Néria", "Néria"), ("resident.neria.role", "Herboriste", "Herbalist", "Herbolaria"),
             ("resident.mael.talk", "Parler à Maël", "Talk to Maël", "Hablar con Maël"),
             ("resident.lina.talk", "Parler à Lina", "Talk to Lina", "Hablar con Lina"),
@@ -173,6 +176,9 @@ namespace Aetherforge.EditorTools
             ("resident.mira.talk", "Parler à Mira", "Talk to Mira", "Hablar con Mira"),
             ("resident.elian.talk", "Parler à Elian", "Talk to Elian", "Hablar con Elian"),
             ("resident.neria.talk", "Parler à Néria", "Talk to Néria", "Hablar con Néria"),
+            ("resident.aldric.talk", "Parler à Aldric", "Talk to Aldric", "Hablar con Aldric"),
+            ("resident.bastien.talk", "Parler à Bastien", "Talk to Bastien", "Hablar con Bastián"),
+            ("resident.corentin.talk", "Parler à Corentin", "Talk to Corentin", "Hablar con Corentín"),
             ("resident.mael.reply", "Le bois du pont a bien tenu cet hiver.", "The bridge timber held up well this winter.", "La madera del puente aguantó bien este invierno."),
             ("resident.lina.reply", "Les fleurs bleues préfèrent l'ombre du matin.", "The blue flowers prefer morning shade.", "Las flores azules prefieren la sombra de la mañana."),
             ("resident.orin.reply", "Les pommes viennent du verger en amont.", "The apples come from the orchard upstream.", "Las manzanas vienen del huerto río arriba."),
@@ -180,7 +186,10 @@ namespace Aetherforge.EditorTools
             ("resident.tobias.reply", "Ces planches sèchent depuis le printemps.", "These boards have been drying since spring.", "Estas tablas llevan secándose desde la primavera."),
             ("resident.mira.reply", "La première fournée est pour les lève-tôt.", "The first batch is for early risers.", "La primera hornada es para los madrugadores."),
             ("resident.elian.reply", "Ce sentier rejoint la vieille arche, paraît-il.", "They say this path leads to the old arch.", "Dicen que este camino lleva al arco antiguo."),
-            ("resident.neria.reply", "La menthe sauvage pousse près de l'eau.", "Wild mint grows by the water.", "La menta silvestre crece cerca del agua.")
+            ("resident.neria.reply", "La menthe sauvage pousse près de l'eau.", "Wild mint grows by the water.", "La menta silvestre crece cerca del agua."),
+            ("resident.aldric.reply", "La porte ferme au couvre-feu. Ne traîne pas dehors.", "The gate shuts at curfew. Don't linger outside.", "La puerta se cierra con el toque de queda. No te quedes fuera."),
+            ("resident.bastien.reply", "Les marchands arrivent par la route du sud, surtout le matin.", "Merchants come up the south road, mostly in the morning.", "Los mercaderes llegan por el camino del sur, sobre todo por la mañana."),
+            ("resident.corentin.reply", "Les truites remontent sous le pont quand l'eau se trouble.", "The trout come up under the bridge when the water clouds.", "Las truchas suben bajo el puente cuando el agua se enturbia.")
         };
     }
 }

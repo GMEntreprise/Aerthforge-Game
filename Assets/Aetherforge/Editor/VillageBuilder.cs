@@ -48,7 +48,13 @@ namespace Aetherforge.EditorTools
             new Place("spot.elian.square", 3.5f, -8.5f, 0f, 0f),
             new Place("spot.elian.bridge", 6.2f, 19f, 4f, 26f),
             new Place("spot.neria.bank", -16.5f, 24.6f, -16.5f, 28f),
-            new Place("spot.neria.herbs", -18f, 10.8f, -20f, 12f)
+            new Place("spot.neria.herbs", -18f, 10.8f, -20f, 12f),
+            // 3.1F: the Watchers' Gate is kept from inside, one guard each side of the passage, eyes on the road.
+            new Place("spot.aldric.gate", -4.1f, -15.6f, -4.1f, -26f),
+            new Place("spot.aldric.walk", -6.5f, -13.5f, -0.75f, -19f),
+            new Place("spot.bastien.gate", 2.6f, -15.6f, 2.6f, -26f),
+            new Place("spot.corentin.bank", 14f, 23.4f, 14f, 27.5f),
+            new Place("spot.corentin.nets", 12.2f, 21.8f, 14f, 25f)
         };
 
         private static VillageResident.Step Do(ResidentActivity activity, string spot, float seconds, params float[] via) =>
@@ -65,6 +71,14 @@ namespace Aetherforge.EditorTools
             step.To = 21;
             return step;
         }
+
+        /// <summary>Who wears which of the user's characters (Content/Characters/Tripo): the role decides.</summary>
+        internal static readonly System.Collections.Generic.Dictionary<string, string> ResidentModels = new System.Collections.Generic.Dictionary<string, string>
+        {
+            ["mael"] = "BlackBlacksmith", ["lina"] = "MedievalGirl", ["orin"] = "MiddleAgedMan", ["alba"] = "FemaleAdventurer",
+            ["tobias"] = "ManInGrey", ["mira"] = "MedievalWoman", ["elian"] = "HoodedAdventurer", ["neria"] = "ArcherFemale",
+            ["aldric"] = "GuardKnight", ["bastien"] = "KnightWarrior", ["corentin"] = "Fisherman"
+        };
 
         private static readonly (string id, float x, float z, string home, string[] look, VillageResident.Step[] day)[] Roster =
         {
@@ -91,6 +105,12 @@ namespace Aetherforge.EditorTools
                 new[] { "face.shape=slender", "hair.style=shaved", "skin.tone=amber", "outfit.head=equipment.head.hood", "outfit.back=equipment.back.satchel", "dye.scarf=burgundy" },
                 new[] { Do(ResidentActivity.Observe, "spot.elian.path", 6f), Do(ResidentActivity.Observe, "spot.elian.square", 10f),
                     Do(ResidentActivity.Observe, "spot.elian.bridge", 12f, 9f, -1f, 9.8f, 12f), Do(ResidentActivity.Observe, "spot.elian.square", 6f, 9.8f, 12f, 9f, -1f) }),
+            ("aldric", -4.1f, -15.6f, null, new string[0],
+                new[] { Do(ResidentActivity.Observe, "spot.aldric.gate", 45f), Do(ResidentActivity.Observe, "spot.aldric.walk", 10f) }),
+            ("bastien", 2.6f, -15.6f, null, new string[0],
+                new[] { Do(ResidentActivity.Observe, "spot.bastien.gate", 60f) }),
+            ("corentin", 14f, 23.4f, null, new string[0],
+                new[] { Do(ResidentActivity.Observe, "spot.corentin.bank", 40f), Do(ResidentActivity.Work, "spot.corentin.nets", 15f) }),
             ("neria", -18f, 10.8f, null,
                 new[] { "body.type=slight", "skin.tone=chestnut", "hair.style=curly", "eyes.colour=sage", "dye.torso=moss", "outfit.back=equipment.back.satchel", "hair.colour=ink" },
                 new[] { Do(ResidentActivity.Work, "spot.neria.bank", 14f, -20.5f, 13.5f, -20.5f, 22.5f), Do(ResidentActivity.Work, "spot.neria.herbs", 12f, -20.5f, 22.5f, -20.5f, 13.5f) })
@@ -128,6 +148,7 @@ namespace Aetherforge.EditorTools
             }
 
             var residents = new VillageResident[Roster.Length];
+            // 3.1F: every resident wears one of the user's rigged Tripo characters (animation-2.0), chosen for the role.
             Audio.SoundBank bank = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath);
             for (int i = 0; i < Roster.Length; i++)
             {
@@ -149,7 +170,7 @@ namespace Aetherforge.EditorTools
                 if (r.home != null && !Object.FindObjectsByType<Door>(FindObjectsInactive.Include).Any(d => d.Id == door))
                     throw new System.InvalidOperationException(r.id + " lives behind " + door + ", which does not exist");
                 residents[i] = Wiring.Wire(go.AddComponent<VillageResident>(), ("_id", r.id), ("_nameKey", "resident." + r.id + ".name"),
-                    ("_view", CharacterBuilder.Build(go.transform, "Character", ProjectSetup.InteractableLayer, true)), ("_appearance", r.look),
+                    ("_view", CharacterBuilder.Build(go.transform, "Character", ProjectSetup.InteractableLayer, true, ResidentModels.TryGetValue(r.id, out string model) ? model : null)), ("_appearance", r.look),
                     ("_pace", 0.9f + 0.06f * i), ("_homeDoor", door), ("_voice", voice), ("_nightWatch", r.id == "elian"));
                 // Steps are a struct array: written through the serialized object.
                 var serialized = new UnityEditor.SerializedObject(residents[i]);

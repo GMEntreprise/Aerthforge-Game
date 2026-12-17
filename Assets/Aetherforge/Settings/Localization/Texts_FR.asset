@@ -1059,6 +1059,18 @@ MonoBehaviour:
     Text: Elian
   - Key: resident.elian.role
     Text: Voyageur
+  - Key: resident.aldric.name
+    Text: Aldric
+  - Key: resident.aldric.role
+    Text: Garde de la porte
+  - Key: resident.bastien.name
+    Text: Bastien
+  - Key: resident.bastien.role
+    Text: Garde de la porte
+  - Key: resident.corentin.name
+    Text: Corentin
+  - Key: resident.corentin.role
+    Text: "P\xEAcheur"
   - Key: resident.neria.name
     Text: "N\xE9ria"
   - Key: resident.neria.role
@@ -1079,6 +1091,12 @@ MonoBehaviour:
     Text: "Parler \xE0 Elian"
   - Key: resident.neria.talk
     Text: "Parler \xE0 N\xE9ria"
+  - Key: resident.aldric.talk
+    Text: "Parler \xE0 Aldric"
+  - Key: resident.bastien.talk
+    Text: "Parler \xE0 Bastien"
+  - Key: resident.corentin.talk
+    Text: "Parler \xE0 Corentin"
   - Key: resident.mael.reply
     Text: Le bois du pont a bien tenu cet hiver.
   - Key: resident.lina.reply
@@ -1095,6 +1113,12 @@ MonoBehaviour:
     Text: "Ce sentier rejoint la vieille arche, para\xEEt-il."
   - Key: resident.neria.reply
     Text: "La menthe sauvage pousse pr\xE8s de l'eau."
+  - Key: resident.aldric.reply
+    Text: "La porte ferme au couvre-feu. Ne tra\xEEne pas dehors."
+  - Key: resident.bastien.reply
+    Text: Les marchands arrivent par la route du sud, surtout le matin.
+  - Key: resident.corentin.reply
+    Text: Les truites remontent sous le pont quand l'eau se trouble.
   - Key: region.promise.name
     Text: "Vall\xE9e de la Promesse"
   - Key: place.bethel.name
@@ -1427,6 +1451,48 @@ MonoBehaviour:
     Text: Le forgeron
   - Key: look.model.elderly_man
     Text: L'ancien
+  - Key: look.model.archer_adventurer
+    Text: L'archer
+  - Key: look.model.archer_female
+    Text: "L'arch\xE8re"
+  - Key: look.model.athletic_male
+    Text: "L'athl\xE8te"
+  - Key: look.model.athletic_man
+    Text: Le lutteur
+  - Key: look.model.elderly_man2
+    Text: Le sage
+  - Key: look.model.female_adventurer
+    Text: "L'aventuri\xE8re"
+  - Key: look.model.female_warrior
+    Text: "La guerri\xE8re"
+  - Key: look.model.hooded_adventurer
+    Text: "Le voyageur encapuchonn\xE9"
+  - Key: look.model.knight_warrior
+    Text: Le chevalier
+  - Key: look.model.male_adventurer
+    Text: L'aventurier
+  - Key: look.model.male_adventurer2
+    Text: Le baroudeur
+  - Key: look.model.male_adventurer3
+    Text: "L'\xE9claireur"
+  - Key: look.model.male_character
+    Text: Le villageois
+  - Key: look.model.man_character
+    Text: Le compagnon
+  - Key: look.model.man_character2
+    Text: Le marchand ambulant
+  - Key: look.model.man_in_grey
+    Text: L'homme en gris
+  - Key: look.model.medieval_girl
+    Text: La jeune fille
+  - Key: look.model.medieval_male
+    Text: Le bourgeois
+  - Key: look.model.medieval_woman
+    Text: La dame
+  - Key: look.model.viking_warrior
+    Text: Le Nordique
+  - Key: look.model.warrior_character
+    Text: Le soldat
   - Key: look.weapon
     Text: "Arme de d\xE9part"
   - Key: look.weapon.none

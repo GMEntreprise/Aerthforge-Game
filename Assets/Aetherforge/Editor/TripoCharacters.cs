@@ -14,7 +14,7 @@ namespace Aetherforge.EditorTools
     internal static class TripoCharacters
     {
         public const string Folder = Paths.Content + "/Characters/Tripo/";
-        private const string Version = "tripo-character-1";
+        private const string Version = "tripo-character-2";
 
         public static string[] Names => AssetDatabase.IsValidFolder(Folder.TrimEnd('/'))
             ? AssetDatabase.GetSubFolders(Folder.TrimEnd('/')).Select(Path.GetFileName).OrderBy(n => n).ToArray() : new string[0];
@@ -36,7 +36,7 @@ namespace Aetherforge.EditorTools
                         {
                             texture.textureType = map == "_Normal" ? TextureImporterType.NormalMap : TextureImporterType.Default;
                             texture.sRGBTexture = colour;
-                            texture.maxTextureSize = 2048;
+                            texture.maxTextureSize = 1024; // 3.1F: 26 catalogue bodies; Aubin keeps 2K
                             texture.SaveAndReimport();
                         }
                     importer.animationType = ModelImporterAnimationType.Human;
