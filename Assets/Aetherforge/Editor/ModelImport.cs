@@ -60,7 +60,7 @@ namespace Aetherforge.EditorTools
         /// </summary>
         public static void ConfigureMixamo()
         {
-            const string version = "aetherforge-mixamo-1";
+            const string version = "aetherforge-mixamo-3";
             foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { Mixamo.TrimEnd('/') }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -78,6 +78,10 @@ namespace Aetherforge.EditorTools
                 clip.loopTime = clip.loop = name.EndsWith("_Idle") || name.EndsWith("_Loop");
                 clip.lockRootRotation = clip.lockRootHeightY = clip.lockRootPositionXZ = true;
                 clip.keepOriginalOrientation = clip.keepOriginalPositionY = clip.keepOriginalPositionXZ = true;
+                // Half a turn (17/12): the Mixamo files face +Z where the game's clips (Quaternius) face -Z, which
+                // CharacterBuilder turns round. Without it every Mixamo clip turned Aubin round at rest (chest 179 deg from
+                // the motor): the carried stool, the rod and his face ended on the wrong side (PostureIdleTests).
+                clip.rotationOffset = 180f;
                 importer.clipAnimations = new[] { clip };
                 importer.userData = version;
                 importer.SaveAndReimport();
@@ -137,6 +141,10 @@ namespace Aetherforge.EditorTools
                 clip.loopTime = clip.loop = wanted.EndsWith("_Loop") || path == LumelinModel;
                 clip.lockRootRotation = clip.lockRootHeightY = clip.lockRootPositionXZ = true;
                 clip.keepOriginalOrientation = clip.keepOriginalPositionY = clip.keepOriginalPositionXZ = true;
+                // Half a turn (17/12): the Mixamo files face +Z where the game's clips (Quaternius) face -Z, which
+                // CharacterBuilder turns round. Without it every Mixamo clip turned Aubin round at rest (chest 179 deg from
+                // the motor): the carried stool, the rod and his face ended on the wrong side (PostureIdleTests).
+                clip.rotationOffset = 180f;
                 selected.Add(clip);
             }
             importer.clipAnimations = selected.ToArray();

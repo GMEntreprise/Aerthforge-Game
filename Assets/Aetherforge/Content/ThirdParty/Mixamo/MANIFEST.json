@@ -131,6 +131,30 @@
       "frames": 45,
       "motion_id": "c9cd99fc-b96c-11e4-a802-0aaa78deedf9",
       "sha256": "f0c26b24af20705819f7ad47653129344ffe47f3a51bc62527e5e9ef9174280e"
+    },
+    "Idle": {
+      "file": "Idle.fbx",
+      "mixamo_name": "Idle",
+      "description": "Looking Over Both Shoulders",
+      "frames": 121,
+      "motion_id": "c9c98e99-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "4aeeb81c86bfe660048b248782db55285470dc4348b7063cb2f30a831893a58c"
+    },
+    "Happy_Idle": {
+      "file": "Happy_Idle.fbx",
+      "mixamo_name": "Happy Idle",
+      "description": "Happy Idle Variation 2",
+      "frames": 89,
+      "motion_id": "c9ccf445-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "c471b5570a18a8a1e93a745f031a47ab9857f6539b7cac1a556678c7e91f9ee7"
+    },
+    "Standing_Idle": {
+      "file": "Standing_Idle.fbx",
+      "mixamo_name": "Standing Idle",
+      "description": "Standing Idle Ready To Cast Spell",
+      "frames": 57,
+      "motion_id": "b3bcc81a-5213-451e-bcec-294026c5984a",
+      "sha256": "51ca17eec41603bd10a8f55a9265f8f3c3dd3646ca01bc592aac5b59d082da15"
     }
   }
 }

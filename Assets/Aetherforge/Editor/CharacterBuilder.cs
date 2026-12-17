@@ -92,9 +92,6 @@ namespace Aetherforge.EditorTools
             Transform table = new GameObject("Turntable").transform;
             table.SetParent(stage, false);
             CharacterView view = Build(table, "Character", ProjectSetup.PreviewLayer, true);
-            // The lens stands on the stage's +Z (PreviewStage.Place): the half turn that Build gives the character for
-            // the motor showed his back here (17/12, test PreviewAubinTests: 178 deg); on the stage he faces the lens.
-            view.transform.localRotation = Quaternion.identity;
             foreach (GameObject light in lights)
             {
                 light.transform.SetParent(stage, false);
