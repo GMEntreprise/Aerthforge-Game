@@ -1,0 +1,20 @@
+{
+  "manifestId": "univers/ceramic-mug",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/ceramic mug 3d model.glb",
+  "sha256": "40cdf163c4dc65f50f415072cd7089bccfcaa14a715ca4b5ca6fdce233602f98",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1999942,
+  "triangles": 1200,
+  "textureSize": 512,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.103,
+    "y": 0.12,
+    "z": 0.132
+  },
+  "measures": {}
+}

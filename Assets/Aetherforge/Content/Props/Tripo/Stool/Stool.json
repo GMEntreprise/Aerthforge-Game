@@ -1,0 +1,22 @@
+{
+  "manifestId": "univers/wooden-stool",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/wooden stool 3d model.glb",
+  "sha256": "e12bb621d461268a138e7015db88c1df4e57330d9d027449a3148e4e2dcade59",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1990374,
+  "triangles": 3000,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.482,
+    "y": 0.46,
+    "z": 0.458
+  },
+  "measures": {
+    "top": 0.46
+  }
+}

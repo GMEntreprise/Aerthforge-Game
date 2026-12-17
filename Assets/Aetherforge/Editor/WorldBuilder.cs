@@ -261,10 +261,7 @@ namespace Aetherforge.EditorTools
             switch (house.name)
             {
                 case "Inn":
-                    Furnish("Table_Large", -2.7f, -1.6f, 90f, solid: true);
-                    Furnish("Mug", -2.7f, -1.6f, 20f, 0.81f);
-                    Furnish("Chair_1", -1.8f, -1.6f, 90f, solid: true);
-                    Furnish("Bed_Twin2", 2.4f, -3f, 0f, solid: true);
+                    // The taproom (tables, stools, pass, hearth) is furnished by InnBuilder (phase 1.4D).
                     return;
                 case "WeaverHouse":
                     Furnish("Bed_Twin1", -1.8f, -2.2f, 0f, solid: true);

@@ -27,6 +27,7 @@ namespace Aetherforge.Domain.Game
             Weather = new WeatherState(new Random());
             Locations = new PlaceRegistry();
             Tutorials = new Activities.TutorialTracker(Activities.TutorialTracker.Standard);
+            Life = new Life.TownLife(Places);
         }
 
         public InventoryState Inventory { get; }
@@ -43,6 +44,8 @@ namespace Aetherforge.Domain.Game
         /// <summary>Named places, discoveries and the waypoint.</summary>
         public PlaceRegistry Locations { get; }
         public Activities.TutorialTracker Tutorials { get; }
+        /// <summary>Everyday life of the town: firewood, venues and orders, door calls, windows (phases 1.4 to 1.7).</summary>
+        public Life.TownLife Life { get; }
         /// <summary>The quest whose objective the HUD, the journal and the map all show.</summary>
         public string TrackedQuest { get; set; }
 
@@ -74,6 +77,7 @@ namespace Aetherforge.Domain.Game
             Weather.WriteTo(data);
             Locations.WriteTo(data);
             Tutorials.WriteTo(data);
+            Life.WriteTo(data, Clock.Day);
             data.TrackedQuest = TrackedQuest;
         }
 
@@ -90,6 +94,7 @@ namespace Aetherforge.Domain.Game
             Weather.ReadFrom(data);
             Locations.ReadFrom(data);
             Tutorials.ReadFrom(data);
+            Life.ReadFrom(data);
             TrackedQuest = data.TrackedQuest;
 
             Inventory.Clear();

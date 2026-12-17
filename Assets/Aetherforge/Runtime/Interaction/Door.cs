@@ -66,6 +66,13 @@ namespace Aetherforge.Interaction
             Complete();
         }
 
+        /// <summary>Closes an open door: the leaf stops before anyone in its way, as for the player.</summary>
+        public void Close()
+        {
+            if (_state.IsMoving || _state.Phase != DoorPhase.Open) return;
+            Complete();
+        }
+
         public bool Begin(InteractionAttempt attempt)
         {
             if (_state.IsMoving) return false;

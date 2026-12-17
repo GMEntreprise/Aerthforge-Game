@@ -247,8 +247,9 @@ namespace Aetherforge.Domain.Life
             Order[] done = _orders.Values.Where(o => o.Seat == seat && o.Stage == OrderStage.Cleared).ToArray();
             if (done.Length == 0) return false;
             foreach (Order o in done) Step(o.Id, OrderStage.Cleared, OrderStage.Closed, null);
+            // Frees the place of the clients whose plates these were, never of someone who sat down since.
             string owner = _places.OwnerOf(seat);
-            if (owner != null && _seated.TryGetValue(owner, out string s) && s == seat) Free(owner);
+            if (owner != null && done.Any(o => o.Client == owner) && _seated.TryGetValue(owner, out string s) && s == seat) Free(owner);
             return true;
         }
 

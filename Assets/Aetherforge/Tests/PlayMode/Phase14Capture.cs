@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Aetherforge.Domain.World;
 using NUnit.Framework;
 using UnityEngine;
@@ -53,6 +54,28 @@ namespace Aetherforge.Tests
             Look(300f, 15f);
             yield return Seconds(1f);
             yield return camera.Shoot("05_banc_place");
+
+            // The inn at work (accelerated by Unity's time scale only), seen from just inside the door.
+            var inn = Object.FindAnyObjectByType<Aetherforge.World.Life.InnService>();
+            if (inn != null)
+            {
+                Time.timeScale = 4f;
+                float limit = Time.realtimeSinceStartup + 150f;
+                while (!inn.Venue.Orders.Any(o => o.Stage == Aetherforge.Domain.Life.OrderStage.Served) && Time.realtimeSinceStartup < limit) yield return null;
+                Time.timeScale = 1f;
+                Transform room = GameObject.Find("World/Village/Inn/Taproom").transform;
+                Vector3 inside = room.TransformPoint(new Vector3(1.6f, 0f, 3.3f));
+                Vector3 tables = room.TransformPoint(new Vector3(-1.5f, 0f, 0f));
+                float yaw = Quaternion.LookRotation(tables - inside).eulerAngles.y;
+                Motor.Teleport(inside + Vector3.up * 0.2f);
+                Motor.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+                Look(yaw, 20f);
+                yield return Seconds(1.2f);
+                yield return camera.Shoot("06_auberge_service");
+                Look(yaw + 50f, 15f);
+                yield return Seconds(1f);
+                yield return camera.Shoot("07_auberge_foyer");
+            }
         }
     }
 }

@@ -1347,4 +1347,38 @@ MonoBehaviour:
     Text: "Au remous sous le pont, l'eau est calme. Les rapides, \xE0 l'ouest, sont pour les truites. Une canne attend pr\xE8s du ponton."
   - Key: resident.help_answer
     Text: Pas pour l'instant, merci. Mais Elwen, au pont, cherche quelqu'un de curieux.
+  - Key: life.inn.cook.name
+    Text: Caleb
+  - Key: life.inn.waitress.name
+    Text: Ruth
+  - Key: life.inn.patron.0.name
+    Text: Ezra
+  - Key: life.inn.patron.1.name
+    Text: "No\xE9mi"
+  - Key: life.inn.patron.2.name
+    Text: Asaph
+  - Key: inn.cook.ready
+    Text: "\xC7a part ! Un plat pour la salle."
+  - Key: inn.waiter.what
+    Text: Qu'est-ce qui vous ferait plaisir ?
+  - Key: inn.waiter.out_of_stock
+    Text: Il n'y en a plus, je vous propose autre chose.
+  - Key: inn.waiter.to_kitchen
+    Text: Caleb, une commande !
+  - Key: inn.waiter.enjoy
+    Text: "Bon app\xE9tit."
+  - Key: inn.client.stew
+    Text: "Le rago\xFBt, s'il vous pla\xEEt."
+  - Key: inn.client.bread
+    Text: Juste du pain, merci.
+  - Key: inn.client.fish
+    Text: Le poisson du jour.
+  - Key: inn.client.thanks
+    Text: "C'\xE9tait tr\xE8s bon. Voici pour le repas."
+  - Key: npc.knock.moment
+    Text: Un instant !
+  - Key: npc.privacy.surprised
+    Text: Oh ! Je ne vous avais pas entendu entrer.
+  - Key: npc.privacy.welcome
+    Text: Entre donc, installe-toi.
   Fallback: {fileID: 0}

@@ -45,6 +45,7 @@ namespace Aetherforge.EditorTools
             InhabitantsBuilder.Arch(life, player.transform);
             InhabitantsBuilder.Elwen(life, player.transform);
             VillageBuilder.Residents(life, player.transform, view, player.GetComponent<PlayerInteractor>());
+            InnBuilder.Build(life, player.transform);
             // Where the tracked objective is, read by the HUD, the minimap and the full map alike.
             GameObject game = GameObject.Find("Game");
             ObjectiveLocator objective = Wire(game.AddComponent<ObjectiveLocator>(), ("_arch", Object.FindAnyObjectByType<ExploredPlace>().transform),

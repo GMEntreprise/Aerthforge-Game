@@ -1347,4 +1347,38 @@ MonoBehaviour:
     Text: "En el remanso bajo el puente el agua est\xE1 tranquila. Los r\xE1pidos del oeste son para las truchas. Hay una ca\xF1a junto al embarcadero."
   - Key: resident.help_answer
     Text: Por ahora no, gracias. Pero Elwen, en el puente, busca a alguien curioso.
+  - Key: life.inn.cook.name
+    Text: Caleb
+  - Key: life.inn.waitress.name
+    Text: Ruth
+  - Key: life.inn.patron.0.name
+    Text: Ezra
+  - Key: life.inn.patron.1.name
+    Text: "Noem\xED"
+  - Key: life.inn.patron.2.name
+    Text: Asaf
+  - Key: inn.cook.ready
+    Text: "\xA1Marchando! Un plato para la sala."
+  - Key: inn.waiter.what
+    Text: "\xBFQu\xE9 le apetece?"
+  - Key: inn.waiter.out_of_stock
+    Text: Se ha acabado, le propongo otra cosa.
+  - Key: inn.waiter.to_kitchen
+    Text: "\xA1Caleb, un pedido!"
+  - Key: inn.waiter.enjoy
+    Text: Buen provecho.
+  - Key: inn.client.stew
+    Text: El estofado, por favor.
+  - Key: inn.client.bread
+    Text: Solo pan, gracias.
+  - Key: inn.client.fish
+    Text: "El pescado del d\xEDa."
+  - Key: inn.client.thanks
+    Text: "Estaba muy bueno. Aqu\xED tiene por la comida."
+  - Key: npc.knock.moment
+    Text: "\xA1Un momento!"
+  - Key: npc.privacy.surprised
+    Text: "\xA1Oh! No le hab\xEDa o\xEDdo entrar."
+  - Key: npc.privacy.welcome
+    Text: "Pasa, ponte c\xF3modo."
   Fallback: {fileID: 0}

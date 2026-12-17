@@ -26,6 +26,10 @@ PROPS = {
     "Bench": ("univers/wooden-bench", "Desktop/Univers_Aetherforge/GLB-3D/wooden bench 3d model.glb", 1.9, "length", 5000, 1024),
     "Stool": ("univers/wooden-stool", "Desktop/Univers_Aetherforge/GLB-3D/wooden stool 3d model.glb", 0.46, "height", 3000, 1024),
     "Table": ("univers/wooden-table", "Desktop/Univers_Aetherforge/GLB-3D/wooden table 3d model.glb", 1.9, "length", 6000, 1024),
+    "Stew": ("univers/5dce6abc-9cb2-40d8-bf14-8a4b5702e72e", "Desktop/Univers_Aetherforge/GLB-3D/5dce6abc-9cb2-40d8-bf14-8a4b5702e72e.glb", 0.22, "width", 2500, 512),
+    "Mug": ("univers/ceramic-mug", "Desktop/Univers_Aetherforge/GLB-3D/ceramic mug 3d model.glb", 0.12, "height", 1200, 512),
+    "Branch": ("univers/driftwood-branch", "Desktop/Univers_Aetherforge/GLB-3D/driftwood branch 3d model.glb", 1.1, "length", 2500, 512),
+    "Fireplace": ("univers/stone-fireplace", "Desktop/Univers_Aetherforge/GLB-3D/stone fireplace 3d model.glb", 2.4, "height", 12000, 1024),
     "Well": ("univers/wooden-water-well", "Desktop/Univers_Aetherforge/GLB-3D/wooden water well 3d model.glb", 2.9, "height", 20000, 2048),
 }
 

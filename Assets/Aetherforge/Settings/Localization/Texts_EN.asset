@@ -1349,4 +1349,38 @@ MonoBehaviour:
     Text: In the pool under the bridge the water is calm. The rapids to the west are for trout. A rod waits by the jetty.
   - Key: resident.help_answer
     Text: Not for now, thank you. But Elwen, at the bridge, is looking for someone curious.
+  - Key: life.inn.cook.name
+    Text: Caleb
+  - Key: life.inn.waitress.name
+    Text: Ruth
+  - Key: life.inn.patron.0.name
+    Text: Ezra
+  - Key: life.inn.patron.1.name
+    Text: Noemi
+  - Key: life.inn.patron.2.name
+    Text: Asaph
+  - Key: inn.cook.ready
+    Text: Order up! A dish for the room.
+  - Key: inn.waiter.what
+    Text: What would you like?
+  - Key: inn.waiter.out_of_stock
+    Text: We have run out; may I suggest something else?
+  - Key: inn.waiter.to_kitchen
+    Text: Caleb, an order!
+  - Key: inn.waiter.enjoy
+    Text: Enjoy your meal.
+  - Key: inn.client.stew
+    Text: The stew, please.
+  - Key: inn.client.bread
+    Text: Just some bread, thank you.
+  - Key: inn.client.fish
+    Text: The fish of the day.
+  - Key: inn.client.thanks
+    Text: That was very good. Here is for the meal.
+  - Key: npc.knock.moment
+    Text: Just a moment!
+  - Key: npc.privacy.surprised
+    Text: Oh! I didn't hear you come in.
+  - Key: npc.privacy.welcome
+    Text: Come in, make yourself at home.
   Fallback: {fileID: 0}

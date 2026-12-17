@@ -122,6 +122,19 @@ namespace Aetherforge.Tests
         }
 
         [Test]
+        public void CleaningAfterAnAbandonedDishNeverRemovesTheNextClient()
+        {
+            string id = Order("elian", "s1", Bread);
+            _inn.StartCooking("cook", id);
+            _inn.Leave("elian");
+            Assert.That(_inn.Sit("neria", "s1"), Is.True, "The place was freed when the client left");
+            _inn.Clear("serving", id);
+            _inn.Clean("serving", "s1");
+            Assert.That(_places.OwnerOf("s1"), Is.EqualTo("neria"));
+            Assert.That(_inn.SeatOf("neria"), Is.EqualTo("s1"));
+        }
+
+        [Test]
         public void CancellingBeforeCookingReturnsTheReservedIngredients()
         {
             string id = Order("elian", "s1", Stew);

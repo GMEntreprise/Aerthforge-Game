@@ -67,6 +67,9 @@ namespace Aetherforge.Domain.Persistence
         /// <summary>Phase 1.4 (Unity): orders, tills and wages of every venue, and the pantry ("stock|reserved").</summary>
         public SavedEntry[] Orders = Array.Empty<SavedEntry>();
         public SavedEntry[] Pantry = Array.Empty<SavedEntry>();
+        /// <summary>Phase 1.4 (Unity): wetness of each garment instance, 0 to 1.</summary>
+        public SavedEntry[] Wetness = Array.Empty<SavedEntry>();
+        public string[] Events = Array.Empty<string>();
     }
 
     /// <summary>Upgrades old saves one version at a time. Refuses files written by a newer game.</summary>

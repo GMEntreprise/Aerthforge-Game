@@ -37,7 +37,7 @@ namespace Aetherforge.EditorTools
             CharacterContent.Create(texts);
             CreateItems(texts);
             var spanish = texts.Select(t => (t.key, SpanishTexts.Of(t.key) ?? t.en)).ToList();
-            foreach (var line in GameTexts.Village.Concat(WorldContent.Texts))
+            foreach (var line in GameTexts.Village.Concat(WorldContent.Texts).Concat(LifeTexts.Texts))
             {
                 texts.Add((line.key, line.fr, line.en));
                 spanish.Add((line.key, line.es));
