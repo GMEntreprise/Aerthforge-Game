@@ -24,8 +24,23 @@ namespace Aetherforge.EditorTools
                 ? Body(view, AubinBuilder.TripoModel, "Realistic", layer, placement, modular: false) : null;
             CharacterView built = Wire(view.gameObject.AddComponent<CharacterView>(), ("_library", Paths.Require<CharacterLibrary>(CharacterContent.Library)), ("_broad", broad), ("_slight", slight));
             if (realistic != null) Wire(built, ("_realistic", realistic));
+            if (realistic != null) Models(view, built, layer, placement);
             Wire(view.gameObject.AddComponent<CharacterFace>(), ("_view", built));
             return built;
+        }
+
+        /// <summary>The other realistic characters of the catalogue (CharacterModels), one body each, chosen by "body.model".</summary>
+        private static void Models(Transform view, CharacterView built, int layer, bool placement)
+        {
+            var bodies = new List<CharacterBody>();
+            var ids = new List<string>();
+            foreach ((string id, string _, string model) in CharacterModels.All())
+            {
+                if (id == CharacterModels.AubinId) continue;
+                bodies.Add(Body(view, model, "Model_" + id, layer, placement, modular: false));
+                ids.Add(id);
+            }
+            Wire(built, ("_models", bodies.ToArray()), ("_modelIds", ids.ToArray()));
         }
 
         private static CharacterBody Body(Transform parent, string model, string name, int layer, bool placement, bool modular = true)
@@ -36,7 +51,9 @@ namespace Aetherforge.EditorTools
             SkinnedMeshRenderer[] parts = body.GetComponentsInChildren<SkinnedMeshRenderer>(true).OrderBy(p => p.name).ToArray();
             foreach (SkinnedMeshRenderer part in parts) part.updateWhenOffscreen = false;
             var animator = body.GetComponent<Animator>();
-            animator.runtimeAnimatorController = Paths.Require<AnimatorController>(ContentSetup.Animator);
+            // The realistic Aubin plays his own clips (AubinBuilder.Override) where the game's controller allows it.
+            RuntimeAnimatorController own = !modular ? AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(AubinBuilder.Override) : null;
+            animator.runtimeAnimatorController = own != null ? own : Paths.Require<AnimatorController>(ContentSetup.Animator);
             animator.applyRootMotion = false;
             // The player's steps are heard and placed even when a wall hides them.
             // Residents are moved by script, not by their animation: off screen, nothing needs evaluating at all.
@@ -99,7 +116,16 @@ namespace Aetherforge.EditorTools
             }
             var component = stage.gameObject.AddComponent<Aetherforge.Presentation.PreviewStage>();
             Wire(component, ("_camera", camera), ("_view", view), ("_turntable", table), ("_lights", lights));
+            StageWeapon(component.gameObject, view);
             return component;
+        }
+
+        /// <summary>The chosen starting weapon in the hand of the preview (Personnaliser, 17/12).</summary>
+        private static void StageWeapon(GameObject stage, CharacterView view)
+        {
+            var weapons = AssetDatabase.LoadAssetAtPath<StartingWeapons>(CharacterModels.WeaponsAsset);
+            if (weapons == null) return;
+            Wire(stage.AddComponent<Aetherforge.Presentation.PreviewWeapon>(), ("_view", view), ("_weapons", weapons));
         }
 
         public static Light Lamp(Transform parent, string name, LightType type, Vector3 position, Vector3 target, string colour, float intensity, float range = 10f)

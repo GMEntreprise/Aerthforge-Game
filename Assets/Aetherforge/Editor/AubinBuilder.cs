@@ -36,6 +36,13 @@ namespace Aetherforge.EditorTools
         // Neutral grey weave and leather (mean 0.8 sRGB, made from the CC0 scans): the tint alone sets the colour.
         private const float NeutralLinear = 0.604f;
 
+        /// <summary>Import rules of Aubin V3 alone (humanoid mapping, clips): run before the game's animator is built.</summary>
+        public static void ImportTripo()
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(TripoModel) != null) ConfigureTripo();
+            ImportAnimations();
+        }
+
         public static void Build()
         {
             MaterialLibrary.Build();
@@ -43,6 +50,7 @@ namespace Aetherforge.EditorTools
             SavePrefab(Model, Prefab, "Aubin_V2");
             if (AssetDatabase.LoadAssetAtPath<GameObject>(TripoModel) == null) return;
             ConfigureTripo();
+            BuildOverride();
             SavePrefab(TripoModel, TripoPrefab, "Aubin_Tripo");
         }
 
@@ -52,7 +60,8 @@ namespace Aetherforge.EditorTools
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(model);
             instance.name = name;
             var animator = instance.GetComponent<Animator>() ?? instance.AddComponent<Animator>();
-            animator.runtimeAnimatorController = Paths.Require<AnimatorController>(ContentSetup.Animator);
+            RuntimeAnimatorController own = modelPath == TripoModel ? AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(Override) : null;
+            animator.runtimeAnimatorController = own != null ? own : Paths.Require<AnimatorController>(ContentSetup.Animator);
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             foreach (SkinnedMeshRenderer r in instance.GetComponentsInChildren<SkinnedMeshRenderer>(true))
@@ -92,30 +101,181 @@ namespace Aetherforge.EditorTools
             var importer = (ModelImporter)AssetImporter.GetAtPath(TripoModel);
             importer.animationType = ModelImporterAnimationType.Human;
             importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            importer.importAnimation = false;
             importer.importCameras = importer.importLights = false;
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+            importer.importAnimation = true;
             foreach (Material embedded in AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Material>())
                 importer.AddRemap(new AssetImporter.SourceAssetIdentifier(embedded), body);
+            // Aubin V3 (17/12) has its own humanoid skeleton (Left_UpperArm, Left_IndexProximal…): mapped by name.
+            importer.humanDescription = MapByName(TripoModel, importer.humanDescription);
             importer.SaveAndReimport();
-            // Same skeleton as V2, whose automatic mapping found every finger; the Tripo import's did not (stiff
-            // hands, no finger poses): take V2's bone mapping, keep this model's own rest skeleton.
-            var v2 = (ModelImporter)AssetImporter.GetAtPath(Model);
-            HumanDescription description = importer.humanDescription;
-            HumanBone[] mapping = AssetDatabase.LoadAllAssetsAtPath(Model).OfType<Avatar>().First().humanDescription.human;
-            if (description.human == null || description.human.Length < mapping.Length)
-            {
-                description.human = mapping;
-                if (description.skeleton == null || description.skeleton.Length == 0)
-                    description.skeleton = AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Avatar>().First().humanDescription.skeleton;
-                importer.humanDescription = description;
-                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-                importer.SaveAndReimport();
-            }
-            EnforceTPose(importer);
+            importer.clipAnimations = AubinClips(importer);
+            importer.SaveAndReimport();
+            EnforceTPose(importer, TripoModel);
             var avatar = AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Avatar>().FirstOrDefault();
             if (avatar == null || !avatar.isHuman || !avatar.isValid) throw new System.InvalidOperationException("Aubin (Tripo) did not map to a valid humanoid avatar");
             if (!avatar.humanDescription.human.Any(b => b.humanName == "Right Middle Proximal")) throw new System.InvalidOperationException("Aubin (Tripo) lost its fingers in the humanoid mapping");
+        }
+
+        /// <summary>Clips of Aubin V3 the game uses, named Aubin_&lt;take&gt;; in place (no root motion); cycles loop.</summary>
+        public static readonly string[] Loops = { "idle", "walk", "run", "swim", "wait", "look_around" };
+
+        internal static ModelImporterClipAnimation[] AubinClips(ModelImporter importer, string prefix = "Aubin_")
+        {
+            var clips = new List<ModelImporterClipAnimation>();
+            foreach (ModelImporterClipAnimation clip in importer.defaultClipAnimations)
+            {
+                // Takes are named "Armature|Armature|walk|Base Layer": the take is the part before the layer.
+                string[] parts = clip.takeName.Split('|');
+                string take = parts.Length >= 2 ? parts[parts.Length - 2] : clip.takeName;
+                clip.name = prefix + take;
+                clip.loopTime = clip.loop = Loops.Contains(take);
+                clip.lockRootRotation = clip.lockRootHeightY = clip.lockRootPositionXZ = true;
+                clip.keepOriginalOrientation = clip.keepOriginalPositionY = clip.keepOriginalPositionXZ = true;
+                clips.Add(clip);
+            }
+            return clips.ToArray();
+        }
+
+        /// <summary>
+        /// The humanoid mapping of a skeleton named like Unity's own bones with an underscore after the side
+        /// (Left_UpperArm, Left_IndexProximal, Left_PinkyProximal for the little finger). The skeleton (rest pose) is
+        /// read from the model itself, so a new export never inherits an older skeleton's names.
+        /// </summary>
+        internal static HumanDescription MapByName(string modelPath, HumanDescription description)
+        {
+            var model = (GameObject)Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(modelPath));
+            try
+            {
+                Transform[] all = model.GetComponentsInChildren<Transform>(true);
+                var names = new HashSet<string>(all.Select(t => t.name));
+                if (!names.Contains("Left_UpperArm")) return description;
+                var human = new List<HumanBone>();
+                foreach (string unity in HumanTrait.BoneName)
+                {
+                    string side = unity.StartsWith("Left") ? "Left_" : unity.StartsWith("Right") ? "Right_" : string.Empty;
+                    string rest = unity.Substring(side.Length > 0 ? side.Length - 1 : 0).Replace(" ", string.Empty).Replace("Little", "Pinky");
+                    string bone = side + rest;
+                    if (!names.Contains(bone)) continue;
+                    var b = new HumanBone { humanName = unity, boneName = bone };
+                    b.limit.useDefaultValues = true;
+                    human.Add(b);
+                }
+                description.human = human.ToArray();
+                string root = System.IO.Path.GetFileNameWithoutExtension(modelPath);
+                description.skeleton = all.Select(t => new SkeletonBone { name = t == model.transform ? root : t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale }).ToArray();
+                return description;
+            }
+            finally
+            {
+                Object.DestroyImmediate(model);
+            }
+        }
+
+        /// <summary>
+        /// The player's own animator (17/12): the game's controller, where Aubin's own clips stand in for the shared
+        /// library's rest, walk, run and fall. Residents keep the shared clips.
+        /// </summary>
+        public const string Override = Folder + "Aubin.overrideController";
+        public const string Animations = Folder + "Animations";
+
+        /// <summary>Mixamo clips that loop (cycles and held poses); every other one plays once.</summary>
+        private static readonly string[] MixamoLoops =
+        {
+            "Walking", "Running", "Swimming", "Treading_Water", "Climbing", "Crouching_Idle", "Crouch_Walk", "Sitting_Idle",
+            "Sword_And_Shield_Idle", "Sword_And_Shield_Block_Idle"
+        };
+
+        /// <summary>
+        /// Aubin's Mixamo clips (Animations/Locomotion, Combat, Interaction, Emote): humanoid, an avatar from each file,
+        /// in place (root rotation, height and position baked into the pose), turned half round like every Mixamo clip
+        /// of the game (they face +Z where the game's face -Z, see ModelImport.ConfigureMixamo).
+        /// </summary>
+        public static void ImportAnimations()
+        {
+            const string version = "aubin-anim-3";
+            Paths.EnsureFolder(Animations);
+            foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { Animations }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+                if (importer.userData == version) continue;
+                string name = System.IO.Path.GetFileNameWithoutExtension(path);
+                importer.animationType = ModelImporterAnimationType.Human;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.importAnimation = true;
+                importer.importCameras = importer.importLights = false;
+                importer.materialImportMode = ModelImporterMaterialImportMode.None;
+                importer.SaveAndReimport();
+                ModelImporterClipAnimation clip = importer.defaultClipAnimations[0];
+                clip.name = name;
+                clip.loopTime = clip.loop = MixamoLoops.Contains(name);
+                clip.loopPose = clip.loopTime;
+                clip.lockRootRotation = clip.lockRootHeightY = clip.lockRootPositionXZ = true;
+                // The root follows the body's own orientation, not the file's first frame: a Mixamo walk that starts
+                // turned round otherwise walked Aubin backwards (RealisticPlayerTests, feet 167° from the way).
+                clip.keepOriginalOrientation = false;
+                clip.keepOriginalPositionY = clip.keepOriginalPositionXZ = true;
+                clip.rotationOffset = 180f;
+                importer.clipAnimations = new[] { clip };
+                importer.userData = version;
+                importer.SaveAndReimport();
+            }
+        }
+
+        /// <summary>An Aubin clip: a Mixamo file of Animations/, else his own Tripo take ("Aubin_idle"), else the game's Mixamo library.</summary>
+        public static AnimationClip Clip(string name)
+        {
+            foreach (string guid in AssetDatabase.FindAssets(name + " t:Model", new[] { Animations }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (System.IO.Path.GetFileNameWithoutExtension(path) != name) continue;
+                AnimationClip found = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().FirstOrDefault(c => c.name == name);
+                if (found != null) return found;
+            }
+            AnimationClip own = AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<AnimationClip>().FirstOrDefault(c => c.name == name);
+            if (own != null) return own;
+            string library = ModelImport.Mixamo + name + ".fbx";
+            return AssetDatabase.LoadAllAssetsAtPath(library).OfType<AnimationClip>().FirstOrDefault(c => c.name == name);
+        }
+
+        /// <summary>
+        /// Which clip of the game's controller Aubin plays in its place (17/12): Mixamo where it is better (rest,
+        /// walk, run, crouch, jump, sitting, gathering, fidget), his own Tripo takes for the fall and the emotes.
+        /// </summary>
+        /// <summary>
+        /// Aubin's rest clip (17/12): Idle_17, measured against PostureIdleTests on V3 (12/12 green). Breathing_Idle held
+        /// his hands 0.19 m in front of the hips (limit 0.12): it plays as the variant after a few seconds still.
+        /// AETHERFORGE_AUBIN_REST overrides the choice for comparisons.
+        /// </summary>
+        public static string RestClip => System.Environment.GetEnvironmentVariable("AETHERFORGE_AUBIN_REST") ?? "Idle_17";
+
+        public static (string original, string aubin)[] Replacements => new[]
+        {
+            (ContentSetup.RestClip, RestClip), ("Idle_FoldArms_Loop", "Breathing_Idle"),
+            // Walking, Running, Crouch_Walk and Crouching_Idle are imported but not branched (17/12): on the game's
+            // speed-tuned locomotion tree they slid (PostureTests: planted foot at 3.7 m/s running, 3 steps heard of 6)
+            // and the run threw the hips about; they need their strides measured (StrideProbe) before replacing it.
+            ("Jump_Start", "Jump"), ("Jump_Loop", "Aubin_fall"),
+            ("Farm_Harvest", "Picking_Up"), ("Standing_Clap", "Aubin_clap")
+        };
+
+        private static void BuildOverride()
+        {
+            if (Clip("Aubin_idle") == null) return;
+            var controller = Paths.Require<AnimatorController>(ContentSetup.Animator);
+            AnimatorOverrideController overrides = Paths.LoadOrCreate(Override, () => new AnimatorOverrideController(controller));
+            overrides.runtimeAnimatorController = controller;
+            var pairs = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            overrides.GetOverrides(pairs);
+            for (int i = 0; i < pairs.Count; i++)
+            {
+                string aubin = Replacements.FirstOrDefault(r => r.original == pairs[i].Key.name).aubin;
+                pairs[i] = new KeyValuePair<AnimationClip, AnimationClip>(pairs[i].Key, aubin == null ? null : Clip(aubin));
+            }
+            overrides.ApplyOverrides(pairs);
+            EditorUtility.SetDirty(overrides);
+            AssetDatabase.SaveAssets();
         }
 
         /// <summary>
@@ -124,10 +284,10 @@ namespace Aetherforge.EditorTools
         /// that, so at rest his arms stood out (23°) with the fingers spread (PreviewAubinTests). Like Unity's "Enforce
         /// T-Pose": only the calibration skeleton changes, the mesh and its binding stay as they are.
         /// </summary>
-        private static void EnforceTPose(ModelImporter importer)
+        internal static void EnforceTPose(ModelImporter importer, string modelPath)
         {
             HumanDescription description = importer.humanDescription;
-            var model = (GameObject)Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(TripoModel));
+            var model = (GameObject)Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(modelPath));
             try
             {
                 Dictionary<string, Transform> byName = model.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());

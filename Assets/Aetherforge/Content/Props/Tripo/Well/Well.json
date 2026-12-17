@@ -1,0 +1,20 @@
+{
+  "manifestId": "univers/wooden-water-well",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/wooden water well 3d model.glb",
+  "sha256": "4c5ab93eb4abe9c77cc56f47bb63b11b449da272d13b59e3891ccec3e9d68860",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1988642,
+  "triangles": 19999,
+  "textureSize": 2048,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 2.273,
+    "y": 2.9,
+    "z": 2.779
+  },
+  "measures": {}
+}

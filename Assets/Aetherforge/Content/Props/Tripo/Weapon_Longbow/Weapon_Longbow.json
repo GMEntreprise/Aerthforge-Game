@@ -1,0 +1,20 @@
+{
+  "manifestId": "arme/29b255e7-333a-4b7b-8739-c385fcdadc0f",
+  "source": "~/Desktop/animation/Arme/29b255e7-333a-4b7b-8739-c385fcdadc0f.glb",
+  "sha256": "60474f50a0405c8cfe4a2221624f5cfe89f7d34c58fae0e6ab5b92ff42f07c71",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 92680,
+  "triangles": 4000,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.093,
+    "y": 1.6,
+    "z": 0.251
+  },
+  "measures": {}
+}

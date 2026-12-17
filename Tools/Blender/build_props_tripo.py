@@ -208,5 +208,10 @@ def build(name):
 
 
 names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+# Any GLB, without editing the table: -- --glb <manifest id> <absolute path> <Name> <size m> <width|length|height> <triangles> <texture px>
+if names[:1] == ["--glb"]:
+    ident, path, name, size, measure, budget, tex = names[1:8]
+    PROPS[name] = (ident, os.path.relpath(path, HOME), float(size), measure, int(budget), int(tex))
+    names = [name]
 for n in names or PROPS:
     build(n)

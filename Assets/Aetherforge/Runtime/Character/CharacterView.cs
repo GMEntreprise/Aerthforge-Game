@@ -27,6 +27,9 @@ namespace Aetherforge.Character
         // Player only (phase 2.8.3C): Aubin from Tripo on V2's skeleton, one fused body. The modular bodies remain for
         // the residents, the creator and as the player's option (GameInstaller.LegacyBody).
         [SerializeField] private CharacterBody _realistic;
+        /// <summary>Other realistic characters of the catalogue (17/12), chosen by the look's "body.model".</summary>
+        [SerializeField] private CharacterBody[] _models = Array.Empty<CharacterBody>();
+        [SerializeField] private string[] _modelIds = Array.Empty<string>();
 
         private readonly HashSet<string> _visible = new HashSet<string>(StringComparer.Ordinal);
         private MaterialPropertyBlock _block;
@@ -44,19 +47,30 @@ namespace Aetherforge.Character
         /// <summary>Shows the realistic Aubin when this view has one; false brings the modular body back.</summary>
         public bool UseRealistic { get; set; } = true;
 
-        public bool IsRealistic => Body != null && Body == _realistic;
+        public bool IsRealistic => Body != null && (Body == _realistic || Array.IndexOf(_models, Body) >= 0);
+
+        /// <summary>The realistic body for a look: the chosen model of the catalogue, else Aubin.</summary>
+        private CharacterBody RealisticFor(CharacterLook look)
+        {
+            string chosen = null;
+            foreach (System.Collections.Generic.KeyValuePair<string, string> entry in look.Appearance.Entries)
+                if (entry.Key == Looks.Model) chosen = entry.Value;
+            int index = Array.IndexOf(_modelIds, chosen);
+            return index >= 0 && index < _models.Length && _models[index] != null ? _models[index] : _realistic;
+        }
 
         public void Apply(CharacterLook look)
         {
             Look = look;
             bool realistic = _realistic != null && UseRealistic;
-            CharacterBody body = realistic ? _realistic : look.Appearance[Looks.Body] == "slight" ? _slight : _broad;
+            CharacterBody body = realistic ? RealisticFor(look) : look.Appearance[Looks.Body] == "slight" ? _slight : _broad;
             if (body != Body)
             {
                 CharacterBody previous = Body;
                 _broad.gameObject.SetActive(body == _broad);
                 _slight.gameObject.SetActive(body == _slight);
                 if (_realistic != null) _realistic.gameObject.SetActive(body == _realistic);
+                foreach (CharacterBody model in _models) if (model != null) model.gameObject.SetActive(body == model);
                 Body = body;
                 if (previous != null) body.MatchPose(previous);
                 BodyChanged?.Invoke(body);

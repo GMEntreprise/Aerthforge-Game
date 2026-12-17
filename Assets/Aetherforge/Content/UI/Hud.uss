@@ -494,3 +494,12 @@ Label { padding: 0; margin: 0; }
 .welcome-line { font-size: var(--body); color: rgb(169, 168, 159); margin: 2px 0; }
 .welcome-buttons { flex-direction: row; justify-content: space-between; }
 .welcome-buttons > .action { flex-grow: 1; flex-basis: 0; margin: 0 4px; white-space: nowrap; }
+
+/* Personnaliser (17/12): the characters and weapons as pictures, night blue, patinated gold, ivory. */
+.gallery { flex-direction: row; flex-wrap: wrap; margin-bottom: 10px; }
+.gallery-card { width: 31%; height: 168px; margin: 4px 2% 4px 0; padding: 0; justify-content: flex-end; align-items: stretch;
+    background-color: var(--midnight); border-width: 1px; border-color: var(--ivory-line); border-radius: 6px; overflow: hidden;
+    font-size: var(--small); color: var(--ivory-soft); -unity-text-align: lower-center; padding-bottom: 6px; }
+.gallery-card:hover { border-color: var(--gold-soft); color: var(--ivory); }
+.gallery-card.selected { border-width: 2px; border-color: var(--gold); color: var(--gold); background-color: var(--gold-veil); }
+.gallery-picture { position: absolute; left: 0; top: 0; right: 0; bottom: 26px; -unity-background-scale-mode: scale-and-crop; }

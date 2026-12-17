@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05dbb2290ddb84314a9f293599545418, type: 3}
+  m_Name: StartingWeapons
+  m_EditorClassIdentifier: Aetherforge.Runtime::Aetherforge.Character.StartingWeapons
+  Weapons:
+  - Id: longsword
+    Kind: epee
+    Prefab: {fileID: 5631624960332856481, guid: 1a9427cf834b94683bec2f72a147cd34, type: 3}
+    Grip: 0.12
+  - Id: short_sword
+    Kind: epee
+    Prefab: {fileID: 742787996321293205, guid: 679c6c849a43745a5929cb1cf77faf44, type: 3}
+    Grip: 0.14
+  - Id: dagger
+    Kind: dague
+    Prefab: {fileID: 7350637771332600668, guid: abb17beab7c58440f8895616dce4546f, type: 3}
+    Grip: 0.2
+  - Id: axe
+    Kind: hache
+    Prefab: {fileID: 1109142061097525082, guid: ad7735b3325714a9cb2cd7a14fff9a0b, type: 3}
+    Grip: 0.18
+  - Id: spear
+    Kind: lance
+    Prefab: {fileID: 1997947210666447419, guid: a2c9a4d9c19e24b59af7e8160e6ed4a1, type: 3}
+    Grip: 0.4
+  - Id: longbow
+    Kind: arc
+    Prefab: {fileID: 9212017905187747310, guid: c0410b0867d43496e8e1935d7a1d9e61, type: 3}
+    Grip: 0.5
+  - Id: recurve_bow
+    Kind: arc
+    Prefab: {fileID: 3787404257702238906, guid: 1be303501cde148f3bde72c422b7acd5, type: 3}
+    Grip: 0.5
+  - Id: round_shield
+    Kind: bouclier
+    Prefab: {fileID: 5749437447158946645, guid: ff63395b1d2014757a0207d1378e304f, type: 3}
+    Grip: 0.5
+  - Id: kite_shield
+    Kind: bouclier
+    Prefab: {fileID: 1264822132492446560, guid: 29a0eec87941544be9d18d0f2f2a0dcd, type: 3}
+    Grip: 0.5

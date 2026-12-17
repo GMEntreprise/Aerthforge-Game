@@ -1417,6 +1417,38 @@ MonoBehaviour:
     Text: Acariciar al perro
   - Key: animal.cat.pet
     Text: Acariciar al gato
+  - Key: look.model
+    Text: Personaje
+  - Key: look.model.aubin
+    Text: Aubin
+  - Key: look.model.assassin
+    Text: La sombra
+  - Key: look.model.black_blacksmith
+    Text: El herrero
+  - Key: look.model.elderly_man
+    Text: El anciano
+  - Key: look.weapon
+    Text: Arma inicial
+  - Key: look.weapon.none
+    Text: Manos desnudas
+  - Key: look.weapon.longsword
+    Text: Espada larga
+  - Key: look.weapon.short_sword
+    Text: Espada corta
+  - Key: look.weapon.dagger
+    Text: Daga
+  - Key: look.weapon.axe
+    Text: Hacha
+  - Key: look.weapon.spear
+    Text: Lanza
+  - Key: look.weapon.longbow
+    Text: Arco largo
+  - Key: look.weapon.recurve_bow
+    Text: Arco recurvo
+  - Key: look.weapon.round_shield
+    Text: Escudo redondo
+  - Key: look.weapon.kite_shield
+    Text: Escudo de Bethel
   - Key: settings.BellVolume
     Text: Volumen de las campanas
   - Key: life.inn.musician.name

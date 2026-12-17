@@ -1,0 +1,188 @@
+using System.Collections.Generic;
+using System.Linq;
+using Aetherforge.Character;
+using Aetherforge.Domain.Character;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+namespace Aetherforge.EditorTools
+{
+    /// <summary>
+    /// The realistic characters one can play (Personnaliser, 17/12): Aubin and every rigged Tripo character of
+    /// Content/Characters/Tripo. Adding one is a data step: drop the converted folder there and rebuild; the
+    /// "body.model" choice, its pre-rendered picture and its body in the character views follow.
+    /// Kept apart from CharacterContent: AddModelField only appends its own field to the library.
+    /// </summary>
+    internal static class CharacterModels
+    {
+        public const string AubinId = "aubin";
+
+        /// <summary>
+        /// Converted but not offered (17/12): the black blacksmith's export is bound in a crouch (his "dig" pose is his
+        /// bind pose), so every clip crumples him. He needs a new Tripo export standing in T or A pose.
+        /// </summary>
+        public static readonly string[] Blocked = { "BlackBlacksmith" };
+
+        public static IEnumerable<(string id, string label, string model)> All()
+        {
+            yield return (AubinId, "look.model.aubin", AubinBuilder.TripoModel);
+            foreach (string name in TripoCharacters.Names.Except(Blocked))
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(TripoCharacters.Model(name)) != null)
+                    yield return (Id(name), "look.model." + Id(name), TripoCharacters.Model(name));
+        }
+
+        public static string Id(string name) => string.Concat(name.Select((c, i) => i > 0 && char.IsUpper(c) ? "_" + char.ToLowerInvariant(c) : char.ToLowerInvariant(c).ToString()));
+
+        /// <summary>Adds or refreshes the "body.model" field of the library, with a picture per model.</summary>
+        public static void AddModelField()
+        {
+            var library = Paths.Require<CharacterLibrary>(CharacterContent.Library);
+            var serialized = new SerializedObject(library);
+            SerializedProperty fields = serialized.FindProperty("_fields");
+            int at = -1;
+            for (int i = 0; i < fields.arraySize; i++)
+                if (fields.GetArrayElementAtIndex(i).FindPropertyRelative("Id").stringValue == Looks.Model) at = i;
+            if (at < 0)
+            {
+                at = fields.arraySize;
+                fields.arraySize++;
+            }
+            SerializedProperty field = fields.GetArrayElementAtIndex(at);
+            field.FindPropertyRelative("Id").stringValue = Looks.Model;
+            field.FindPropertyRelative("LabelKey").stringValue = "look.model";
+            field.FindPropertyRelative("Category").enumValueIndex = (int)AppearanceCategory.Identity;
+            field.FindPropertyRelative("Control").enumValueIndex = (int)AppearanceControl.Cards;
+            field.FindPropertyRelative("Default").stringValue = AubinId;
+            (string id, string label, string model)[] models = All().ToArray();
+            SerializedProperty options = field.FindPropertyRelative("Options");
+            options.arraySize = models.Length;
+            for (int i = 0; i < models.Length; i++)
+            {
+                SerializedProperty option = options.GetArrayElementAtIndex(i);
+                option.FindPropertyRelative("Id").stringValue = models[i].id;
+                option.FindPropertyRelative("LabelKey").stringValue = models[i].label;
+                option.FindPropertyRelative("Colour").colorValue = Color.white;
+                option.FindPropertyRelative("Thumbnail").objectReferenceValue = Thumbnail(models[i].id, models[i].model);
+            }
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(library);
+            AssetDatabase.SaveAssets();
+        }
+
+        public const string WeaponsAsset = Paths.Settings + "/StartingWeapons.asset";
+
+        /// <summary>The starting weapons (Documentation/Assets/ARMES.csv): id, converted prop, kind, grip.</summary>
+        public static readonly (string id, string prop, string kind, float grip)[] Weapons =
+        {
+            ("longsword", "Weapon_Longsword", "epee", 0.12f), ("short_sword", "Weapon_ShortSword", "epee", 0.14f),
+            ("dagger", "Weapon_Dagger", "dague", 0.2f), ("axe", "Weapon_Axe", "hache", 0.18f), ("spear", "Weapon_Spear", "lance", 0.4f),
+            ("longbow", "Weapon_Longbow", "arc", 0.5f), ("recurve_bow", "Weapon_RecurveBow", "arc", 0.5f),
+            ("round_shield", "Weapon_RoundShield", "bouclier", 0.5f), ("kite_shield", "Weapon_KiteShield", "bouclier", 0.5f)
+        };
+
+        /// <summary>The StartingWeapons asset (a prefab per weapon, with its material) and the "start.weapon" field.</summary>
+        public static void AddWeaponField()
+        {
+            var weapons = Paths.LoadOrCreate(WeaponsAsset, ScriptableObject.CreateInstance<StartingWeapons>);
+            var entries = new List<StartingWeapons.Entry>();
+            foreach ((string id, string prop, string kind, float grip) in Weapons)
+            {
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(TripoProps.Model(prop)) == null) continue;
+                string path = TripoProps.Folder + prop + "/" + prop + ".prefab";
+                var holder = new GameObject(prop);
+                GameObject placed = TripoProps.Place(prop, holder.transform, Vector3.zero, Quaternion.identity, "Model");
+                foreach (Collider c in placed.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+                GameObject prefab = PrefabUtility.SaveAsPrefabAsset(holder, path);
+                Object.DestroyImmediate(holder);
+                entries.Add(new StartingWeapons.Entry { Id = id, Kind = kind, Prefab = prefab, Grip = grip });
+            }
+            weapons.Weapons = entries.ToArray();
+            EditorUtility.SetDirty(weapons);
+
+            var library = Paths.Require<CharacterLibrary>(CharacterContent.Library);
+            var serialized = new SerializedObject(library);
+            SerializedProperty fields = serialized.FindProperty("_fields");
+            int at = -1;
+            for (int i = 0; i < fields.arraySize; i++)
+                if (fields.GetArrayElementAtIndex(i).FindPropertyRelative("Id").stringValue == Looks.Weapon) at = i;
+            if (at < 0)
+            {
+                at = fields.arraySize;
+                fields.arraySize++;
+            }
+            SerializedProperty field = fields.GetArrayElementAtIndex(at);
+            field.FindPropertyRelative("Id").stringValue = Looks.Weapon;
+            field.FindPropertyRelative("LabelKey").stringValue = "look.weapon";
+            field.FindPropertyRelative("Category").enumValueIndex = (int)AppearanceCategory.Identity;
+            field.FindPropertyRelative("Control").enumValueIndex = (int)AppearanceControl.Cards;
+            field.FindPropertyRelative("Default").stringValue = Looks.None;
+            SerializedProperty options = field.FindPropertyRelative("Options");
+            options.arraySize = entries.Count + 1;
+            for (int i = 0; i <= entries.Count; i++)
+            {
+                string id = i == 0 ? Looks.None : entries[i - 1].Id;
+                SerializedProperty option = options.GetArrayElementAtIndex(i);
+                option.FindPropertyRelative("Id").stringValue = id;
+                option.FindPropertyRelative("LabelKey").stringValue = "look.weapon." + id;
+                option.FindPropertyRelative("Colour").colorValue = Color.white;
+                option.FindPropertyRelative("Thumbnail").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(Paths.Generated + "/Thumbnails/weapon_" + id + ".png");
+            }
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(library);
+            AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>A 256 px portrait in the studio light, at rest (Idle_17), saved beside the model once.</summary>
+        private static Texture2D Thumbnail(string id, string model)
+        {
+            string path = Paths.Generated + "/Thumbnails/model_" + id + ".png";
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(path) != null) return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            Paths.EnsureFolder(Paths.Generated + "/Thumbnails");
+            var root = new GameObject("ThumbnailStage");
+            try
+            {
+                var body = (GameObject)Object.Instantiate(Paths.Require<GameObject>(model), root.transform);
+                body.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+                Animator animator = body.GetComponent<Animator>();
+                animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(AubinBuilder.Override) as RuntimeAnimatorController
+                    ?? Paths.Require<RuntimeAnimatorController>(ContentSetup.Animator);
+                animator.Rebind();
+                animator.Update(0.5f);
+                Bounds b = body.GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((x, y) => { x.Encapsulate(y); return x; });
+                var light = new GameObject("Key", typeof(Light)).GetComponent<Light>();
+                light.transform.SetParent(root.transform);
+                light.type = LightType.Directional;
+                light.intensity = 1.4f;
+                light.color = new Color(1f, 0.96f, 0.9f);
+                light.transform.rotation = Quaternion.Euler(25f, 160f, 0f);
+                var camera = new GameObject("Lens", typeof(Camera)).GetComponent<Camera>();
+                camera.transform.SetParent(root.transform);
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = new Color(0.07f, 0.09f, 0.15f, 1f);
+                camera.fieldOfView = 22f;
+                Vector3 target = new Vector3(b.center.x, b.min.y + b.size.y * 0.55f, b.center.z);
+                camera.transform.position = target + Vector3.forward * (b.size.y * 2.6f);
+                camera.transform.LookAt(target);
+                camera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
+                var texture = new RenderTexture(256, 256, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                camera.targetTexture = texture;
+                camera.Render();
+                RenderTexture.active = texture;
+                var image = new Texture2D(256, 256, TextureFormat.RGB24, false);
+                image.ReadPixels(new Rect(0, 0, 256, 256), 0, 0);
+                RenderTexture.active = null;
+                camera.targetTexture = null;
+                System.IO.File.WriteAllBytes(path, image.EncodeToPNG());
+                Object.DestroyImmediate(image);
+                texture.Release();
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+            AssetDatabase.ImportAsset(path);
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+    }
+}

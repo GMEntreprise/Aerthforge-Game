@@ -13,7 +13,11 @@ namespace Aetherforge.Character
         public const string Body = "body.type", Skin = "skin.tone", Marks = "skin.marks", Face = "face.shape", Brows = "face.brows", Beard = "face.beard",
             Hair = "hair.style", HairColour = "hair.colour", Eyes = "eyes.colour", Height = "shape.height", Build = "shape.build",
             Jaw = "face.jaw", Chin = "face.chin", NoseWidth = "face.nose_width", NoseLength = "face.nose_length", Cheeks = "face.cheeks", Lips = "face.lips",
-            TorsoDye = "dye.torso", LegsDye = "dye.legs", FeetDye = "dye.feet", ScarfDye = "dye.scarf", OutfitPrefix = "outfit.", None = "none", Original = "original";
+            TorsoDye = "dye.torso",
+            /// <summary>The realistic character worn (17/12): "aubin" or a rigged Tripo character of the catalogue.</summary>
+            Model = "body.model",
+            /// <summary>The weapon chosen to start with (17/12): "none" or an id of the StartingWeapons asset.</summary>
+            Weapon = "start.weapon", LegsDye = "dye.legs", FeetDye = "dye.feet", ScarfDye = "dye.scarf", OutfitPrefix = "outfit.", None = "none", Original = "original";
 
         public static string OutfitOf(EquipmentSlot slot) => OutfitPrefix + slot.ToString().ToLowerInvariant();
     }
@@ -26,6 +30,8 @@ namespace Aetherforge.Character
         public string Id;
         public string LabelKey;
         [ColorUsage(false)] public Color Colour = Color.white;
+        /// <summary>A pre-rendered picture of the choice (models, weapons), shown in the grid instead of a text card.</summary>
+        public Texture2D Thumbnail;
     }
 
     [Serializable]
