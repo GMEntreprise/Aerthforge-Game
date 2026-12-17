@@ -121,7 +121,11 @@ namespace Aetherforge.Character
         public bool AlignTo(Vector3 point, Vector3 forward)
         {
             Vector3 delta = Vector3.ProjectOnPlane(point - transform.position, Vector3.up);
-            _controller.Move(Vector3.ClampMagnitude(delta, 2.4f * Time.deltaTime));
+            Vector3 step = Vector3.ClampMagnitude(delta, 2.4f * Time.deltaTime);
+            // Follow the ground down as walking does (3.1, 18:33): stepping horizontally onto the lower drinking
+            // shelf left the feet in the air for a few frames and played the fall, arms out.
+            step.y = -step.magnitude * Mathf.Tan(_config.MaxSlope * Mathf.Deg2Rad) - 0.002f;
+            _controller.Move(step);
             Quaternion facing = Quaternion.LookRotation(forward);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, facing, 540f * Time.deltaTime);
             return delta.sqrMagnitude < 0.003f && Quaternion.Angle(transform.rotation, facing) < 3f;

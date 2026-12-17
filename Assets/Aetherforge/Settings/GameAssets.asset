@@ -194,8 +194,8 @@ MonoBehaviour:
     Hidden: 1
   - Id: place.fishing.rapids
     Region: region.promise
-    X: -11.477623
-    Z: 23.901344
+    X: -11.492097
+    Z: 23.802399
     Radius: 4
     Kind: 4
     Hidden: 1

@@ -93,6 +93,7 @@ namespace Aetherforge.Interaction
                 // Carrying, he looks where he goes: the last thing noticed was the object now in his own hands (17/12:
                 // head bowed 58 deg into the crate, HeldInFrontTests).
                 if (_carrier.IsCarrying) _animation.Interest = null;
+                if (_press.IsPending(Time.time) && _input.GameplayEnabled && !_carrier.IsCarrying) _press.TryUse(Time.time, TryStart);
             }
             UpdateOffer();
         }
@@ -147,31 +148,42 @@ namespace Aetherforge.Interaction
                 _carrier.TryPlace();
                 return;
             }
-            if (IsBusy || Target == null || !_motor.IsGrounded) return;
+            // Kept for a moment if the action cannot start on this very frame (3.1: one press of E is enough).
+            _press.Press(Time.time);
+            _press.TryUse(Time.time, TryStart);
+        }
+
+        private readonly Domain.Interaction.PressBuffer _press = new Domain.Interaction.PressBuffer();
+
+        /// <summary>Starts the action on the current target; false when it cannot start yet (the press is then retried).</summary>
+        private bool TryStart()
+        {
+            if (IsBusy || Target == null || !_motor.IsGrounded) return false;
             IInteractable target = Target;
-            if (!target.Begin(new InteractionAttempt(_gather, DistanceTo(target), HasLineOfSight(target), transform.position))) return;
+            if (!target.Begin(new InteractionAttempt(_gather, DistanceTo(target), HasLineOfSight(target), transform.position))) return false;
             switch (target)
             {
                 case Seat seat:
                     BeginSitting(seat);
-                    return;
+                    return true;
                 case WorldObject portable:
                     _carrier.TryTake(portable);
                     SetTarget(null);
-                    return;
+                    return true;
                 case FishingSpot fishing when _fishing != null:
                     _fishing.Begin(fishing);
                     SetTarget(null);
-                    return;
+                    return true;
                 case WaterSpot spot:
-                    if (!GameContext.Current.State.Places.TryReserve(spot.Id, Actor)) return;
+                    if (!GameContext.Current.State.Places.TryReserve(spot.Id, Actor)) return false;
                     _approachSpot = spot;
                     _approachTime = 0f;
                     _motor.MovementLocked = true;
                     SetTarget(null);
-                    return;
+                    return true;
             }
             Perform(target);
+            return true;
         }
 
         private void OnSecondary()
@@ -379,6 +391,7 @@ namespace Aetherforge.Interaction
                     interest = candidate.FocusPoint;
                 }
                 if (distance > _gather.Range || !HasLineOfSight(candidate)) continue;
+                if (candidate is IGroundReach ground && !ground.InReach(transform.position)) continue;
                 // What the camera looks at and what the character faces both count: side by side, the one in front wins.
                 Vector3 direction = (candidate.FocusPoint - _viewpoint.position).normalized;
                 Vector3 flat = Vector3.ProjectOnPlane(candidate.FocusPoint - transform.position, Vector3.up).normalized;

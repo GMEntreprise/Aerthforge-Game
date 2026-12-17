@@ -38,6 +38,34 @@ namespace Aetherforge.EditorTools
             new Vector2(-6f, -4f), new Vector2(-16f, -8f), new Vector2(-25f, -9f), new Vector2(-32f, -13f), new Vector2(-36.5f, -17f), new Vector2(-40f, -20f)
         };
 
+        /// <summary>
+        /// 3.1E: low drinking shelves on both banks (x along the stream, side +1 north, -1 south), away from the
+        /// bridge deck, the pool and the water gates. The natural banks rise 0.64 m per metre: never flat and low.
+        /// </summary>
+        public static readonly (float x, int side)[] Beaches = { (8.5f, -1), (-9f, -1), (19f, -1), (12f, 1), (-12f, 1) };
+
+        /// <summary>Unit vector across the stream at x, pointing north.</summary>
+        public static Vector2 Across(float x) => new Vector2(-(StreamZ(x + 0.5f) - StreamZ(x - 0.5f)), 1f).normalized;
+
+        /// <summary>The shelf's height at p and how much it replaces the natural bank (0 away from every beach).</summary>
+        public static float Beach(Vector2 p, out float weight)
+        {
+            weight = 0f;
+            float best = 0f;
+            foreach ((float bx, int side) in Beaches)
+            {
+                Vector2 across = Across(bx), along = new Vector2(across.y, -across.x);
+                Vector2 v = p - new Vector2(bx, StreamZ(bx));
+                float off = Vector2.Dot(v, across) * side;
+                float w = Smooth(2.6f, 1.4f, Mathf.Abs(Vector2.Dot(v, along))) * Smooth(6f, 4.5f, off) * Smooth(1.2f, 2f, off);
+                if (w <= weight) continue;
+                weight = w;
+                // Gentle above the waterline (16 cm per metre), shelving into the water below it.
+                best = WaterLevel + 0.1f + (off - 3f) * (off > 3f ? 0.16f : 0.6f);
+            }
+            return best;
+        }
+
         public static float StreamZ(float x) => Bridge.y + 5f * (1f - Mathf.Cos((x - Bridge.x) * 0.052f)) + 1.2f * Mathf.Sin((x - Bridge.x) * 0.021f) * Mathf.Abs(x - Bridge.x) * 0.05f;
 
         /// <summary>Approximate perpendicular distance to the stream centre line.</summary>
@@ -66,8 +94,10 @@ namespace Aetherforge.EditorTools
             land *= Smooth(4f, 34f, stream) * 0.92f + 0.08f * Smooth(3f, 8f, stream);
             float path = PathDistance(p);
             land -= 0.10f * Smooth(1.9f, 0.5f, path) * Smooth(8f, 13f, radius);
-            return land - 1.35f * Smooth(StreamHalfWidth + 1.5f, StreamHalfWidth - 1.6f, stream)
+            float natural = land - 1.35f * Smooth(StreamHalfWidth + 1.5f, StreamHalfWidth - 1.6f, stream)
                 - PoolDepth * Smooth(PoolRadius, PoolRadius - 1.4f, Vector2.Distance(p, Pool));
+            float shelf = Beach(p, out float beach);
+            return Mathf.Lerp(natural, shelf, beach);
         }
 
         /// <summary>Layer weights: grass, dirt, cobble, forest floor, rock.</summary>
@@ -86,6 +116,12 @@ namespace Aetherforge.EditorTools
             float shore = Smooth(StreamHalfWidth + 1.7f, StreamHalfWidth + 0.4f, stream);
             float cobble = Smooth(SquareRadius + 0.8f, SquareRadius - 0.8f, square);
             cobble = Mathf.Max(cobble, Smooth(1.6f, 0.8f, path) * Smooth(19f, 13f, p.magnitude));
+            // 3.1A, capture of 17:44: tall meadow grass grew up to the doors inside the walls. A lived-in town is
+            // trodden earth between the houses and cobbles along its streets; grass keeps to patches, yards and the
+            // foot of the walls.
+            float town = Town(p);
+            dirt = Mathf.Max(dirt, town * Mathf.Lerp(0.6f, 0.97f, Smooth(0.6f, 0.38f, Noise(p, 0.22f, 71f))));
+            cobble = Mathf.Max(cobble, town * Smooth(1.8f, 0.9f, path));
             float rock = Smooth(45f, 60f, steepness + (Noise(p, 0.09f, 5f) - 0.5f) * 22f) * Smooth(StreamHalfWidth + 1f, StreamHalfWidth + 3f, stream);
 
             weights[2] = cobble;
@@ -95,6 +131,9 @@ namespace Aetherforge.EditorTools
             weights[3] = forest * (rest - weights[4]);
             weights[0] = Mathf.Max(0f, rest - weights[4] - weights[3]);
         }
+
+        /// <summary>1 well inside Béthel's walls, 0 outside, easing to 0 over the last metres before the wall.</summary>
+        public static float Town(Vector2 p) => CityWalls.Contains(p) ? Smooth(1.5f, 4.5f, CityWalls.DistanceToWallLine(p)) : 0f;
 
         public static float Noise(Vector2 p, float frequency, float seed) =>
             Mathf.PerlinNoise(p.x * frequency + 100f + seed, p.y * frequency + 200f + seed * 1.7f);

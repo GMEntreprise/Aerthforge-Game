@@ -332,11 +332,15 @@ namespace Aetherforge.EditorTools
         {
             Create("MI_Banner", "Aetherforge/Foliage", null);
             Material m = Cache["MI_Banner"];
-            (Texture2D weave, _, _) = Scan("rough_linen");
-            m.SetTexture("_BaseMap", weave);
-            m.SetTextureScale("_BaseMap", new Vector2(3f, 3f));
-            m.SetColor("_BaseColor", Hex("#3B4E7E"));
-            m.SetColor("_TipColor", Hex("#33456F"));
+            // 3.1A, capture of 17:44: a plain indigo weave read as a flat blue shape. The cloth now carries Béthel's
+            // gate in gold under a star, inside a gold braid (Tools/Blender/bethel_banner.py over the CC0 linen,
+            // laid out on the Quaternius cloth's UV island: u 0.018-0.227, v 0.62-0.997).
+            var emblem = AssetDatabase.LoadAssetAtPath<Texture2D>(Paths.Content + "/Textures/World/T_BethelBanner.png");
+            if (emblem == null) throw new System.InvalidOperationException("T_BethelBanner.png is missing");
+            m.SetTexture("_BaseMap", emblem);
+            m.SetTextureScale("_BaseMap", Vector2.one);
+            m.SetColor("_BaseColor", Hex("#FFFFFF"));
+            m.SetColor("_TipColor", Hex("#E6E6EE"));
             m.SetFloat("_TipHeight", 2f);
             m.SetFloat("_SwayHeight", 2.2f);
             m.SetFloat("_HangsDown", 1);
@@ -360,6 +364,13 @@ namespace Aetherforge.EditorTools
             m.SetFloat("_RoomIntensity", 1.6f);
             m.SetTexture("_NoiseMap", Texture(World + "T_Noise"));
             EditorUtility.SetDirty(m);
+
+            // Ground-floor panes: clear glass onto the real furnished rooms (3.1D, see Shaders/WindowClear.shader).
+            Create("MI_WindowGlassClear", "Aetherforge/WindowClear", null);
+            Material clear = Cache["MI_WindowGlassClear"];
+            if (clear.shader.name != "Aetherforge/WindowClear") clear.shader = Shader.Find("Aetherforge/WindowClear");
+            clear.SetTexture("_NoiseMap", Texture(World + "T_Noise"));
+            EditorUtility.SetDirty(clear);
         }
 
         private static void Emissive(string name, string colour, string emission, float intensity)

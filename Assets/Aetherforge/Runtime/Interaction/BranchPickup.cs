@@ -9,7 +9,7 @@ namespace Aetherforge.Interaction
     /// holder and its regrowth belong to the shared <see cref="Firewood"/>: the branch leaves the ground only once the
     /// arms accept it, and a reload never brings back one already taken.
     /// </summary>
-    public sealed class BranchPickup : MonoBehaviour, IInteractable
+    public sealed class BranchPickup : MonoBehaviour, IInteractable, IGroundReach
     {
         public const string Player = "player";
 
@@ -46,7 +46,16 @@ namespace Aetherforge.Interaction
 
         /// <summary>Reserved during the approach: nobody else takes it from under the hand.</summary>
         public bool Begin(InteractionAttempt attempt) =>
-            attempt.HasLineOfSight && attempt.Distance <= attempt.Gather.Range && Wood.Reserve(_id, Player);
+            attempt.HasLineOfSight && InReach(attempt.From) && Wood.Reserve(_id, Player);
+
+        /// <summary>Stooping range: 1.3 m from the feet, and no more than 0.8 m above or below them.</summary>
+        public const float Reach = 1.3f, Drop = 0.8f;
+
+        public bool InReach(Vector3 feet)
+        {
+            Vector3 offset = FocusPoint - feet;
+            return Mathf.Abs(offset.y) <= Drop && new Vector2(offset.x, offset.z).magnitude <= Reach;
+        }
 
         public InteractionReport Complete()
         {

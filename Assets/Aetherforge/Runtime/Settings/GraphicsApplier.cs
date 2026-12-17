@@ -69,8 +69,10 @@ namespace Aetherforge.Settings
                     }
             }
 
-            QualitySettings.vSyncCount = _settings.IsOn(SettingId.VSync) ? 1 : 0;
-            Application.targetFrameRate = new[] { -1, 30, 60, 120 }[_settings.Index(SettingId.FrameLimit)];
+            (int interval, int target) = FramePacing.Resolve(_settings.IsOn(SettingId.VSync),
+                FramePacing.Limits[_settings.Index(SettingId.FrameLimit)], Screen.currentResolution.refreshRateRatio.value);
+            QualitySettings.vSyncCount = interval;
+            Application.targetFrameRate = target;
         }
 
         /// <summary>Called by the settings screen, which asks for a confirmation afterwards.</summary>

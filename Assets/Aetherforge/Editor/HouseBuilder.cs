@@ -78,7 +78,9 @@ namespace Aetherforge.EditorTools
                 if (window)
                 {
                     Part(root, wall + "Window_Wide_" + shape, position, yaw);
-                    Part(root, "Window_Wide_" + shape + "1", position, yaw);
+                    GameObject pane = Part(root, "Window_Wide_" + shape + "1", position, yaw);
+                    // The ground floor is furnished and lit for real: its windows show that room (3.1D).
+                    if (floor == 0) ClearGlass(pane);
                     if (count <= 3 || i % 2 == 0) Part(root, "WindowShutters_Wide_" + shape + "_Open", position, yaw);
                     if (side == 0 || roll < 0.25) FlowerBox(root, position + turn * new Vector3(0f, 0.82f, 0.32f), yaw, random);
                 }
@@ -180,6 +182,19 @@ namespace Aetherforge.EditorTools
                 string flower = WorldBuilder.Vegetation + (random.Next(2) == 0 ? "Wildflower_1" : "Wildflower_2");
                 GameObject go = WorldBuilder.Place(flower + ".fbx", root, root.TransformPoint(position + turn * new Vector3(-0.36f + i * 0.24f, 0.05f, 0f)),
                     root.rotation * Quaternion.Euler(0f, random.Next(360), 0f), 0.7f + 0.15f * (float)random.NextDouble());
+            }
+        }
+
+        /// <summary>Swaps the pane's fake-room glass for clear glass, on this instance only.</summary>
+        private static void ClearGlass(GameObject window)
+        {
+            Material clear = Paths.Require<Material>(Paths.Materials + "/MI_WindowGlassClear.mat");
+            foreach (MeshRenderer renderer in window.GetComponentsInChildren<MeshRenderer>())
+            {
+                Material[] materials = renderer.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                    if (materials[i] != null && materials[i].shader.name == "Aetherforge/Window") materials[i] = clear;
+                renderer.sharedMaterials = materials;
             }
         }
 

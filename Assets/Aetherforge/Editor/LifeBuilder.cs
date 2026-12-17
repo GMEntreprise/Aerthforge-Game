@@ -263,7 +263,7 @@ namespace Aetherforge.EditorTools
         private static void Gate()
         {
             Transform gate = GameObject.Find("World/Village/PorteDesVeilleurs").transform;
-            const float half = 2.62f, height = 3.7f, thickness = 0.18f, plane = 0.3f;
+            const float half = GateFit.Half, height = GateFit.Height, thickness = GateFit.Thickness, plane = GateFit.Plane;
             Transform Leaf(string name, float side)
             {
                 Transform hinge = WorldBuilder.Group(gate, name + "Hinge");
@@ -282,12 +282,23 @@ namespace Aetherforge.EditorTools
                 var box = solid.AddComponent<BoxCollider>();
                 box.center = new Vector3(-side * half / 2f, height / 2f, 0f);
                 box.size = new Vector3(half - 0.04f, height, thickness);
+                // The heel post the leaf shuts against: oak, from the hinge to the stone, just south of the leaf so
+                // the open leaf (swinging north) never meets it.
+                GameObject post = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                post.name = name + "HeelPost";
+                Object.DestroyImmediate(post.GetComponent<Collider>());
+                post.transform.SetParent(gate, false);
+                // Its outer edge sinks into the plinth and the pier trim above it (2.67 m), so no slit shows.
+                float inner = half - 0.03f, outer = 2.7f;
+                post.transform.localPosition = new Vector3(side * (inner + outer) / 2f, height / 2f, plane - thickness / 2f - 0.06f);
+                post.transform.localScale = new Vector3(outer - inner, height + 0.1f, 0.12f);
+                post.GetComponent<MeshRenderer>().sharedMaterial = Paths.Require<Material>(Paths.Materials + "/MI_WoodTrim_Plank.mat");
                 return hinge;
             }
             Transform left = Leaf("GateLeft", -1f), right = Leaf("GateRight", 1f);
             // Saved open, as by day: what the routes and the validator see is the gate as it is played.
-            left.localRotation = Quaternion.Euler(0f, -92f, 0f);
-            right.localRotation = Quaternion.Euler(0f, 92f, 0f);
+            left.localRotation = Quaternion.Euler(0f, -GateFit.OpenAngle, 0f);
+            right.localRotation = Quaternion.Euler(0f, GateFit.OpenAngle, 0f);
             Transform focus = WorldBuilder.Group(gate, "GateFocus");
             focus.localPosition = new Vector3(0f, 1.6f, plane);
             var trigger = gate.gameObject.AddComponent<BoxCollider>();
@@ -301,7 +312,7 @@ namespace Aetherforge.EditorTools
             source.outputAudioMixerGroup = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath).Effects;
             var townGate = gate.gameObject.AddComponent<Interaction.TownGate>();
             gate.gameObject.layer = ProjectSetup.InteractableLayer;
-            Wiring.Wire(townGate, ("_id", "bethel.gate.south"), ("_leftHinge", left), ("_rightHinge", right),
+            Wiring.Wire(townGate, ("_id", "bethel.gate.south"), ("_angle", GateFit.OpenAngle), ("_leftHinge", left), ("_rightHinge", right),
                 ("_leftLeaf", left.Find("Leaf").GetComponent<BoxCollider>()), ("_rightLeaf", right.Find("Leaf").GetComponent<BoxCollider>()),
                 ("_bodies", (1 << ProjectSetup.PlayerLayer) | (1 << ProjectSetup.InteractableLayer)), ("_focus", focus), ("_source", source),
                 ("_opening", AudioSetup.Clip("Door_Open")), ("_closing", AudioSetup.Clip("Door_Close")));

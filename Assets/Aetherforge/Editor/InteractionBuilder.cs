@@ -144,28 +144,23 @@ namespace Aetherforge.EditorTools
             Audio.SoundBank bank = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath);
             float Height(Vector2 p) => terrain.SampleHeight(new Vector3(p.x, 0f, p.y)) + terrain.transform.position.y;
             int made = 0;
-            foreach (float x in new[] { -9f, -14f, 13f, 19f, -4f })
+            bool Blocked(Vector3 from, Vector3 to) =>
+                Physics.Linecast(from, to, ~(1 << ProjectSetup.InteractableLayer), QueryTriggerInteraction.Ignore)
+                || Physics.CheckSphere(from + Vector3.up * 0.45f, 0.35f, ~(1 << ProjectSetup.InteractableLayer), QueryTriggerInteraction.Ignore);
+            // 3.1E: one spot per low shelf on either bank, where a kneeling Aubin really reaches the water.
+            foreach ((float x, int side) in ValleyLayout.Beaches)
             {
-                if (made == 3) break;
-                Vector2 across = new Vector2(-(ValleyLayout.StreamZ(x + 0.5f) - ValleyLayout.StreamZ(x - 0.5f)), 1f).normalized;
+                Vector2 across = ValleyLayout.Across(x), along = new Vector2(across.y, -across.x);
                 Vector2 centre = new Vector2(x, ValleyLayout.StreamZ(x));
-                // South bank: the first place, walking out of the water, that is dry, gentle and still within reach of it.
-                for (float d = 2.6f; d < 5f; d += 0.1f)
+                foreach (float shift in new[] { 0f, 0.5f, -0.5f, 1f, -1f })
                 {
-                    Vector2 p = centre - across * d;
-                    float h = Height(p);
-                    if (h < ValleyLayout.WaterLevel + 0.12f) continue;
-                    if (h > ValleyLayout.WaterLevel + 0.6f) break;
-                    if (Mathf.Abs(Height(p + across * 0.3f) - Height(p - across * 0.3f)) > 0.3f) continue;
-                    Vector2 water2 = centre - across * (d - 0.95f);
-                    if (Height(water2) > ValleyLayout.WaterLevel - 0.03f) break;
-                    var stand = new Vector3(p.x, h, p.y);
-                    if (Physics.CheckSphere(stand + Vector3.up * 0.9f, 0.35f, ~(1 << ProjectSetup.InteractableLayer), QueryTriggerInteraction.Ignore)) break;
-                    Spot(group, "StreamDrink" + made, "water.stream." + made, stand, new Vector3(water2.x, ValleyLayout.WaterLevel, water2.y), true, bank);
+                    if (!DrinkingBank.Choose(Height, Blocked, centre + along * shift, across * side, ValleyLayout.WaterLevel, out Vector3 stand, out Vector3 water)) continue;
+                    Spot(group, "StreamDrink" + made, "water.stream." + made, stand, water, true, bank);
                     made++;
                     break;
                 }
             }
+            if (made < ValleyLayout.Beaches.Length) Debug.LogWarning("AETHERFORGE drinking: " + made + " of " + ValleyLayout.Beaches.Length + " shelves give a spot");
         }
 
         private static void Spot(Transform parent, string name, string id, Vector3 stand, Vector3 water, bool kneel, Audio.SoundBank bank)

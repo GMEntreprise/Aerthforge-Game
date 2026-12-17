@@ -100,7 +100,8 @@ namespace Aetherforge.EditorTools
                 {
                     Vector2 p = World(x + 0.5f, z + 0.5f, n);
                     float radius = p.magnitude;
-                    if (radius > 92f || !WorldBuilder.IsFree(p, 0.15f) || ValleyLayout.StreamDistance(p) < ValleyLayout.StreamHalfWidth + 0.9f) continue;
+                    // In town, no clump grows against a house front (3.1A, 17:44).
+                    if (radius > 92f || !WorldBuilder.IsFree(p, ValleyLayout.Town(p) > 0.5f ? 1.4f : 0.15f) || ValleyLayout.StreamDistance(p) < ValleyLayout.StreamHalfWidth + 0.9f) continue;
                     ValleyLayout.Ground(p, data.GetSteepness((x + 0.5f) / n, (z + 0.5f) / n), weights);
                     float cover = weights[0] + weights[3] * 0.55f;
                     if (cover < 0.45f) continue;

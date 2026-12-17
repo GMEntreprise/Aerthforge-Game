@@ -37,6 +37,24 @@ namespace Aetherforge.Settings
                     initial = Application.systemLanguage == SystemLanguage.Spanish ? 2f : Application.systemLanguage == SystemLanguage.English ? 1f : 0f;
                 _live[definition.Id] = _saved[definition.Id] = definition.Sanitize(_store.GetNumber(definition.StoreKey, initial));
             }
+            MigrateFrameLimit();
+        }
+
+        /// <summary>
+        /// 3.1G: before, every save wrote "unlimited" as the frame limit, so a 120 Hz Mac ran flat out.
+        /// Once per machine, that stored value moves to the new default; a later choice is kept.
+        /// </summary>
+        private void MigrateFrameLimit()
+        {
+            const string flag = "settings.migrated.FramePacing31";
+            if (HasFlag(flag)) return;
+            SettingDefinition limit = SettingsCatalog.Of(SettingId.FrameLimit);
+            if (Mathf.RoundToInt(_saved[SettingId.FrameLimit]) == 0)
+            {
+                _live[SettingId.FrameLimit] = _saved[SettingId.FrameLimit] = limit.Default;
+                _store.SetNumber(limit.StoreKey, limit.Default);
+            }
+            SetFlag(flag);
         }
 
         public event Action Changed;

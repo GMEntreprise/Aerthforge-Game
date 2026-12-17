@@ -131,8 +131,6 @@ namespace Aetherforge.Presentation
                 case SettingKind.Choice: BuildChoice(row, definition, definition.Choices); break;
                 default: BuildSlider(row, definition); break;
             }
-            // A frame limit has no effect while the screen sets the pace.
-            if (definition.Id == SettingId.FrameLimit) _refresh.Add(() => row.SetEnabled(!Settings.IsOn(SettingId.VSync)));
         }
 
         private void BuildChoice(VisualElement row, SettingDefinition definition, IReadOnlyList<string> keys)

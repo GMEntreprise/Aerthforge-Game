@@ -117,13 +117,16 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _LitShare: 0.6
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveFog: 1
     - _ReceiveShadows: 1
+    - _RoomDepth: 3.2
     - _RoomIntensity: 1.6
+    - _RoomWidth: 3
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0.75
@@ -131,6 +134,7 @@ Material:
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
+    - _StoreyHeight: 2.9
     - _Surface: 0
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1

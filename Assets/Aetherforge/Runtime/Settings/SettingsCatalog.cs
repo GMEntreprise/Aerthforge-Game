@@ -102,7 +102,7 @@ namespace Aetherforge.Settings
             Slider(SettingId.Resolution, SettingSection.Display, 0f, 0f, MaxResolutions, 1f, "resolution"),
             Toggle(SettingId.Fullscreen, SettingSection.Display, true),
             Toggle(SettingId.VSync, SettingSection.Display, true),
-            Choice(SettingId.FrameLimit, SettingSection.Display, 0, "choice.unlimited", "choice.30", "choice.60", "choice.120"),
+            Choice(SettingId.FrameLimit, SettingSection.Display, 2, "choice.unlimited", "choice.30", "choice.60", "choice.120"),
 
             Slider(SettingId.MasterVolume, SettingSection.Audio, 0.8f, 0f, 1f, 0.01f, "%", "settings.volume"),
             Slider(SettingId.MusicVolume, SettingSection.Audio, 0.7f, 0f, 1f, 0.01f, "%", "settings.music"),

@@ -7,6 +7,15 @@ namespace Aetherforge.Interaction
     public enum InteractionGesture { None, Gather, Use, Drink, DrinkStanding }
 
     /// <summary>What an object may rely on when the player reaches for it.</summary>
+    /// <summary>
+    /// A thing picked up from the ground is within reach of the hands, not of the general interaction range
+    /// (3.1: branches were taken from 2 m away, or from the top of a bank).
+    /// </summary>
+    public interface IGroundReach
+    {
+        bool InReach(Vector3 feet);
+    }
+
     public readonly struct InteractionAttempt
     {
         public readonly GatherInteraction Gather;

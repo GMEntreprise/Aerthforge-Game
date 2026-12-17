@@ -699,8 +699,9 @@ namespace Aetherforge.EditorTools
         {
             foreach (MeshRenderer renderer in world.GetComponentsInChildren<MeshRenderer>())
             {
-                // Vegetation bends around its own origin in the shader, so it must not be batched into one mesh.
-                bool bends = renderer.sharedMaterials.Any(m => m != null && m.shader.name == "Aetherforge/Foliage");
+                // Vegetation bends around its own origin in the shader, and each window pane builds its room from its
+                // own origin (3.1D): merged into one static batch, every pane read the same origin and the same lamp.
+                bool bends = renderer.sharedMaterials.Any(m => m != null && (m.shader.name == "Aetherforge/Foliage" || m.shader.name == "Aetherforge/Window"));
                 // Furniture and objects the player can move are never merged into a static batch.
                 if (renderer.GetComponentInParent<Interaction.WorldObject>() != null)
                 {
