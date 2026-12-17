@@ -1415,6 +1415,10 @@ MonoBehaviour:
     Text: Silex is frightened; calm him first
   - Key: horse.taken
     Text: Someone else is riding him
+  - Key: animal.dog.pet
+    Text: Pet the dog
+  - Key: animal.cat.pet
+    Text: Stroke the cat
   - Key: settings.BellVolume
     Text: Bell volume
   - Key: life.inn.musician.name

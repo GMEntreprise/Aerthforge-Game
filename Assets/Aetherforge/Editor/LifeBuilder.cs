@@ -18,6 +18,90 @@ namespace Aetherforge.EditorTools
             Water();
             Facade();
             Stable();
+            Navigation();
+            Animals(life);
+        }
+
+        /// <summary>
+        /// The town's NavMesh (AI Navigation package), baked from the real colliders inside the walls: the paths the
+        /// animals walk. The inn's closed door separates its taproom, where the cat lives, from the street.
+        /// </summary>
+        private static void Navigation()
+        {
+            var go = new GameObject("Navigation");
+            go.transform.SetParent(GameObject.Find("World").transform);
+            go.transform.position = new Vector3(-2f, 0f, 6f);
+            var surface = go.AddComponent<Unity.AI.Navigation.NavMeshSurface>();
+            surface.collectObjects = Unity.AI.Navigation.CollectObjects.Volume;
+            surface.center = Vector3.zero;
+            surface.size = new Vector3(80f, 30f, 72f);
+            surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
+            surface.layerMask = (1 << 0) | (1 << ProjectSetup.PropsLayer);
+            surface.BuildNavMesh();
+            string path = Paths.Generated + "/BrumevalNavMesh.asset";
+            UnityEditor.AssetDatabase.DeleteAsset(path);
+            UnityEditor.AssetDatabase.CreateAsset(surface.navMeshData, path);
+        }
+
+        /// <summary>The stable's dog and the inn's cat (CC0 animated models), on the NavMesh.</summary>
+        private static void Animals(Transform life)
+        {
+            Transform root = WorldBuilder.Group(life, "Animals");
+            Transform Point(string name, Vector3 at)
+            {
+                Transform t = WorldBuilder.Group(root, name);
+                t.position = at;
+                return t;
+            }
+            Vector3 Ground(float x, float z) => WorldBuilder.OnGround(new Vector2(x, z));
+            Transform inn = GameObject.Find("World/Village/Inn").transform;
+            Vector3 hearth = inn.TransformPoint(new Vector3(1.4f, HouseBuilder.FloorLevel, -2.4f));
+            Animal(root, "Dog", "animal.dog", "animal.dog.pet", 0.75f, Point("home.stable", Ground(-7.5f, -12f)), Point("dry.stable", Ground(-10.4f, -10.6f)), 5f, true);
+            Animal(root, "Cat", "animal.cat", "animal.cat.pet", 0.32f, Point("home.inn", inn.TransformPoint(new Vector3(-0.5f, HouseBuilder.FloorLevel, 0.3f))), Point("dry.inn", hearth), 2.5f, false);
+        }
+
+        private static void Animal(Transform root, string species, string id, string prompt, float height, Transform home, Transform dry, float range, bool approaches)
+        {
+            var go = new GameObject(species) { layer = ProjectSetup.InteractableLayer };
+            go.transform.SetParent(root);
+            go.transform.position = home.position;
+            GameObject model = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(Paths.Require<GameObject>(AnimalImport.Model(species)), go.transform);
+            model.transform.localPosition = Vector3.zero;
+            Physics.SyncTransforms();
+            Bounds b = BoundsOf(model);
+            model.transform.localScale *= height / b.size.y;
+            // The long side of the body along the animal's +Z; the head is at the end farther from the tail bone.
+            Physics.SyncTransforms();
+            b = BoundsOf(model);
+            Transform tail = model.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name.ToLowerInvariant().Contains("tail"));
+            if (tail != null)
+            {
+                Vector3 toHead = Vector3.ProjectOnPlane(go.transform.position - tail.position, Vector3.up);
+                model.transform.rotation = Quaternion.Euler(0f, Vector3.SignedAngle(toHead, go.transform.forward, Vector3.up), 0f) * model.transform.rotation;
+            }
+            Physics.SyncTransforms();
+            b = BoundsOf(model);
+            model.transform.position += Vector3.up * (go.transform.position.y - b.min.y);
+            Animator animator = model.GetComponent<Animator>() ?? model.AddComponent<Animator>();
+            animator.runtimeAnimatorController = Paths.Require<RuntimeAnimatorController>(AnimalImport.Controller(species));
+            animator.applyRootMotion = false;
+            foreach (Transform t in model.GetComponentsInChildren<Transform>()) t.gameObject.layer = ProjectSetup.InteractableLayer;
+            var body = go.AddComponent<CapsuleCollider>();
+            body.radius = Mathf.Max(0.12f, height * 0.3f);
+            body.height = height;
+            body.center = Vector3.up * height / 2f;
+            body.isTrigger = true;
+            var agent = go.AddComponent<UnityEngine.AI.NavMeshAgent>();
+            agent.radius = body.radius;
+            agent.height = height;
+            agent.speed = 1f;
+            agent.angularSpeed = 300f;
+            agent.acceleration = 6f;
+            agent.obstacleAvoidanceType = UnityEngine.AI.ObstacleAvoidanceType.LowQualityObstacleAvoidance;
+            Transform focus = WorldBuilder.Group(go.transform, "Focus");
+            focus.position = go.transform.position + Vector3.up * height * 0.8f;
+            Wiring.Wire(go.AddComponent<TownAnimal>(), ("_id", id), ("_promptKey", prompt), ("_home", home), ("_dryPlace", dry), ("_range", range),
+                ("_approaches", approaches), ("_agent", agent), ("_animator", animator), ("_focus", focus));
         }
 
         /// <summary>

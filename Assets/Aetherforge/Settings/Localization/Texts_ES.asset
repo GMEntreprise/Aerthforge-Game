@@ -1413,6 +1413,10 @@ MonoBehaviour:
     Text: "Silex est\xE1 asustado, c\xE1lmalo primero"
   - Key: horse.taken
     Text: Otra persona lo monta
+  - Key: animal.dog.pet
+    Text: Acariciar al perro
+  - Key: animal.cat.pet
+    Text: Acariciar al gato
   - Key: settings.BellVolume
     Text: Volumen de las campanas
   - Key: life.inn.musician.name

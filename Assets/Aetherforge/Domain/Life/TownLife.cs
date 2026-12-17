@@ -32,6 +32,8 @@ namespace Aetherforge.Domain.Life
         public Windows Windows { get; } = new Windows();
         /// <summary>Béthel's stable: Silex, its box and its rider (phase 1.7D).</summary>
         public Stable Stable { get; } = new Stable("bethel.stable");
+        /// <summary>The town's animals, the dog and the cat: place and bond with the player, by identity (phase 1.7G).</summary>
+        public Stable Animals { get; } = new Stable("bethel.animals");
         /// <summary>Wetness of every garment instance (the player's clothes).</summary>
         public Wetness Wetness { get; } = new Wetness();
         public Shelters Shelters { get; } = new Shelters();
@@ -74,6 +76,7 @@ namespace Aetherforge.Domain.Life
             Pantry.WriteTo(data);
             Wetness.WriteTo(data);
             Stable.WriteTo(data);
+            Animals.WriteTo(data);
             data.Events = Events.OrderBy(e => e, StringComparer.Ordinal).ToArray();
             data.Orders = _loaded?.Orders ?? Array.Empty<SavedEntry>();
             foreach (Venue venue in _venues.Values) venue.WriteTo(data);
@@ -88,6 +91,7 @@ namespace Aetherforge.Domain.Life
             Pantry.ReadFrom(data);
             Wetness.ReadFrom(data);
             Stable.ReadFrom(data);
+            Animals.ReadFrom(data);
             Events.Clear();
             foreach (string e in data.Events ?? Array.Empty<string>()) Events.Add(e);
             foreach (Venue venue in _venues.Values) venue.ReadFrom(data);

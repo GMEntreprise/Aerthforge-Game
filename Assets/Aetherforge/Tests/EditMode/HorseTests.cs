@@ -104,5 +104,26 @@ namespace Aetherforge.Tests
             HorseState safe = recovered.Add("horse.silex", "box.silex");
             Assert.That(safe.AtBox, Is.True, "An invalid place falls back to the box");
         }
+    
+
+        [Test]
+        public void TheTownsAnimalsAndItsHorsesShareOneSaveWithoutLosingEachOther()
+        {
+            var life = new TownLife(new Domain.World.Reservations());
+            life.Stable.Add("horse.silex", "box.silex").Bond.Pet(0f);
+            HorseState dog = life.Animals.Add("animal.dog", "home.stable");
+            dog.Bond.Pet(0f);
+            dog.X = 3f;
+            dog.Z = 4f;
+            var data = new SaveData();
+            life.WriteTo(data, 1);
+            var loaded = new TownLife(new Domain.World.Reservations());
+            loaded.ReadFrom(data);
+            Assert.That(loaded.Stable.Add("horse.silex", "box.silex").Bond.Trust, Is.GreaterThan(0f));
+            HorseState again = loaded.Animals.Add("animal.dog", "home.stable");
+            Assert.That(again.Bond.Trust, Is.EqualTo(dog.Bond.Trust).Within(0.001f), "The same dog, the same trust");
+            Assert.That(again.X, Is.EqualTo(3f));
+            Assert.That(loaded.Animals.Count, Is.EqualTo(1));
+        }
     }
 }

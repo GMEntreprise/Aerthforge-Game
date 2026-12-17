@@ -1413,6 +1413,10 @@ MonoBehaviour:
     Text: "Silex est effray\xE9, rassure-le d'abord"
   - Key: horse.taken
     Text: Quelqu'un d'autre le monte
+  - Key: animal.dog.pet
+    Text: Caresser le chien
+  - Key: animal.cat.pet
+    Text: Caresser le chat
   - Key: settings.BellVolume
     Text: Volume des cloches
   - Key: life.inn.musician.name

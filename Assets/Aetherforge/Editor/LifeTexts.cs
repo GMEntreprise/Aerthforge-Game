@@ -37,6 +37,8 @@ namespace Aetherforge.EditorTools
             ("horse.no_room_dismount", "Avance jusqu'à un endroit dégagé", "Ride on to a clear spot", "Avanza hasta un lugar despejado"),
             ("horse.shying", "Silex est effrayé, rassure-le d'abord", "Silex is frightened; calm him first", "Silex está asustado, cálmalo primero"),
             ("horse.taken", "Quelqu'un d'autre le monte", "Someone else is riding him", "Otra persona lo monta"),
+            ("animal.dog.pet", "Caresser le chien", "Pet the dog", "Acariciar al perro"),
+            ("animal.cat.pet", "Caresser le chat", "Stroke the cat", "Acariciar al gato"),
             ("settings.BellVolume", "Volume des cloches", "Bell volume", "Volumen de las campanas"),
             ("life.inn.musician.name", "Joël", "Joel", "Joel"),
             ("life.talk.weather.ask", "Tu crois qu'il va pleuvoir ?", "Do you think it will rain?", "¿Crees que va a llover?"),
