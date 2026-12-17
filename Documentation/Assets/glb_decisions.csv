@@ -6,7 +6,7 @@ bureau-tripo/1d613102-7628-4d4d-925e-09314b23912b,vaisselle,bol vert vernissé,C
 bureau-tripo/2c4356e7-419b-4014-85c2-ad9b260d00ea,personnage,"homme en tunique longue, statique",BLOQUE_SANS_SQUELETTE,"Personnage sans squelette : réservé à l'agent principal (personnages). Pour un habitant : rig humanoïde compatible Mixamo, poids, tenue séparée.",
 bureau-tripo/2e83b80c-6e53-4089-aa83-09ca9c988d48,personnage,"homme en gilet et bottes, statique",BLOQUE_SANS_SQUELETTE,"Personnage sans squelette : réservé à l'agent principal (personnages). Pour un habitant : rig humanoïde compatible Mixamo, poids, tenue séparée.",
 bureau-tripo/35191a7c-aed1-4be8-8919-22e4e436b287,architecture,petite maison à toit rouge (modèle réduit),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-bureau-tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c,decor,enseigne suspendue à potence,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+bureau-tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c,decor,enseigne suspendue à potence,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/InnSign
 bureau-tripo/3f64e23f-3955-48de-99ef-9802e3987680,cuisine,chaudron en fonte à anse,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 bureau-tripo/4e1e24b4-1009-4b7e-8a5c-368954ea493e,architecture,pilier ou cheminée en pierre,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 bureau-tripo/671572e7-d8db-485f-b6b5-58d5a21a10f6,eclairage,lanterne à crochet,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
@@ -58,7 +58,7 @@ bureau-tripo/wooden-bed,mobilier,lit simple à couverture bleue,CATALOGUE,"Dispo
 bureau-tripo/wooden-bucket,recipient,seau en bois cerclé,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 bureau-tripo/wooden-cart,transport,charrette à bras à deux roues,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 bureau-tripo/wooden-crate,mobilier,caisse en bois,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-bureau-tripo/wooden-door-v1,architecture,porte en bois ferrée (v1),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+bureau-tripo/wooden-door-v1,architecture,porte en bois ferrée (v1),UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/GateLeaf
 bureau-tripo/wooden-door-v2,architecture,porte en bois (v2),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 bureau-tripo/wooden-door,architecture,porte en bois,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 bureau-tripo/wooden-lantern-sign,decor,enseigne à lanterne,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
@@ -68,21 +68,21 @@ bureau-tripo/wooden-water-well,puits,puits couvert en pierre et bois,CATALOGUE,"
 bureau-tripo/yellow-perch-v1,poisson,perche (v1),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 bureau-tripo/yellow-perch,poisson,perche,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/09aba331-326e-4f23-9193-6d2fba28854a,decor,cristal d'Aether sur roche,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-depot-assets/tripo/0d4781f7-bfa0-40f5-b56d-67825d82d454,ecurie,selle à étriers,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-depot-assets/tripo/1602da49-5e8a-4010-af94-7ef5881f33b5,monture,"cheval bai, statique sans squelette",BLOQUE_SANS_SQUELETTE,"Modèle rigide sans squelette ni animation : inutilisable comme animal vivant. Réparation : rig quadrupède (os colonne, 4 pattes, cou, tête, queue), poids de peau, cycles repos/marche/trot/galop/broutage, ou nouvel export Tripo animé. Utilisable comme référence d'échelle.",
+depot-assets/tripo/0d4781f7-bfa0-40f5-b56d-67825d82d454,ecurie,selle à étriers,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Saddle
+depot-assets/tripo/1602da49-5e8a-4010-af94-7ef5881f33b5,monture,"cheval bai, statique sans squelette",BLOQUE_SANS_SQUELETTE,Cheval bai rigide : inutilisable pour Silex. Silex utilise le cheval Quaternius CC0 animé en attendant un modèle riggé (Documentation/Tripo_A_Generer.md §2).,
 depot-assets/tripo/2759a936-5f09-436e-bc3a-e6a27014fbdf,decor,blason rond à gerbe et vagues,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/3318e2e4-5444-482e-b4a2-ee57e6d3a34e,menage,balai de genêt,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/3f674698-a03e-4179-b0a7-1ced21b27d04,mobilier,trône sculpté à coussin bleu,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/4b9f77ea-d895-483a-a135-440dfd8159b7,decor,blason écu à rameau d'olivier,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/50aedd7f-798e-44bf-8550-197c5365e471,transport,barque en bois,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-depot-assets/tripo/5e320837-e86b-45dd-ad8a-ff9d04673c9d,ecurie,abreuvoir en pierre,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+depot-assets/tripo/5e320837-e86b-45dd-ad8a-ff9d04673c9d,ecurie,abreuvoir en pierre,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Trough
 depot-assets/tripo/6e86745c-1ecd-40ab-ad0e-cf6060407a38,vaisselle,écuelle en bois,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/72f7ede2-15dd-4764-b781-f7460d01d8eb,architecture,cabane sur pilotis,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/76b3e907-1a41-4a59-aaf0-213e590f3261,decor,tableau à blason montagne et soleil,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/800cae88-16b3-4484-a5a3-443213401e9b,decor,sceau ou cachet en bois et laiton,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/9af173f8-cdee-42bf-ae61-5bc1d3d4401f,ecurie,sacoches de selle en cuir,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/b816b0ee-c574-4fcd-a742-7bad8d068ec4,vaisselle,pot en grès,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-depot-assets/tripo/c63d12bf-37d3-404f-99c4-0442464094d2,ecurie,râtelier à foin sur pieds,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+depot-assets/tripo/c63d12bf-37d3-404f-99c4-0442464094d2,ecurie,râtelier à foin sur pieds,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/HayRack
 depot-assets/tripo/d0524178-9e41-486f-9075-83401dc42a5c,eclairage,applique murale à lanterne,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 depot-assets/tripo/e4ff3b89-08c1-478d-a69d-db33e03a8e92,monture,"âne gris, statique sans squelette",BLOQUE_SANS_SQUELETTE,"Modèle rigide sans squelette ni animation : inutilisable comme animal vivant. Réparation : rig quadrupède (os colonne, 4 pattes, cou, tête, queue), poids de peau, cycles repos/marche/trot/galop/broutage, ou nouvel export Tripo animé. Utilisable comme référence d'échelle.",
 depot-assets/tripo/ff1680b4-6092-4f5d-a637-36bc4ca62ab3,artisanat,pressoir à vis,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
@@ -158,7 +158,7 @@ univers/589c5f10-8a8b-44af-9f04-d2f9e2df68f7-v1,repas,miche de pain sur planche,
 univers/589c5f10-8a8b-44af-9f04-d2f9e2df68f7,repas,miche de pain sur planche (variante),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/5b10bbf1-24fb-4722-bbd6-289f404eb005,mobilier,table de banquet longue,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/5d6c76b0-f922-43c6-8f55-5f123d51a989,transport,barque (variante),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-univers/5dce6abc-9cb2-40d8-bf14-8a4b5702e72e,repas,ragoût en écuelle,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+univers/5dce6abc-9cb2-40d8-bf14-8a4b5702e72e,repas,ragoût en écuelle,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Stew
 univers/5e971eed-7d6e-481c-9f74-6fdf4bc9de0d,animal,"cerf (variante), statique",BLOQUE_SANS_SQUELETTE,"Modèle rigide sans squelette ni animation : inutilisable comme animal vivant. Réparation : rig quadrupède (os colonne, 4 pattes, cou, tête, queue), poids de peau, cycles repos/marche/trot/galop/broutage, ou nouvel export Tripo animé. Utilisable comme référence d'échelle.",
 univers/72150b36-08be-40a8-9642-2cb902ba61be,vaisselle,plat creux en bois tourné,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/726ede40-d209-4f69-9678-a51c1de9f527,mobilier,chaise haute sculptée à coussin bleu,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
@@ -179,13 +179,13 @@ univers/c9803ed3-dded-4935-9491-2fc3f9793194,cuisine,couteau,CATALOGUE,"Disponib
 univers/c9c68a91-44a4-4c6d-b8b3-53fb8d016f78,outil,maillet en bois,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/cb61d54d-c53c-4594-a9c7-061f9ae45b06,animal,"héron, statique",BLOQUE_SANS_SQUELETTE,"Modèle rigide sans squelette ni animation : inutilisable comme animal vivant. Réparation : rig quadrupède (os colonne, 4 pattes, cou, tête, queue), poids de peau, cycles repos/marche/trot/galop/broutage, ou nouvel export Tripo animé. Utilisable comme référence d'échelle.",
 univers/cdee187f-4c50-4f1d-a5d8-dee827babb7e,marche,sac de toile noué,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-univers/ceramic-mug,vaisselle,chope en grès,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+univers/ceramic-mug,vaisselle,chope en grès,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Mug
 univers/d1b2716f-2f67-4f86-b253-d0863a6127dc,architecture,porte double sculptée ferrée,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/da987dd7-ff15-46f8-b6b1-f345b61e1547,eclairage,lanterne carrée à anneau,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/dc7d89d7-8d88-446e-a6ad-5dc07d1702cd,animal,"canard colvert, statique",BLOQUE_SANS_SQUELETTE,"Modèle rigide sans squelette ni animation : inutilisable comme animal vivant. Réparation : rig quadrupède (os colonne, 4 pattes, cou, tête, queue), poids de peau, cycles repos/marche/trot/galop/broutage, ou nouvel export Tripo animé. Utilisable comme référence d'échelle.",
 univers/dd1cf77d-c201-4d81-bd9a-f928f397242d,linge,couverture pliée beige,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/df31f756-cdb2-4bbe-a746-a37c5d44dcfb,mobilier,banc à dossier léger,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-univers/driftwood-branch,bois,branche de bois flotté,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+univers/driftwood-branch,bois,branche de bois flotté,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Branch
 univers/f1b25202-ef06-4817-ac36-788d6df14a1d,decor,feuillets ou tente de papier (à identifier),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/fbcb5032-f83a-422a-86ae-e7b367c8ea06,vaisselle,coupe ou calice en laiton,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/fe8d7e38-66dc-4045-8979-2f005a4298ee,service,plateau en étain,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
@@ -195,12 +195,12 @@ univers/iron-brazier,eclairage,brasero en fer sur pieds,CATALOGUE,"Disponible, n
 univers/iron-cauldron,cuisine,chaudron en fonte,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/medieval-chandelier-v1,eclairage,lustre à couronne (v1),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/medieval-chandelier,eclairage,lustre à couronne,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-univers/medieval-lantern,eclairage,applique à lanterne,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+univers/medieval-lantern,eclairage,applique à lanterne,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/WallLantern
 univers/melted-candle,eclairage,grosse bougie coulée,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/metal-watering-can,outil,arrosoir en métal,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/pampas-grass,vegetation,herbes de pampa,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/stone-cluster,terrain,amas de galets,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-univers/stone-fireplace,cuisine,cheminée en pierre à hotte,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
+univers/stone-fireplace,cuisine,cheminée en pierre à hotte,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Fireplace
 univers/stone-water-fountain,fontaine,fontaine octogonale en pierre à pilier,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Fountain
 univers/throne-chair,mobilier,trône sculpté,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/tree-stump,vegetation,souche à racines,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
@@ -231,4 +231,7 @@ univers/wooden-street-lamp,eclairage,réverbère en bois à lanterne,CATALOGUE,"
 univers/wooden-table,mobilier,table en planches à piètement,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Table
 univers/wooden-treasure-chest-v1,mobilier,coffre sculpté (v1),CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
 univers/wooden-treasure-chest,mobilier,coffre sculpté,CATALOGUE,"Disponible, non importé : aucun usage décidé dans ce lot.",
-univers/wooden-water-well,puits,puits couvert en pierre et bois,UTILISE,"Importé (Tools/Blender/build_props_tripo.py), placé par les builders",Assets/Aetherforge/Content/Props/Tripo/Well
+univers/wooden-water-well,puits,puits couvert en pierre et bois,CATALOGUE,"Converti pour essai, non placé : non importé dans Assets.",
+depot-assets/modeles-cc0/quaternius/farm-animal/fbx/horse,animal,animal low poly Quaternius avec squelette et animations (CC0),UTILISE,"Silex, cheval montable de l'écurie (squelette et allures CC0). Style low poly, en attendant un modèle réaliste riggé.",Assets/Aetherforge/Content/Animals/Horse.fbx
+depot-assets/modeles-cc0/quaternius/animaux-sauvages/fbx/dog,animal,animal low poly Quaternius avec squelette et animations (CC0),UTILISE,"Chien de l'écurie (NavMesh). Style low poly, en attendant un modèle réaliste riggé.",Assets/Aetherforge/Content/Animals/Dog.fbx
+depot-assets/modeles-cc0/quaternius/animaux-sauvages/fbx/cat,animal,animal low poly Quaternius avec squelette et animations (CC0),UTILISE,"Chat de l'auberge (NavMesh). Style low poly, en attendant un modèle réaliste riggé.",Assets/Aetherforge/Content/Animals/Cat.fbx

@@ -90,6 +90,8 @@ namespace Aetherforge.World.Life
         public void Secondary(PlayerInteractor player)
         {
             _state.Bond.Pet(Time.time);
+            // Something that really happened, which the residents may talk about (Conversations, topic horse_brushed).
+            Life.Events.Add("event.horse_brushed");
             if (_voice != null) _voice.Play();
         }
 
