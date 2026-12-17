@@ -74,6 +74,13 @@ namespace Aetherforge.Domain.Persistence
         public SavedEntry[] Gates = Array.Empty<SavedEntry>();
         /// <summary>Phase 1.7 (Unity): horses, "x|z|yaw|trust|fear|rider" by id.</summary>
         public SavedEntry[] Horses = Array.Empty<SavedEntry>();
+        /// <summary>3.1E (Unity): tankards, "owner|holder|place|status|ml|drink" by id.</summary>
+        public SavedEntry[] Tankards = Array.Empty<SavedEntry>();
+        /// <summary>3.1F (Unity): the player's coins, and each shop's stock and till ("item=count;...|till").</summary>
+        public int Coins = -1;
+        public SavedEntry[] Shops = Array.Empty<SavedEntry>();
+        /// <summary>3.2 §9 (Unity): tame or named animals, "x|z|trust|state" by id.</summary>
+        public SavedEntry[] Wildlife = Array.Empty<SavedEntry>();
     }
 
     /// <summary>Upgrades old saves one version at a time. Refuses files written by a newer game.</summary>
