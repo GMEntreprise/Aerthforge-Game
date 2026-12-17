@@ -15,6 +15,35 @@ namespace Aetherforge.EditorTools
             Firewood(life);
             Gate();
             Water();
+            Facade();
+        }
+
+        /// <summary>
+        /// Prototype of house dressing on one façade (phase 1.6G): the inn gets its hanging sign and a lantern by the
+        /// door, from Tripo models, without touching the house's volume, openings, floor or collisions.
+        /// </summary>
+        private static void Facade()
+        {
+            Transform inn = GameObject.Find("World/Village/Inn").transform;
+            Transform root = WorldBuilder.Group(inn, "Facade");
+            const float wall = 5.31f;
+            GameObject sign = TripoProps.Place("InnSign", root, inn.TransformPoint(new Vector3(2.7f, 2.55f, wall)), inn.rotation, "InnSign");
+            AlignDepth(sign, inn.forward, inn.TransformPoint(new Vector3(2.7f, 2.55f, wall)));
+            GameObject lantern = TripoProps.Place("WallLantern", root, inn.TransformPoint(new Vector3(-0.15f, 2.05f, wall)), inn.rotation, "Lantern");
+            AlignDepth(lantern, inn.forward, inn.TransformPoint(new Vector3(-0.15f, 2.05f, wall)));
+        }
+
+        /// <summary>Turns a wall prop so that its depth runs out of the wall, and sets its back against the wall.</summary>
+        private static void AlignDepth(GameObject prop, Vector3 outward, Vector3 wallPoint)
+        {
+            MeshFilter filter = prop.GetComponentInChildren<MeshFilter>();
+            Vector3 size = filter.sharedMesh.bounds.size;
+            Vector3 depth = Vector3.ProjectOnPlane(filter.transform.TransformDirection(size.z >= size.x ? Vector3.forward : Vector3.right), Vector3.up).normalized;
+            prop.transform.rotation = Quaternion.Euler(0f, Vector3.SignedAngle(depth, outward, Vector3.up), 0f) * prop.transform.rotation;
+            Physics.SyncTransforms();
+            Bounds b = prop.GetComponentInChildren<MeshRenderer>().bounds;
+            float back = Vector3.Dot(b.center - wallPoint, outward) - Mathf.Abs(Vector3.Dot(b.extents, new Vector3(Mathf.Abs(outward.x), 0f, Mathf.Abs(outward.z))));
+            prop.transform.position -= outward * back;
         }
 
         /// <summary>The stream's surface as a body of water the player can swim in (phase 1.6C).</summary>

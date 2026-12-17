@@ -1,0 +1,20 @@
+{
+  "manifestId": "bureau-tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c",
+  "source": "~/Desktop/AetherforgeAssets/Tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c.glb",
+  "sha256": "8ce0641ccc2b1aeffee0707b3ef8034ccf21b57c8604d1e48b9786456ab3de7c",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1905816,
+  "triangles": 5998,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.201,
+    "y": 1.0,
+    "z": 1.109
+  },
+  "measures": {}
+}

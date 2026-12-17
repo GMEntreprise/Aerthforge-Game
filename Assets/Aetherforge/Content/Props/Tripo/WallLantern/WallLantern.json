@@ -1,0 +1,20 @@
+{
+  "manifestId": "univers/medieval-lantern",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/medieval lantern 3d model.glb",
+  "sha256": "74ee9ed767dacbd6a5a9594c712c6f9258655a2a3fb766cb25a4fcba547586ae",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 991042,
+  "triangles": 3998,
+  "textureSize": 512,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.41,
+    "y": 0.55,
+    "z": 0.251
+  },
+  "measures": {}
+}

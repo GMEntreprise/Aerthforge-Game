@@ -32,6 +32,9 @@ PROPS = {
     "Fireplace": ("univers/stone-fireplace", "Desktop/Univers_Aetherforge/GLB-3D/stone fireplace 3d model.glb", 2.4, "height", 12000, 1024),
     # A leaf of the south gate: scaled to its height, then widened and thinned by the builder to the real passage.
     "GateLeaf": ("bureau-tripo/wooden-door-v1", "Desktop/AetherforgeAssets/Tripo/wooden door 3d model (1).glb", 3.7, "height", 8000, 1024),
+    # Façade dressing of the inn (phase 1.6G prototype): its sign on a bracket and a wall lantern.
+    "InnSign": ("bureau-tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c", "Desktop/AetherforgeAssets/Tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c.glb", 1.0, "height", 6000, 1024),
+    "WallLantern": ("univers/medieval-lantern", "Desktop/Univers_Aetherforge/GLB-3D/medieval lantern 3d model.glb", 0.55, "height", 4000, 512),
     "Well": ("univers/wooden-water-well", "Desktop/Univers_Aetherforge/GLB-3D/wooden water well 3d model.glb", 2.9, "height", 20000, 2048),
 }
 
