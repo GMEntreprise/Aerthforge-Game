@@ -1,0 +1,22 @@
+{
+  "manifestId": "univers/wooden-bench",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/wooden bench 3d model.glb",
+  "sha256": "56f764e1152fc109fc165545b6e0304a79099fd6cd65b650bec9c238c95e0789",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 520338,
+  "triangles": 5000,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.452,
+    "y": 0.472,
+    "z": 1.9
+  },
+  "measures": {
+    "top": 0.471
+  }
+}

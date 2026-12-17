@@ -230,8 +230,7 @@ namespace Aetherforge.EditorTools
                 Transform built = HouseBuilder.Build(house, root);
                 Interior(built);
             }
-            GameObject fountain = Prop(root, Kit + "Fountain", 0f, 0f, 12f, 1f, false, 0.02f);
-            fountain.AddComponent<MeshCollider>();
+            FountainBuilder.Build(root);
             GameObject bridge = Place(Kit + "Bridge.fbx", root, new Vector3(ValleyLayout.Bridge.x, -0.02f, ValleyLayout.Bridge.y), Quaternion.identity, 1f);
             foreach (MeshRenderer part in bridge.GetComponentsInChildren<MeshRenderer>())
             {

@@ -31,7 +31,8 @@ namespace Aetherforge.EditorTools
             Surfaces(world);
             MovableFurniture(world);
             PortableObjects(world);
-            Fountain(root, world);
+            FountainBuilder.Interactions(root, world, Paths.Require<Audio.SoundBank>(AudioSetup.BankPath),
+                (parent, name, id, stand, water, kneel) => Spot(parent, name, id, stand, water, kneel, Paths.Require<Audio.SoundBank>(AudioSetup.BankPath)));
             Stream(root, terrain);
             FishingBuilder.Spots(root, terrain, Paths.Require<Session.GameAssets>(ContentSetup.Game));
             FishingBuilder.Rack(root, terrain, ValleyLayout.Bridge + new Vector2(2.6f, -5.2f));
@@ -132,58 +133,6 @@ namespace Aetherforge.EditorTools
         }
 
         // ------------------------------------------------------------ water
-
-        /// <summary>Four places on the rim, facing out, and two places to drink, between the spouts.</summary>
-        private static void Fountain(Transform root, Transform world)
-        {
-            Transform fountain = world.GetComponentsInChildren<Transform>().First(t => t.name == "Fountain");
-            Vector3 centre = fountain.position;
-            Transform group = WorldBuilder.Group(root, "Fountain");
-            // On the middle of the rim, feet resting on the low step below it.
-            const float rimTop = 0.70f, rimRadius = 2.30f, waterHeight = 0.5f;
-            for (int i = 0; i < 4; i++)
-            {
-                float angle = 60f + 90f * i;
-                Vector3 outward = Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
-                Transform seat = WorldBuilder.Group(group, "FountainSeat" + i);
-                seat.SetPositionAndRotation(centre + outward * rimRadius + Vector3.up * rimTop, Quaternion.LookRotation(outward));
-                seat.gameObject.layer = ProjectSetup.InteractableLayer;
-                var zone = seat.gameObject.AddComponent<SphereCollider>();
-                zone.isTrigger = true;
-                zone.radius = 0.32f;
-                Wiring.Wire(seat.gameObject.AddComponent<Seat>(), ("_id", "seat.fountain." + i), ("_approachDistance", 0.62f),
-                    ("_solid", (1 << 0) | (1 << ProjectSetup.PropsLayer) | (1 << ProjectSetup.InteractableLayer)));
-            }
-            Audio.SoundBank bank = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath);
-            for (int i = 0; i < 2; i++)
-            {
-                float angle = 15f + 180f * i;
-                Vector3 outward = Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
-                // Just clear of the rim (body radius 0.3, rim 2.57), leaning over it.
-                Vector3 stand = centre + outward * 2.9f;
-                stand.y = WorldBuilder.OnGround(new Vector2(stand.x, stand.z)).y;
-                Spot(group, "FountainDrink" + i, "water.fountain." + i, stand, centre + outward * 1.95f + Vector3.up * waterHeight, false, bank);
-            }
-            // The water falling from the four spouts.
-            for (int i = 0; i < 4; i++)
-            {
-                float angle = fountain.eulerAngles.y + Mathf.Rad2Deg * (0.4f + Mathf.PI * 0.5f * i);
-                Vector3 spout = centre + Quaternion.Euler(0f, 90f - angle, 0f) * Vector3.forward * 1.45f + Vector3.up * (waterHeight + 0.02f);
-                EffectsBuilder.Splash(group, spout);
-            }
-            var loop = new GameObject("FountainSound").AddComponent<AudioSource>();
-            loop.transform.SetParent(group);
-            loop.transform.position = centre + Vector3.up * 1f;
-            loop.clip = AudioSetup.Clip("Fountain_Loop");
-            loop.loop = true;
-            loop.playOnAwake = true;
-            loop.spatialBlend = 1f;
-            loop.rolloffMode = AudioRolloffMode.Linear;
-            loop.minDistance = 2f;
-            loop.maxDistance = 16f;
-            loop.volume = 0.55f;
-            loop.outputAudioMixerGroup = bank.Ambience;
-        }
 
         /// <summary>
         /// Drinking places on gentle banks of the stream, found by probing the real terrain: dry flat ground within

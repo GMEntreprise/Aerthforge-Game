@@ -28,6 +28,7 @@ namespace Aetherforge.EditorTools
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Paths.Content }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (path.StartsWith(TripoProps.Folder)) continue;
                 // CC0 scans (Poly Haven, ambientCG) follow their own naming: _diff, _nor, _arm.
                 bool scan = path.Contains("/PolyHaven/") || path.Contains("/AmbientCG/");
                 string version = scan ? "aetherforge-scan-1" : "aetherforge";
@@ -94,6 +95,8 @@ namespace Aetherforge.EditorTools
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 // The realistic character candidate is configured by the character lab (humanoid, own materials).
                 if (path == CharacterLabBuilder.Candidate || path == AubinBuilder.Model || path == AubinBuilder.TripoModel || path.StartsWith(Mixamo)) continue;
+                // Tripo props (phase 1.4) have their own rules and materials: TripoProps.Configure.
+                if (path.StartsWith(TripoProps.Folder)) continue;
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 bool staleMaterials = importer.GetExternalObjectMap().Values.Any(o => o == null);
                 bool creature = path == LumelinModel, library = Clips.ContainsKey(path) && !creature;
