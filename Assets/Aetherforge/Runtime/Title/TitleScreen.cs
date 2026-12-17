@@ -129,7 +129,8 @@ namespace Aetherforge.Title
             UiKit.SetVisible(_menu, true);
             _stage.SetGait(PreviewGait.Idle);
             _stage.ResetView();
-            _stage.Open(ready ? _game.CurrentLook : CharacterLook.StartingOutfit(_assets.Characters.Schema.Default));
+            _stage.Open(ready ? _game.CurrentLook : CharacterLook.StartingOutfit(_assets.Characters.Schema.Default),
+                realistic: !_game.Settings.HasFlag(Flow.GameInstaller.LegacyBody));
             UiKit.Focus(_menu.Q<Button>());
         }
 

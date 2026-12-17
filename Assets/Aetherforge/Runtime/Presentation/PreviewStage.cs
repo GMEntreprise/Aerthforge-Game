@@ -50,8 +50,10 @@ namespace Aetherforge.Presentation
             if (!IsOpen) _camera.enabled = _camera.targetTexture == null;
         }
 
-        public void Open(CharacterLook look)
+        /// <summary>Shows a look; realistic false shows the modular body (the creator dresses it).</summary>
+        public void Open(CharacterLook look, bool realistic = true)
         {
+            _view.UseRealistic = realistic;
             if (!IsOpen)
             {
                 IsOpen = true;

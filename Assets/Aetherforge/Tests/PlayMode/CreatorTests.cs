@@ -82,7 +82,7 @@ namespace Aetherforge.Tests
             {
                 string[] prints = field.Options.Select(option =>
                 {
-                    Title.Stage.Open(CharacterLook.StartingOutfit(basis.With(field.Id, option.Id)));
+                    Title.Stage.Open(CharacterLook.StartingOutfit(basis.With(field.Id, option.Id)), realistic: false);   // as the creator shows it
                     return Fingerprint();
                 }).ToArray();
                 Assert.That(prints.Distinct().Count(), Is.EqualTo(prints.Length), "Two options of " + field.Id + " look the same");
@@ -245,7 +245,7 @@ namespace Aetherforge.Tests
             for (int i = 0; i < 60; i++)
             {
                 look = look.With("hair.style", hairs[i % hairs.Length]).With("dye.torso", i % 2 == 0 ? "teal" : "ochre").With("body.type", i % 3 == 0 ? "slight" : "broad");
-                Title.Stage.Open(CharacterLook.StartingOutfit(look));
+                Title.Stage.Open(CharacterLook.StartingOutfit(look), realistic: false);
                 yield return null;
             }
             Assert.That(Resources.FindObjectsOfTypeAll<GameObject>().Length, Is.EqualTo(objects));

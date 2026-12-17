@@ -17,8 +17,10 @@ namespace Aetherforge.EditorTools
             view.SetParent(parent, false);
             view.localRotation = Quaternion.Euler(0f, 180f, 0f); // The humanoid clips face -Z.
             CharacterBody broad = Body(view, ModelImport.BroadBody, "Broad", layer, placement), slight = Body(view, ModelImport.SlightBody, "Slight", layer, placement);
-            // The player alone also wears the realistic Aubin (phase 2.8.3C), built from the Tripo generation.
-            CharacterBody realistic = layer == ProjectSetup.PlayerLayer && AssetDatabase.LoadAssetAtPath<GameObject>(AubinBuilder.TripoModel) != null
+            // The player also wears the realistic Aubin (phase 2.8.3C), built from the Tripo generation; so does the
+            // mirror of the menus and the book (17/12: they showed the old modular character), the creator choosing.
+            bool aubin = layer == ProjectSetup.PlayerLayer || layer == ProjectSetup.PreviewLayer;
+            CharacterBody realistic = aubin && AssetDatabase.LoadAssetAtPath<GameObject>(AubinBuilder.TripoModel) != null
                 ? Body(view, AubinBuilder.TripoModel, "Realistic", layer, placement, modular: false) : null;
             CharacterView built = Wire(view.gameObject.AddComponent<CharacterView>(), ("_library", Paths.Require<CharacterLibrary>(CharacterContent.Library)), ("_broad", broad), ("_slight", slight));
             if (realistic != null) Wire(built, ("_realistic", realistic));

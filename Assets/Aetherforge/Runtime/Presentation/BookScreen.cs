@@ -293,7 +293,7 @@ namespace Aetherforge.Presentation
             if (Page == GameMode.Journal) return;
             CharacterLook look = _kit.Game.CurrentLook;
             if (_comparing && !selected.IsEmpty) look = look.Wearing(Items.Entry(selected.Item).Slot, selected.Item);
-            _stage.Open(look);
+            _stage.Open(look, realistic: !_kit.Game.Settings.HasFlag(Flow.GameInstaller.LegacyBody));
         }
 
         private void RefreshCharacter()

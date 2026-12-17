@@ -29,6 +29,35 @@ def tris(o):
     return sum(len(p.vertices) - 2 for p in o.data.polygons)
 
 
+def bmesh_islands(o):
+    """UV islands of a mesh: groups of faces connected through shared UV coordinates."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    uv = bm.loops.layers.uv.active
+    seen, groups = set(), []
+    for face in bm.faces:
+        if face.index in seen:
+            continue
+        stack, group = [face], []
+        seen.add(face.index)
+        while stack:
+            f = stack.pop()
+            group.append(f.index)
+            for loop in f.loops:
+                for other in loop.edge.link_loops:
+                    g = other.face
+                    if g.index in seen:
+                        continue
+                    a = (loop[uv].uv.copy(), loop.link_loop_next[uv].uv.copy())
+                    b = (other.link_loop_next[uv].uv.copy(), other[uv].uv.copy())
+                    if (a[0] - b[0]).length < 1e-5 and (a[1] - b[1]).length < 1e-5:
+                        seen.add(g.index)
+                        stack.append(g)
+        groups.append(group)
+    bm.free()
+    return groups
+
+
 def select_only(*objects):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objects:
@@ -63,11 +92,17 @@ def bake_low():
     low.data = high.data.copy()
     low.name = "Aubin"
     bpy.context.scene.collection.objects.link(low)
-    bm = bmesh.new()
-    bm.from_mesh(low.data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.00002)
-    bm.to_mesh(low.data)
-    bm.free()
+    # One continuous surface first (17/12): decimating the fused Tripo mesh directly left it in thousands of loose
+    # pieces, so the unwrap made thousands of tiny islands packed 0.002 apart on black; seen from a few metres the
+    # texture's mips averaged that black into the colours (Aubin dark and speckled) and missed bake rays left dark
+    # blotches. A 4 mm voxel remesh keeps the fingers and the scarf apart and gives one closed skin to decimate.
+    select_only(low)
+    remesh = low.modifiers.new("remesh", "REMESH")
+    remesh.mode = "VOXEL"
+    remesh.voxel_size = 0.004
+    remesh.adaptivity = 0.0
+    bpy.ops.object.modifier_apply(modifier=remesh.name)
+    print("TRIPO remeshed", tris(low), "triangles")
     for _ in range(3):
         if tris(low) <= TARGET * 1.05:
             break
@@ -82,8 +117,12 @@ def bake_low():
     select_only(low)
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.002, area_weight=0.6)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(70), island_margin=0.0, area_weight=0.6)
+    # Few, large islands, packed with a real margin (about 16 px at 4K) so that each one's colour can bleed outward.
+    bpy.ops.uv.pack_islands(rotate=True, margin=0.004)
     bpy.ops.object.mode_set(mode="OBJECT")
+    islands = len(bmesh_islands(low))
+    print("TRIPO uv islands", islands)
     for poly in low.data.polygons:
         poly.use_smooth = True
 
@@ -102,8 +141,9 @@ def bake_low():
     bake = scene.render.bake
     bake.use_selected_to_active = True
     bake.cage_extrusion = 0.02
-    bake.max_ray_distance = 0.06
-    bake.margin = 8
+    bake.max_ray_distance = 0.08
+    bake.margin = 32                       # colour extended 32 px past every island: no black reaches the mips
+    bake.margin_type = "EXTEND"
 
     material = bpy.data.materials.new("AubinTripo")
     material.use_nodes = True
@@ -165,14 +205,19 @@ def bake_low():
     emit(metal_socket)
     run("EMIT")
     occlusion = target("occlusion", DETAIL_SIZE, False)
-    scene.cycles.samples = 64
+    # Contact occlusion only (17/12): with the world's default 10 m reach, everything between the arms, under the
+    # scarf and in the folds baked nearly black, in blotches (64 noisy samples, no denoise) seen as dark speckles.
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("Bake")
+    scene.world.light_settings.distance = 0.08
+    scene.cycles.samples = 128
     bake.use_selected_to_active = False
     select_only(low)
     bpy.ops.object.bake(type="AO")
     orm = bpy.data.images.new("AubinTripo_ORM", DETAIL_SIZE, DETAIL_SIZE, alpha=False)
     orm.colorspace_settings.name = "Non-Color"
     packed = np.ones((DETAIL_SIZE, DETAIL_SIZE, 4), dtype=np.float32)
-    packed[..., 0] = pixels(occlusion)[..., 0]
+    packed[..., 0] = 1.0 - 0.6 * (1.0 - pixels(occlusion)[..., 0])     # softened: the engine adds its own
     packed[..., 1] = pixels(rough)[..., 0]
     packed[..., 2] = pixels(metal)[..., 0]
     orm.pixels = packed.ravel()

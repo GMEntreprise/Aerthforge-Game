@@ -97,7 +97,7 @@ namespace Aetherforge.Presentation
             _kit.Assign(_confirmButton, equipment == null ? "creator.start" : "creator.save");
             BuildNavigation();
             _stage.ResetView();
-            _stage.Open(Look());
+            _stage.Open(Look(), realistic: false);
             UiKit.SetVisible(_screen, true);
             ShowCategory(AppearanceCategory.Identity);
             UiKit.Focus(_nav.ElementAt(0));
@@ -143,7 +143,7 @@ namespace Aetherforge.Presentation
 
         private void OnDraftChanged()
         {
-            _stage.Open(Look());
+            _stage.Open(Look(), realistic: false);
             RefreshControls();
         }
 

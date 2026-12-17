@@ -137,7 +137,7 @@ namespace Aetherforge.Tests
         private IEnumerator Pose(Photographer camera, string name, PreviewFraming framing, float yaw, params string[] values)
         {
             Character.LookPreset preset = new Character.LookPreset { Values = values };
-            Title.Stage.Open(Character.CharacterLook.StartingOutfit(Context.Assets.Characters.Apply(preset)));
+            Title.Stage.Open(Character.CharacterLook.StartingOutfit(Context.Assets.Characters.Apply(preset)), realistic: false);
             Title.Stage.ResetView();
             Title.Stage.Frame(framing);
             Title.Stage.Turn(yaw);
