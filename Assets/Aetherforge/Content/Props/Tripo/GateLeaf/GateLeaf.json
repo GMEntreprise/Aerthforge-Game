@@ -1,0 +1,20 @@
+{
+  "manifestId": "bureau-tripo/wooden-door-v1",
+  "source": "~/Desktop/AetherforgeAssets/Tripo/wooden door 3d model (1).glb",
+  "sha256": "8bc99f10dbc6fb9e7c53968b315c50e859ad99d0e05025a60dd29bad7260ae58",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1960536,
+  "triangles": 8000,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 1.096,
+    "y": 3.7,
+    "z": 2.213
+  },
+  "measures": {}
+}

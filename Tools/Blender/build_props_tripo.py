@@ -30,6 +30,8 @@ PROPS = {
     "Mug": ("univers/ceramic-mug", "Desktop/Univers_Aetherforge/GLB-3D/ceramic mug 3d model.glb", 0.12, "height", 1200, 512),
     "Branch": ("univers/driftwood-branch", "Desktop/Univers_Aetherforge/GLB-3D/driftwood branch 3d model.glb", 1.1, "length", 2500, 512),
     "Fireplace": ("univers/stone-fireplace", "Desktop/Univers_Aetherforge/GLB-3D/stone fireplace 3d model.glb", 2.4, "height", 12000, 1024),
+    # A leaf of the south gate: scaled to its height, then widened and thinned by the builder to the real passage.
+    "GateLeaf": ("bureau-tripo/wooden-door-v1", "Desktop/AetherforgeAssets/Tripo/wooden door 3d model (1).glb", 3.7, "height", 8000, 1024),
     "Well": ("univers/wooden-water-well", "Desktop/Univers_Aetherforge/GLB-3D/wooden water well 3d model.glb", 2.9, "height", 20000, 2048),
 }
 

@@ -34,6 +34,9 @@ namespace Aetherforge.Domain.Life
         public float Progress { get; private set; }
         public bool Locked { get; set; }
         public bool IsMoving => Phase == GatePhase.Opening || Phase == GatePhase.Closing;
+        /// <summary>+1 towards open, -1 towards closed, also while held; 0 at rest.</summary>
+        public int Heading => Phase == GatePhase.Opening || Phase == GatePhase.Held && _heldFrom == GatePhase.Opening ? 1
+            : Phase == GatePhase.Closing || Phase == GatePhase.Held ? -1 : 0;
         /// <summary>Passage blocked: closed, or not open enough to walk through.</summary>
         public bool BlocksPassage => Progress < 0.45f;
 

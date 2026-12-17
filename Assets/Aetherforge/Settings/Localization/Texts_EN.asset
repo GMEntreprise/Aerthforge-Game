@@ -1389,6 +1389,16 @@ MonoBehaviour:
     Text: Deliver the wood to the kitchen
   - Key: interaction.delivered_wood
     Text: Bundle delivered. Caleb thanks you.
+  - Key: gate.open
+    Text: Open the gate
+  - Key: gate.close
+    Text: Close the gate
+  - Key: gate.wait
+    Text: The gate is held
+  - Key: gate.locked
+    Text: Gate locked
+  - Key: gate.step_back
+    Text: Step back to close
   - Key: settings.BellVolume
     Text: Bell volume
   - Key: life.inn.musician.name

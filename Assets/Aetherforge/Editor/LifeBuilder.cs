@@ -13,6 +13,55 @@ namespace Aetherforge.EditorTools
         {
             Rain(life, player);
             Firewood(life);
+            Gate();
+        }
+
+        /// <summary>
+        /// The two leaves of the south gate (phase 1.6B), from the Tripo iron-bound door, widened to the passage
+        /// (2 × 2.62 m) and thinned to 18 cm; they open northwards, into the town, against the towers' inner faces.
+        /// </summary>
+        private static void Gate()
+        {
+            Transform gate = GameObject.Find("World/Village/PorteDesVeilleurs").transform;
+            const float half = 2.62f, height = 3.7f, thickness = 0.18f, plane = 0.3f;
+            Transform Leaf(string name, float side)
+            {
+                Transform hinge = WorldBuilder.Group(gate, name + "Hinge");
+                hinge.localPosition = new Vector3(side * half, 0f, plane);
+                hinge.localRotation = Quaternion.identity;
+                GameObject model = TripoProps.Place("GateLeaf", hinge, hinge.TransformPoint(new Vector3(-side * half / 2f, 0f, 0f)), gate.rotation, name);
+                // The model's broad side runs along its Z: turn it across the passage, then fit width and thickness.
+                Vector3 size = model.GetComponentInChildren<MeshFilter>().sharedMesh.bounds.size;
+                bool wideOnZ = size.z > size.x;
+                model.transform.localRotation = Quaternion.Euler(0f, wideOnZ ? 90f : 0f, 0f) * model.transform.localRotation;
+                float wide = wideOnZ ? size.z : size.x, thin = wideOnZ ? size.x : size.z;
+                Vector3 scale = model.transform.localScale;
+                model.transform.localScale = new Vector3(scale.x * (wideOnZ ? thickness / thin : half / wide), scale.y * height / size.y, scale.z * (wideOnZ ? half / wide : thickness / thin));
+                var solid = new GameObject("Leaf") { layer = ProjectSetup.PropsLayer };
+                solid.transform.SetParent(hinge, false);
+                var box = solid.AddComponent<BoxCollider>();
+                box.center = new Vector3(-side * half / 2f, height / 2f, 0f);
+                box.size = new Vector3(half - 0.04f, height, thickness);
+                return hinge;
+            }
+            Transform left = Leaf("GateLeft", -1f), right = Leaf("GateRight", 1f);
+            Transform focus = WorldBuilder.Group(gate, "GateFocus");
+            focus.localPosition = new Vector3(0f, 1.6f, plane);
+            var trigger = gate.gameObject.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.center = new Vector3(0f, 1.6f, plane);
+            trigger.size = new Vector3(half * 2f, 3f, 1.2f);
+            var source = gate.gameObject.AddComponent<AudioSource>();
+            source.spatialBlend = 1f;
+            source.playOnAwake = false;
+            source.maxDistance = 30f;
+            source.outputAudioMixerGroup = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath).Effects;
+            var townGate = gate.gameObject.AddComponent<Interaction.TownGate>();
+            gate.gameObject.layer = ProjectSetup.InteractableLayer;
+            Wiring.Wire(townGate, ("_id", "bethel.gate.south"), ("_leftHinge", left), ("_rightHinge", right),
+                ("_leftLeaf", left.Find("Leaf").GetComponent<BoxCollider>()), ("_rightLeaf", right.Find("Leaf").GetComponent<BoxCollider>()),
+                ("_bodies", (1 << ProjectSetup.PlayerLayer) | (1 << ProjectSetup.InteractableLayer)), ("_focus", focus), ("_source", source),
+                ("_opening", AudioSetup.Clip("Door_Open")), ("_closing", AudioSetup.Clip("Door_Close")));
         }
 
         /// <summary>
