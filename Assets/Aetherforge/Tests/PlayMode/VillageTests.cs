@@ -98,13 +98,13 @@ namespace Aetherforge.Tests
         }
 
         [UnityTest, Timeout(60000)]
-        public IEnumerator ThePlayerSitsOnTheFountainRim()
+        public IEnumerator ThePlayerSitsOnABenchByTheFountain()
         {
             Seat rim = SeatNamed("seat.fountain.2");
             yield return Face(rim.FocusPoint, rim.transform.forward, 1.2f);
             Assert.That(Interactor.Target, Is.SameAs(rim), "Target " + Interactor.Target + ", obstacle " + rim.ApproachObstacle() + ", owner " + rim.Occupant);
             yield return Tap(Keys.eKey);
-            yield return Until(() => Body.Animator.GetCurrentAnimatorStateInfo(0).IsName("Seated"), 4f, "Seated on the rim, at " + Position + ", approach " + rim.Approach);
+            yield return Until(() => Body.Animator.GetCurrentAnimatorStateInfo(0).IsName("Seated"), 4f, "Seated by the fountain, at " + Position + ", approach " + rim.Approach);
             Vector3 thigh = Body.Animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg).position;
             Assert.That(thigh.y - rim.Surface.y, Is.InRange(0f, 0.22f));
         }

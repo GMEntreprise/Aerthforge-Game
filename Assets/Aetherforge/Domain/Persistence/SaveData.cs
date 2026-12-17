@@ -59,6 +59,9 @@ namespace Aetherforge.Domain.Persistence
         public string TrackedQuest;
         public bool HasPosition;
         public float X, Y, Z, Yaw;
+        /// <summary>Phase 1.4 (Unity): branches taken or wet (Firewood), bundles already delivered. Absent fields read as empty.</summary>
+        public SavedEntry[] Firewood = Array.Empty<SavedEntry>();
+        public string[] DeliveredBundles = Array.Empty<string>();
     }
 
     /// <summary>Upgrades old saves one version at a time. Refuses files written by a newer game.</summary>
