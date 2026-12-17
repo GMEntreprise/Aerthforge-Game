@@ -1746,7 +1746,7 @@ BlendTree:
   m_Name: Standing
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 630bfc84350904869b75958077c3fe1b, type: 3}
+    m_Motion: {fileID: -203655887218126122, guid: f4c0d92b1e8d642aba4d39d4cb2eacbd, type: 3}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1

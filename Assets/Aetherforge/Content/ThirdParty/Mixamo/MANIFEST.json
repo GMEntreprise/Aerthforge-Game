@@ -155,6 +155,14 @@
       "frames": 57,
       "motion_id": "b3bcc81a-5213-451e-bcec-294026c5984a",
       "sha256": "51ca17eec41603bd10a8f55a9265f8f3c3dd3646ca01bc592aac5b59d082da15"
+    },
+    "Idle_17": {
+      "file": "Idle_17.fbx",
+      "mixamo_name": "Idle",
+      "description": "Standing Idle",
+      "frames": 251,
+      "motion_id": "c9c981a2-b96c-11e4-a802-0aaa78deedf9",
+      "sha256": "94573ed5ab9acdd9a3d2384a17e78849a0a639d2e563e3beee2fbf2545a3f281"
     }
   }
 }
