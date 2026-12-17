@@ -42,6 +42,7 @@ namespace Aetherforge.EditorTools
             new Place("spot.tobias.boards", 10.6f, 11.6f, 12.8f, 12.6f),
             new Place("spot.tobias.gate", 9.6f, -13.6f, 10.6f, -18.5f),
             new Place("spot.mira.home", 0f, 0f, 0f, 0f),
+            new Place("spot.tobias.home", 0f, 0f, 0f, 0f),
             new Place("spot.mira.square", 6.5f, -6f, 0f, 0f),
             new Place("spot.elian.path", -1.2f, -24f, -1.2f, -14f),
             new Place("spot.elian.square", 3.5f, -8.5f, 0f, 0f),
@@ -57,6 +58,14 @@ namespace Aetherforge.EditorTools
                 Via = Enumerable.Range(0, via.Length / 2).Select(i => new Vector2(via[2 * i], via[2 * i + 1])).ToArray()
             };
 
+        /// <summary>A step open only for the evening meal, 19 h to 21 h.</summary>
+        private static VillageResident.Step Evening(VillageResident.Step step)
+        {
+            step.From = 19;
+            step.To = 21;
+            return step;
+        }
+
         private static readonly (string id, float x, float z, string home, string[] look, VillageResident.Step[] day)[] Roster =
         {
             ("mael", 10.3f, -7.3f, null,
@@ -71,9 +80,10 @@ namespace Aetherforge.EditorTools
             ("alba", -3.4f, 5.6f, null,
                 new[] { "body.type=slight", "skin.tone=honey", "hair.style=long", "face.shape=soft", "dye.scarf=ivory", "hair.colour=ash" },
                 new[] { Do(ResidentActivity.Sit, "seat.bench.m4p6_2p8.left", 40f, -2.6f, 3f), Do(ResidentActivity.Sit, "seat.fountain.3", 30f), Do(ResidentActivity.Observe, "spot.alba.watch", 8f) }),
-            ("tobias", 10.6f, 11.6f, null,
+            // Tobias shares the miller's house with Mira (phase 1.7E): home for the evening meal, then the night.
+            ("tobias", 10.6f, 11.6f, "MillerHouse",
                 new[] { "shape.height=1.04", "face.shape=angular", "face.beard=full", "hair.colour=auburn", "dye.torso=rust", "outfit.hands=equipment.hands.artisan", "outfit.legs=equipment.legs.artisan" },
-                new[] { Do(ResidentActivity.Work, "spot.tobias.boards", 20f), Do(ResidentActivity.Work, "spot.tobias.gate", 14f) }),
+                new[] { Do(ResidentActivity.Work, "spot.tobias.boards", 20f), Do(ResidentActivity.Work, "spot.tobias.gate", 14f), Evening(Do(ResidentActivity.Inside, "spot.tobias.home", 60f, 10.2f, 3f, 9.6f, 12.5f)) }),
             ("mira", 6.5f, -6f, "MillerHouse",
                 new[] { "body.type=slight", "shape.height=0.96", "skin.tone=olive", "hair.style=ponytail", "outfit.scarf=none", "outfit.torso=equipment.torso.artisan", "dye.torso=ivory" },
                 new[] { Do(ResidentActivity.Inside, "spot.mira.home", 30f, 10.2f, 3f, 9.6f, 12.5f), Do(ResidentActivity.Observe, "spot.mira.square", 12f, 9.6f, 12.5f, 10.2f, 3f) }),
@@ -103,7 +113,9 @@ namespace Aetherforge.EditorTools
                 {
                     Door door = Object.FindObjectsByType<Door>(FindObjectsInactive.Include).First(d => d.Id == "brumeval." + home.home.ToLowerInvariant() + ".door");
                     Vector3 forward = Vector3.ProjectOnPlane(door.transform.forward, Vector3.up).normalized, right = Vector3.Cross(Vector3.up, forward);
-                    Vector3 beside = door.transform.position + forward * 1.3f + right * 1.9f;
+                    // Two people of one house wait side by side, not in each other.
+                    int rank = Roster.Where(r => r.home == home.home).Select(r => r.id).ToList().IndexOf(home.id);
+                    Vector3 beside = door.transform.position + forward * 1.3f + right * (1.9f + 0.8f * rank);
                     position = WorldBuilder.OnGround(new Vector2(beside.x, beside.z));
                     look = door.FocusPoint;
                 }

@@ -38,6 +38,8 @@ namespace Aetherforge.World
         private static GameContext Game => GameContext.Current;
 
         private const float ChatSeconds = 2.6f;
+        private Domain.Life.Household[] _households;
+        private float _nextHousehold;
         private float _nextChatScan;
 
         private void Start()
@@ -46,6 +48,10 @@ namespace Aetherforge.World
             for (int a = 0; a < _residents.Length; a++)
                 for (int b = a + 1; b < _residents.Length; b++)
                     Game.State.Life.Conversations.Know(_residents[a].Id, _residents[b].Id);
+            // One household per home door, from who lives behind it; a bed each (phase 1.7E).
+            _households = _residents.Where(r => r != null && !string.IsNullOrEmpty(r.HomeDoor)).GroupBy(r => r.HomeDoor)
+                .Select(g => new Domain.Life.Household("household." + g.Key, g.Key, g.Select(r => r.Id), g.Select((r, i) => "bed." + g.Key + "." + i), Game.State.Places))
+                .ToArray();
             Hour = () => Game.State.Clock.Hour;
             _nextDecision = new float[_residents.Length];
             _sinceDecision = new float[_residents.Length];
@@ -73,6 +79,12 @@ namespace Aetherforge.World
             Vector3 player = _player.position, eyes = player + Vector3.up * 1.45f;
             if (_camera != null) GeometryUtility.CalculateFrustumPlanes(_camera, _view);
             int hour = Hour();
+
+            if (Time.time >= _nextHousehold)
+            {
+                _nextHousehold = Time.time + 1f;
+                Households();
+            }
 
             if (Time.time >= _nextChatScan)
             {
@@ -137,6 +149,21 @@ namespace Aetherforge.World
                 }
             }
         }
+
+        /// <summary>Who is home, whether the meal has started, and a bed each for the night.</summary>
+        private void Households()
+        {
+            foreach (Domain.Life.Household home in _households)
+                foreach (VillageResident r in _residents.Where(r => r != null && r.HomeDoor == home.Door))
+                {
+                    if (r.IsInside || r.IsHome) home.Arrive(r.Id, Time.time);
+                    else home.Leave(r.Id);
+                    if (r.IsHome) home.GoToBed(r.Id);
+                    else home.WakeUp(r.Id);
+                }
+        }
+
+        public Domain.Life.Household HouseholdOf(string door) => _households?.FirstOrDefault(h => h.Door == door);
 
         private static Domain.Life.Neighbour Neighbour(VillageResident r) =>
             new Domain.Life.Neighbour
