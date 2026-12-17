@@ -14,6 +14,14 @@ namespace Aetherforge.EditorTools
             Rain(life, player);
             Firewood(life);
             Gate();
+            Water();
+        }
+
+        /// <summary>The stream's surface as a body of water the player can swim in (phase 1.6C).</summary>
+        private static void Water()
+        {
+            GameObject stream = GameObject.Find("World/Stream") ?? Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include).First(r => r.name == "Stream").gameObject;
+            Wiring.Wire(stream.AddComponent<WaterBody>(), ("_level", ValleyLayout.WaterLevel), ("_terrain", Terrain.activeTerrain));
         }
 
         /// <summary>

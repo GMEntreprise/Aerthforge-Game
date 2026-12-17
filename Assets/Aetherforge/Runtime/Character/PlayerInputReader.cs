@@ -52,6 +52,9 @@ namespace Aetherforge.Character
         /// <summary>Mouse motion is a per-frame distance; the stick is a rate.</summary>
         /// <summary>The interact control is held down, for actions that last (reeling a fish).</summary>
         public bool InteractHeld => GameplayEnabled && _interact.IsPressed();
+        /// <summary>Held keys for swimming (phase 1.6C): the crouch key dives, the jump key rises. Remapped like the rest.</summary>
+        public bool CrouchHeld => GameplayEnabled && _crouch.IsPressed();
+        public bool JumpHeld => GameplayEnabled && _jump.IsPressed();
 
         public Vector2 Look => LookBlocked ? Vector2.zero : RawLook;
 

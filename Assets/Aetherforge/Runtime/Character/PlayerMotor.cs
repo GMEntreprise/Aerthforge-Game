@@ -50,6 +50,11 @@ namespace Aetherforge.Character
         /// <summary>Hands full or seated: jumping is refused.</summary>
         public bool JumpLocked { get; set; }
 
+        /// <summary>Wading, floating, diving (phase 1.6C). Read by the animation, the HUD and the camera; decided here.</summary>
+        public Domain.Movement.SwimState Swim { get; } = new Domain.Movement.SwimState();
+        public Domain.Movement.SwimMode SwimMode => Swim.Mode;
+        private const float SwimSpeed = 1.4f;
+
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
@@ -80,14 +85,15 @@ namespace Aetherforge.Character
         /// <summary>Jumping out of a crouch first stands up: the same key never does both.</summary>
         private void OnJumpPressed()
         {
-            if (MovementLocked || JumpLocked) return;
+            if (MovementLocked || JumpLocked || Swim.IsSwimming) return;
             if (_posture.Current == Posture.Crouching) _posture.RequestStand();
             else _simulator.PressJump();
         }
 
         private void OnCrouchPressed()
         {
-            if (!MovementLocked && IsGrounded) _posture.Press();
+            // Swimming, the same key dives: it never crouches in the water.
+            if (!MovementLocked && IsGrounded && !Swim.TakesCrouchKey) _posture.Press();
         }
 
         /// <summary>A latched crouch gives way to a sprint; a held one wins over it.</summary>
@@ -123,6 +129,7 @@ namespace Aetherforge.Character
 
         private void Update()
         {
+            if (UpdateSwim()) return;
             UpdatePosture();
             MovementIntent intent = ReadIntent();
             float remaining = Mathf.Min(Time.deltaTime, MaxFrame);
@@ -136,6 +143,35 @@ namespace Aetherforge.Character
             if (Time.deltaTime > 0f) TurnRate = Mathf.Lerp(TurnRate, Mathf.DeltaAngle(_previousYaw, transform.eulerAngles.y) / Time.deltaTime, 1f - Mathf.Exp(-Time.deltaTime * 14f));
             _previousYaw = transform.eulerAngles.y;
             RecoverIfLost();
+        }
+
+        /// <summary>
+        /// In deep water the body floats or dives instead of walking: horizontal from the stick at swimming pace,
+        /// vertical from the swimming rules, through the same controller, so collisions with banks and bridge hold.
+        /// </summary>
+        private bool UpdateSwim()
+        {
+            World.WaterBody water = World.WaterBody.Current;
+            if (water == null || !water.TryDepth(transform.position, out float surface, out float floor)) floor = surface = transform.position.y - 10f;
+            Swim.Step(new Domain.Movement.SwimInput
+            {
+                Feet = transform.position.y, Floor = Mathf.Min(floor, surface), Surface = surface,
+                DiveHeld = !MovementLocked && _input.CrouchHeld, RiseHeld = !MovementLocked && _input.JumpHeld
+            }, Time.deltaTime);
+            if (!Swim.IsSwimming) return false;
+            if (_posture.Current == Posture.Crouching) _posture.RequestStand();
+            Crouch = Mathf.MoveTowards(Crouch, 0f, Time.deltaTime / _config.CrouchTime);
+            _controller.height = _capsule.Height(Crouch);
+            _controller.center = new Vector3(0f, _capsule.Center(Crouch), 0f);
+            MovementIntent intent = ReadIntent();
+            var motion = new Vector3(intent.Direction.X, 0f, intent.Direction.Z) * SwimSpeed;
+            motion.y = Swim.VerticalSpeed;
+            _controller.Move(motion * Time.deltaTime);
+            _simulator.Reset();
+            if (!MovementLocked) Turn(new Vector2(intent.Direction.X, intent.Direction.Z));
+            _previousYaw = transform.eulerAngles.y;
+            RecoverIfLost();
+            return true;
         }
 
         private void UpdatePosture()
