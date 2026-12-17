@@ -37,6 +37,33 @@ namespace Aetherforge.Tests
             Assert.That(creator, Is.LessThan(35f), "The creator shows his front");
         }
 
+        /// <summary>Widest angle of an upper arm from the vertical (the bind pose holds them out, at rest they hang).</summary>
+        private float ArmsOut()
+        {
+            Animator body = Title.Stage.View.Body.Animator;
+            float worst = 0f;
+            foreach ((HumanBodyBones upper, HumanBodyBones lower) in new[] { (HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm), (HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm) })
+                worst = Mathf.Max(worst, Vector3.Angle(body.GetBoneTransform(lower).position - body.GetBoneTransform(upper).position, Vector3.down));
+            return worst;
+        }
+
+        [UnityTest]
+        public IEnumerator TheMenuShowsAubinAtRestNeverInHisBindPose()
+        {
+            // 17/12 12.36 and 12.43: the menu and the book showed Aubin with his arms held out and the fingers spread:
+            // the skeleton's bind pose, not the rest animation. Watched from the very first frame.
+            float worst = 0f;
+            for (float t = 0f; t < 2f; t += Time.unscaledDeltaTime)
+            {
+                yield return null;
+                if (Title.Stage.View.Body != null) worst = Mathf.Max(worst, ArmsOut());
+            }
+            Debug.Log("PREVIEW arms out up to " + worst.ToString("F0") + " deg");
+            // The bind pose holds the arms 38-41° from the vertical; the rest clip lets them hang at 24° (hands 24 cm from
+            // the mid-plane, as Unreal's rest at 27 cm). Anything past 30° is the bind pose showing.
+            Assert.That(worst, Is.LessThan(30f), "Arms hanging at rest, never held out in the bind pose (" + worst.ToString("F0") + "°)");
+        }
+
         [UnityTest]
         public IEnumerator TheMenuAndTheCreatorShowTheSameRealisticAubin()
         {

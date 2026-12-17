@@ -23,7 +23,7 @@ namespace Aetherforge.Tests
             clock.MinuteOfDay = 11.5f * 60f;
             Hud.GetComponent<UIDocument>().rootVisualElement.style.display = DisplayStyle.None;
             yield return StandAt(0f, -9.5f, 0f);
-            foreach ((float yaw, string name) in new[] { (180f, "01_aubin_dos"), (0f, "02_aubin_face"), (90f, "03_aubin_profil") })
+            foreach ((float yaw, string name) in new[] { (180f, "01_aubin_face"), (0f, "02_aubin_dos"), (90f, "03_aubin_profil") })
             {
                 Look(yaw, 8f);
                 MoveZoom(4);

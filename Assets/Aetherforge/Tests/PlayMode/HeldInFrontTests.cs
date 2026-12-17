@@ -49,6 +49,53 @@ namespace Aetherforge.Tests
             Assert.That(worstHand, Is.LessThan(0.12f), "Both hands on it (" + worstHand.ToString("F2") + " m)");
         }
 
+        /// <summary>Where a palm faces: perpendicular to the index and little finger bases (pointing out of the palm).</summary>
+        private static Vector3 Palm(Animator body, bool right)
+        {
+            Vector3 hand = body.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand).position;
+            Vector3 index = body.GetBoneTransform(right ? HumanBodyBones.RightIndexProximal : HumanBodyBones.LeftIndexProximal).position;
+            Vector3 little = body.GetBoneTransform(right ? HumanBodyBones.RightLittleProximal : HumanBodyBones.LeftLittleProximal).position;
+            Vector3 normal = Vector3.Cross(index - hand, little - hand).normalized;
+            return right ? -normal : normal;   // checked at rest: the palms face the thighs (0.95 / 0.99)
+        }
+
+        [UnityTest, Timeout(90000)]
+        public IEnumerator TheAppleCrateIsHeldByItsSidesWithTheHeadUp()
+        {
+            // 17/12 12.38: the crate in front, but the palms open outwards, the fingers past its sides and the head
+            // bowed into it (he gazed at the nearest interactable: the crate in his own hands).
+            WorldObject crate = UnityEngine.Object.FindObjectsByType<WorldObject>(FindObjectsInactive.Exclude)
+                .Where(o => o.name.Contains("FarmCrate_Apple") || o.Id.Contains("apples")).OrderBy(o => (o.transform.position - Motor.transform.position).sqrMagnitude).First();
+            Vector3 at = crate.transform.position + Vector3.back * 1.0f;
+            yield return StandAt(at.x, at.z, 0f);
+            yield return Seconds(1f);
+            // Sign check at rest: the palms face the thighs, towards the body's mid-plane.
+            Vector3 pelvis = Body.GetBoneTransform(HumanBodyBones.Hips).position;
+            float restL = Vector3.Dot(Palm(Body, false), Vector3.ProjectOnPlane(pelvis - Body.GetBoneTransform(HumanBodyBones.LeftHand).position, Vector3.up).normalized);
+            float restR = Vector3.Dot(Palm(Body, true), Vector3.ProjectOnPlane(pelvis - Body.GetBoneTransform(HumanBodyBones.RightHand).position, Vector3.up).normalized);
+            Debug.Log("HELD palms at rest towards the body " + restL.ToString("F2") + " / " + restR.ToString("F2"));
+            yield return Tap(Keys.eKey);
+            Assert.That(Motor.GetComponent<PlayerCarrier>().Held, Is.SameAs(crate), "Taken: " + crate.name);
+            float worstPalm = 1f, worstBow = -90f;
+            for (float t = 0f; t < 2.5f; t += 1f / 60f)
+            {
+                yield return null;
+                if (t < 1f) continue;
+                Bounds bounds = crate.GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
+                foreach (bool right in new[] { false, true })
+                {
+                    Vector3 hand = Body.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand).position;
+                    Vector3 inward = Vector3.ProjectOnPlane(bounds.center - hand, Vector3.up).normalized;
+                    worstPalm = Mathf.Min(worstPalm, Vector3.Dot(Palm(Body, right), inward));
+                }
+                Vector3 crown = Body.GetBoneTransform(HumanBodyBones.Head).up;
+                worstBow = Mathf.Max(worstBow, Mathf.Atan2(Vector3.Dot(crown, Motor.transform.forward), Vector3.Dot(crown, Vector3.up)) * Mathf.Rad2Deg);
+            }
+            Debug.Log("HELD crate " + crate.name + ": palms towards it " + worstPalm.ToString("F2") + ", head bowed " + worstBow.ToString("F0") + " deg");
+            Assert.That(worstPalm, Is.GreaterThan(0.5f), "Both palms face the crate's sides (" + worstPalm.ToString("F2") + ")");
+            Assert.That(worstBow, Is.LessThan(25f), "He looks ahead over the crate, not into it (" + worstBow.ToString("F0") + "°)");
+        }
+
         [UnityTest, Timeout(90000)]
         public IEnumerator TheRodPointsAheadOfHisChestFromReadyToTheCast()
         {

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -111,9 +112,71 @@ namespace Aetherforge.EditorTools
                 importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                 importer.SaveAndReimport();
             }
+            EnforceTPose(importer);
             var avatar = AssetDatabase.LoadAllAssetsAtPath(TripoModel).OfType<Avatar>().FirstOrDefault();
             if (avatar == null || !avatar.isHuman || !avatar.isValid) throw new System.InvalidOperationException("Aubin (Tripo) did not map to a valid humanoid avatar");
             if (!avatar.humanDescription.human.Any(b => b.humanName == "Right Middle Proximal")) throw new System.InvalidOperationException("Aubin (Tripo) lost its fingers in the humanoid mapping");
+        }
+
+        /// <summary>
+        /// The avatar's reference pose as a true T pose (17/12). The Tripo body is bound in an A pose (arms 50° below the
+        /// horizontal, fingers 20-50° down) that the avatar took for its T pose: every humanoid clip was applied against
+        /// that, so at rest his arms stood out (23°) with the fingers spread (PreviewAubinTests). Like Unity's "Enforce
+        /// T-Pose": only the calibration skeleton changes, the mesh and its binding stay as they are.
+        /// </summary>
+        private static void EnforceTPose(ModelImporter importer)
+        {
+            HumanDescription description = importer.humanDescription;
+            var model = (GameObject)Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(TripoModel));
+            try
+            {
+                Dictionary<string, Transform> byName = model.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
+                Transform Bone(string human) => description.human.Where(h => h.humanName == human).Select(h => byName.TryGetValue(h.boneName, out Transform t) ? t : null).FirstOrDefault();
+                Transform leftLeg = Bone("LeftUpperLeg"), rightLeg = Bone("RightUpperLeg");
+                Vector3 right = Vector3.ProjectOnPlane(rightLeg.position - leftLeg.position, Vector3.up).normalized;
+                Vector3 forward = Vector3.Cross(right, Vector3.up).normalized;
+                // A bone points at the next one in its chain; turned in world space, parent first, so its children follow.
+                void Aim(Transform bone, Transform next, Vector3 direction)
+                {
+                    if (bone == null || next == null) return;
+                    bone.rotation = Quaternion.FromToRotation(next.position - bone.position, direction) * bone.rotation;
+                }
+                foreach (string side in new[] { "Left", "Right" })
+                {
+                    Vector3 outward = side == "Right" ? right : -right;
+                    Transform upper = Bone(side + "UpperArm"), lower = Bone(side + "LowerArm"), hand = Bone(side + "Hand");
+                    Aim(upper, lower, outward);
+                    Aim(lower, hand, outward);
+                    // Unity's human names: "LeftHand", but "Left Index Proximal" with spaces for the fingers.
+                    Aim(hand, Bone(side + " Middle Proximal"), outward);
+                    foreach (string finger in new[] { "Index", "Middle", "Ring", "Little" })
+                    {
+                        Aim(Bone(side + " " + finger + " Proximal"), Bone(side + " " + finger + " Intermediate"), outward);
+                        Aim(Bone(side + " " + finger + " Intermediate"), Bone(side + " " + finger + " Distal"), outward);
+                    }
+                    // The thumb points out and forward at 45°, as in Unity's own T pose.
+                    Vector3 thumb = (outward + forward).normalized;
+                    Aim(Bone(side + " Thumb Proximal"), Bone(side + " Thumb Intermediate"), thumb);
+                    Aim(Bone(side + " Thumb Intermediate"), Bone(side + " Thumb Distal"), thumb);
+                }
+                SkeletonBone[] skeleton = description.skeleton;
+                bool changed = false;
+                for (int i = 0; i < skeleton.Length; i++)
+                {
+                    if (!byName.TryGetValue(skeleton[i].name, out Transform t) || t == model.transform) continue;
+                    if (Quaternion.Angle(skeleton[i].rotation, t.localRotation) > 0.01f) changed = true;
+                    skeleton[i].rotation = t.localRotation;
+                }
+                if (!changed) return;
+                description.skeleton = skeleton;
+                importer.humanDescription = description;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.SaveAndReimport();
+            }
+            finally
+            {
+                Object.DestroyImmediate(model);
+            }
         }
 
         private static void Configure()
