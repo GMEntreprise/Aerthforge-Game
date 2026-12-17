@@ -87,7 +87,13 @@ namespace Aetherforge.Interaction
             else if (_approachSpot != null) UpdateApproach();
             else if (IsGathering) Continue();
             else if (IsFishing) SetTarget(null);
-            else SetTarget(_input.GameplayEnabled && !_carrier.IsCarrying ? FindTarget() : null);
+            else
+            {
+                SetTarget(_input.GameplayEnabled && !_carrier.IsCarrying ? FindTarget() : null);
+                // Carrying, he looks where he goes: the last thing noticed was the object now in his own hands (17/12:
+                // head bowed 58 deg into the crate, HeldInFrontTests).
+                if (_carrier.IsCarrying) _animation.Interest = null;
+            }
             UpdateOffer();
         }
 
