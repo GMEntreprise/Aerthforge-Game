@@ -1,0 +1,20 @@
+{
+  "manifestId": "depot-assets/tripo/0d4781f7-bfa0-40f5-b56d-67825d82d454",
+  "source": "~/Developer/aetherforge/AetherforgeAssets/Tripo/0d4781f7-bfa0-40f5-b56d-67825d82d454.glb",
+  "sha256": "6bb08827c55752ee8f859abd66dcb54bdfacca97fd81ee98e1ba7dd89797a6df",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1973440,
+  "triangles": 6000,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.496,
+    "y": 0.632,
+    "z": 0.7
+  },
+  "measures": {}
+}

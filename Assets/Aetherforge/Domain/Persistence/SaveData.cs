@@ -72,6 +72,8 @@ namespace Aetherforge.Domain.Persistence
         public string[] Events = Array.Empty<string>();
         /// <summary>Phase 1.6B (Unity): town gates, "phase|progress|locked" by id.</summary>
         public SavedEntry[] Gates = Array.Empty<SavedEntry>();
+        /// <summary>Phase 1.7 (Unity): horses, "x|z|yaw|trust|fear|rider" by id.</summary>
+        public SavedEntry[] Horses = Array.Empty<SavedEntry>();
     }
 
     /// <summary>Upgrades old saves one version at a time. Refuses files written by a newer game.</summary>

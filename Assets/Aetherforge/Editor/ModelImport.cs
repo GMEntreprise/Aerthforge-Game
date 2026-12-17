@@ -99,8 +99,8 @@ namespace Aetherforge.EditorTools
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 // The realistic character candidate is configured by the character lab (humanoid, own materials).
                 if (path == CharacterLabBuilder.Candidate || path == AubinBuilder.Model || path == AubinBuilder.TripoModel || path.StartsWith(Mixamo)) continue;
-                // Tripo props (phase 1.4) have their own rules and materials: TripoProps.Configure.
-                if (path.StartsWith(TripoProps.Folder)) continue;
+                // Tripo props (phase 1.4) and living animals (phase 1.7) have their own rules: TripoProps, AnimalImport.
+                if (path.StartsWith(TripoProps.Folder) || path.StartsWith(AnimalImport.Folder)) continue;
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 bool staleMaterials = importer.GetExternalObjectMap().Values.Any(o => o == null);
                 bool creature = path == LumelinModel, library = Clips.ContainsKey(path) && !creature;

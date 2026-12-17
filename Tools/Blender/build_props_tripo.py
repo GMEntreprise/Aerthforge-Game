@@ -35,6 +35,10 @@ PROPS = {
     # Façade dressing of the inn (phase 1.6G prototype): its sign on a bracket and a wall lantern.
     "InnSign": ("bureau-tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c", "Desktop/AetherforgeAssets/Tripo/39ec0649-8841-4b7c-a9a9-e5ae3e46839c.glb", 1.0, "height", 6000, 1024),
     "WallLantern": ("univers/medieval-lantern", "Desktop/Univers_Aetherforge/GLB-3D/medieval lantern 3d model.glb", 0.55, "height", 4000, 512),
+    # Béthel's stable (phase 1.7B): hay rack, stone trough, saddle on its rail.
+    "HayRack": ("depot-assets/tripo/c63d12bf-37d3-404f-99c4-0442464094d2", "Developer/aetherforge/AetherforgeAssets/Tripo/c63d12bf-37d3-404f-99c4-0442464094d2.glb", 1.3, "length", 5000, 1024),
+    "Trough": ("depot-assets/tripo/5e320837-e86b-45dd-ad8a-ff9d04673c9d", "Developer/aetherforge/AetherforgeAssets/Tripo/5e320837-e86b-45dd-ad8a-ff9d04673c9d.glb", 1.4, "length", 5000, 1024),
+    "Saddle": ("depot-assets/tripo/0d4781f7-bfa0-40f5-b56d-67825d82d454", "Developer/aetherforge/AetherforgeAssets/Tripo/0d4781f7-bfa0-40f5-b56d-67825d82d454.glb", 0.7, "length", 6000, 1024),
     "Well": ("univers/wooden-water-well", "Desktop/Univers_Aetherforge/GLB-3D/wooden water well 3d model.glb", 2.9, "height", 20000, 2048),
 }
 

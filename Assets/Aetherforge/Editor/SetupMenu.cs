@@ -11,6 +11,7 @@ namespace Aetherforge.EditorTools
             ProjectSetup.Apply();
             ModelImport.ConfigureTextures();
             TripoProps.Configure();
+            AnimalImport.Configure();
             MaterialLibrary.Build();
             ModelImport.ConfigureModels();
             ModelImport.ConfigureMixamo();

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Aetherforge.World;
 using Aetherforge.World.Life;
+using Horse = Aetherforge.World.Life.Horse;
 using UnityEngine;
 
 namespace Aetherforge.EditorTools
@@ -16,6 +17,124 @@ namespace Aetherforge.EditorTools
             Gate();
             Water();
             Facade();
+            Stable();
+        }
+
+        /// <summary>
+        /// Béthel's stable (phase 1.7B), west of the road just inside the south gate, clear of the gate's leaves: a
+        /// timber shed with Silex's box, a tack corner and a yard in front; Tripo hay rack, trough and saddle; Silex,
+        /// the CC0 horse with a skeleton and gaits (see Documentation/Tripo_A_Generer.md for a realistic rigged one).
+        /// </summary>
+        private static void Stable()
+        {
+            Transform root = WorldBuilder.Group(GameObject.Find("World/Village").transform, "Stable");
+            Material wood = MaterialLibrary.Get("MI_WoodTrim_Plank"), beam = MaterialLibrary.Get("MI_WoodTrim_Log");
+            const float x0 = -12.6f, x1 = -9.2f, z0 = -15.2f, z1 = -9f, height = 2.9f;
+            float floor = WorldBuilder.OnGround(new Vector2((x0 + x1) / 2f, (z0 + z1) / 2f)).y;
+            void Board(string name, Vector3 centre, Vector3 size, Material material, bool solid = true)
+            {
+                GameObject b = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                b.name = name;
+                b.transform.SetParent(root);
+                b.transform.position = new Vector3(centre.x, floor + centre.y, centre.z);
+                b.transform.localScale = size;
+                b.GetComponent<MeshRenderer>().sharedMaterial = material;
+                b.layer = ProjectSetup.PropsLayer;
+                if (!solid) Object.DestroyImmediate(b.GetComponent<Collider>());
+            }
+            Board("BackWall", new Vector3(x0, height / 2f, (z0 + z1) / 2f), new Vector3(0.15f, height, z1 - z0), wood);
+            Board("SouthWall", new Vector3((x0 + x1) / 2f, height / 2f, z0), new Vector3(x1 - x0, height, 0.15f), wood);
+            Board("NorthWall", new Vector3((x0 + x1) / 2f, height / 2f, z1), new Vector3(x1 - x0, height, 0.15f), wood);
+            Board("Partition", new Vector3((x0 + x1) / 2f - 0.3f, 0.7f, -11.9f), new Vector3(x1 - x0 - 0.6f, 1.4f, 0.12f), wood);
+            foreach (float z in new[] { z0, -11.9f, z1 }) Board("Post", new Vector3(x1, height / 2f, z), new Vector3(0.2f, height, 0.2f), beam);
+            Board("Roof", new Vector3((x0 + x1) / 2f + 0.2f, height + 0.08f, (z0 + z1) / 2f), new Vector3(x1 - x0 + 1.2f, 0.16f, z1 - z0 + 0.6f), wood);
+            Board("Lintel", new Vector3(x1, height - 0.1f, (z0 + z1) / 2f), new Vector3(0.22f, 0.22f, z1 - z0), beam);
+
+            Vector3 At(float x, float z) => WorldBuilder.OnGround(new Vector2(x, z));
+            GameObject rack = TripoProps.Place("HayRack", root, At(x0 + 0.45f, -13.6f), Quaternion.Euler(0f, 90f, 0f), "HayRack");
+            Solid(rack);
+            GameObject trough = TripoProps.Place("Trough", root, At(-10.4f, z0 + 0.45f), Quaternion.Euler(0f, 90f, 0f), "Trough");
+            Solid(trough);
+            GameObject rail = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            rail.name = "SaddleRail";
+            rail.transform.SetParent(root);
+            rail.transform.position = At(x0 + 0.35f, -10.3f) + Vector3.up * 1.0f;
+            rail.transform.localScale = new Vector3(0.6f, 0.12f, 0.12f);
+            rail.GetComponent<MeshRenderer>().sharedMaterial = beam;
+            TripoProps.Place("Saddle", root, rail.transform.position + Vector3.up * 0.06f, Quaternion.Euler(0f, 90f, 0f), "SpareSaddle");
+
+            Transform box = WorldBuilder.Group(root, "BoxSilex");
+            box.SetPositionAndRotation(At(-10.9f, -13.5f), Quaternion.Euler(0f, 90f, 0f));
+            Transform yard = WorldBuilder.Group(root, "Yard");
+            yard.position = At(-7.5f, -12f);
+            BuildHorse(root, box, yard);
+        }
+
+        private static void Solid(GameObject prop)
+        {
+            foreach (MeshFilter f in prop.GetComponentsInChildren<MeshFilter>())
+            {
+                var b = f.gameObject.AddComponent<BoxCollider>();
+                b.center = f.sharedMesh.bounds.center;
+                b.size = f.sharedMesh.bounds.size;
+                f.gameObject.layer = ProjectSetup.PropsLayer;
+            }
+        }
+
+        /// <summary>Silex: the animated CC0 horse, turned to face its own +Z, scaled to 1.6 m at the withers.</summary>
+        private static void BuildHorse(Transform root, Transform box, Transform yard)
+        {
+            var silex = new GameObject("Silex") { layer = ProjectSetup.InteractableLayer };
+            silex.transform.SetParent(root);
+            silex.transform.SetPositionAndRotation(box.position, box.rotation);
+            GameObject model = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(Paths.Require<GameObject>(AnimalImport.Model("Horse")), silex.transform);
+            model.transform.localPosition = Vector3.zero;
+            Physics.SyncTransforms();
+            Bounds b = BoundsOf(model);
+            float scale = 2.25f / b.size.y;
+            model.transform.localScale *= scale;
+            // Head forwards: the head bone must lie along the horse's own +Z.
+            Transform head = model.GetComponentsInChildren<Transform>().First(t => t.name == "Head");
+            Vector3 toHead = Vector3.ProjectOnPlane(head.position - silex.transform.position, Vector3.up);
+            model.transform.rotation = Quaternion.Euler(0f, Vector3.SignedAngle(toHead, silex.transform.forward, Vector3.up), 0f) * model.transform.rotation;
+            Physics.SyncTransforms();
+            b = BoundsOf(model);
+            model.transform.position += Vector3.up * (silex.transform.position.y - b.min.y);
+            Animator animator = model.GetComponent<Animator>() ?? model.AddComponent<Animator>();
+            animator.runtimeAnimatorController = Paths.Require<RuntimeAnimatorController>(AnimalImport.Controller("Horse"));
+            animator.applyRootMotion = false;
+            foreach (Transform t in model.GetComponentsInChildren<Transform>()) t.gameObject.layer = ProjectSetup.InteractableLayer;
+
+            var body = silex.AddComponent<CharacterController>();
+            body.height = 1.7f;
+            body.radius = 0.55f;
+            body.center = new Vector3(0f, 0.95f, 0f);
+            body.stepOffset = 0.35f;
+            body.slopeLimit = 35f;
+            Transform back = model.GetComponentsInChildren<Transform>().First(t => t.name == "Back");
+            Transform saddle = WorldBuilder.Group(back, "Saddle");
+            saddle.position = silex.transform.position + Vector3.up * 1.05f;
+            saddle.rotation = silex.transform.rotation;
+            GameObject tack = TripoProps.Place("Saddle", back, silex.transform.position + Vector3.up * 1.5f, silex.transform.rotation * Quaternion.Euler(0f, 90f, 0f), "SaddleOnBack");
+            foreach (Collider c in tack.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            Transform focus = WorldBuilder.Group(silex.transform, "Focus");
+            focus.position = silex.transform.position + Vector3.up * 1.3f;
+            var voice = silex.AddComponent<AudioSource>();
+            voice.playOnAwake = false;
+            voice.spatialBlend = 1f;
+            voice.maxDistance = 15f;
+            voice.outputAudioMixerGroup = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath).Effects;
+            Wiring.Wire(silex.AddComponent<Horse>(), ("_id", "horse.silex"), ("_box", "box.silex"), ("_boxPoint", box), ("_animator", animator),
+                ("_body", body), ("_saddle", saddle), ("_focus", focus), ("_yard", yard), ("_solid", (1 << 0) | (1 << ProjectSetup.PropsLayer)),
+                ("_people", (1 << ProjectSetup.PlayerLayer) | (1 << ProjectSetup.InteractableLayer)), ("_voice", voice));
+        }
+
+        private static Bounds BoundsOf(GameObject go)
+        {
+            Renderer[] parts = go.GetComponentsInChildren<Renderer>();
+            Bounds b = parts[0].bounds;
+            foreach (Renderer r in parts) b.Encapsulate(r.bounds);
+            return b;
         }
 
         /// <summary>

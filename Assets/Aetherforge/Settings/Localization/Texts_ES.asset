@@ -1397,6 +1397,22 @@ MonoBehaviour:
     Text: "Port\xF3n cerrado con llave"
   - Key: gate.step_back
     Text: Retrocede para cerrar
+  - Key: horse.mount
+    Text: Montar a Silex
+  - Key: horse.dismount
+    Text: Bajar
+  - Key: horse.pet
+    Text: Acariciar el cuello
+  - Key: horse.hands_full
+    Text: Deja primero lo que llevas
+  - Key: horse.no_room
+    Text: "No hay sitio para montar aqu\xED"
+  - Key: horse.no_room_dismount
+    Text: Avanza hasta un lugar despejado
+  - Key: horse.shying
+    Text: "Silex est\xE1 asustado, c\xE1lmalo primero"
+  - Key: horse.taken
+    Text: Otra persona lo monta
   - Key: settings.BellVolume
     Text: Volumen de las campanas
   - Key: life.inn.musician.name

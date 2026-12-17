@@ -1397,6 +1397,22 @@ MonoBehaviour:
     Text: "Portail verrouill\xE9"
   - Key: gate.step_back
     Text: Recule pour fermer
+  - Key: horse.mount
+    Text: Monter Silex
+  - Key: horse.dismount
+    Text: Descendre
+  - Key: horse.pet
+    Text: Caresser l'encolure
+  - Key: horse.hands_full
+    Text: Pose d'abord ce que tu portes
+  - Key: horse.no_room
+    Text: "Pas assez de place pour monter de ce c\xF4t\xE9"
+  - Key: horse.no_room_dismount
+    Text: "Avance jusqu'\xE0 un endroit d\xE9gag\xE9"
+  - Key: horse.shying
+    Text: "Silex est effray\xE9, rassure-le d'abord"
+  - Key: horse.taken
+    Text: Quelqu'un d'autre le monte
   - Key: settings.BellVolume
     Text: Volume des cloches
   - Key: life.inn.musician.name

@@ -1399,6 +1399,22 @@ MonoBehaviour:
     Text: Gate locked
   - Key: gate.step_back
     Text: Step back to close
+  - Key: horse.mount
+    Text: Ride Silex
+  - Key: horse.dismount
+    Text: Get off
+  - Key: horse.pet
+    Text: Stroke the neck
+  - Key: horse.hands_full
+    Text: Put down what you carry first
+  - Key: horse.no_room
+    Text: Not enough room to mount here
+  - Key: horse.no_room_dismount
+    Text: Ride on to a clear spot
+  - Key: horse.shying
+    Text: Silex is frightened; calm him first
+  - Key: horse.taken
+    Text: Someone else is riding him
   - Key: settings.BellVolume
     Text: Bell volume
   - Key: life.inn.musician.name
