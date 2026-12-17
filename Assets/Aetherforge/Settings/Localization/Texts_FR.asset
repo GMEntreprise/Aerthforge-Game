@@ -1375,6 +1375,16 @@ MonoBehaviour:
     Text: Le poisson du jour.
   - Key: inn.client.thanks
     Text: "C'\xE9tait tr\xE8s bon. Voici pour le repas."
+  - Key: interaction.take_branch
+    Text: Ramasser la branche
+  - Key: interaction.took_branch
+    Text: "Branche ramass\xE9e"
+  - Key: interaction.arms_full
+    Text: "Tu as d\xE9j\xE0 les bras charg\xE9s"
+  - Key: interaction.deliver_wood
+    Text: "Livrer le bois \xE0 la cuisine"
+  - Key: interaction.delivered_wood
+    Text: "Fagot livr\xE9. Caleb te remercie."
   - Key: settings.BellVolume
     Text: Volume des cloches
   - Key: life.inn.musician.name

@@ -72,6 +72,16 @@ namespace Aetherforge.Tests
         }
 
         [Test]
+        public void AShelterThatCannotBeReachedIsNotBooked()
+        {
+            var shelters = new Shelters();
+            shelters.Add("eave.near", 2, 1f, 0f);
+            shelters.Add("gate", 4, 20f, 0f);
+            Assert.That(shelters.Book("mira", 0f, 0f, reachable: id => id != "eave.near"), Is.EqualTo("gate"), "Behind a house: the next one");
+            Assert.That(shelters.Book("tobias", 0f, 0f, reachable: id => false), Is.Null, "Nowhere to go");
+        }
+
+        [Test]
         public void TasksResumeOnlyAfterALongEnoughLull()
         {
             var lull = new Lull(seconds: 60f);

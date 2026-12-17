@@ -46,6 +46,8 @@ namespace Aetherforge.World
 
         /// <summary>Out of sight at home for the night.</summary>
         public bool IsHome => _hidden && _night;
+        /// <summary>At home during the day, behind its door (the Inside step of its routine).</summary>
+        public bool IsInside => _routine != null && _routine.Phase == ResidentPhase.Performing && _routine.Activity == ResidentActivity.Inside;
 
         private readonly Dictionary<string, ResidentSpot> _spots = new Dictionary<string, ResidentSpot>(StringComparer.Ordinal);
         private readonly Dictionary<string, Seat> _seats = new Dictionary<string, Seat>(StringComparer.Ordinal);
@@ -71,6 +73,28 @@ namespace Aetherforge.World
         public bool IsTalking => _inDialogue || Time.time < _talkUntil;
         /// <summary>Another resident this one is talking with (phase 1.4E), faced instead of the player.</summary>
         private VillageResident _partner;
+
+        private Vector3? _shelter;
+        public bool IsSheltering => _shelter.HasValue;
+        /// <summary>A straight walk there is clear: the only kind of walk this resident takes.</summary>
+        public bool CanWalkTo(Vector3 place) => _walker != null && _walker.IsPathClear(place);
+
+        /// <summary>
+        /// Rain (phase 1.4F): leaves what it was doing for a booked place under a shelter and waits there; null sends
+        /// it back to its day, which picks up where it was.
+        /// </summary>
+        public void Shelter(Vector3? place)
+        {
+            _shelter = place;
+            _animator.SetBool(Gathering, false);
+            if (place.HasValue) _walker.GoTo(place.Value);
+            else
+            {
+                _walker.Stop();
+                _goingTo = null;
+                _route.Clear();
+            }
+        }
 
         /// <summary>Stops for a conversation with another resident: faces them, then resumes the routine.</summary>
         public void TalkWith(VillageResident other, float seconds)
@@ -132,7 +156,7 @@ namespace Aetherforge.World
         /// <summary>One decision of the routine; called a few times a second near the player, less far away.</summary>
         public void Decide(float elapsed, int hour)
         {
-            if (_routine == null) return;
+            if (_routine == null || _shelter.HasValue) return;
             _night = !_nightWatch && IsNight(hour);
             var perception = new ResidentPerception
             {

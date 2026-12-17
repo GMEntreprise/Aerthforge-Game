@@ -1375,6 +1375,16 @@ MonoBehaviour:
     Text: "El pescado del d\xEDa."
   - Key: inn.client.thanks
     Text: "Estaba muy bueno. Aqu\xED tiene por la comida."
+  - Key: interaction.take_branch
+    Text: Recoger la rama
+  - Key: interaction.took_branch
+    Text: Rama recogida
+  - Key: interaction.arms_full
+    Text: Ya tienes los brazos llenos
+  - Key: interaction.deliver_wood
+    Text: "Entregar la le\xF1a a la cocina"
+  - Key: interaction.delivered_wood
+    Text: "Haz de le\xF1a entregado. Caleb te da las gracias."
   - Key: settings.BellVolume
     Text: Volumen de las campanas
   - Key: life.inn.musician.name

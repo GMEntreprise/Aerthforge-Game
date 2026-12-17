@@ -99,12 +99,12 @@ namespace Aetherforge.Domain.Life
         public int Occupancy(string id) => _shelters.First(s => s.Id == id).Guests.Count;
         public string Of(string resident) => _shelters.FirstOrDefault(s => s.Guests.Contains(resident))?.Id;
 
-        /// <summary>The nearest shelter with room, booked for this resident; null when all are full.</summary>
-        public string Book(string resident, float x, float z)
+        /// <summary>The nearest shelter with room that the resident can reach, booked for them; null when none is left.</summary>
+        public string Book(string resident, float x, float z, Func<string, bool> reachable = null)
         {
             string held = Of(resident);
             if (held != null) return held;
-            Shelter chosen = _shelters.Where(s => s.Guests.Count < s.Capacity)
+            Shelter chosen = _shelters.Where(s => s.Guests.Count < s.Capacity && (reachable == null || reachable(s.Id)))
                 .OrderBy(s => (s.X - x) * (s.X - x) + (s.Z - z) * (s.Z - z)).FirstOrDefault();
             chosen?.Guests.Add(resident);
             return chosen?.Id;

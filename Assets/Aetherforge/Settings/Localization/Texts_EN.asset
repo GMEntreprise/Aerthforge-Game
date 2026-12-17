@@ -1377,6 +1377,16 @@ MonoBehaviour:
     Text: The fish of the day.
   - Key: inn.client.thanks
     Text: That was very good. Here is for the meal.
+  - Key: interaction.take_branch
+    Text: Pick up the branch
+  - Key: interaction.took_branch
+    Text: Branch picked up
+  - Key: interaction.arms_full
+    Text: Your arms are already full
+  - Key: interaction.deliver_wood
+    Text: Deliver the wood to the kitchen
+  - Key: interaction.delivered_wood
+    Text: Bundle delivered. Caleb thanks you.
   - Key: settings.BellVolume
     Text: Bell volume
   - Key: life.inn.musician.name
