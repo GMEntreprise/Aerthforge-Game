@@ -265,6 +265,8 @@ MonoBehaviour:
     Text: "R\xE9initialiser"
   - Key: creator.lock
     Text: Verrouiller au tirage
+  - Key: creator.realistic_note
+    Text: "Le nouvel Aubin est d'une seule pi\xE8ce : cette option reviendra quand ses v\xEAtements, ses cheveux et son visage seront s\xE9par\xE9s."
   - Key: creator.back
     Text: Retour
   - Key: creator.start

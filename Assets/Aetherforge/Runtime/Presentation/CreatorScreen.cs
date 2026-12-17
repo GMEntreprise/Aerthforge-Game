@@ -82,6 +82,13 @@ namespace Aetherforge.Presentation
         public bool IsForNewCharacter => _equipment == null;
         public Appearance Draft => _editor.Current;
         public AppearanceCategory Category => _category;
+        public VisualElement Root => _screen;
+
+        /// <summary>
+        /// The creator shows the Aubin the player plays (17/12): the realistic one, unless the player chose the old
+        /// modular body. His body is one piece for now, so only what it can show is offered; the rest says why.
+        /// </summary>
+        private bool Realistic => !_kit.Game.Settings.HasFlag(Flow.GameInstaller.LegacyBody);
         private CharacterLibrary Library => _kit.Game.Assets.Characters;
 
         /// <param name="equipment">Null for a new character, who then also chooses a starting outfit.</param>
@@ -97,7 +104,7 @@ namespace Aetherforge.Presentation
             _kit.Assign(_confirmButton, equipment == null ? "creator.start" : "creator.save");
             BuildNavigation();
             _stage.ResetView();
-            _stage.Open(Look(), realistic: false);
+            _stage.Open(Look(), realistic: Realistic);
             UiKit.SetVisible(_screen, true);
             ShowCategory(AppearanceCategory.Identity);
             UiKit.Focus(_nav.ElementAt(0));
@@ -143,7 +150,7 @@ namespace Aetherforge.Presentation
 
         private void OnDraftChanged()
         {
-            _stage.Open(Look(), realistic: false);
+            _stage.Open(Look(), realistic: Realistic);
             RefreshControls();
         }
 
@@ -176,6 +183,7 @@ namespace Aetherforge.Presentation
             _refresh.Clear();
             _kit.Text(_controls, "creator.category." + category, "section");
             if (category == AppearanceCategory.Identity) BuildIdentity();
+            else if (Realistic) { RealisticNote(); RefreshControls(); return; }
             foreach (LookField field in FieldsOf(category)) BuildField(field);
             if (category != AppearanceCategory.Identity)
             {
@@ -225,6 +233,7 @@ namespace Aetherforge.Presentation
             _kit.Text(_controls, "creator.name", "field-label");
             _controls.Add(_name);
             _controls.Add(_nameError);
+            if (Realistic) { RealisticNote(); return; }
             _kit.Text(_controls, "creator.presets", "field-label");
             VisualElement cards = _kit.Box(_controls, "cards");
             foreach (LookPreset preset in Library.Presets)
@@ -236,6 +245,8 @@ namespace Aetherforge.Presentation
         }
 
         private void ApplyPreset(Appearance look) => _editor.Replace(look);
+
+        private void RealisticNote() => _kit.Text(_controls, "creator.realistic_note", "note").name = "realistic-note";
 
         private void BuildField(LookField field)
         {

@@ -35,6 +35,7 @@ namespace Aetherforge.Presentation
         private bool _snap = true;
 
         public CharacterView View => _view;
+        public Camera Lens => _camera;
 
         /// <summary>Image drawn by the camera when it does not own the screen.</summary>
         public RenderTexture Target => _camera.targetTexture;
