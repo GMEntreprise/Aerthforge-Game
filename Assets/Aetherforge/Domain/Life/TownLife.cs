@@ -42,6 +42,14 @@ namespace Aetherforge.Domain.Life
         public Belfry Bells { get; } = new Belfry("bethel", new[] { 7, 12, 19 });
         /// <summary>Events that really happened, which conversations may mention ("event.convoy_before_rain").</summary>
         public HashSet<string> Events { get; } = new HashSet<string>(StringComparer.Ordinal);
+        /// <summary>3.1E: every tankard of the inns, by id, with its owner, holder and volume.</summary>
+        public Tankards Tankards { get; } = new Tankards();
+        /// <summary>3.1F: Béthel's shops and their single stock; the player's purse (the game had no money before).</summary>
+        public Market Market { get; } = new Market();
+        public Purse Purse { get; } = new Purse(StartingCoins);
+        public const int StartingCoins = 25;
+        /// <summary>3.2 §9: wild animals by habitat zone, and the known ones kept by id.</summary>
+        public Creatures.WildPopulation Wildlife { get; } = new Creatures.WildPopulation(2026);
         private SaveData _loaded;
 
         private readonly Dictionary<string, GateState> _gates = new Dictionary<string, GateState>(StringComparer.Ordinal);
@@ -77,6 +85,10 @@ namespace Aetherforge.Domain.Life
             Wetness.WriteTo(data);
             Stable.WriteTo(data);
             Animals.WriteTo(data);
+            Tankards.WriteTo(data);
+            Market.WriteTo(data);
+            Purse.WriteTo(data);
+            Wildlife.WriteTo(data);
             data.Events = Events.OrderBy(e => e, StringComparer.Ordinal).ToArray();
             data.Orders = _loaded?.Orders ?? Array.Empty<SavedEntry>();
             foreach (Venue venue in _venues.Values) venue.WriteTo(data);
@@ -92,6 +104,10 @@ namespace Aetherforge.Domain.Life
             Wetness.ReadFrom(data);
             Stable.ReadFrom(data);
             Animals.ReadFrom(data);
+            Tankards.ReadFrom(data);
+            Market.ReadFrom(data);
+            Purse.ReadFrom(data);
+            Wildlife.ReadFrom(data);
             Events.Clear();
             foreach (string e in data.Events ?? Array.Empty<string>()) Events.Add(e);
             foreach (Venue venue in _venues.Values) venue.ReadFrom(data);
