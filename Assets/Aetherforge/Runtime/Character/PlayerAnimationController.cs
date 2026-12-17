@@ -88,6 +88,7 @@ namespace Aetherforge.Character
         }
 
         public void PlayUse() => Animator.SetTrigger(Use);
+        public bool Mounted { get; private set; } public void SetMounted(bool mounted) => Mounted = mounted;
 
         /// <summary>How closed each hand is: 0 relaxed, 1 holding something.</summary>
         public void SetGrip(float left, float right)

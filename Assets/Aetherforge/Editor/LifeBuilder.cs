@@ -111,11 +111,11 @@ namespace Aetherforge.EditorTools
             body.center = new Vector3(0f, 0.95f, 0f);
             body.stepOffset = 0.35f;
             body.slopeLimit = 35f;
-            Transform back = model.GetComponentsInChildren<Transform>().First(t => t.name == "Back");
-            Transform saddle = WorldBuilder.Group(back, "Saddle");
+            // Rider and saddle hang from the horse itself, not from a scaled and animated bone.
+            Transform saddle = WorldBuilder.Group(silex.transform, "Saddle");
             saddle.position = silex.transform.position + Vector3.up * 1.05f;
             saddle.rotation = silex.transform.rotation;
-            GameObject tack = TripoProps.Place("Saddle", back, silex.transform.position + Vector3.up * 1.5f, silex.transform.rotation * Quaternion.Euler(0f, 90f, 0f), "SaddleOnBack");
+            GameObject tack = TripoProps.Place("Saddle", silex.transform, silex.transform.position + Vector3.up * 1.32f, silex.transform.rotation * Quaternion.Euler(0f, 90f, 0f), "SaddleOnBack");
             foreach (Collider c in tack.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
             Transform focus = WorldBuilder.Group(silex.transform, "Focus");
             focus.position = silex.transform.position + Vector3.up * 1.3f;

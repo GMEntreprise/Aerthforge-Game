@@ -120,9 +120,8 @@ namespace Aetherforge.World.Life
             motor.transform.SetParent(_saddle, false);
             motor.transform.localPosition = Vector3.zero;
             motor.transform.localRotation = Quaternion.identity;
-            // Riding pose: until a dedicated one exists, the seated pose of the player's own controller.
-            Animator pose = motor.GetComponentInChildren<Animator>();
-            if (pose != null) pose.CrossFadeInFixedTime("Seated", 0.25f, 0);
+            // The riding pose belongs to the player's animation: it is told, and chooses the pose.
+            motor.GetComponent<PlayerAnimationController>()?.SetMounted(true);
             _riderInput.InteractPressed += OnRiderInteract;
         }
 
@@ -148,8 +147,7 @@ namespace Aetherforge.World.Life
             Vector3 feet = transform.position + transform.right * side * 1.1f;
             motor.transform.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
             motor.Teleport(new Vector3(feet.x, Ground(feet + Vector3.up * 2f) + 0.05f, feet.z));
-            Animator pose = motor.GetComponentInChildren<Animator>();
-            if (pose != null) pose.CrossFadeInFixedTime("Locomotion", 0.25f, 0);
+            motor.GetComponent<PlayerAnimationController>()?.SetMounted(false);
             _riderInteractor.enabled = true;
             _riderMotor = null;
             _speed = 0f;

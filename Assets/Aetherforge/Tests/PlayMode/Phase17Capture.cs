@@ -25,7 +25,8 @@ namespace Aetherforge.Tests
             Hud.GetComponent<UIDocument>().rootVisualElement.style.display = DisplayStyle.None;
             Horse silex = Object.FindAnyObjectByType<Horse>();
             Transform h = silex.transform;
-            Vector3 front = h.position + h.forward * 5f + h.right * 1.5f;
+            // From the road, east of the stable's open side.
+            Vector3 front = h.position + h.forward * 7f - h.right * 2.5f;
             yield return StandAt(front.x, front.z, Quaternion.LookRotation(h.position - front).eulerAngles.y);
             Look(Quaternion.LookRotation(h.position - front).eulerAngles.y, 12f);
             yield return Seconds(1f);
@@ -34,11 +35,12 @@ namespace Aetherforge.Tests
             yield return StandAt(side.x, side.z, Quaternion.LookRotation(-h.right).eulerAngles.y);
             silex.Complete();
             yield return Seconds(1f);
-            Look(h.eulerAngles.y + 60f, 10f);
-            yield return Seconds(0.6f);
-            yield return camera.Shoot("02_en_selle");
             Look(h.eulerAngles.y);
             yield return Hold(4f, Keys.wKey);
+            Look(h.eulerAngles.y + 150f, 10f);
+            yield return Seconds(0.6f);
+            yield return camera.Shoot("02_en_selle");
+            yield return Hold(3f, Keys.wKey);
             Look(h.eulerAngles.y + 120f, 10f);
             yield return Seconds(0.6f);
             yield return camera.Shoot("03_monte_cour");
