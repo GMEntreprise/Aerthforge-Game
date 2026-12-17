@@ -1387,6 +1387,16 @@ MonoBehaviour:
     Text: "Entregar la le\xF1a a la cocina"
   - Key: interaction.delivered_wood
     Text: "Haz de le\xF1a entregado. Caleb te da las gracias."
+  - Key: gate.open
+    Text: "Abrir el port\xF3n"
+  - Key: gate.close
+    Text: "Cerrar el port\xF3n"
+  - Key: gate.wait
+    Text: "El port\xF3n est\xE1 bloqueado"
+  - Key: gate.locked
+    Text: "Port\xF3n cerrado con llave"
+  - Key: gate.step_back
+    Text: Retrocede para cerrar
   - Key: settings.BellVolume
     Text: Volumen de las campanas
   - Key: life.inn.musician.name

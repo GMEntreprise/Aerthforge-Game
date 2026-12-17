@@ -13,6 +13,95 @@ namespace Aetherforge.EditorTools
         {
             Rain(life, player);
             Firewood(life);
+            Gate();
+            Water();
+            Facade();
+        }
+
+        /// <summary>
+        /// Prototype of house dressing on one façade (phase 1.6G): the inn gets its hanging sign and a lantern by the
+        /// door, from Tripo models, without touching the house's volume, openings, floor or collisions.
+        /// </summary>
+        private static void Facade()
+        {
+            Transform inn = GameObject.Find("World/Village/Inn").transform;
+            Transform root = WorldBuilder.Group(inn, "Facade");
+            const float wall = 5.31f;
+            GameObject sign = TripoProps.Place("InnSign", root, inn.TransformPoint(new Vector3(2.7f, 2.55f, wall)), inn.rotation, "InnSign");
+            AlignDepth(sign, inn.forward, inn.TransformPoint(new Vector3(2.7f, 2.55f, wall)));
+            GameObject lantern = TripoProps.Place("WallLantern", root, inn.TransformPoint(new Vector3(-0.15f, 2.05f, wall)), inn.rotation, "Lantern");
+            AlignDepth(lantern, inn.forward, inn.TransformPoint(new Vector3(-0.15f, 2.05f, wall)));
+        }
+
+        /// <summary>Turns a wall prop so that its depth runs out of the wall, and sets its back against the wall.</summary>
+        private static void AlignDepth(GameObject prop, Vector3 outward, Vector3 wallPoint)
+        {
+            MeshFilter filter = prop.GetComponentInChildren<MeshFilter>();
+            Vector3 size = filter.sharedMesh.bounds.size;
+            Vector3 depth = Vector3.ProjectOnPlane(filter.transform.TransformDirection(size.z >= size.x ? Vector3.forward : Vector3.right), Vector3.up).normalized;
+            prop.transform.rotation = Quaternion.Euler(0f, Vector3.SignedAngle(depth, outward, Vector3.up), 0f) * prop.transform.rotation;
+            Physics.SyncTransforms();
+            Bounds b = prop.GetComponentInChildren<MeshRenderer>().bounds;
+            float back = Vector3.Dot(b.center - wallPoint, outward) - Mathf.Abs(Vector3.Dot(b.extents, new Vector3(Mathf.Abs(outward.x), 0f, Mathf.Abs(outward.z))));
+            prop.transform.position -= outward * back;
+        }
+
+        /// <summary>The stream's surface as a body of water the player can swim in (phase 1.6C).</summary>
+        private static void Water()
+        {
+            GameObject stream = GameObject.Find("World/Stream") ?? Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include).First(r => r.name == "Stream").gameObject;
+            Wiring.Wire(stream.AddComponent<WaterBody>(), ("_level", ValleyLayout.WaterLevel), ("_terrain", Terrain.activeTerrain));
+        }
+
+        /// <summary>
+        /// The two leaves of the south gate (phase 1.6B), from the Tripo iron-bound door, widened to the passage
+        /// (2 × 2.62 m) and thinned to 18 cm; they open northwards, into the town, against the towers' inner faces.
+        /// </summary>
+        private static void Gate()
+        {
+            Transform gate = GameObject.Find("World/Village/PorteDesVeilleurs").transform;
+            const float half = 2.62f, height = 3.7f, thickness = 0.18f, plane = 0.3f;
+            Transform Leaf(string name, float side)
+            {
+                Transform hinge = WorldBuilder.Group(gate, name + "Hinge");
+                hinge.localPosition = new Vector3(side * half, 0f, plane);
+                hinge.localRotation = Quaternion.identity;
+                GameObject model = TripoProps.Place("GateLeaf", hinge, hinge.TransformPoint(new Vector3(-side * half / 2f, 0f, 0f)), gate.rotation, name);
+                // The model's broad side runs along its Z: turn it across the passage, then fit width and thickness.
+                Vector3 size = model.GetComponentInChildren<MeshFilter>().sharedMesh.bounds.size;
+                bool wideOnZ = size.z > size.x;
+                model.transform.localRotation = Quaternion.Euler(0f, wideOnZ ? 90f : 0f, 0f) * model.transform.localRotation;
+                float wide = wideOnZ ? size.z : size.x, thin = wideOnZ ? size.x : size.z;
+                Vector3 scale = model.transform.localScale;
+                model.transform.localScale = new Vector3(scale.x * (wideOnZ ? thickness / thin : half / wide), scale.y * height / size.y, scale.z * (wideOnZ ? half / wide : thickness / thin));
+                var solid = new GameObject("Leaf") { layer = ProjectSetup.PropsLayer };
+                solid.transform.SetParent(hinge, false);
+                var box = solid.AddComponent<BoxCollider>();
+                box.center = new Vector3(-side * half / 2f, height / 2f, 0f);
+                box.size = new Vector3(half - 0.04f, height, thickness);
+                return hinge;
+            }
+            Transform left = Leaf("GateLeft", -1f), right = Leaf("GateRight", 1f);
+            // Saved open, as by day: what the routes and the validator see is the gate as it is played.
+            left.localRotation = Quaternion.Euler(0f, -92f, 0f);
+            right.localRotation = Quaternion.Euler(0f, 92f, 0f);
+            Transform focus = WorldBuilder.Group(gate, "GateFocus");
+            focus.localPosition = new Vector3(0f, 1.6f, plane);
+            var trigger = gate.gameObject.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.center = new Vector3(0f, 1.6f, plane);
+            trigger.size = new Vector3(half * 2f, 3f, 1.2f);
+            var source = gate.gameObject.AddComponent<AudioSource>();
+            source.spatialBlend = 1f;
+            source.playOnAwake = false;
+            source.maxDistance = 30f;
+            source.outputAudioMixerGroup = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath).Effects;
+            var townGate = gate.gameObject.AddComponent<Interaction.TownGate>();
+            gate.gameObject.layer = ProjectSetup.InteractableLayer;
+            Wiring.Wire(townGate, ("_id", "bethel.gate.south"), ("_leftHinge", left), ("_rightHinge", right),
+                ("_leftLeaf", left.Find("Leaf").GetComponent<BoxCollider>()), ("_rightLeaf", right.Find("Leaf").GetComponent<BoxCollider>()),
+                ("_bodies", (1 << ProjectSetup.PlayerLayer) | (1 << ProjectSetup.InteractableLayer)), ("_focus", focus), ("_source", source),
+                ("_opening", AudioSetup.Clip("Door_Open")), ("_closing", AudioSetup.Clip("Door_Close")));
         }
 
         /// <summary>

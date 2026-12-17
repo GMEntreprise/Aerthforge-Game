@@ -63,6 +63,9 @@ namespace Aetherforge.World
             if (_skyInstance != null) Destroy(_skyInstance);
         }
 
+        /// <summary>The directional light currently casting the scene's main shadows.</summary>
+        public MainLightSource MainSource { get; private set; } = MainLightSource.Sun;
+
         private void LateUpdate()
         {
             if (Game?.State == null) return;
@@ -92,7 +95,13 @@ namespace Aetherforge.World
             // The moon keeps the night readable: silhouettes and paths stay visible.
             _moon.transform.rotation = Quaternion.Euler(Mathf.Max(-elevation, 20f), clock.SunAzimuth + 180f, 0f);
             _moon.intensity = 0.32f * Night * Mathf.Lerp(1f, 0.55f, cloud);
-            _moon.enabled = _moon.intensity > 0.01f;
+            // One main directional light at a time (phase 1.6G): two competing ones make URP's main light and its
+            // shadows jump between them at dusk. Handed over with a margin, never back and forth.
+            MainSource = MainLight.Choose(elevation, MainSource);
+            bool sunLeads = MainSource == MainLightSource.Sun;
+            _sun.enabled = sunLeads;
+            _moon.enabled = !sunLeads;
+            RenderSettings.sun = sunLeads ? _sun : _moon;
 
             Color grey = new Color(0.55f, 0.58f, 0.62f);
             _skyInstance.SetColor(Zenith, Color.Lerp(Pick(ZenithColour), grey * Mathf.Lerp(0.2f, 0.75f, day), cloud * 0.7f));

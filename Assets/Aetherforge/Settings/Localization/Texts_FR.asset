@@ -1387,6 +1387,16 @@ MonoBehaviour:
     Text: "Livrer le bois \xE0 la cuisine"
   - Key: interaction.delivered_wood
     Text: "Fagot livr\xE9. Caleb te remercie."
+  - Key: gate.open
+    Text: Ouvrir le portail
+  - Key: gate.close
+    Text: Fermer le portail
+  - Key: gate.wait
+    Text: "Le portail est bloqu\xE9"
+  - Key: gate.locked
+    Text: "Portail verrouill\xE9"
+  - Key: gate.step_back
+    Text: Recule pour fermer
   - Key: settings.BellVolume
     Text: Volume des cloches
   - Key: life.inn.musician.name

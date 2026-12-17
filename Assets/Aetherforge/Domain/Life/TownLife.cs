@@ -40,6 +40,18 @@ namespace Aetherforge.Domain.Life
         public HashSet<string> Events { get; } = new HashSet<string>(StringComparer.Ordinal);
         private SaveData _loaded;
 
+        private readonly Dictionary<string, GateState> _gates = new Dictionary<string, GateState>(StringComparer.Ordinal);
+
+        /// <summary>A town gate of the scene, its saved state restored at once. Declaring twice keeps the first.</summary>
+        public GateState Gate(string id, float duration, bool openByDefault)
+        {
+            if (_gates.TryGetValue(id, out GateState gate)) return gate;
+            gate = new GateState(duration, openByDefault);
+            if (_loaded != null) gate.ReadFrom(_loaded, id);
+            _gates[id] = gate;
+            return gate;
+        }
+
         public IEnumerable<Venue> Venues => _venues.Values;
         public Venue Venue(string id) => _venues.TryGetValue(id, out Venue v) ? v : null;
 
@@ -62,6 +74,7 @@ namespace Aetherforge.Domain.Life
             data.Events = Events.OrderBy(e => e, StringComparer.Ordinal).ToArray();
             data.Orders = _loaded?.Orders ?? Array.Empty<SavedEntry>();
             foreach (Venue venue in _venues.Values) venue.WriteTo(data);
+            foreach (KeyValuePair<string, GateState> gate in _gates) gate.Value.WriteTo(data, gate.Key);
         }
 
         public void ReadFrom(SaveData data)
@@ -74,6 +87,7 @@ namespace Aetherforge.Domain.Life
             Events.Clear();
             foreach (string e in data.Events ?? Array.Empty<string>()) Events.Add(e);
             foreach (Venue venue in _venues.Values) venue.ReadFrom(data);
+            foreach (KeyValuePair<string, GateState> gate in _gates) gate.Value.ReadFrom(data, gate.Key);
         }
     }
 }

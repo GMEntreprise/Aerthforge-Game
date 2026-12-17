@@ -18,6 +18,9 @@ namespace Aetherforge.EditorTools
         public static readonly Vector2 Arch = new Vector2(6f, 46f);
         public static readonly Vector2 Shard = new Vector2(7.7f, 51.3f);
         public static readonly Vector2 Viewpoint = new Vector2(-40f, -20f);
+        /// <summary>A deep pool of the stream (phase 1.6C), between the rapids and the spring, inside the walls: swim and dive there.</summary>
+        public static readonly Vector2 Pool = new Vector2(-20.5f, StreamZ(-20.5f));
+        public const float PoolRadius = 2.4f, PoolDepth = 2.2f;
 
         /// <summary>South bank only: Elwen never stands on the bridge itself.</summary>
         public static readonly Vector2[] GuardianRound = { new Vector2(1.4f, 19.6f), new Vector2(6.9f, 19.2f), new Vector2(2.2f, 14.6f) };
@@ -63,7 +66,8 @@ namespace Aetherforge.EditorTools
             land *= Smooth(4f, 34f, stream) * 0.92f + 0.08f * Smooth(3f, 8f, stream);
             float path = PathDistance(p);
             land -= 0.10f * Smooth(1.9f, 0.5f, path) * Smooth(8f, 13f, radius);
-            return land - 1.35f * Smooth(StreamHalfWidth + 1.5f, StreamHalfWidth - 1.6f, stream);
+            return land - 1.35f * Smooth(StreamHalfWidth + 1.5f, StreamHalfWidth - 1.6f, stream)
+                - PoolDepth * Smooth(PoolRadius, PoolRadius - 1.4f, Vector2.Distance(p, Pool));
         }
 
         /// <summary>Layer weights: grass, dirt, cobble, forest floor, rock.</summary>
