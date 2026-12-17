@@ -72,6 +72,20 @@ namespace Aetherforge.EditorTools
 
         public const string WeaponsAsset = Paths.Settings + "/StartingWeapons.asset";
 
+        /// <summary>The weapon item's description (FR, EN); Spanish in SpanishTexts.</summary>
+        public static (string fr, string en) WeaponText(string kind)
+        {
+            switch (kind)
+            {
+                case "epee": return ("Une lame droite, équilibrée pour la taille et l'estoc.", "A straight blade, balanced to cut and thrust.");
+                case "dague": return ("Courte et sûre, elle dégage quand l'adversaire serre de près.", "Short and sure, it frees you when a foe closes in.");
+                case "hache": return ("Un fer lourd sur un manche de frêne : elle brise les gardes.", "A heavy head on an ash haft: it breaks guards.");
+                case "lance": return ("Elle tient l'adversaire à distance.", "It keeps the enemy at a distance.");
+                case "arc": return ("Tendu au matin, il porte loin et juste.", "Strung in the morning, it shoots far and true.");
+                default: return ("Porté au bras gauche, il arrête les coups de face.", "Worn on the left arm, it stops blows from the front.");
+            }
+        }
+
         /// <summary>The starting weapons (Documentation/Assets/ARMES.csv): id, converted prop, kind, grip.</summary>
         public static readonly (string id, string prop, string kind, float grip)[] Weapons =
         {
@@ -95,7 +109,12 @@ namespace Aetherforge.EditorTools
                 foreach (Collider c in placed.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(holder, path);
                 Object.DestroyImmediate(holder);
-                entries.Add(new StartingWeapons.Entry { Id = id, Kind = kind, Prefab = prefab, Grip = grip });
+                WeaponGripAnalysis.Result hold = WeaponGripAnalysis.Analyse(prefab, kind);
+                entries.Add(new StartingWeapons.Entry
+                {
+                    Id = id, Kind = kind, Prefab = prefab, Grip = grip,
+                    Hand = hold.Hand, GripPosition = hold.Position, GripRotation = hold.Rotation, Radius = hold.Radius
+                });
             }
             weapons.Weapons = entries.ToArray();
             EditorUtility.SetDirty(weapons);

@@ -20,6 +20,8 @@ namespace Aetherforge.Character
             Weapon = "start.weapon", LegsDye = "dye.legs", FeetDye = "dye.feet", ScarfDye = "dye.scarf", OutfitPrefix = "outfit.", None = "none", Original = "original";
 
         public static string OutfitOf(EquipmentSlot slot) => OutfitPrefix + slot.ToString().ToLowerInvariant();
+        /// <summary>Clothes have an appearance field; the hand slots (weapons, 3.2 §4) do not.</summary>
+        public static bool IsGarment(EquipmentSlot slot) => slot != EquipmentSlot.MainHand && slot != EquipmentSlot.OffHand;
     }
 
     public enum AppearanceControl { Cards, Swatches, Slider }
@@ -142,6 +144,7 @@ namespace Aetherforge.Character
             var look = new CharacterLook(appearance);
             foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot)))
             {
+                if (!Looks.IsGarment(slot)) continue;
                 string item = appearance[Looks.OutfitOf(slot)];
                 if (item != Looks.None) look._worn[slot] = new ItemId(item);
             }

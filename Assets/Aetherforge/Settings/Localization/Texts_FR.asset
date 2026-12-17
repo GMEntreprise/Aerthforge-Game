@@ -157,6 +157,10 @@ MonoBehaviour:
     Text: "\xC9charpe"
   - Key: slot.Back
     Text: Sac
+  - Key: slot.MainHand
+    Text: Main principale
+  - Key: slot.OffHand
+    Text: Main secondaire
   - Key: book.Inventory
     Text: Inventaire
   - Key: book.Character
@@ -925,6 +929,24 @@ MonoBehaviour:
     Text: "Un sac de cuir port\xE9 sur la hanche."
   - Key: equipment.back.satchel.lore
     Text: "Il reste dans le fond une carte pli\xE9e en huit, trop us\xE9e pour \xEAtre lue."
+  - Key: equipment.weapon.longsword.description
+    Text: "Une lame droite, \xE9quilibr\xE9e pour la taille et l'estoc."
+  - Key: equipment.weapon.short_sword.description
+    Text: "Une lame droite, \xE9quilibr\xE9e pour la taille et l'estoc."
+  - Key: equipment.weapon.dagger.description
+    Text: "Courte et s\xFBre, elle d\xE9gage quand l'adversaire serre de pr\xE8s."
+  - Key: equipment.weapon.axe.description
+    Text: "Un fer lourd sur un manche de fr\xEAne : elle brise les gardes."
+  - Key: equipment.weapon.spear.description
+    Text: "Elle tient l'adversaire \xE0 distance."
+  - Key: equipment.weapon.longbow.description
+    Text: Tendu au matin, il porte loin et juste.
+  - Key: equipment.weapon.recurve_bow.description
+    Text: Tendu au matin, il porte loin et juste.
+  - Key: equipment.weapon.round_shield.description
+    Text: "Port\xE9 au bras gauche, il arr\xEAte les coups de face."
+  - Key: equipment.weapon.kite_shield.description
+    Text: "Port\xE9 au bras gauche, il arr\xEAte les coups de face."
   - Key: fish.roach
     Text: Gardon
   - Key: fish.roach.description

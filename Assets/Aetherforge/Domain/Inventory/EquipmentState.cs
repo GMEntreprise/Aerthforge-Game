@@ -4,7 +4,8 @@ using System.Linq;
 
 namespace Aetherforge.Domain.Inventory
 {
-    public enum EquipmentSlot { Head, Torso, Legs, Feet, Hands, Scarf, Back }
+    /// <remarks>MainHand and OffHand (3.2 §4) are appended: saves store slots by number.</remarks>
+    public enum EquipmentSlot { Head, Torso, Legs, Feet, Hands, Scarf, Back, MainHand, OffHand }
     public enum EquipmentResult { Success, Empty, NotEquipment, WrongSlot, InventoryFull, RequiredSlot }
 
     /// <summary>Worn items. An instance is always either worn or in the inventory, never both.</summary>

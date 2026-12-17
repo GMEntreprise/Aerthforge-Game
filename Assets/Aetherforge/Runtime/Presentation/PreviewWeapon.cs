@@ -21,6 +21,7 @@ namespace Aetherforge.Presentation
         private CharacterBody _heldBy;
 
         public string Held => _heldId;
+        public StartingWeapons Weapons => _weapons;
 
         private void OnEnable() => _view.Applied += Refresh;
         private void OnDisable() => _view.Applied -= Refresh;
@@ -38,23 +39,36 @@ namespace Aetherforge.Presentation
             _heldId = id;
             _heldBy = _view.Body;
             if (weapon == null || _view.Body == null || !_view.Body.Animator.isHuman) return;
-            Transform hand = _view.Body.Animator.GetBoneTransform(HumanBodyBones.RightHand);
-            _held = Instantiate(weapon.Prefab, hand);
+            // 3.2 §3: not parented to a bone (the rigs carry a 0.01 unit scale); placed in the palm after every clip.
+            _held = Instantiate(weapon.Prefab, _view.transform);
             _held.name = "Weapon " + id;
-            // The rig's bones carry the export's unit scale (0.01): the weapon keeps its real size in the world.
-            Vector3 handScale = hand.lossyScale;
-            _held.transform.localScale = new Vector3(1f / handScale.x, 1f / handScale.y, 1f / handScale.z);
-            foreach (Transform part in _held.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = hand.gameObject.layer;
+            _held.transform.localScale = Vector3.one;
+            int layer = _view.Body.gameObject.layer;
+            foreach (Transform part in _held.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = layer;
             foreach (Collider c in _held.GetComponentsInChildren<Collider>()) Destroy(c);
-            // Upright in the fist: the weapon's long side vertical, the hand a short way up from its lower end.
-            MeshFilter mesh = _held.GetComponentInChildren<MeshFilter>();
-            Vector3 size = mesh.sharedMesh.bounds.size;
-            Vector3 axis = size.x >= size.y && size.x >= size.z ? Vector3.right : size.y >= size.z ? Vector3.up : Vector3.forward;
-            Vector3 along = mesh.transform.TransformDirection(axis);
-            _held.transform.rotation = Quaternion.FromToRotation(along, Vector3.up) * _held.transform.rotation;
-            Bounds b = Measure(_held);
-            float length = b.size.y;
-            _held.transform.position += new Vector3(hand.position.x - b.center.x, hand.position.y - (b.min.y + length * weapon.Grip), hand.position.z - b.center.z);
+            _weapon = weapon;
+            LateUpdate();
+        }
+
+        private StartingWeapons.Entry _weapon;
+
+        private void LateUpdate()
+        {
+            if (_held == null || _view.Body == null) return;
+            Animator animator = _view.Body.Animator;
+            bool right = _weapon.Hand == WeaponHand.Right;
+            if (_weapon.Hand == WeaponHand.LeftForearm)
+            {
+                if (!WeaponGrip.TryForearm(animator, out WeaponGrip.Palm arm)) return;
+                Pose shield = WeaponGrip.Place(arm, _weapon.GripPosition, _weapon.GripRotation, _weapon.Radius, _held.transform.lossyScale);
+                _held.transform.SetPositionAndRotation(shield.position, shield.rotation);
+                if (WeaponGrip.TryPalm(animator, false, out WeaponGrip.Palm strap)) WeaponGrip.CloseFingers(animator, false, strap, 0.8f);
+                return;
+            }
+            if (!WeaponGrip.TryPalm(animator, right, out WeaponGrip.Palm palm)) return;
+            WeaponGrip.CloseFingers(animator, right, palm);
+            Pose pose = WeaponGrip.Place(palm, _weapon.GripPosition, _weapon.GripRotation, _weapon.Radius, _held.transform.lossyScale);
+            _held.transform.SetPositionAndRotation(pose.position, pose.rotation);
         }
 
         private void Update()
@@ -63,14 +77,6 @@ namespace Aetherforge.Presentation
             Animator animator = _view.Body.Animator;
             foreach (AnimatorControllerParameter p in animator.parameters)
                 if (p.nameHash == Combat) animator.SetBool(Combat, _heldId != null);
-        }
-
-        private static Bounds Measure(GameObject go)
-        {
-            Renderer[] parts = go.GetComponentsInChildren<Renderer>();
-            Bounds b = parts.Length > 0 ? parts[0].bounds : new Bounds(go.transform.position, Vector3.zero);
-            foreach (Renderer r in parts) b.Encapsulate(r.bounds);
-            return b;
         }
     }
 }

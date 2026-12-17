@@ -123,6 +123,14 @@ namespace Aetherforge.EditorTools
             return component;
         }
 
+        /// <summary>The weapons of the main and off hand slots, on the player or in the inventory's mirror (3.2 §4).</summary>
+        public static void EquippedWeapons(CharacterView view, bool drawn)
+        {
+            var weapons = AssetDatabase.LoadAssetAtPath<StartingWeapons>(CharacterModels.WeaponsAsset);
+            if (weapons == null) return;
+            Wire(view.gameObject.AddComponent<EquippedWeapons>(), ("_view", view), ("_weapons", weapons), ("_drawn", drawn ? 1 : 0));
+        }
+
         /// <summary>The chosen starting weapon in the hand of the preview (Personnaliser, 17/12).</summary>
         private static void StageWeapon(GameObject stage, CharacterView view)
         {

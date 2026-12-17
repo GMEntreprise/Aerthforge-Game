@@ -18,7 +18,7 @@ namespace Aetherforge.Presentation
     {
         private static readonly GameMode[] Tabs = { GameMode.Inventory, GameMode.Character, GameMode.Journal };
         private static readonly EquipmentSlot[] Left = { EquipmentSlot.Head, EquipmentSlot.Scarf, EquipmentSlot.Torso, EquipmentSlot.Hands };
-        private static readonly EquipmentSlot[] Right = { EquipmentSlot.Back, EquipmentSlot.Legs, EquipmentSlot.Feet };
+        private static readonly EquipmentSlot[] Right = { EquipmentSlot.Back, EquipmentSlot.Legs, EquipmentSlot.Feet, EquipmentSlot.MainHand, EquipmentSlot.OffHand };
 
         private readonly UiKit _kit;
         private readonly PreviewStage _stage;

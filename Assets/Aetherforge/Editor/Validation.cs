@@ -113,7 +113,8 @@ namespace Aetherforge.EditorTools
                     if (hair.Id != "bald" && !parts.Contains("Hair_" + char.ToUpperInvariant(hair.Id[0]) + hair.Id.Substring(1))) problems.Add(model + " has no hairstyle " + hair.Id);
             }
             foreach (ItemDefinition item in catalog.All)
-                if (item.Slot.HasValue != (library.GarmentOf(item.Id) != null)) problems.Add("Wearable and visual disagree for " + item.Id);
+                if (!(item.Slot is EquipmentSlot hand && !Looks.IsGarment(hand)) && item.Slot.HasValue != (library.GarmentOf(item.Id) != null))
+                    problems.Add("Wearable and visual disagree for " + item.Id);
             foreach (Domain.Quests.QuestDefinition quest in assets.BuildQuests())
             {
                 if (!catalog.TryGet(quest.Required.Item, out _) || !catalog.TryGet(quest.Reward.Item, out _)) problems.Add("Quest " + quest.Id + " names an unknown item");

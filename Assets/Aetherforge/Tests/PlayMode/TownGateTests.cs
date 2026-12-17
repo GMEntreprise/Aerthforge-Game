@@ -79,7 +79,7 @@ namespace Aetherforge.Tests
                 bool open = Gate.State.Phase == GatePhase.Open;
                 Assert.That(Gate.State.Phase, Is.EqualTo(i % 2 == 0 ? GatePhase.Closed : GatePhase.Open), "Cycle " + i);
                 Assert.That(Mathf.DeltaAngle(left.localEulerAngles.y, -right.localEulerAngles.y), Is.EqualTo(0f).Within(1f), "Leaves mirror each other");
-                Assert.That(Mathf.Abs(Mathf.DeltaAngle(0f, left.localEulerAngles.y)), Is.EqualTo(open ? 92f : 0f).Within(1f));
+                Assert.That(Mathf.Abs(Mathf.DeltaAngle(0f, left.localEulerAngles.y)), Is.EqualTo(open ? 90f : 0f).Within(1f)); // 3.1A: square to the passage (GateFit.OpenAngle)
             }
         }
     }

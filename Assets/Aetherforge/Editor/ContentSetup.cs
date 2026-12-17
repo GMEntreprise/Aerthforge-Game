@@ -7,6 +7,7 @@ using Aetherforge.Domain.Movement;
 using Aetherforge.Inventory;
 using Aetherforge.Localization;
 using Aetherforge.Session;
+using Aetherforge.Domain.Inventory;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -78,6 +79,19 @@ namespace Aetherforge.EditorTools
                 {
                     Id = item.Id, NameKey = item.Id, DescriptionKey = item.Id + ".description", LoreKey = item.Id + ".lore", MaxStack = 1,
                     Icon = MaterialLibrary.Texture(Paths.Content + "/Icons/Icon_" + item.Icon), Rarity = item.Rarity, Wearable = true, Slot = item.Slot
+                });
+            }
+            // 3.2 §4: the starting weapons are real items, worn in the main or off hand, pictured from their models.
+            foreach ((string id, string _, string kind, float _) in CharacterModels.Weapons)
+            {
+                string key = "equipment.weapon." + id;
+                (string fr, string en) = CharacterModels.WeaponText(kind);
+                texts.Add((key + ".description", fr, en));
+                entries.Add(new ItemEntry
+                {
+                    Id = key, NameKey = "look.weapon." + id, DescriptionKey = key + ".description", LoreKey = key + ".description", MaxStack = 1,
+                    Icon = AssetDatabase.LoadAssetAtPath<Texture2D>(Paths.Generated + "/Thumbnails/weapon_" + id + ".png"),
+                    Rarity = Rarity.Common, Wearable = true, Slot = kind == "bouclier" ? EquipmentSlot.OffHand : EquipmentSlot.MainHand
                 });
             }
             entries.AddRange(WorldContent.Items(texts, new Dictionary<string, string>()));

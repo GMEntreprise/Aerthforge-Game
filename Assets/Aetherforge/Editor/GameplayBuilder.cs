@@ -75,6 +75,7 @@ namespace Aetherforge.EditorTools
             Transform pivot = new GameObject("Pivot").transform;
             pivot.SetParent(player.transform, false);
             CharacterView character = CharacterBuilder.Build(pivot, "Character", ProjectSetup.PlayerLayer, true);
+            CharacterBuilder.EquippedWeapons(character, drawn: false);
 
             Transform target = new GameObject("CameraTarget").transform;
             target.SetParent(player.transform, false);
@@ -192,6 +193,9 @@ namespace Aetherforge.EditorTools
             CharacterBuilder.Lamp(lights.transform, "Key", LightType.Point, new Vector3(1.4f, 2.3f, 2f), Vector3.up, "#FFE3BD", 3.2f, 7f);
             CharacterBuilder.Lamp(lights.transform, "Fill", LightType.Point, new Vector3(-1.8f, 1.4f, 1.8f), Vector3.up, "#A9C6F2", 1.6f, 7f);
             PreviewStage stage = CharacterBuilder.Stage(root, camera, lights);
+            // In the adventure the inventory's mirror shows what is equipped (3.2 §4), not the creator's choice.
+            Object.DestroyImmediate(stage.GetComponent<Aetherforge.Presentation.PreviewWeapon>());
+            CharacterBuilder.EquippedWeapons(stage.GetComponentInChildren<CharacterView>(true), drawn: true);
             stage.gameObject.SetActive(false);
             camera.enabled = false;
             return stage;

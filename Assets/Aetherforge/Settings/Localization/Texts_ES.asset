@@ -157,6 +157,10 @@ MonoBehaviour:
     Text: Bufanda
   - Key: slot.Back
     Text: Bolsa
+  - Key: slot.MainHand
+    Text: Mano principal
+  - Key: slot.OffHand
+    Text: Mano secundaria
   - Key: book.Inventory
     Text: Inventario
   - Key: book.Character
@@ -925,6 +929,24 @@ MonoBehaviour:
     Text: Una bolsa de cuero que se lleva a la cadera.
   - Key: equipment.back.satchel.lore
     Text: En el fondo hay un mapa doblado en ocho, demasiado gastado para leerse.
+  - Key: equipment.weapon.longsword.description
+    Text: Una hoja recta, equilibrada para el tajo y la estocada.
+  - Key: equipment.weapon.short_sword.description
+    Text: Una hoja recta, equilibrada para el tajo y la estocada.
+  - Key: equipment.weapon.dagger.description
+    Text: Corta y segura, te libera cuando el enemigo se acerca.
+  - Key: equipment.weapon.axe.description
+    Text: 'Un hierro pesado sobre un mango de fresno: rompe guardias.'
+  - Key: equipment.weapon.spear.description
+    Text: Mantiene al enemigo a distancia.
+  - Key: equipment.weapon.longbow.description
+    Text: "Tensado por la ma\xF1ana, tira lejos y certero."
+  - Key: equipment.weapon.recurve_bow.description
+    Text: "Tensado por la ma\xF1ana, tira lejos y certero."
+  - Key: equipment.weapon.round_shield.description
+    Text: Llevado en el brazo izquierdo, detiene los golpes de frente.
+  - Key: equipment.weapon.kite_shield.description
+    Text: Llevado en el brazo izquierdo, detiene los golpes de frente.
   - Key: fish.roach
     Text: Rutilo
   - Key: fish.roach.description

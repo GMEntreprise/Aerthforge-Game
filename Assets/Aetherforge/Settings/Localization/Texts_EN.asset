@@ -157,6 +157,10 @@ MonoBehaviour:
     Text: Scarf
   - Key: slot.Back
     Text: Bag
+  - Key: slot.MainHand
+    Text: Main hand
+  - Key: slot.OffHand
+    Text: Off hand
   - Key: book.Inventory
     Text: Inventory
   - Key: book.Character
@@ -927,6 +931,24 @@ MonoBehaviour:
     Text: A leather bag worn at the hip.
   - Key: equipment.back.satchel.lore
     Text: A map folded in eight lies at the bottom, too worn to be read.
+  - Key: equipment.weapon.longsword.description
+    Text: A straight blade, balanced to cut and thrust.
+  - Key: equipment.weapon.short_sword.description
+    Text: A straight blade, balanced to cut and thrust.
+  - Key: equipment.weapon.dagger.description
+    Text: Short and sure, it frees you when a foe closes in.
+  - Key: equipment.weapon.axe.description
+    Text: 'A heavy head on an ash haft: it breaks guards.'
+  - Key: equipment.weapon.spear.description
+    Text: It keeps the enemy at a distance.
+  - Key: equipment.weapon.longbow.description
+    Text: Strung in the morning, it shoots far and true.
+  - Key: equipment.weapon.recurve_bow.description
+    Text: Strung in the morning, it shoots far and true.
+  - Key: equipment.weapon.round_shield.description
+    Text: Worn on the left arm, it stops blows from the front.
+  - Key: equipment.weapon.kite_shield.description
+    Text: Worn on the left arm, it stops blows from the front.
   - Key: fish.roach
     Text: Roach
   - Key: fish.roach.description

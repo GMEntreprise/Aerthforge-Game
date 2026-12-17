@@ -17,35 +17,71 @@ MonoBehaviour:
     Kind: epee
     Prefab: {fileID: 5631624960332856481, guid: 1a9427cf834b94683bec2f72a147cd34, type: 3}
     Grip: 0.12
+    Hand: 0
+    GripPosition: {x: -0.00028048625, y: 0.034969438, z: -0.3718645}
+    GripRotation: {x: 0.7076304, y: -0.0014977381, z: 0.70657974, w: 0.0014230676}
+    Radius: 0.03
   - Id: short_sword
     Kind: epee
     Prefab: {fileID: 742787996321293205, guid: 679c6c849a43745a5929cb1cf77faf44, type: 3}
     Grip: 0.14
+    Hand: 0
+    GripPosition: {x: 0.0000052829278, y: 0.022250835, z: -0.29999498}
+    GripRotation: {x: 0.70740193, y: 0.0012338882, z: 0.7068104, w: 0.000005723573}
+    Radius: 0.013978275
   - Id: dagger
     Kind: dague
     Prefab: {fileID: 7350637771332600668, guid: abb17beab7c58440f8895616dce4546f, type: 3}
     Grip: 0.2
+    Hand: 0
+    GripPosition: {x: -0.00013210744, y: 0.059065033, z: -0.13124104}
+    GripRotation: {x: 0.5030854, y: 0.49539244, z: 0.5048358, w: -0.49662098}
+    Radius: 0.024651643
   - Id: axe
     Kind: hache
     Prefab: {fileID: 1109142061097525082, guid: ad7735b3325714a9cb2cd7a14fff9a0b, type: 3}
     Grip: 0.18
+    Hand: 0
+    GripPosition: {x: -0.047698762, y: 0.03989946, z: 0.2547881}
+    GripRotation: {x: 0.7403118, y: 0.00027179837, z: -0.6722633, w: 0.000709901}
+    Radius: 0.022860419
   - Id: spear
     Kind: lance
     Prefab: {fileID: 1997947210666447419, guid: a2c9a4d9c19e24b59af7e8160e6ed4a1, type: 3}
     Grip: 0.4
+    Hand: 0
+    GripPosition: {x: -0.08835958, y: 0.4171011, z: -0.24201758}
+    GripRotation: {x: 0.80969495, y: 0.23527287, z: 0.5336175, w: 0.065522164}
+    Radius: 0.015330904
   - Id: longbow
     Kind: arc
     Prefab: {fileID: 9212017905187747310, guid: c0410b0867d43496e8e1935d7a1d9e61, type: 3}
     Grip: 0.5
+    Hand: 1
+    GripPosition: {x: -0.00010840222, y: 0.7995244, z: -0.079742976}
+    GripRotation: {x: 0.7074728, y: 0.7067384, z: -0.0015792379, w: 0.00077423744}
+    Radius: 0.024121797
   - Id: recurve_bow
     Kind: arc
     Prefab: {fileID: 3787404257702238906, guid: 1be303501cde148f3bde72c422b7acd5, type: 3}
     Grip: 0.5
+    Hand: 1
+    GripPosition: {x: 0.016350355, y: 0.029988125, z: 0.0000017408656}
+    GripRotation: {x: -0.17638539, y: -0.68617606, z: -0.17507382, w: 0.68366647}
+    Radius: 0.03
   - Id: round_shield
     Kind: bouclier
     Prefab: {fileID: 5749437447158946645, guid: ff63395b1d2014757a0207d1378e304f, type: 3}
     Grip: 0.5
+    Hand: 2
+    GripPosition: {x: 0.0063747307, y: 0.349575, z: 0.0038059999}
+    GripRotation: {x: -0.028498445, y: 0.03336891, z: 0.70456743, w: 0.70827895}
+    Radius: 0.09008972
   - Id: kite_shield
     Kind: bouclier
     Prefab: {fileID: 1264822132492446560, guid: 29a0eec87941544be9d18d0f2f2a0dcd, type: 3}
     Grip: 0.5
+    Hand: 2
+    GripPosition: {x: 0.016428402, y: 0.474854, z: 0.00016735215}
+    GripRotation: {x: -0.005644817, y: 0.009661376, z: 0.71003497, w: 0.7040775}
+    Radius: 0.06748915

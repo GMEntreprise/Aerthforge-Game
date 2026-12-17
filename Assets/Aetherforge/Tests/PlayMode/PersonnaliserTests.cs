@@ -65,31 +65,43 @@ namespace Aetherforge.Tests
             yield return Seconds(0.6f);
             PreviewWeapon weapon = Object.FindAnyObjectByType<PreviewWeapon>();
             Assert.That(weapon.Held, Is.EqualTo("longsword"));
-            Transform hand = Shown.Body.Animator.GetBoneTransform(HumanBodyBones.RightHand);
-            Assert.That(hand.GetComponentsInChildren<Transform>().Any(t => t.name == "Weapon longsword"), "In the right hand");
-            Renderer[] blade = hand.GetComponentsInChildren<Renderer>().Where(r => r.transform.IsChildOf(hand) && r.GetComponentInParent<Transform>().name != hand.name).ToArray();
-            Assert.That(blade, Is.Not.Empty, "The weapon is drawn");
-            Bounds b = blade[0].bounds;
-            Assert.That(blade.All(r => r.enabled && r.gameObject.activeInHierarchy), "Visible");
-            Assert.That(b.size.magnitude, Is.InRange(0.5f, 2f), "A sword's size: " + b.size);
-            Assert.That(Vector3.Distance(b.ClosestPoint(hand.position), hand.position), Is.LessThan(0.1f), "Touching the hand, bounds " + b + ", hand " + hand.position);
+            // 3.2 §3: the handle lies in the palm (< 1 cm from the palm's handle line), along it (< 5°).
+            AssertInPalm("longsword");
             Assert.That(Shown.Body.Animator.GetBool("Combat"), "In a guard");
             Pick(Looks.Model + "=elderly_man");
             yield return null;
-            Assert.That(Shown.Body.Animator.GetBoneTransform(HumanBodyBones.RightHand).GetComponentsInChildren<Transform>().Any(t => t.name == "Weapon longsword"),
-                "The new character holds it too");
+            yield return Seconds(0.3f);
+            AssertInPalm("longsword");
+            Pick(Looks.Weapon + "=axe");
+            yield return Seconds(0.3f);
+            AssertInPalm("axe");
             Pick(Looks.Weapon + "=none");
             yield return null;
             Assert.That(weapon.Held, Is.Null);
             Assert.That(Object.FindObjectsByType<Transform>(FindObjectsInactive.Include).Any(t => t.name.StartsWith("Weapon ")), Is.False, "Nothing left behind");
         }
 
+        private void AssertInPalm(string id)
+        {
+            StartingWeapons.Entry entry = AssetDatabaseWeapons().Find(id);
+            Transform held = Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude).Single(t => t.name == "Weapon " + id);
+            Assert.That(WeaponGrip.TryPalm(Shown.Body.Animator, true, out WeaponGrip.Palm palm));
+            Vector3 handle = held.TransformPoint(entry.GripPosition);
+            Vector3 expected = palm.Origin + palm.Normal * (entry.Radius + 0.012f);
+            Assert.That(Vector3.Distance(handle, expected), Is.LessThan(0.01f), id + " handle in the palm");
+            Vector3 axis = held.rotation * (entry.GripRotation * Vector3.right);
+            Assert.That(Vector3.Angle(axis, palm.Rotation * Vector3.right), Is.LessThan(5f), id + " along the closed fingers");
+        }
+
+        private static StartingWeapons AssetDatabaseWeapons() => Object.FindAnyObjectByType<PreviewWeapon>().Weapons;
+
         [UnityTest, Explicit, Timeout(300000)]
         public IEnumerator Capture()
         {
             yield return OpenCreator();
             var camera = new Photographer(Object.FindAnyObjectByType<UIDocument>(), Camera.main, "Documentation/VisualQA/Personnaliser");
-            foreach ((string model, string weapon, string name) in new[] { ("aubin", "longsword", "aubin_epee"), ("elderly_man", "axe", "ancien_hache"), ("assassin", "dagger", "ombre_dague"), ("elderly_man", "none", "ancien") })
+            foreach ((string model, string weapon, string name) in new[] { ("aubin", "longsword", "aubin_epee"), ("assassin", "longsword", "ombre_epee"), ("assassin", "axe", "ombre_hache"), ("elderly_man", "axe", "ancien_hache"),
+                ("assassin", "dagger", "ombre_dague"), ("aubin", "spear", "aubin_lance"), ("aubin", "longbow", "aubin_arc"), ("knight_warrior", "round_shield", "chevalier_bouclier"), ("elderly_man", "none", "ancien") })
             {
                 Pick(Looks.Model + "=" + model);
                 Pick(Looks.Weapon + "=" + weapon);

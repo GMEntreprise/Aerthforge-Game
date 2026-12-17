@@ -139,6 +139,87 @@ MonoBehaviour:
     LoreKey: equipment.back.satchel.lore
     Wearable: 1
     Slot: 6
+  - Id: equipment.weapon.longsword
+    NameKey: look.weapon.longsword
+    DescriptionKey: equipment.weapon.longsword.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 0a368fdd029364871a526106a05244a2, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.longsword.description
+    Wearable: 1
+    Slot: 7
+  - Id: equipment.weapon.short_sword
+    NameKey: look.weapon.short_sword
+    DescriptionKey: equipment.weapon.short_sword.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 7b0e4cc3bb6d64d869288e9f6d52fbbc, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.short_sword.description
+    Wearable: 1
+    Slot: 7
+  - Id: equipment.weapon.dagger
+    NameKey: look.weapon.dagger
+    DescriptionKey: equipment.weapon.dagger.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 6610cea79dd994ea0930602639e60d05, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.dagger.description
+    Wearable: 1
+    Slot: 7
+  - Id: equipment.weapon.axe
+    NameKey: look.weapon.axe
+    DescriptionKey: equipment.weapon.axe.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 88e4eeb89539a4230a686290783cce08, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.axe.description
+    Wearable: 1
+    Slot: 7
+  - Id: equipment.weapon.spear
+    NameKey: look.weapon.spear
+    DescriptionKey: equipment.weapon.spear.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 015f3b40ec87c4ec9ad5ca5258355d61, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.spear.description
+    Wearable: 1
+    Slot: 7
+  - Id: equipment.weapon.longbow
+    NameKey: look.weapon.longbow
+    DescriptionKey: equipment.weapon.longbow.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 7028003f91e184209801c7fde3f0fb7a, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.longbow.description
+    Wearable: 1
+    Slot: 7
+  - Id: equipment.weapon.recurve_bow
+    NameKey: look.weapon.recurve_bow
+    DescriptionKey: equipment.weapon.recurve_bow.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: e98ea885618d54370a25e022376bd40c, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.recurve_bow.description
+    Wearable: 1
+    Slot: 7
+  - Id: equipment.weapon.round_shield
+    NameKey: look.weapon.round_shield
+    DescriptionKey: equipment.weapon.round_shield.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 2c2982d0802404edcbee7341b11d9541, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.round_shield.description
+    Wearable: 1
+    Slot: 8
+  - Id: equipment.weapon.kite_shield
+    NameKey: look.weapon.kite_shield
+    DescriptionKey: equipment.weapon.kite_shield.description
+    MaxStack: 1
+    Icon: {fileID: 2800000, guid: 614343d5cacad4114b7469dca68237a1, type: 3}
+    Rarity: 0
+    LoreKey: equipment.weapon.kite_shield.description
+    Wearable: 1
+    Slot: 8
   - Id: fish.roach
     NameKey: fish.roach
     DescriptionKey: fish.roach.description

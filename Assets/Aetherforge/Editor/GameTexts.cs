@@ -34,7 +34,7 @@ namespace Aetherforge.EditorTools
             ("inventory.full", "Inventaire plein", "Inventory full"), ("inventory.empty_slot", "Emplacement vide", "Empty slot"), ("inventory.quantity", "Quantité :", "Quantity:"),
             ("equipment.full", "Inventaire plein : libérez un emplacement avant de retirer cette pièce", "Inventory full: free a slot before removing this piece"),
             ("equipment.required", "Cette pièce peut être remplacée, mais pas retirée", "This piece can be replaced, but not removed"), ("equipment.nothing", "Rien", "Nothing"),
-            ("slot.Head", "Tête", "Head"), ("slot.Torso", "Torse", "Torso"), ("slot.Legs", "Jambes", "Legs"), ("slot.Feet", "Pieds", "Feet"), ("slot.Hands", "Mains", "Hands"), ("slot.Scarf", "Écharpe", "Scarf"), ("slot.Back", "Sac", "Bag"),
+            ("slot.Head", "Tête", "Head"), ("slot.Torso", "Torse", "Torso"), ("slot.Legs", "Jambes", "Legs"), ("slot.Feet", "Pieds", "Feet"), ("slot.Hands", "Mains", "Hands"), ("slot.Scarf", "Écharpe", "Scarf"), ("slot.Back", "Sac", "Bag"), ("slot.MainHand", "Main principale", "Main hand"), ("slot.OffHand", "Main secondaire", "Off hand"),
 
             ("book.Inventory", "Inventaire", "Inventory"), ("book.Character", "Personnage", "Character"), ("book.Journal", "Journal", "Journal"), ("book.settings", "Paramètres", "Settings"), ("book.close", "Fermer", "Close"),
             ("book.worn", "Tenue portée", "Worn outfit"), ("book.customize", "Personnaliser mon apparence", "Customise my appearance"),
