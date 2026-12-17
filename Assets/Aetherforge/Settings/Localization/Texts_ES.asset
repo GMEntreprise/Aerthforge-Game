@@ -1349,4 +1349,78 @@ MonoBehaviour:
     Text: "En el remanso bajo el puente el agua est\xE1 tranquila. Los r\xE1pidos del oeste son para las truchas. Hay una ca\xF1a junto al embarcadero."
   - Key: resident.help_answer
     Text: Por ahora no, gracias. Pero Elwen, en el puente, busca a alguien curioso.
+  - Key: life.inn.cook.name
+    Text: Caleb
+  - Key: life.inn.waitress.name
+    Text: Ruth
+  - Key: life.inn.patron.0.name
+    Text: Ezra
+  - Key: life.inn.patron.1.name
+    Text: "Noem\xED"
+  - Key: life.inn.patron.2.name
+    Text: Asaf
+  - Key: inn.cook.ready
+    Text: "\xA1Marchando! Un plato para la sala."
+  - Key: inn.waiter.what
+    Text: "\xBFQu\xE9 le apetece?"
+  - Key: inn.waiter.out_of_stock
+    Text: Se ha acabado, le propongo otra cosa.
+  - Key: inn.waiter.to_kitchen
+    Text: "\xA1Caleb, un pedido!"
+  - Key: inn.waiter.enjoy
+    Text: Buen provecho.
+  - Key: inn.client.stew
+    Text: El estofado, por favor.
+  - Key: inn.client.bread
+    Text: Solo pan, gracias.
+  - Key: inn.client.fish
+    Text: "El pescado del d\xEDa."
+  - Key: inn.client.thanks
+    Text: "Estaba muy bueno. Aqu\xED tiene por la comida."
+  - Key: interaction.take_branch
+    Text: Recoger la rama
+  - Key: interaction.took_branch
+    Text: Rama recogida
+  - Key: interaction.arms_full
+    Text: Ya tienes los brazos llenos
+  - Key: interaction.deliver_wood
+    Text: "Entregar la le\xF1a a la cocina"
+  - Key: interaction.delivered_wood
+    Text: "Haz de le\xF1a entregado. Caleb te da las gracias."
+  - Key: settings.BellVolume
+    Text: Volumen de las campanas
+  - Key: life.inn.musician.name
+    Text: Joel
+  - Key: life.talk.weather.ask
+    Text: "\xBFCrees que va a llover?"
+  - Key: life.talk.weather.answer
+    Text: "El viento est\xE1 cambiando, ya veremos esta noche."
+  - Key: life.talk.bread.ask
+    Text: "\xBFQueda pan de esta ma\xF1ana?"
+  - Key: life.talk.bread.answer
+    Text: Dos hogazas, te las guardo.
+  - Key: life.talk.bridge.ask
+    Text: "\xBFAguant\xF3 el puente con la crecida?"
+  - Key: life.talk.bridge.answer
+    Text: "Aguant\xF3. Dos tablas que cambiar, nada m\xE1s."
+  - Key: life.talk.fishing.ask
+    Text: "\xBFPican en el vado?"
+  - Key: life.talk.fishing.answer
+    Text: "Solo por la ma\xF1ana, con el agua fresca."
+  - Key: life.talk.convoy_lanterns.ask
+    Text: "\xBFViste los faroles junto al vado?"
+  - Key: life.talk.convoy_lanterns.answer
+    Text: "S\xED, el convoy lleg\xF3 antes de la lluvia."
+  - Key: life.talk.horse_brushed.ask
+    Text: "\xBFLo cepillaste bien?"
+  - Key: life.talk.horse_brushed.answer
+    Text: "S\xED, a\xFAn hay que darle agua."
+  - Key: life.talk.nod
+    Text: (asiente)
+  - Key: npc.knock.moment
+    Text: "\xA1Un momento!"
+  - Key: npc.privacy.surprised
+    Text: "\xA1Oh! No le hab\xEDa o\xEDdo entrar."
+  - Key: npc.privacy.welcome
+    Text: "Pasa, ponte c\xF3modo."
   Fallback: {fileID: 0}

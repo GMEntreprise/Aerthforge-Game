@@ -1,0 +1,22 @@
+{
+  "manifestId": "univers/wooden-table",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/wooden table 3d model.glb",
+  "sha256": "9e72c3d6c9d6422669571f91da13c195718079513802900f95c7561aa118f95b",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1125122,
+  "triangles": 5998,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.966,
+    "y": 0.758,
+    "z": 1.9
+  },
+  "measures": {
+    "top": 0.757
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "manifestId": "univers/stone-water-fountain",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/stone water fountain 3d model.glb",
+  "sha256": "ad0ffa793950caa0ec72ab2d9a695715994f35a9d00e4ee3f6a825fbb7a47972",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1995806,
+  "triangles": 39998,
+  "textureSize": 2048,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 3.316,
+    "y": 3.204,
+    "z": 3.4
+  },
+  "measures": {
+    "rimTop": 0.979,
+    "outerRadius": 1.811,
+    "basinFloor": 0.001,
+    "rimInnerRadius": 1.343,
+    "pillarRadius": 1.07,
+    "height": 3.204
+  }
+}

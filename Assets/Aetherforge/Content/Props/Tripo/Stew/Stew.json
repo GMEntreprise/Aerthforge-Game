@@ -1,0 +1,20 @@
+{
+  "manifestId": "univers/5dce6abc-9cb2-40d8-bf14-8a4b5702e72e",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/5dce6abc-9cb2-40d8-bf14-8a4b5702e72e.glb",
+  "sha256": "1b6c937c4538305c821467e0c5b50fdd8a78c7c619c8460aaceb7d737fa64bfb",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1841720,
+  "triangles": 2500,
+  "textureSize": 512,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.22,
+    "y": 0.093,
+    "z": 0.22
+  },
+  "measures": {}
+}

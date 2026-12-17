@@ -1351,4 +1351,78 @@ MonoBehaviour:
     Text: In the pool under the bridge the water is calm. The rapids to the west are for trout. A rod waits by the jetty.
   - Key: resident.help_answer
     Text: Not for now, thank you. But Elwen, at the bridge, is looking for someone curious.
+  - Key: life.inn.cook.name
+    Text: Caleb
+  - Key: life.inn.waitress.name
+    Text: Ruth
+  - Key: life.inn.patron.0.name
+    Text: Ezra
+  - Key: life.inn.patron.1.name
+    Text: Noemi
+  - Key: life.inn.patron.2.name
+    Text: Asaph
+  - Key: inn.cook.ready
+    Text: Order up! A dish for the room.
+  - Key: inn.waiter.what
+    Text: What would you like?
+  - Key: inn.waiter.out_of_stock
+    Text: We have run out; may I suggest something else?
+  - Key: inn.waiter.to_kitchen
+    Text: Caleb, an order!
+  - Key: inn.waiter.enjoy
+    Text: Enjoy your meal.
+  - Key: inn.client.stew
+    Text: The stew, please.
+  - Key: inn.client.bread
+    Text: Just some bread, thank you.
+  - Key: inn.client.fish
+    Text: The fish of the day.
+  - Key: inn.client.thanks
+    Text: That was very good. Here is for the meal.
+  - Key: interaction.take_branch
+    Text: Pick up the branch
+  - Key: interaction.took_branch
+    Text: Branch picked up
+  - Key: interaction.arms_full
+    Text: Your arms are already full
+  - Key: interaction.deliver_wood
+    Text: Deliver the wood to the kitchen
+  - Key: interaction.delivered_wood
+    Text: Bundle delivered. Caleb thanks you.
+  - Key: settings.BellVolume
+    Text: Bell volume
+  - Key: life.inn.musician.name
+    Text: Joel
+  - Key: life.talk.weather.ask
+    Text: Do you think it will rain?
+  - Key: life.talk.weather.answer
+    Text: The wind is turning; we'll see tonight.
+  - Key: life.talk.bread.ask
+    Text: Is there any of this morning's bread left?
+  - Key: life.talk.bread.answer
+    Text: Two loaves; I'll keep them for you.
+  - Key: life.talk.bridge.ask
+    Text: Did the bridge hold in the flood?
+  - Key: life.talk.bridge.answer
+    Text: It held. Two planks to change, no more.
+  - Key: life.talk.fishing.ask
+    Text: Are they biting at the ford?
+  - Key: life.talk.fishing.answer
+    Text: Only in the morning, while the water is cool.
+  - Key: life.talk.convoy_lanterns.ask
+    Text: Did you see the lanterns by the ford?
+  - Key: life.talk.convoy_lanterns.answer
+    Text: Yes, the convoy arrived before the rain.
+  - Key: life.talk.horse_brushed.ask
+    Text: Did you brush him well?
+  - Key: life.talk.horse_brushed.answer
+    Text: Yes; he still needs water.
+  - Key: life.talk.nod
+    Text: (nods)
+  - Key: npc.knock.moment
+    Text: Just a moment!
+  - Key: npc.privacy.surprised
+    Text: Oh! I didn't hear you come in.
+  - Key: npc.privacy.welcome
+    Text: Come in, make yourself at home.
   Fallback: {fileID: 0}

@@ -230,8 +230,7 @@ namespace Aetherforge.EditorTools
                 Transform built = HouseBuilder.Build(house, root);
                 Interior(built);
             }
-            GameObject fountain = Prop(root, Kit + "Fountain", 0f, 0f, 12f, 1f, false, 0.02f);
-            fountain.AddComponent<MeshCollider>();
+            FountainBuilder.Build(root);
             GameObject bridge = Place(Kit + "Bridge.fbx", root, new Vector3(ValleyLayout.Bridge.x, -0.02f, ValleyLayout.Bridge.y), Quaternion.identity, 1f);
             foreach (MeshRenderer part in bridge.GetComponentsInChildren<MeshRenderer>())
             {
@@ -262,10 +261,7 @@ namespace Aetherforge.EditorTools
             switch (house.name)
             {
                 case "Inn":
-                    Furnish("Table_Large", -2.7f, -1.6f, 90f, solid: true);
-                    Furnish("Mug", -2.7f, -1.6f, 20f, 0.81f);
-                    Furnish("Chair_1", -1.8f, -1.6f, 90f, solid: true);
-                    Furnish("Bed_Twin2", 2.4f, -3f, 0f, solid: true);
+                    // The taproom (tables, stools, pass, hearth) is furnished by InnBuilder (phase 1.4D).
                     return;
                 case "WeaverHouse":
                     Furnish("Bed_Twin1", -1.8f, -2.2f, 0f, solid: true);

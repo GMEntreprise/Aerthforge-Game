@@ -1,0 +1,20 @@
+{
+  "manifestId": "univers/driftwood-branch",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/driftwood branch 3d model.glb",
+  "sha256": "2b114ba8458127eb2be76d4c2c4a46eb47a44221bac0eb3757f5c51283120106",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 603860,
+  "triangles": 2500,
+  "textureSize": 512,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 0.806,
+    "y": 0.408,
+    "z": 1.1
+  },
+  "measures": {}
+}

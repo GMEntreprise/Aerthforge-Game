@@ -46,6 +46,8 @@ namespace Aetherforge.World
 
         /// <summary>Out of sight at home for the night.</summary>
         public bool IsHome => _hidden && _night;
+        /// <summary>At home during the day, behind its door (the Inside step of its routine).</summary>
+        public bool IsInside => _routine != null && _routine.Phase == ResidentPhase.Performing && _routine.Activity == ResidentActivity.Inside;
 
         private readonly Dictionary<string, ResidentSpot> _spots = new Dictionary<string, ResidentSpot>(StringComparer.Ordinal);
         private readonly Dictionary<string, Seat> _seats = new Dictionary<string, Seat>(StringComparer.Ordinal);
@@ -69,6 +71,49 @@ namespace Aetherforge.World
         public bool IsHidden => _hidden;
         public bool IsSeated => _seated;
         public bool IsTalking => _inDialogue || Time.time < _talkUntil;
+        /// <summary>Another resident this one is talking with (phase 1.4E), faced instead of the player.</summary>
+        private VillageResident _partner;
+
+        private Vector3? _shelter;
+        public bool IsSheltering => _shelter.HasValue;
+        /// <summary>Goes into a building to wait (the inn in the rain), or comes out again.</summary>
+        public void GoIndoors(bool inside)
+        {
+            if (inside == _indoors) return;
+            _indoors = inside;
+            if (inside) _walker.Stop();
+            Show(!inside);
+        }
+
+        private bool _indoors;
+
+        /// <summary>A straight walk there is clear: the only kind of walk this resident takes.</summary>
+        public bool CanWalkTo(Vector3 place) => _walker != null && _walker.IsPathClear(place);
+
+        /// <summary>
+        /// Rain (phase 1.4F): leaves what it was doing for a booked place under a shelter and waits there; null sends
+        /// it back to its day, which picks up where it was.
+        /// </summary>
+        public void Shelter(Vector3? place)
+        {
+            _shelter = place;
+            _animator.SetBool(Gathering, false);
+            if (place.HasValue) _walker.GoTo(place.Value);
+            else
+            {
+                _walker.Stop();
+                _goingTo = null;
+                _route.Clear();
+            }
+        }
+
+        /// <summary>Stops for a conversation with another resident: faces them, then resumes the routine.</summary>
+        public void TalkWith(VillageResident other, float seconds)
+        {
+            _partner = other;
+            _talkUntil = Time.time + seconds;
+            _walker.Stop();
+        }
         private bool _inDialogue;
         public CharacterView View => _view;
 
@@ -122,7 +167,7 @@ namespace Aetherforge.World
         /// <summary>One decision of the routine; called a few times a second near the player, less far away.</summary>
         public void Decide(float elapsed, int hour)
         {
-            if (_routine == null) return;
+            if (_routine == null || _shelter.HasValue) return;
             _night = !_nightWatch && IsNight(hour);
             var perception = new ResidentPerception
             {
@@ -253,7 +298,10 @@ namespace Aetherforge.World
         {
             if (_routine == null) return;
             Vector3? facing = null;
-            if (IsTalking || _waveTime >= 0f) facing = player - transform.position;
+            bool partner = _partner != null && !_inDialogue && Time.time < _talkUntil;
+            if (!partner) _partner = null;
+            if (partner) facing = _partner.transform.position - transform.position;
+            else if (IsTalking || _waveTime >= 0f) facing = player - transform.position;
             else if (_routine.Phase == ResidentPhase.Performing && _spots.TryGetValue(_routine.Destination, out ResidentSpot spot)) facing = spot.Facing;
             if (!_seated) _walker.Step(deltaTime, _pace, 140f, facing);
             bool inside = _routine.Phase == ResidentPhase.Performing && _routine.Activity == ResidentActivity.Inside;
@@ -261,13 +309,14 @@ namespace Aetherforge.World
             // At night: gone home where nobody sees it leave (a seated resident stays on its bench, keeping its seat
             // honest); back at dawn, again unseen.
             else if (!seen && _night && !_hidden && !_seated && !IsTalking) Show(false);
-            else if (!seen && !_night && _hidden && !inside) Show(true);
+            else if (!seen && !_night && _hidden && !inside && !_indoors) Show(true);
             if (_hidden) return;
 
             _animator.SetFloat(Speed, _seated ? 0f : _walker.Speed, 0.12f, deltaTime);
             _placement.Grounded = near && !_seated;
             Vector3? look = null;
-            if (IsTalking || _waveTime >= 0f || (player - transform.position).sqrMagnitude < 16f) look = player + Vector3.up * 1.45f;
+            if (partner) look = _partner.FocusPoint + Vector3.up * 0.2f;
+            else if (IsTalking || _waveTime >= 0f || (player - transform.position).sqrMagnitude < 16f) look = player + Vector3.up * 1.45f;
             else if (_routine.Phase == ResidentPhase.Performing && _spots.TryGetValue(_routine.Destination, out ResidentSpot watched)) look = watched.LookAt;
             _placement.GazeTarget = near ? look : null;
             Wave();

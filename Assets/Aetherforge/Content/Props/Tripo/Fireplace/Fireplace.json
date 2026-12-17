@@ -1,0 +1,20 @@
+{
+  "manifestId": "univers/stone-fireplace",
+  "source": "~/Desktop/Univers_Aetherforge/GLB-3D/stone fireplace 3d model.glb",
+  "sha256": "627ddf99cfd728598cad2c977098a144393ef614082ca0579efaa5d231b93306",
+  "licence": "Tripo, REQUIRES_VERIFICATION",
+  "trianglesSource": 1893582,
+  "triangles": 11998,
+  "textureSize": 1024,
+  "textures": {
+    "BaseColor": true,
+    "Normal": true,
+    "Mask": true
+  },
+  "size": {
+    "x": 1.304,
+    "y": 2.4,
+    "z": 1.947
+  },
+  "measures": {}
+}

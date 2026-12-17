@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Aetherforge.Domain.Flow;
 using Aetherforge.Domain.World;
 using Aetherforge.Flow;
@@ -36,8 +37,15 @@ namespace Aetherforge.World
 
         private static GameContext Game => GameContext.Current;
 
+        private const float ChatSeconds = 2.6f;
+        private float _nextChatScan;
+
         private void Start()
         {
+            // Everyone in the village knows everyone else; travellers are strangers.
+            for (int a = 0; a < _residents.Length; a++)
+                for (int b = a + 1; b < _residents.Length; b++)
+                    Game.State.Life.Conversations.Know(_residents[a].Id, _residents[b].Id);
             Hour = () => Game.State.Clock.Hour;
             _nextDecision = new float[_residents.Length];
             _sinceDecision = new float[_residents.Length];
@@ -65,6 +73,12 @@ namespace Aetherforge.World
             Vector3 player = _player.position, eyes = player + Vector3.up * 1.45f;
             if (_camera != null) GeometryUtility.CalculateFrustumPlanes(_camera, _view);
             int hour = Hour();
+
+            if (Time.time >= _nextChatScan)
+            {
+                _nextChatScan = Time.time + 0.5f;
+                Chats(eyes);
+            }
 
             for (int i = 0; i < _residents.Length; i++)
             {
@@ -98,6 +112,64 @@ namespace Aetherforge.World
             }
         }
 
+        /// <summary>
+        /// Residents who meet talk to each other (phase 1.4E), whether or not the player is there: the shared
+        /// <see cref="Conversations"/> decides who starts, what is said and when it ends. Lines are shown only to a
+        /// player close enough to hear them.
+        /// </summary>
+        private void Chats(Vector3 eyes)
+        {
+            Domain.Life.Conversations talk = Game.State.Life.Conversations;
+            for (int a = 0; a < _residents.Length; a++)
+            {
+                VillageResident first = _residents[a];
+                if (!first || first.IsHidden || first.IsTalking) continue;
+                for (int b = 0; b < _residents.Length; b++)
+                {
+                    VillageResident second = _residents[b];
+                    if (a == b || !second || second.IsHidden || second.IsTalking) continue;
+                    if ((first.transform.position - second.transform.position).sqrMagnitude > Domain.Life.Conversations.Reach * Domain.Life.Conversations.Reach) continue;
+                    if (Physics.Linecast(first.FocusPoint, second.FocusPoint, 1 | LayerMask.GetMask("Props"), QueryTriggerInteraction.Ignore)) continue;
+                    Domain.Life.Chat chat = talk.Consider(Neighbour(first), Neighbour(second), Time.time, fact => Game.State.Life.Events.Contains(fact));
+                    if (chat == null) continue;
+                    StartCoroutine(Run(chat, first, second, eyes));
+                    break;
+                }
+            }
+        }
+
+        private static Domain.Life.Neighbour Neighbour(VillageResident r) =>
+            new Domain.Life.Neighbour
+            {
+                Id = r.Id, X = r.transform.position.x, Z = r.transform.position.z,
+                // On the way somewhere: a resident in a hurry does not stop for a chat.
+                Busy = r.Routine == null || r.Routine.Phase == ResidentPhase.Walking || r.IsSheltering
+            };
+
+        private System.Collections.IEnumerator Run(Domain.Life.Chat chat, VillageResident first, VillageResident second, Vector3 eyes)
+        {
+            if (chat.Topic == null)
+            {
+                // A nod in passing: nobody stops.
+                first.Greet();
+                yield return new WaitForSeconds(1f);
+                Game.State.Life.Conversations.End(chat);
+                yield break;
+            }
+            float duration = ChatSeconds * chat.Lines.Count + 0.6f;
+            first.TalkWith(second, duration);
+            second.TalkWith(first, duration);
+            foreach (Domain.Life.ChatLine line in chat.Lines)
+            {
+                VillageResident speaker = line.Speaker == first.Id ? first : second;
+                if (!speaker || speaker.IsHidden) break;
+                bool heard = Vector3.Distance(speaker.transform.position, _player.position) < 9f && speaker.IsVisibleFrom(_player.position + Vector3.up * 1.45f);
+                if (heard && chat.Topic != null) Speak(speaker, line.Key);
+                yield return new WaitForSeconds(ChatSeconds);
+            }
+            Game.State.Life.Conversations.End(chat);
+        }
+
         private void OnPlayerGreeted()
         {
             VillageResident closest = null;
@@ -120,16 +192,46 @@ namespace Aetherforge.World
             Speak(closest, words);
         }
 
+        /// <summary>
+        /// A knock is one request per door (phase 1.4C, <see cref="Domain.Life.DoorCalls"/>): one resident at home,
+        /// awake and able to reach the door answers, says so through the door, walks there and opens; knocking again
+        /// meanwhile changes nothing. Nobody home, or asleep: no voice answers.
+        /// </summary>
         private void OnKnocked(Door door)
         {
-            foreach (VillageResident resident in _residents)
+            Domain.Life.Occupant[] house = _residents.Where(r => r != null && r.HomeDoor == door.Id).Select(r => new Domain.Life.Occupant
             {
-                if (resident == null || resident.HomeDoor != door.Id || !resident.AnswerDoor()) continue;
-                Speak(resident, "npc.knock.answer");
-                door.OpenFromInside();
-                return;
+                Id = r.Id,
+                AtHome = r.IsInside || r.IsHome,
+                Asleep = r.IsHome,
+                Busy = r.IsTalking,
+                CanReachDoor = true,
+                Hears = true
+            }).ToArray();
+            Domain.Life.KnockReply reply = Game.State.Life.DoorCalls.Knock(door.Id, "player", Time.time, house);
+            VillageResident responder = _residents.FirstOrDefault(r => r != null && r.Id == reply.Responder);
+            switch (reply.Kind)
+            {
+                case Domain.Life.KnockReplyKind.Nobody:
+                    _hud.Say(string.Empty, Game.Texts.Get("npc.knock.nobody"));
+                    break;
+                case Domain.Life.KnockReplyKind.Coming:
+                case Domain.Life.KnockReplyKind.InAMoment:
+                    _hud.Say(Game.Texts.Get(responder.NameKey), Game.Texts.Get(reply.LineKey));
+                    StartCoroutine(Answer(responder, door, reply.Kind == Domain.Life.KnockReplyKind.InAMoment ? 4f : 1.6f));
+                    break;
             }
-            _hud.Say(string.Empty, Game.Texts.Get("npc.knock.nobody"));
+        }
+
+        /// <summary>The time to cross the house, then the door opens, unless the visitor left meanwhile.</summary>
+        private System.Collections.IEnumerator Answer(VillageResident resident, Door door, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            Domain.Life.DoorCalls calls = Game.State.Life.DoorCalls;
+            calls.Update(Time.time, id => Vector3.Distance(_player.position, door.transform.position) < 5f);
+            if (calls.ResponderFor(door.Id) != resident.Id || !resident.AnswerDoor()) yield break;
+            door.OpenFromInside();
+            calls.Arrived(door.Id, resident.Id);
         }
 
         /// <summary>Subtitle in the chosen language, and the recorded voice of that language when it exists.</summary>

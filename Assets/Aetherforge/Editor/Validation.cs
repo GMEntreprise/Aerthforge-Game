@@ -36,7 +36,7 @@ namespace Aetherforge.EditorTools
         /// <summary>Every French line has an English and a Spanish line, written for that language.</summary>
         public static IEnumerable<string> Translations()
         {
-            var village = new HashSet<string>(GameTexts.Village.Select(v => v.key).Concat(WorldContent.Texts.Select(v => v.key)));
+            var village = new HashSet<string>(GameTexts.Village.Select(v => v.key).Concat(WorldContent.Texts.Select(v => v.key)).Concat(LifeTexts.Texts.Select(v => v.key)));
             foreach (string key in Keys(ContentSetup.French))
             {
                 if (SpanishTexts.Of(key) == null && !village.Contains(key)) yield return "No Spanish text for " + key;

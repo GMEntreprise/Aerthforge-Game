@@ -17,7 +17,8 @@ namespace Aetherforge.Settings
         Resolution, Fullscreen, VSync, FrameLimit,
         MasterVolume, MusicVolume, AmbienceVolume, EffectsVolume, InterfaceVolume,
         InterfaceScale, TextSize, ReducedMotion, ResidentGreetings, GreetingInterval, VoiceVolume, Subtitles,
-        Tutorials, HudMode, MinimapRotation, SubtitleBackground, FishingAssist
+        Tutorials, HudMode, MinimapRotation, SubtitleBackground, FishingAssist,
+        BellVolume
     }
 
     public sealed class SettingDefinition
@@ -60,6 +61,8 @@ namespace Aetherforge.Settings
             Toggle(SettingId.ResidentGreetings, SettingSection.General, true),
             Slider(SettingId.GreetingInterval, SettingSection.General, 75f, 60f, 120f, 5f, "s"),
             Slider(SettingId.VoiceVolume, SettingSection.Audio, 0.8f, 0f, 1f, 0.01f, "%"),
+            // The belfry's own volume (phase 1.4E), applied to the bell itself, on top of the ambience group.
+            Slider(SettingId.BellVolume, SettingSection.Audio, 0.8f, 0f, 1f, 0.01f, "%"),
             Toggle(SettingId.Subtitles, SettingSection.Accessibility, true),
             Toggle(SettingId.SubtitleBackground, SettingSection.Accessibility, true),
             Toggle(SettingId.FishingAssist, SettingSection.Accessibility, false),
