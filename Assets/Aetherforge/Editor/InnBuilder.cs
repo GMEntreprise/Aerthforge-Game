@@ -22,6 +22,7 @@ namespace Aetherforge.EditorTools
             ("inn.waitress", "Ruth", new[] { "body.type=slight", "skin.tone=honey", "hair.style=buns", "hair.colour=auburn", "dye.torso=burgundy", "outfit.scarf=none" }),
             ("inn.patron.0", "Ezra", new[] { "face.shape=angular", "skin.tone=olive", "hair.style=curly", "outfit.back=equipment.back.satchel", "dye.torso=slate" }),
             ("inn.patron.1", "Noemi", new[] { "body.type=slight", "skin.tone=chestnut", "hair.style=long", "hair.colour=ink", "dye.torso=teal" }),
+            ("inn.musician", "Joel", new[] { "face.shape=slender", "skin.tone=copper", "hair.style=long", "hair.colour=ink", "dye.torso=forest", "dye.scarf=ivory" }),
             ("inn.patron.2", "Asaph", new[] { "shape.height=1.03", "skin.tone=rose", "face.beard=full", "hair.colour=ash", "outfit.head=equipment.head.hood", "dye.scarf=forest" })
         };
 
@@ -100,6 +101,20 @@ namespace Aetherforge.EditorTools
                 t++;
             }
 
+            // The musician's stool, in the back corner by the hearth, facing the room.
+            GameObject musicianStool = TripoProps.Place("Stool", room, At(-3.1f, -4.1f), Yaw(0f), "MusicianStool");
+            Solid(musicianStool, box: true);
+            Transform musicianPlace = WorldBuilder.Group(musicianStool.transform, "Seat");
+            Vector3 musicianSurface = At(-3.1f, -4.1f);
+            musicianSurface.y = Top(musicianStool);
+            musicianPlace.SetPositionAndRotation(musicianSurface, Yaw(0f));
+            musicianPlace.gameObject.layer = ProjectSetup.InteractableLayer;
+            var musicianZone = musicianPlace.gameObject.AddComponent<SphereCollider>();
+            musicianZone.isTrigger = true;
+            musicianZone.radius = 0.28f;
+            Seat musicianSeat = Wiring.Wire(musicianPlace.gameObject.AddComponent<Seat>(), ("_id", "seat.inn.musician"), ("_approachDistance", 0.6f),
+                ("_solid", (1 << 0) | (1 << ProjectSetup.PropsLayer) | (1 << ProjectSetup.InteractableLayer)));
+
             Transform doorInside = Point("DoorInside", 1f, 3.6f);
             Transform doorOutside = Point("DoorOutside", 1f, 6.4f);
             Transform street = Point("Street", 1.2f, 9.5f);
@@ -120,7 +135,7 @@ namespace Aetherforge.EditorTools
                 var p = People[i];
                 var go = new GameObject(p.name) { layer = ProjectSetup.InteractableLayer };
                 go.transform.SetParent(group);
-                go.transform.position = i == 0 ? hearthStand.position : i == 1 ? rest.position : street.position;
+                go.transform.position = p.id == "inn.cook" ? hearthStand.position : p.id == "inn.waitress" ? rest.position : street.position;
                 var body = go.AddComponent<CapsuleCollider>();
                 body.height = 1.7f;
                 body.radius = 0.27f;
@@ -138,11 +153,50 @@ namespace Aetherforge.EditorTools
 
             GameObject dish = Paths.Require<GameObject>(TripoProps.Model("Stew"));
             TripoProps.MaterialOf("Stew");
-            Wiring.Wire(group.gameObject.AddComponent<InnService>(), ("_cook", actors[0]), ("_waiter", actors[1]), ("_patrons", actors.Skip(2).ToArray()),
+            Wiring.Wire(group.gameObject.AddComponent<InnService>(), ("_cook", actors[0]), ("_waiter", actors[1]), ("_patrons", actors.Where(a => a.Id.StartsWith("inn.patron.")).ToArray()),
+                ("_musician", actors.First(a => a.Id == "inn.musician")), ("_musicianSeat", musicianSeat),
                 ("_seats", seats.ToArray()), ("_plates", plates.ToArray()), ("_servePoints", serve.ToArray()),
                 ("_pass", passTop), ("_passStand", passStand), ("_hearthStand", hearthStand), ("_waiterRest", rest),
                 ("_doorInside", doorInside), ("_doorOutside", doorOutside), ("_street", street), ("_aisle", aisle),
                 ("_dish", DishPrefab()), ("_hud", Object.FindAnyObjectByType<GameHud>()), ("_player", player), ("_door", door));
+            Sounds(life, room, musicianStool.transform, group.GetComponent<InnService>(), bank);
+        }
+
+        /// <summary>
+        /// The belfry's bell above the south gate, and the inn's music at the musician's stool, muffled by the walls
+        /// when heard from outside (phase 1.4E).
+        /// </summary>
+        private static void Sounds(Transform life, Transform room, Transform musicianStool, InnService inn, Audio.SoundBank bank)
+        {
+            var root = WorldBuilder.Group(life, "TownSounds");
+            var tower = WorldBuilder.Group(root, "Belfry");
+            tower.position = WorldBuilder.OnGround(BethelGateBuilder.Site + new Vector2(3.3f, 0f)) + Vector3.up * 9f;
+            var bell = tower.gameObject.AddComponent<AudioSource>();
+            bell.clip = AudioSetup.Clip("Bell_Stroke");
+            bell.playOnAwake = false;
+            bell.spatialBlend = 1f;
+            bell.rolloffMode = AudioRolloffMode.Linear;
+            bell.minDistance = 12f;
+            bell.maxDistance = 160f;
+            bell.outputAudioMixerGroup = bank.Ambience;
+
+            var player = WorldBuilder.Group(root, "InnMusic");
+            player.position = musicianStool.position + Vector3.up * 1.1f;
+            var music = player.gameObject.AddComponent<AudioSource>();
+            music.playOnAwake = false;
+            music.loop = false;
+            music.spatialBlend = 1f;
+            music.rolloffMode = AudioRolloffMode.Linear;
+            music.minDistance = 3f;
+            music.maxDistance = 22f;
+            music.volume = 0.7f;
+            music.outputAudioMixerGroup = bank.Mixer.FindMatchingGroups("Music")[0];
+            var wall = player.gameObject.AddComponent<AudioLowPassFilter>();
+            wall.cutoffFrequency = 900f;
+            Wiring.Wire(root.gameObject.AddComponent<TownSounds>(), ("_bell", bell), ("_music", music), ("_wall", wall),
+                ("_tunes", new[] { AudioSetup.Clip("Music_Inn_Morning"), AudioSetup.Clip("Music_Inn_River") }),
+                ("_room", room), ("_listener", Object.FindAnyObjectByType<AudioListener>().transform), ("_inn", inn),
+                ("_flow", Object.FindAnyObjectByType<Flow.GameFlow>()));
         }
 
         /// <summary>The stew in its bowl, with its material, as a prefab the service instantiates.</summary>

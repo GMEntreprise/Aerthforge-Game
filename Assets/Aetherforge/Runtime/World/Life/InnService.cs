@@ -44,6 +44,9 @@ namespace Aetherforge.World.Life
         [SerializeField] private GameHud _hud;
         [SerializeField] private Transform _player;
         [SerializeField] private Door _door;
+        /// <summary>The evening musician and the stool by the hearth where he plays.</summary>
+        [SerializeField] private LifeActor _musician;
+        [SerializeField] private Seat _musicianSeat;
 
         private Venue _venue;
         private readonly Dictionary<string, Transform> _dishes = new Dictionary<string, Transform>();
@@ -55,6 +58,8 @@ namespace Aetherforge.World.Life
         private static GameContext Game => GameContext.Current;
         public Venue Venue => _venue;
         public IReadOnlyCollection<string> WaitingToOrder => _waitingToOrder;
+        /// <summary>True while the musician sits at his place in the evening: the only time the inn's music plays.</summary>
+        public bool MusicianIsPlaying { get; private set; }
         /// <summary>Speeds the whole service up, for accelerated tests; 1 in the game.</summary>
         public float Pace { get; set; } = 1f;
 
@@ -76,6 +81,7 @@ namespace Aetherforge.World.Life
             StartCoroutine(Cook());
             StartCoroutine(Wait());
             for (int i = 0; i < _patrons.Length; i++) StartCoroutine(Visit(_patrons[i], 20f + 15f * i));
+            if (_musician != null) StartCoroutine(Play());
         }
 
         /// <summary>Morning deliveries: the pantry is filled once a day.</summary>
@@ -375,6 +381,41 @@ namespace Aetherforge.World.Life
             yield return patron.Walk(_street.position);
             patron.Show(false);
             yield return Pause(20f + (float)_random.NextDouble() * 40f);
+        }
+
+        // ------------------------------------------------------------ music
+
+        private IEnumerator Play()
+        {
+            _musician.Show(false);
+            _musician.Place(_street.position, Quaternion.identity);
+            while (true)
+            {
+                int hour = Game.State.Clock.Hour;
+                bool evening = hour >= Repertoire.From && hour < Repertoire.Until && !_venue.IsClosed;
+                if (evening && !_musician.IsSeated && _musicianSeat.TryReserve(_musician.Id))
+                {
+                    _musician.Place(_street.position, Quaternion.LookRotation(_doorOutside.position - _street.position));
+                    _musician.Show(true);
+                    yield return _musician.Walk(_doorOutside.position);
+                    yield return ThroughDoor(_musician, _doorOutside.position, _doorInside.position);
+                    yield return _musician.Walk(RouteTo(_musicianSeat.Approach, false));
+                    yield return _musician.SitOn(_musicianSeat);
+                    MusicianIsPlaying = true;
+                }
+                else if (!evening && _musician.IsSeated)
+                {
+                    // Closing time: the last tune ends, he stands and goes home.
+                    MusicianIsPlaying = false;
+                    yield return _musician.StandUp();
+                    _musicianSeat.Release(_musician.Id);
+                    yield return _musician.Walk(RouteTo(_doorInside.position, false));
+                    yield return ThroughDoor(_musician, _doorInside.position, _doorOutside.position);
+                    yield return _musician.Walk(_street.position);
+                    _musician.Show(false);
+                }
+                yield return Pause(5f);
+            }
         }
 
         /// <summary>Opens the door if needed, walks through, and closes it behind when nobody else stands in its way.</summary>

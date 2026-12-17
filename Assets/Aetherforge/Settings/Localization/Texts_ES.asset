@@ -1375,6 +1375,36 @@ MonoBehaviour:
     Text: "El pescado del d\xEDa."
   - Key: inn.client.thanks
     Text: "Estaba muy bueno. Aqu\xED tiene por la comida."
+  - Key: settings.BellVolume
+    Text: Volumen de las campanas
+  - Key: life.inn.musician.name
+    Text: Joel
+  - Key: life.talk.weather.ask
+    Text: "\xBFCrees que va a llover?"
+  - Key: life.talk.weather.answer
+    Text: "El viento est\xE1 cambiando, ya veremos esta noche."
+  - Key: life.talk.bread.ask
+    Text: "\xBFQueda pan de esta ma\xF1ana?"
+  - Key: life.talk.bread.answer
+    Text: Dos hogazas, te las guardo.
+  - Key: life.talk.bridge.ask
+    Text: "\xBFAguant\xF3 el puente con la crecida?"
+  - Key: life.talk.bridge.answer
+    Text: "Aguant\xF3. Dos tablas que cambiar, nada m\xE1s."
+  - Key: life.talk.fishing.ask
+    Text: "\xBFPican en el vado?"
+  - Key: life.talk.fishing.answer
+    Text: "Solo por la ma\xF1ana, con el agua fresca."
+  - Key: life.talk.convoy_lanterns.ask
+    Text: "\xBFViste los faroles junto al vado?"
+  - Key: life.talk.convoy_lanterns.answer
+    Text: "S\xED, el convoy lleg\xF3 antes de la lluvia."
+  - Key: life.talk.horse_brushed.ask
+    Text: "\xBFLo cepillaste bien?"
+  - Key: life.talk.horse_brushed.answer
+    Text: "S\xED, a\xFAn hay que darle agua."
+  - Key: life.talk.nod
+    Text: (asiente)
   - Key: npc.knock.moment
     Text: "\xA1Un momento!"
   - Key: npc.privacy.surprised

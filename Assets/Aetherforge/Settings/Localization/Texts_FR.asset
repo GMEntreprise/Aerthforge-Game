@@ -1375,6 +1375,36 @@ MonoBehaviour:
     Text: Le poisson du jour.
   - Key: inn.client.thanks
     Text: "C'\xE9tait tr\xE8s bon. Voici pour le repas."
+  - Key: settings.BellVolume
+    Text: Volume des cloches
+  - Key: life.inn.musician.name
+    Text: "Jo\xEBl"
+  - Key: life.talk.weather.ask
+    Text: Tu crois qu'il va pleuvoir ?
+  - Key: life.talk.weather.answer
+    Text: Le vent tourne, on verra ce soir.
+  - Key: life.talk.bread.ask
+    Text: Il reste du pain de ce matin ?
+  - Key: life.talk.bread.answer
+    Text: Deux miches, je te les garde.
+  - Key: life.talk.bridge.ask
+    Text: Le pont a tenu avec la crue ?
+  - Key: life.talk.bridge.answer
+    Text: "Il a tenu. Deux planches \xE0 changer, pas plus."
+  - Key: life.talk.fishing.ask
+    Text: "\xC7a mord, au gu\xE9 ?"
+  - Key: life.talk.fishing.answer
+    Text: "Le matin seulement, quand l'eau est fra\xEEche."
+  - Key: life.talk.convoy_lanterns.ask
+    Text: "Tu as vu les lanternes pr\xE8s du gu\xE9 ?"
+  - Key: life.talk.convoy_lanterns.answer
+    Text: "Oui, le convoi est arriv\xE9 avant la pluie."
+  - Key: life.talk.horse_brushed.ask
+    Text: "Tu l'as bien bross\xE9 ?"
+  - Key: life.talk.horse_brushed.answer
+    Text: "Oui, il reste \xE0 lui donner de l'eau."
+  - Key: life.talk.nod
+    Text: "(signe de t\xEAte)"
   - Key: npc.knock.moment
     Text: Un instant !
   - Key: npc.privacy.surprised

@@ -1377,6 +1377,36 @@ MonoBehaviour:
     Text: The fish of the day.
   - Key: inn.client.thanks
     Text: That was very good. Here is for the meal.
+  - Key: settings.BellVolume
+    Text: Bell volume
+  - Key: life.inn.musician.name
+    Text: Joel
+  - Key: life.talk.weather.ask
+    Text: Do you think it will rain?
+  - Key: life.talk.weather.answer
+    Text: The wind is turning; we'll see tonight.
+  - Key: life.talk.bread.ask
+    Text: Is there any of this morning's bread left?
+  - Key: life.talk.bread.answer
+    Text: Two loaves; I'll keep them for you.
+  - Key: life.talk.bridge.ask
+    Text: Did the bridge hold in the flood?
+  - Key: life.talk.bridge.answer
+    Text: It held. Two planks to change, no more.
+  - Key: life.talk.fishing.ask
+    Text: Are they biting at the ford?
+  - Key: life.talk.fishing.answer
+    Text: Only in the morning, while the water is cool.
+  - Key: life.talk.convoy_lanterns.ask
+    Text: Did you see the lanterns by the ford?
+  - Key: life.talk.convoy_lanterns.answer
+    Text: Yes, the convoy arrived before the rain.
+  - Key: life.talk.horse_brushed.ask
+    Text: Did you brush him well?
+  - Key: life.talk.horse_brushed.answer
+    Text: Yes; he still needs water.
+  - Key: life.talk.nod
+    Text: (nods)
   - Key: npc.knock.moment
     Text: Just a moment!
   - Key: npc.privacy.surprised

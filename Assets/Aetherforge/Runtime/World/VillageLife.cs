@@ -36,8 +36,15 @@ namespace Aetherforge.World
 
         private static GameContext Game => GameContext.Current;
 
+        private const float ChatSeconds = 2.6f;
+        private float _nextChatScan;
+
         private void Start()
         {
+            // Everyone in the village knows everyone else; travellers are strangers.
+            for (int a = 0; a < _residents.Length; a++)
+                for (int b = a + 1; b < _residents.Length; b++)
+                    Game.State.Life.Conversations.Know(_residents[a].Id, _residents[b].Id);
             Hour = () => Game.State.Clock.Hour;
             _nextDecision = new float[_residents.Length];
             _sinceDecision = new float[_residents.Length];
@@ -65,6 +72,12 @@ namespace Aetherforge.World
             Vector3 player = _player.position, eyes = player + Vector3.up * 1.45f;
             if (_camera != null) GeometryUtility.CalculateFrustumPlanes(_camera, _view);
             int hour = Hour();
+
+            if (Time.time >= _nextChatScan)
+            {
+                _nextChatScan = Time.time + 0.5f;
+                Chats(eyes);
+            }
 
             for (int i = 0; i < _residents.Length; i++)
             {
@@ -96,6 +109,52 @@ namespace Aetherforge.World
                 resident.Greet();
                 Speak(resident, words);
             }
+        }
+
+        /// <summary>
+        /// Residents who meet talk to each other (phase 1.4E), whether or not the player is there: the shared
+        /// <see cref="Conversations"/> decides who starts, what is said and when it ends. Lines are shown only to a
+        /// player close enough to hear them.
+        /// </summary>
+        private void Chats(Vector3 eyes)
+        {
+            Domain.Life.Conversations talk = Game.State.Life.Conversations;
+            for (int a = 0; a < _residents.Length; a++)
+            {
+                VillageResident first = _residents[a];
+                if (!first || first.IsHidden || first.IsTalking) continue;
+                for (int b = 0; b < _residents.Length; b++)
+                {
+                    VillageResident second = _residents[b];
+                    if (a == b || !second || second.IsHidden || second.IsTalking) continue;
+                    if ((first.transform.position - second.transform.position).sqrMagnitude > Domain.Life.Conversations.Reach * Domain.Life.Conversations.Reach) continue;
+                    if (Physics.Linecast(first.FocusPoint, second.FocusPoint, 1 | LayerMask.GetMask("Props"), QueryTriggerInteraction.Ignore)) continue;
+                    Domain.Life.Chat chat = talk.Consider(Neighbour(first), Neighbour(second), Time.time, fact => Game.State.Life.Events.Contains(fact));
+                    if (chat == null) continue;
+                    StartCoroutine(Run(chat, first, second, eyes));
+                    break;
+                }
+            }
+        }
+
+        private static Domain.Life.Neighbour Neighbour(VillageResident r) =>
+            new Domain.Life.Neighbour { Id = r.Id, X = r.transform.position.x, Z = r.transform.position.z };
+
+        private System.Collections.IEnumerator Run(Domain.Life.Chat chat, VillageResident first, VillageResident second, Vector3 eyes)
+        {
+            float duration = ChatSeconds * chat.Lines.Count + 0.6f;
+            first.TalkWith(second, duration);
+            second.TalkWith(first, duration);
+            if (chat.Topic == null) first.Greet();
+            foreach (Domain.Life.ChatLine line in chat.Lines)
+            {
+                VillageResident speaker = line.Speaker == first.Id ? first : second;
+                if (!speaker || speaker.IsHidden) break;
+                bool heard = Vector3.Distance(speaker.transform.position, _player.position) < 9f && speaker.IsVisibleFrom(_player.position + Vector3.up * 1.45f);
+                if (heard && chat.Topic != null) Speak(speaker, line.Key);
+                yield return new WaitForSeconds(ChatSeconds);
+            }
+            Game.State.Life.Conversations.End(chat);
         }
 
         private void OnPlayerGreeted()
