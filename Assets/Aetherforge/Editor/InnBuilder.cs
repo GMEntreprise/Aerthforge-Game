@@ -127,7 +127,7 @@ namespace Aetherforge.EditorTools
             // Clients come in through an open door during opening hours.
             Door door = Object.FindObjectsByType<Door>(FindObjectsInactive.Include).First(d => d.Id == DoorId);
 
-            Transform group = WorldBuilder.Group(life, "Inn");
+            Transform group = WorldBuilder.Group(life, "InnLife");
             var bank = Paths.Require<Audio.SoundBank>(AudioSetup.BankPath);
             var actors = new LifeActor[People.Length];
             for (int i = 0; i < People.Length; i++)

@@ -21,12 +21,12 @@ namespace Aetherforge.World.Life
         [SerializeField] private Transform[] _shelters;
         [SerializeField] private int[] _capacities;
         [SerializeField] private Transform _player;
-        [SerializeField] private BodyPlacement _playerBody;
         [SerializeField] private Material _print;
         [SerializeField] private LayerMask _roofs = 1;
         [SerializeField] private float _waterLevel = -0.5f;
         [SerializeField] private int _prints = 48;
 
+        private BodyPlacement _playerBody;
         private readonly Lull _lull = new Lull(60f);
         private readonly Footprints _feet = new Footprints();
         private Trail _trail;
@@ -84,6 +84,15 @@ namespace Aetherforge.World.Life
         private void Residents(bool raining, float seconds)
         {
             bool over = _lull.Update(raining, seconds);
+            // Those who reached an indoor shelter go in, out of sight; they come out again after the rain.
+            if (_sheltering)
+                foreach (VillageResident r in _village.Residents)
+                {
+                    string booked = r != null ? Life.Shelters.Of(r.Id) : null;
+                    if (booked == null || !booked.StartsWith("shelter.inside.") || r.IsHidden) continue;
+                    Vector3 door = _shelters.First(s => s.name == booked).position;
+                    if ((r.transform.position - door).sqrMagnitude < 1.2f * 1.2f) r.GoIndoors(true);
+                }
             if (raining && !_sheltering)
             {
                 _sheltering = true;
@@ -96,7 +105,8 @@ namespace Aetherforge.World.Life
                     if (shelter == null) continue;
                     Transform place = _shelters.First(s => s.name == shelter);
                     int slot = Life.Shelters.Occupancy(shelter) - 1;
-                    r.Shelter(place.position + Quaternion.Euler(0f, 70f * slot, 0f) * place.right * 0.55f * Mathf.Min(slot, 1));
+                    bool indoors = shelter.StartsWith("shelter.inside.");
+                    r.Shelter(indoors ? place.position : place.position + Quaternion.Euler(0f, 70f * slot, 0f) * place.right * 0.55f * Mathf.Min(slot, 1));
                 }
             }
             else if (_sheltering && over)
@@ -106,6 +116,7 @@ namespace Aetherforge.World.Life
                 {
                     if (r == null) continue;
                     Life.Shelters.Release(r.Id);
+                    r.GoIndoors(false);
                     r.Shelter(null);
                 }
             }

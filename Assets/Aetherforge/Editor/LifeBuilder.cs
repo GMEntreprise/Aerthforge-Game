@@ -81,7 +81,9 @@ namespace Aetherforge.EditorTools
             var capacities = new List<int>();
             void Candidate(string name, Vector3 at, int capacity)
             {
-                if (!Physics.Raycast(at + Vector3.up * 1.9f, Vector3.up, 12f, roofs, QueryTriggerInteraction.Ignore)) return;
+                // Covered with a margin: a body that stops a little short of the point is still under the roof.
+                foreach (Vector3 offset in new[] { Vector3.zero, Vector3.forward, Vector3.back, Vector3.left, Vector3.right })
+                    if (!Physics.Raycast(at + offset * 0.45f + Vector3.up * 1.9f, Vector3.up, 12f, roofs, QueryTriggerInteraction.Ignore)) return;
                 if (Physics.CheckCapsule(at + Vector3.up * 0.35f, at + Vector3.up * 1.6f, 0.3f, roofs, QueryTriggerInteraction.Ignore)) return;
                 Transform t = WorldBuilder.Group(root, name);
                 t.position = at;
@@ -89,6 +91,13 @@ namespace Aetherforge.EditorTools
                 capacities.Add(capacity);
             }
             Candidate("shelter.gate", WorldBuilder.OnGround(BethelGateBuilder.Site), 4);
+            // Indoors: the inn's taproom takes in six people from the rain; they go in by the door.
+            Transform inn = GameObject.Find("World/Village/Inn").transform;
+            Transform innDoor = WorldBuilder.Group(root, "shelter.inside.inn");
+            Vector3 step = inn.TransformPoint(new Vector3(1f, 0f, 6.2f));
+            innDoor.position = WorldBuilder.OnGround(new Vector2(step.x, step.z));
+            shelters.Add(innDoor);
+            capacities.Add(6);
             foreach (HouseSpec house in WorldBuilder.Houses)
             {
                 Transform built = GameObject.Find("World/Village/" + house.Name)?.transform;

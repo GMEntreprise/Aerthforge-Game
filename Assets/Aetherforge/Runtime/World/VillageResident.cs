@@ -76,6 +76,17 @@ namespace Aetherforge.World
 
         private Vector3? _shelter;
         public bool IsSheltering => _shelter.HasValue;
+        /// <summary>Goes into a building to wait (the inn in the rain), or comes out again.</summary>
+        public void GoIndoors(bool inside)
+        {
+            if (inside == _indoors) return;
+            _indoors = inside;
+            if (inside) _walker.Stop();
+            Show(!inside);
+        }
+
+        private bool _indoors;
+
         /// <summary>A straight walk there is clear: the only kind of walk this resident takes.</summary>
         public bool CanWalkTo(Vector3 place) => _walker != null && _walker.IsPathClear(place);
 
@@ -298,7 +309,7 @@ namespace Aetherforge.World
             // At night: gone home where nobody sees it leave (a seated resident stays on its bench, keeping its seat
             // honest); back at dawn, again unseen.
             else if (!seen && _night && !_hidden && !_seated && !IsTalking) Show(false);
-            else if (!seen && !_night && _hidden && !inside) Show(true);
+            else if (!seen && !_night && _hidden && !inside && !_indoors) Show(true);
             if (_hidden) return;
 
             _animator.SetFloat(Speed, _seated ? 0f : _walker.Speed, 0.12f, deltaTime);

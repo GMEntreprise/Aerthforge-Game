@@ -34,16 +34,24 @@ namespace Aetherforge.Tests
                 yield return RealSeconds(4f);
                 VillageResident[] sheltering = Object.FindObjectsByType<VillageResident>(FindObjectsInactive.Exclude).Where(r => r.IsSheltering).ToArray();
                 Assert.That(sheltering, Is.Not.Empty, "Someone goes for shelter");
-                yield return RealSeconds(10f);
-                int under = sheltering.Count(r => Physics.Raycast(r.transform.position + Vector3.up * 1.9f, Vector3.up, 12f, 1 | (1 << 9), QueryTriggerInteraction.Ignore));
-                Assert.That(under, Is.GreaterThanOrEqualTo(sheltering.Length / 2 + 1), "Most of them reached a roof: " + under + " of " + sheltering.Length);
+                yield return RealSeconds(15f);
+                int under = sheltering.Count(r => r.IsHidden || Physics.Raycast(r.transform.position + Vector3.up * 1.9f, Vector3.up, 12f, 1 | (1 << 9), QueryTriggerInteraction.Ignore));
+                string detail = string.Join("; ", sheltering.Select(r =>
+                {
+                    string shelter = Context.State.Life.Shelters.Of(r.Id);
+                    Transform place = shelter == null ? null : GameObject.Find("Life/Rain/" + shelter)?.transform;
+                    return r.Id + " " + shelter + " at " + (place == null ? -1f : Vector3.Distance(place.position, r.transform.position)).ToString("0.0") + " m, roof " + (Physics.Raycast(r.transform.position + Vector3.up * 1.9f, Vector3.up, out RaycastHit roof, 12f, 1 | (1 << 9), QueryTriggerInteraction.Ignore) ? roof.collider.name : "none");
+                }));
+                Assert.That(under, Is.GreaterThanOrEqualTo(sheltering.Length / 2 + 1), "Most of them reached a roof or went indoors: " + under + " of " + sheltering.Length + " — " + detail);
                 foreach (string shelter in new[] { "shelter.gate" })
                     if (GameObject.Find("Life/Rain/" + shelter) != null)
                         Assert.That(Context.State.Life.Shelters.Occupancy(shelter), Is.LessThanOrEqualTo(4), "Never more than the shelter holds");
+                // Normal speed from here: the lull is counted in the world's seconds.
+                Time.timeScale = 1f;
                 Weather(Domain.World.Weather.Clear);
-                yield return RealSeconds(10f);
+                yield return Seconds(30f);
                 Assert.That(Rain.Sheltering, Is.True, "A short dry spell is not enough");
-                yield return RealSeconds(10f);
+                yield return Seconds(40f);
                 Assert.That(Rain.Sheltering, Is.False, "After a long enough lull, back to their day");
                 Assert.That(Object.FindObjectsByType<VillageResident>(FindObjectsInactive.Exclude).Any(r => r.IsSheltering), Is.False);
             }
