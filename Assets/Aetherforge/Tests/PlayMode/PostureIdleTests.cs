@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
@@ -98,6 +99,30 @@ namespace Aetherforge.Tests
             Debug.Log("FACING chest at rest " + rest.ToString("F0") + " deg from the motor, walking " + walking.ToString("F0") + " deg from the way");
             Assert.That(rest, Is.LessThan(25f), "At rest he faces the motor's forward (" + rest.ToString("F0") + "°)");
             Assert.That(walking, Is.LessThan(30f), "Walking he faces where he goes (" + walking.ToString("F0") + "°)");
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator NearSomethingOnTheGroundHeKeepsHisHeadUp()
+        {
+            // 17/12 13.53: beside a house, head bowed down to the left, shoulders hunched: he stared at the nearest
+            // thing to pick up, lying on the ground at his feet, and the spine followed the gaze.
+            Aetherforge.Interaction.ResourcePickup pickup = Object.FindObjectsByType<Aetherforge.Interaction.ResourcePickup>(FindObjectsSortMode.None)
+                .OrderBy(p => (p.transform.position - Motor.transform.position).sqrMagnitude).First();
+            Vector3 at = pickup.transform.position - Vector3.forward * 1.1f + Vector3.right * 0.4f;
+            yield return StandAt(at.x, at.z, 0f);
+            float worst = -90f, chest = 0f;
+            for (float t = 0f; t < 4f; t += 1f / 60f)
+            {
+                yield return null;
+                if (t < 1.5f) continue;
+                Vector3 crown = Body.GetBoneTransform(HumanBodyBones.Head).up;
+                worst = Mathf.Max(worst, Mathf.Atan2(Vector3.Dot(crown, Motor.transform.forward), Vector3.Dot(crown, Vector3.up)) * Mathf.Rad2Deg);
+                Vector3 spine = Body.GetBoneTransform(HumanBodyBones.Neck).position - Body.GetBoneTransform(HumanBodyBones.Hips).position;
+                chest = Mathf.Max(chest, Vector3.Angle(spine, Vector3.up));
+            }
+            Debug.Log("POSTURE near " + pickup.name + " (" + (pickup.transform.position.y - Motor.transform.position.y).ToString("F2") + " m from his feet): head bowed " + worst.ToString("F0") + " deg, spine " + chest.ToString("F0") + " deg from upright");
+            Assert.That(worst, Is.LessThan(20f), "Head up, not staring at the ground (" + worst.ToString("F0") + "°)");
+            Assert.That(chest, Is.LessThan(12f), "Upright, not hunched over it (" + chest.ToString("F0") + "°)");
         }
 
         [UnityTest, Explicit, Timeout(60000)]
