@@ -103,7 +103,9 @@ namespace Aetherforge.Presentation
             _kit.Assign(_title, equipment == null ? "creator.title" : "creator.title_edit");
             _kit.Assign(_confirmButton, equipment == null ? "creator.start" : "creator.save");
             BuildNavigation();
+            _stage.AutoPreviewGuard = equipment == null;
             _stage.ResetView();
+            _stage.SetGait(PreviewGait.Idle);
             _stage.Open(Look(), realistic: Realistic);
             UiKit.SetVisible(_screen, true);
             ShowCategory(AppearanceCategory.Identity);
@@ -146,7 +148,7 @@ namespace Aetherforge.Presentation
             _confirm(name, _editor.Current);
         }
 
-        private CharacterLook Look() => _equipment == null ? CharacterLook.StartingOutfit(_editor.Current) : CharacterLook.Of(_editor.Current, _equipment);
+        private CharacterLook Look() => _equipment == null ? _kit.Game.StartingLook(_editor.Current) : CharacterLook.Of(_editor.Current, _equipment);
 
         private void OnDraftChanged()
         {
@@ -158,7 +160,9 @@ namespace Aetherforge.Presentation
 
         /// <summary>Once the adventure has begun, clothes are changed in the inventory.</summary>
         private IEnumerable<LookField> FieldsOf(AppearanceCategory category) =>
-            Library.Fields.Where(f => f.Category == category && (_equipment == null || !f.Id.StartsWith(Looks.OutfitPrefix, StringComparison.Ordinal)));
+            Library.Fields.Where(f => f.Category == category &&
+                (!Realistic || f.Id != Looks.Model && f.Id != Looks.Weapon) &&
+                (_equipment == null || f.Id != Looks.Weapon && !f.Id.StartsWith(Looks.OutfitPrefix, StringComparison.Ordinal)));
 
         private IEnumerable<AppearanceCategory> Categories() =>
             ((AppearanceCategory[])Enum.GetValues(typeof(AppearanceCategory))).Where(c => c == AppearanceCategory.Identity || FieldsOf(c).Any());
@@ -239,7 +243,7 @@ namespace Aetherforge.Presentation
                 LookField model = Library.Fields.FirstOrDefault(f => f.Id == Looks.Model);
                 if (model != null) BuildGallery(model);
                 LookField weapon = Library.Fields.FirstOrDefault(f => f.Id == Looks.Weapon);
-                if (weapon != null) BuildGallery(weapon);
+                if (_equipment == null && weapon != null) BuildGallery(weapon);
                 RealisticNote();
                 return;
             }
@@ -359,7 +363,8 @@ namespace Aetherforge.Presentation
             {
                 ("preview.idle", () => _stage.SetGait(PreviewGait.Idle), () => _stage.Gait == PreviewGait.Idle),
                 ("preview.walk", () => _stage.SetGait(PreviewGait.Walk), () => _stage.Gait == PreviewGait.Walk),
-                ("preview.run", () => _stage.SetGait(PreviewGait.Run), () => _stage.Gait == PreviewGait.Run)
+                ("preview.run", () => _stage.SetGait(PreviewGait.Run), () => _stage.Gait == PreviewGait.Run),
+                ("preview.guard", () => _stage.SetGait(PreviewGait.Guard), () => _stage.Gait == PreviewGait.Guard)
             });
             Group(new (string, Action, Func<bool>)[]
             {

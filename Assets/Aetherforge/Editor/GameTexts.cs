@@ -65,7 +65,7 @@ namespace Aetherforge.EditorTools
             ("creator.abandon", "Abandonner les modifications ?", "Discard the changes?"), ("creator.abandon_yes", "Abandonner", "Discard"), ("creator.abandon_no", "Continuer à modifier", "Keep editing"),
             ("option.none", "Aucun", "None"),
             ("preview.face", "Visage", "Face"), ("preview.upper", "Buste", "Bust"), ("preview.full", "En pied", "Full"), ("preview.back", "Dos", "Back"), ("preview.reset", "Recentrer", "Reset"),
-            ("preview.idle", "Repos", "Idle"), ("preview.walk", "Marche", "Walk"), ("preview.run", "Course", "Run"), ("preview.neutral", "Lumière neutre", "Neutral light"), ("preview.outdoor", "Extérieur", "Outdoors"),
+            ("preview.idle", "Repos", "Idle"), ("preview.walk", "Marche", "Walk"), ("preview.run", "Course", "Run"), ("preview.guard", "Garde", "Guard"), ("preview.neutral", "Lumière neutre", "Neutral light"), ("preview.outdoor", "Extérieur", "Outdoors"),
 
             ("settings.title", "Paramètres", "Settings"), ("settings.apply", "Appliquer", "Apply"), ("settings.cancel", "Annuler", "Cancel"), ("settings.defaults", "Restaurer les valeurs par défaut", "Restore defaults"),
             ("settings.unsaved", "Des réglages n'ont pas été enregistrés.", "Some settings have not been saved."), ("settings.discard", "Ne pas enregistrer", "Discard"),

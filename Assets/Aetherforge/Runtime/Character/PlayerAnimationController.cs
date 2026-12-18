@@ -10,7 +10,7 @@ namespace Aetherforge.Character
     {
         private static readonly int Speed = Animator.StringToHash("Speed"), Crouch = Animator.StringToHash("Crouch"), CycleRate = Animator.StringToHash("CycleRate"),
             Grounded = Animator.StringToHash("Grounded"), VerticalVelocity = Animator.StringToHash("VerticalVelocity"), Jump = Animator.StringToHash("Jump"),
-            Gathering = Animator.StringToHash("Gathering"), Use = Animator.StringToHash("Use"), Fidget = Animator.StringToHash("Fidget"), Drinking = Animator.StringToHash("Drinking"),
+            Gathering = Animator.StringToHash("Gathering"), Use = Animator.StringToHash("Use"), Drinking = Animator.StringToHash("Drinking"),
             GripLeft = Animator.StringToHash("GripLeft"), GripRight = Animator.StringToHash("GripRight"), Greet = Animator.StringToHash("Greet"),
             GestureTrigger = Animator.StringToHash("Gesture"), GestureId = Animator.StringToHash("GestureId");
 
@@ -20,7 +20,6 @@ namespace Aetherforge.Character
         [SerializeField, Range(0f, 0.3f)] private float _speedDamping = 0.08f;
         [SerializeField] private float _leanPerDegree = 0.022f;
         [SerializeField] private float _maxLean = 7f;
-        [SerializeField] private Vector2 _fidgetInterval = new Vector2(14f, 26f);
 
         private Vector3? _seat;
         private Vector3 _seatOffset;
@@ -63,7 +62,8 @@ namespace Aetherforge.Character
             _seatOffset = next;
         }
         private Vector3 _previousVelocity;
-        private float _lean, _pitch, _effort, _idleFor, _nextFidget = 18f, _hop;
+        private float _lean, _pitch, _effort, _hop;
+        private bool _moving;
 
         public CharacterView View => _view;
         public BodyPlacement Placement => _placement;
@@ -189,7 +189,8 @@ namespace Aetherforge.Character
             // Turning on the spot borrows small steps, because pivoting on frozen feet looks like skating.
             _hop = Mathf.MoveTowards(_hop, _motor.Speed < 0.2f && Mathf.Abs(_motor.TurnRate) > 70f ? 0.7f : 0f, Time.deltaTime * 4f);
             float speed = Mathf.Max(_motor.Speed, _hop);
-            Animator.SetFloat(Speed, speed, _speedDamping, Time.deltaTime);
+            _moving = speed > (_moving ? 0.035f : 0.09f);
+            Animator.SetFloat(Speed, _moving ? speed : 0f, _speedDamping, Time.deltaTime);
             Animator.SetFloat(Crouch, _motor.Crouch);
             Animator.SetFloat(VerticalVelocity, _motor.VerticalVelocity);
             Animator.SetBool(Grounded, _motor.IsGrounded);
@@ -205,23 +206,14 @@ namespace Aetherforge.Character
             _effort = Mathf.MoveTowards(_effort, _motor.Speed > _motor.Settings.RunSpeed + 0.5f ? 1f : 0f, Time.deltaTime * (_motor.Speed > 5f ? 0.25f : 0.2f));
             Animator.SetFloat(CycleRate, speed > 0.3f ? 1f / scale : 1f + 0.9f * _effort);
 
-            UpdateFidget();
             UpdateLean();
             Animator.SetFloat(GripLeft, _gripLeft, 0.1f, Time.deltaTime);
             Animator.SetFloat(GripRight, _gripRight, 0.1f, Time.deltaTime);
-            _placement.Grounded = _motor.IsGrounded && !_seat.HasValue;
+            _placement.ActualSpeed = _motor.Speed;
+            _placement.Grounded = _motor.IsGrounded && !_seat.HasValue && !_motor.Swim.IsSwimming;
             _placement.HeadOnlyGaze = FishingGaze.HasValue;
+            _placement.GazeForward = _motor.transform.forward;
             _placement.GazeTarget = FishingGaze ?? (_motor.Speed < 5f ? Interest : null);
-        }
-
-        private void UpdateFidget()
-        {
-            bool still = _motor.Speed < 0.05f && _motor.IsGrounded && _motor.Crouch < 0.01f && !_motor.MovementLocked && _hop <= 0f;
-            _idleFor = still ? _idleFor + Time.deltaTime : 0f;
-            if (_idleFor < _nextFidget) return;
-            _idleFor = 0f;
-            _nextFidget = Random.Range(_fidgetInterval.x, _fidgetInterval.y);
-            Animator.SetTrigger(Fidget);
         }
 
         private void UpdateLean()

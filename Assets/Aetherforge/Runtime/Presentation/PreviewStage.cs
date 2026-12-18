@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Aetherforge.Presentation
 {
     public enum PreviewFraming { Full, Upper, Face, Back }
-    public enum PreviewGait { Idle, Walk, Run }
+    public enum PreviewGait { Idle, Walk, Run, Guard }
 
     /// <summary>
     /// Turntable showing a character. Only a view: it has no input, no inventory and no sound,
@@ -16,6 +16,8 @@ namespace Aetherforge.Presentation
     public sealed class PreviewStage : MonoBehaviour
     {
         private static readonly int Speed = Animator.StringToHash("Speed"), Grounded = Animator.StringToHash("Grounded"), CycleRate = Animator.StringToHash("CycleRate");
+
+        private static readonly int Combat = Animator.StringToHash("Combat");
 
         [SerializeField] private Camera _camera;
         [SerializeField] private CharacterView _view;
@@ -33,6 +35,10 @@ namespace Aetherforge.Presentation
         private PreviewFraming _framing;
         private PreviewGait _gait;
         private bool _snap = true;
+        private RuntimeAnimatorController _guardController;
+        private bool _hasCombat;
+        private AnimationClip _bowGuard;
+        private bool _bowGuardResolved;
 
         public CharacterView View => _view;
         public Camera Lens => _camera;
@@ -45,6 +51,7 @@ namespace Aetherforge.Presentation
         public PreviewFraming Framing => _framing;
         public bool IsOutdoor { get; private set; }
         public PreviewGait Gait => _gait;
+        public bool AutoPreviewGuard { get; set; }
 
         private void Awake()
         {
@@ -63,6 +70,14 @@ namespace Aetherforge.Presentation
                 _camera.enabled = true;
             }
             _view.Apply(look);
+            bool bow = look.TryGet(EquipmentSlot.MainHand, out ItemId main) && StartingWeapons.IsBow(main);
+            if (bow && !_bowGuardResolved)
+            {
+                _bowGuard = Resources.Load<AnimationClip>("Postures/GardeArc");
+                _bowGuardResolved = true;
+            }
+            _view.Body.SetPreviewGuard(bow ? _bowGuard : null);
+            _view.Body.Animator.updateMode = AnimatorUpdateMode.UnscaledTime;
             if (_snap) Place();
         }
 
@@ -142,15 +157,22 @@ namespace Aetherforge.Presentation
         {
             if (!IsOpen || _view.Body == null) return;
             Animator animator = _view.Body.Animator;
-            _speed = Mathf.MoveTowards(_speed, _gait == PreviewGait.Idle ? 0f : _gait == PreviewGait.Walk ? 2.2f : 4.5f, Time.deltaTime * 7f);
+            float targetSpeed = _gait == PreviewGait.Walk ? 2.2f : _gait == PreviewGait.Run ? 4.5f : 0f;
+            _speed = Mathf.MoveTowards(_speed, targetSpeed, Time.unscaledDeltaTime * 7f);
             animator.SetBool(Grounded, true);
+            if (_guardController != animator.runtimeAnimatorController)
+            {
+                _guardController = animator.runtimeAnimatorController;
+                _hasCombat = System.Array.Exists(animator.parameters, parameter => parameter.nameHash == Combat);
+            }
+            if (_hasCombat)
+            {
+                CharacterLook look = _view.Look;
+                bool armed = look.TryGet(EquipmentSlot.MainHand, out _) || look.TryGet(EquipmentSlot.OffHand, out _);
+                animator.SetBool(Combat, armed && (_gait == PreviewGait.Guard || Target != null));
+            }
             animator.SetFloat(Speed, _speed);
             animator.SetFloat(CycleRate, _speed > 0.3f ? 1f / _view.transform.localScale.y : 1f);
-            // Meets the player's eyes while facing them.
-            Vector3 eye = _camera.transform.position - _view.transform.position;
-            eye.y = 0f;
-            bool facing = Vector3.Angle(-_view.transform.forward, eye) < 65f;
-            if (_view.Body.TryGetComponent(out BodyPlacement placement)) placement.GazeTarget = facing ? _camera.transform.position : (Vector3?)null;
         }
     }
 }

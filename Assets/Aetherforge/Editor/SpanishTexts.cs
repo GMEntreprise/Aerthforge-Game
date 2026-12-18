@@ -66,7 +66,7 @@ namespace Aetherforge.EditorTools
             ["creator.abandon"] = "¿Descartar los cambios?", ["creator.abandon_yes"] = "Descartar", ["creator.abandon_no"] = "Seguir editando",
             ["option.none"] = "Ninguno",
             ["preview.face"] = "Rostro", ["preview.upper"] = "Busto", ["preview.full"] = "Entero", ["preview.back"] = "Espalda", ["preview.reset"] = "Recentrar",
-            ["preview.idle"] = "Reposo", ["preview.walk"] = "Caminar", ["preview.run"] = "Correr", ["preview.neutral"] = "Luz neutra", ["preview.outdoor"] = "Exterior",
+            ["preview.idle"] = "Reposo", ["preview.walk"] = "Caminar", ["preview.run"] = "Correr", ["preview.guard"] = "Guardia", ["preview.neutral"] = "Luz neutra", ["preview.outdoor"] = "Exterior",
 
             ["settings.title"] = "Ajustes", ["settings.apply"] = "Aplicar", ["settings.cancel"] = "Cancelar", ["settings.defaults"] = "Restablecer valores",
             ["settings.unsaved"] = "Hay ajustes sin guardar.", ["settings.discard"] = "Descartar", ["settings.keep"] = "Conservar", ["settings.revert"] = "Revertir",

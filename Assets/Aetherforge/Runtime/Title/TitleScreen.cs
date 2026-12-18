@@ -127,6 +127,7 @@ namespace Aetherforge.Title
             _kit.Button(_menu, "title.settings", OpenSettings, "menu-item").name = "settings";
             _kit.Button(_menu, "title.quit", Application.Quit, "menu-item").name = "quit";
             UiKit.SetVisible(_menu, true);
+            _stage.AutoPreviewGuard = false;
             _stage.SetGait(PreviewGait.Idle);
             _stage.ResetView();
             _stage.Open(ready ? _game.CurrentLook : CharacterLook.StartingOutfit(_assets.Characters.Schema.Default),

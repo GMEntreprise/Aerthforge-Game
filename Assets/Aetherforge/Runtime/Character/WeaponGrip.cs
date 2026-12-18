@@ -36,6 +36,39 @@ namespace Aetherforge.Character
             return true;
         }
 
+        internal static bool TryHold(Animator animator, StartingWeapons.Entry entry, Vector3 scale, out Pose pose)
+        {
+            pose = default;
+            if (entry.Hand == WeaponHand.LeftForearm)
+            {
+                if (!TryForearm(animator, out Palm arm)) return false;
+                pose = Place(arm, entry.GripPosition, entry.GripRotation, entry.Radius, scale);
+                if (TryPalm(animator, false, out Palm strap)) CloseFingers(animator, false, strap, 0.8f);
+                return true;
+            }
+
+            bool right = entry.Hand == WeaponHand.Right;
+            if (!TryPalm(animator, right, out Palm palm)) return false;
+            CloseFingers(animator, right, palm);
+            pose = Place(palm, entry.GripPosition, entry.GripRotation, entry.Radius, scale);
+            if (entry.Kind == "arc")
+            {
+                // Stabilise the bow's tall silhouette while following the actual hand. Roll around the palm's
+                // normal only, so neither the grip centre nor the bow plane leave the hand.
+                Vector3 axis = pose.rotation * (entry.GripRotation * Vector3.right);
+                Vector3 upright = Vector3.ProjectOnPlane(Vector3.up, palm.Normal);
+                if (upright.sqrMagnitude > 0.02f)
+                {
+                    if (Vector3.Dot(upright, axis) < 0f) upright = -upright;
+                    float roll = Mathf.Clamp(Vector3.SignedAngle(axis, upright, palm.Normal), -45f, 45f);
+                    Quaternion rotation = Quaternion.AngleAxis(roll, palm.Normal) * pose.rotation;
+                    Vector3 grip = Vector3.Scale(scale, entry.GripPosition);
+                    pose = new Pose(pose.position + pose.rotation * grip - rotation * grip, rotation);
+                }
+            }
+            return true;
+        }
+
         /// <summary>Where the weapon's root goes so that its grip frame lies in the palm, the handle resting on the fingers.</summary>
         public static Pose Place(Palm palm, Vector3 gripPosition, Quaternion gripRotation, float radius, Vector3 scale)
         {
@@ -106,8 +139,9 @@ namespace Aetherforge.Character
             if (thumb != null && thumb.childCount > 0)
             {
                 Vector3 along = (thumb.GetChild(0).position - thumb.position).normalized;
-                Vector3 bend = Vector3.Cross(along, palm.Normal);
-                if (bend.sqrMagnitude > 1e-6f) thumb.rotation = Quaternion.AngleAxis(35f * amount, bend.normalized) * thumb.rotation;
+                Vector3 across = palm.Rotation * Vector3.right;
+                Vector3 wrapped = (-across * 0.68f + palm.Normal * 0.60f + fingers * 0.42f).normalized;
+                thumb.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(along, wrapped), amount) * thumb.rotation;
             }
         }
     }

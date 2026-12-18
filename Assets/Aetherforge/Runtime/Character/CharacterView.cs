@@ -33,6 +33,7 @@ namespace Aetherforge.Character
 
         private readonly HashSet<string> _visible = new HashSet<string>(StringComparer.Ordinal);
         private MaterialPropertyBlock _block;
+        private bool _knightSkinApplied;
 
         /// <summary>Raised when the animated body is replaced by the other one.</summary>
         public event Action<CharacterBody> BodyChanged;
@@ -43,6 +44,9 @@ namespace Aetherforge.Character
         public CharacterBody Body { get; private set; }
         public CharacterLook Look { get; private set; }
         public CharacterLibrary Library => _library;
+        public string PostureIdentity { get; set; }
+        public string PostureName { get; private set; }
+        internal float CivilTurnSpeed { get; private set; } = 140f;
 
         /// <summary>Shows the realistic Aubin when this view has one; false brings the modular body back.</summary>
         public bool UseRealistic { get; set; } = true;
@@ -50,11 +54,8 @@ namespace Aetherforge.Character
         public bool IsRealistic => Body != null && (Body == _realistic || Array.IndexOf(_models, Body) >= 0);
 
         /// <summary>The realistic body for a look: the chosen model of the catalogue, else Aubin.</summary>
-        private CharacterBody RealisticFor(CharacterLook look)
+        private CharacterBody RealisticFor(string chosen)
         {
-            string chosen = null;
-            foreach (System.Collections.Generic.KeyValuePair<string, string> entry in look.Appearance.Entries)
-                if (entry.Key == Looks.Model) chosen = entry.Value;
             int index = Array.IndexOf(_modelIds, chosen);
             return index >= 0 && index < _models.Length && _models[index] != null ? _models[index] : _realistic;
         }
@@ -62,18 +63,49 @@ namespace Aetherforge.Character
         public void Apply(CharacterLook look)
         {
             Look = look;
+            string identity = look.Appearance.Entries.FirstOrDefault(entry => entry.Key == Looks.Model).Value;
+            IdentityPosture posture = IdentityPosture.For(identity, PostureIdentity);
+            PostureName = posture.Name;
+            CivilTurnSpeed = posture.TurnSpeed;
             bool realistic = _realistic != null && UseRealistic;
-            CharacterBody body = realistic ? RealisticFor(look) : look.Appearance[Looks.Body] == "slight" ? _slight : _broad;
+            CharacterBody body = realistic ? RealisticFor(identity) : look.Appearance[Looks.Body] == "slight" ? _slight : _broad;
             if (body != Body)
             {
+                if (realistic && identity == "knight_warrior" && !_knightSkinApplied &&
+                    Resources.Load<Mesh>("Postures/KnightEquipmentReady") is Mesh knightSkin)
+                {
+                    if (body.Parts.Count == 1) body.Parts[0].sharedMesh = knightSkin;
+                    _knightSkinApplied = true;
+                }
+                // The two elder FBXs were exported with the character quarter-turned inside the rig.
+                // Keep the visual correction below the movement authority and apply it in every view.
+                if (realistic && identity is "elderly_man" or "elderly_man2") body.AlignModel(-90f);
                 CharacterBody previous = Body;
+                body.gameObject.SetActive(true);
+                body.ApplyPosture(posture);
+                if (body.TryGetComponent(out BodyPlacement placement)) placement.CivilGazeWeight = posture.Gaze;
+                if (previous != null) body.MatchPose(previous);
+                else if (body.Animator.runtimeAnimatorController != null)
+                {
+                    body.Animator.Update(0f);
+                    int rest = Animator.StringToHash("Base Layer.Locomotion");
+                    if (!string.IsNullOrEmpty(PostureIdentity) && body.Animator.isInitialized && body.Animator.HasState(0, rest))
+                    {
+                        body.Animator.Play(rest, 0, IdentityPosture.Phase(PostureIdentity));
+                        body.Animator.Update(0f);
+                    }
+                }
                 _broad.gameObject.SetActive(body == _broad);
                 _slight.gameObject.SetActive(body == _slight);
                 if (_realistic != null) _realistic.gameObject.SetActive(body == _realistic);
                 foreach (CharacterBody model in _models) if (model != null) model.gameObject.SetActive(body == model);
                 Body = body;
-                if (previous != null) body.MatchPose(previous);
                 BodyChanged?.Invoke(body);
+            }
+            else
+            {
+                body.ApplyPosture(posture);
+                if (body.TryGetComponent(out BodyPlacement placement)) placement.CivilGazeWeight = posture.Gaze;
             }
             if (realistic)
             {

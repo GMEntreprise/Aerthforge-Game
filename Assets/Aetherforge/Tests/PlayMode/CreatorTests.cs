@@ -84,7 +84,7 @@ namespace Aetherforge.Tests
                 {
                     // As the creator shows it: the character and weapon choices (17/12) belong to the realistic view.
                     bool realistic = field.Id == Looks.Model || field.Id == Looks.Weapon;
-                    Title.Stage.Open(CharacterLook.StartingOutfit(basis.With(field.Id, option.Id)), realistic);
+                    Title.Stage.Open(Context.StartingLook(basis.With(field.Id, option.Id)), realistic);
                     return Fingerprint() + "|" + Object.FindAnyObjectByType<PreviewWeapon>()?.Held;
                 }).ToArray();
                 Assert.That(prints.Distinct().Count(), Is.EqualTo(prints.Length), "Two options of " + field.Id + " look the same");

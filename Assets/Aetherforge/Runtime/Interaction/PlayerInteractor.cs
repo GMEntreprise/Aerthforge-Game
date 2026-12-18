@@ -2,6 +2,7 @@ using System;
 using Aetherforge.Character;
 using Aetherforge.Domain.Interaction;
 using Aetherforge.Session;
+using Aetherforge.World;
 using UnityEngine;
 
 namespace Aetherforge.Interaction
@@ -86,13 +87,16 @@ namespace Aetherforge.Interaction
             if (_seat != null) UpdateSeat();
             else if (_approachSpot != null) UpdateApproach();
             else if (IsGathering) Continue();
-            else if (IsFishing) SetTarget(null);
+            else if (IsFishing)
+            {
+                _animation.Interest = null;
+                SetTarget(null);
+            }
             else
             {
-                SetTarget(_input.GameplayEnabled && !_carrier.IsCarrying ? FindTarget() : null);
-                // Carrying, he looks where he goes: the last thing noticed was the object now in his own hands (17/12:
-                // head bowed 58 deg into the crate, HeldInFrontTests).
-                if (_carrier.IsCarrying) _animation.Interest = null;
+                bool scanning = _input.GameplayEnabled && !_carrier.IsCarrying;
+                if (!scanning) _animation.Interest = null;
+                SetTarget(scanning ? FindTarget() : null);
                 if (_press.IsPending(Time.time) && _input.GameplayEnabled && !_carrier.IsCarrying) _press.TryUse(Time.time, TryStart);
             }
             UpdateOffer();
@@ -385,10 +389,18 @@ namespace Aetherforge.Interaction
             {
                 if (!_hits[i].TryGetComponent(out IInteractable candidate) || !candidate.IsAvailable) continue;
                 float distance = DistanceTo(candidate);
-                if (distance < nearest)
+                Vector3? face = candidate switch
+                {
+                    BridgeGuardian guardian => guardian.Face,
+                    VillageResident resident => resident.Face,
+                    _ => null
+                };
+                if (distance < nearest && face.HasValue &&
+                    Vector3.Dot(transform.forward, Vector3.ProjectOnPlane(face.Value - transform.position, Vector3.up).normalized) > 0.35f &&
+                    HasLineOfSight(candidate))
                 {
                     nearest = distance;
-                    interest = candidate.FocusPoint;
+                    interest = face;
                 }
                 if (distance > _gather.Range || !HasLineOfSight(candidate)) continue;
                 if (candidate is IGroundReach ground && !ground.InReach(transform.position)) continue;

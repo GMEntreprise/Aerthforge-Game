@@ -65,6 +65,8 @@ namespace Aetherforge.World
         private Vector3 _seatOffset;
 
         public string Id => _id;
+        public Vector3 Face => _animator != null && _animator.isHuman && _animator.GetBoneTransform(HumanBodyBones.Head) is Transform head
+            ? head.position : transform.position + Vector3.up * 1.53f;
         public string NameKey => _nameKey;
         public string HomeDoor => _homeDoor;
         public ResidentRoutine Routine => _routine;
@@ -142,6 +144,7 @@ namespace Aetherforge.World
         private void Start()
         {
             GameContext game = GameContext.Current;
+            _view.PostureIdentity = _id;
             _view.Apply(CharacterLook.StartingOutfit(game.Assets.Characters.Apply(new LookPreset { Values = _appearance })));
             _animator = _view.Body.Animator;
             _placement = _view.Body.GetComponent<BodyPlacement>();
@@ -152,7 +155,7 @@ namespace Aetherforge.World
             var steps = new RoutineStep[_steps.Length];
             for (int i = 0; i < steps.Length; i++)
                 steps[i] = new RoutineStep(_steps[i].Activity, _steps[i].Spot, _steps[i].Seconds) { From = _steps[i].From, To = _steps[i].To };
-            _routine = new ResidentRoutine(_id, steps, new Random(_id.GetHashCode())) { Places = game.State.Places };
+            _routine = new ResidentRoutine(_id, steps, new Random((int)(IdentityPosture.Phase(_id) * 65536))) { Places = game.State.Places };
             int solid = 1 | LayerMask.GetMask("Props");
             _walker = new GroundWalker(transform, solid, LayerMask.GetMask("Player", "Interactable"), 0.3f, -0.4f);
             _animator.SetBool("Grounded", true);
@@ -303,7 +306,7 @@ namespace Aetherforge.World
             if (partner) facing = _partner.transform.position - transform.position;
             else if (IsTalking || _waveTime >= 0f) facing = player - transform.position;
             else if (_routine.Phase == ResidentPhase.Performing && _spots.TryGetValue(_routine.Destination, out ResidentSpot spot)) facing = spot.Facing;
-            if (!_seated) _walker.Step(deltaTime, _pace, 140f, facing);
+            if (!_seated) _walker.Step(deltaTime, _pace, _view.CivilTurnSpeed, facing);
             bool inside = _routine.Phase == ResidentPhase.Performing && _routine.Activity == ResidentActivity.Inside;
             if (!seen && inside && !_hidden && Time.time > _nextGesture) Show(false);
             // At night: gone home where nobody sees it leave (a seated resident stays on its bench, keeping its seat
@@ -312,11 +315,14 @@ namespace Aetherforge.World
             else if (!seen && !_night && _hidden && !inside && !_indoors) Show(true);
             if (_hidden) return;
 
-            _animator.SetFloat(Speed, _seated ? 0f : _walker.Speed, 0.12f, deltaTime);
+            bool pivoting = !_seated && _walker.Speed < 0.2f && Mathf.Abs(_walker.TurnRate) > 45f;
+            _animator.SetFloat(Speed, _seated ? 0f : Mathf.Max(_walker.Speed, pivoting ? 0.5f : 0f), 0.12f, deltaTime);
+            _placement.ActualSpeed = _walker.Speed;
+            _placement.GazeForward = transform.forward;
             _placement.Grounded = near && !_seated;
             Vector3? look = null;
-            if (partner) look = _partner.FocusPoint + Vector3.up * 0.2f;
-            else if (IsTalking || _waveTime >= 0f || (player - transform.position).sqrMagnitude < 16f) look = player + Vector3.up * 1.45f;
+            if (partner) look = _partner.Face;
+            else if (IsTalking || _waveTime >= 0f) look = player + Vector3.up * 1.5f;
             else if (_routine.Phase == ResidentPhase.Performing && _spots.TryGetValue(_routine.Destination, out ResidentSpot watched)) look = watched.LookAt;
             _placement.GazeTarget = near ? look : null;
             Wave();

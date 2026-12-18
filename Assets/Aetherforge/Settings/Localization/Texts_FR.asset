@@ -301,6 +301,8 @@ MonoBehaviour:
     Text: Marche
   - Key: preview.run
     Text: Course
+  - Key: preview.guard
+    Text: Garde
   - Key: preview.neutral
     Text: "Lumi\xE8re neutre"
   - Key: preview.outdoor

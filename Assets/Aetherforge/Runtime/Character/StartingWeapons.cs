@@ -1,4 +1,5 @@
 using System;
+using Aetherforge.Domain.Inventory;
 using UnityEngine;
 
 namespace Aetherforge.Character
@@ -32,8 +33,20 @@ namespace Aetherforge.Character
             public float Radius = 0.016f;
         }
 
+        public const string ItemPrefix = "equipment.weapon.";
+
         public Entry[] Weapons = Array.Empty<Entry>();
 
         public Entry Find(string id) => Array.Find(Weapons, w => w.Id == id);
+
+        internal static bool IsBow(ItemId item) =>
+            item.Value == ItemPrefix + "longbow" || item.Value == ItemPrefix + "recurve_bow";
+
+        internal Entry InSlot(CharacterLook look, EquipmentSlot slot)
+        {
+            if (look == null || !look.TryGet(slot, out ItemId item) || !item.Value.StartsWith(ItemPrefix, StringComparison.Ordinal))
+                return null;
+            return Find(item.Value.Substring(ItemPrefix.Length));
+        }
     }
 }

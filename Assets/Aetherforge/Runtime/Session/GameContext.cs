@@ -163,12 +163,17 @@ namespace Aetherforge.Session
             Look = look;
             Position = null;
             State = NewState();
-            State.Wear(CharacterLook.StartingOutfit(look).Worn);
-            // 3.2 §4: the weapon chosen in Personnaliser is given once, as a real item in its hand slot.
-            string weapon = look.Entries.Where(e => e.Key == Looks.Weapon).Select(e => e.Value).FirstOrDefault();
-            if (string.IsNullOrEmpty(weapon) || weapon == Looks.None) return;
-            var item = new ItemId("equipment.weapon." + weapon);
-            if (Catalog.TryGet(item, out _)) State.Wear(new[] { item });
+            State.Wear(StartingLook(look).Worn);
+        }
+
+        public CharacterLook StartingLook(Appearance appearance)
+        {
+            CharacterLook look = CharacterLook.StartingOutfit(appearance);
+            string weapon = appearance.Entries.FirstOrDefault(e => e.Key == Looks.Weapon).Value;
+            if (string.IsNullOrEmpty(weapon) || weapon == Looks.None) return look;
+            var item = new ItemId(StartingWeapons.ItemPrefix + weapon);
+            return Catalog.TryGet(item, out ItemDefinition definition) && definition.Slot is EquipmentSlot slot
+                ? look.Wearing(slot, item) : look;
         }
 
         /// <summary>A removed garment must not leave the character half dressed.</summary>

@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using UnityEngine;
 
 namespace Aetherforge.Character
@@ -16,10 +17,12 @@ namespace Aetherforge.Character
         [SerializeField] private float _reach = 0.45f;
         [SerializeField] private float _maxPelvisDrop = 0.32f;
         [SerializeField] private float _smoothTime = 0.07f;
+        [SerializeField] private bool _showDiagnostics;
 
         private readonly float[] _offset = new float[2], _offsetVelocity = new float[2];
         private readonly Vector3[] _normal = { Vector3.up, Vector3.up };
         private readonly bool[] _planted = new bool[2];
+        private readonly RaycastHit[] _supports = new RaycastHit[8];
         private Animator _animator;
         private float _weight, _pelvis, _pelvisVelocity, _gaze;
         private Vector3 _gazePoint;
@@ -34,6 +37,11 @@ namespace Aetherforge.Character
         /// <summary>How much the spine follows the gaze, to lean over something; 0 turns the head only.</summary>
         public float LookBody { get; set; }
         public bool HeadOnlyGaze { get; set; }
+        public Vector3? GazeForward { get; set; }
+        internal float CivilGazeWeight { get; set; } = 0.76f;
+        public float ActualSpeed { get; set; }
+        public float GazeWeight => _gaze;
+        public float GroundWeight => _weight;
 
         /// <summary>Where each hand should go (carrying, drinking, a door handle), or null to follow the animation.</summary>
         public HandGoal? LeftHand { get; set; }
@@ -47,12 +55,18 @@ namespace Aetherforge.Character
         private void OnDisable()
         {
             _weight = _pelvis = _pelvisVelocity = _gaze = 0f;
-            for (int i = 0; i < 2; i++) _offset[i] = _offsetVelocity[i] = 0f;
+            ContactError = 0f;
+            for (int i = 0; i < 2; i++)
+            {
+                _offset[i] = _offsetVelocity[i] = _hands[i] = 0f;
+                _normal[i] = Vector3.up;
+                _planted[i] = false;
+            }
         }
 
         private void OnAnimatorIK(int layer)
         {
-            if (layer != 0 || Time.deltaTime <= 0f) return;
+            if (layer != 0 || Time.deltaTime <= 0f || !_animator.isHuman) return;
             _weight = Mathf.MoveTowards(_weight, Grounded ? 1f : 0f, Time.deltaTime / (Grounded ? 0.12f : 0.06f));
             PlaceFeet();
             Reach(AvatarIKGoal.LeftHand, AvatarIKHint.LeftElbow, LeftHand, ref _hands[0], ref _handGoals[0], -1f);
@@ -102,15 +116,27 @@ namespace Aetherforge.Character
                 Vector3 normal = Vector3.up;
                 Collider surface = null;
                 var ray = new Ray(new Vector3(animated.x, root + _reach, animated.z), Vector3.down);
-                if (Physics.Raycast(ray, out RaycastHit hit, _reach * 2f, _ground, QueryTriggerInteraction.Ignore) && hit.normal.y > 0.6f)
+                int count = Physics.RaycastNonAlloc(ray, _supports, _reach * 2f, _ground, QueryTriggerInteraction.Ignore);
+                float nearest = float.PositiveInfinity;
+                for (int index = 0; index < count; index++)
                 {
+                    RaycastHit hit = _supports[index];
+                    if (hit.distance >= nearest || hit.normal.y <= 0.6f ||
+                        hit.collider.transform.IsChildOf(transform) || transform.IsChildOf(hit.collider.transform)) continue;
+                    nearest = hit.distance;
                     target = hit.point.y - root;
                     normal = hit.normal;
                     surface = hit.collider;
                 }
                 _offset[i] = Mathf.SmoothDamp(_offset[i], target, ref _offsetVelocity[i], _smoothTime);
                 _normal[i] = Vector3.Slerp(_normal[i], normal, 1f - Mathf.Exp(-Time.deltaTime / _smoothTime));
-                lowest = Mathf.Min(lowest, _offset[i]);
+                if (surface == null)
+                {
+                    Announce(i, 0f, null);
+                    SetGoal(goal, 0f);
+                    continue;
+                }
+                lowest = Mathf.Min(lowest, _offset[i] * contact);
                 Announce(i, contact, surface);
                 if (contact > 0.9f) ContactError = Mathf.Max(ContactError, Mathf.Abs(_offset[i] - target));
 
@@ -119,7 +145,7 @@ namespace Aetherforge.Character
                 _animator.SetIKPosition(goal, animated + Vector3.up * lift);
                 Quaternion tilt = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, _normal[i]), contact);
                 _animator.SetIKRotation(goal, tilt * _animator.GetIKRotation(goal));
-                SetGoal(goal, _weight);
+                SetGoal(goal, _weight * Mathf.Max(contact, Mathf.InverseLerp(0f, 0.08f, lift)));
             }
             _pelvis = Mathf.SmoothDamp(_pelvis, Mathf.Max(lowest, -_maxPelvisDrop), ref _pelvisVelocity, _smoothTime * 1.4f);
             _animator.bodyPosition += Vector3.up * (_pelvis * _weight);
@@ -156,11 +182,55 @@ namespace Aetherforge.Character
 
         private void Gaze()
         {
-            _gaze = Mathf.MoveTowards(_gaze, GazeTarget.HasValue ? 1f : 0f, Time.deltaTime * 2.2f);
-            if (GazeTarget.HasValue) _gazePoint = _gaze < 0.02f ? GazeTarget.Value : Vector3.Lerp(_gazePoint, GazeTarget.Value, 1f - Mathf.Exp(-Time.deltaTime * 6f));
+            Vector3? target = GazeTarget;
+            bool authored = HeadOnlyGaze || LookBody > 0f;
+            if (target.HasValue && !authored)
+            {
+                Transform head = _animator.GetBoneTransform(HumanBodyBones.Head);
+                Vector3 horizontal = Vector3.ProjectOnPlane(target.Value - transform.position, Vector3.up);
+                if (head == null || target.Value.y < head.position.y - 0.55f || horizontal.sqrMagnitude < 0.01f ||
+                    Vector3.Angle(GazeForward ?? transform.forward, horizontal) > 70f) target = null;
+            }
+            _gaze = Mathf.MoveTowards(_gaze, target.HasValue ? 1f : 0f, Time.deltaTime * 2.2f);
+            if (target.HasValue) _gazePoint = _gaze < 0.05f ? target.Value : Vector3.Lerp(_gazePoint, target.Value, 1f - Mathf.Exp(-Time.deltaTime * 6f));
             float eased = _gaze * _gaze * (3f - 2f * _gaze);
-            _animator.SetLookAtWeight(eased, HeadOnlyGaze ? 0f : Mathf.Max(0.12f, LookBody), 0.75f, 0f, 0.62f);
+            _animator.SetLookAtWeight(eased, HeadOnlyGaze ? 0f : Mathf.Clamp01(LookBody), authored ? 0.75f : CivilGazeWeight, 0f, 0.62f);
             if (_gaze > 0f) _animator.SetLookAtPosition(Comfortable(_gazePoint));
+        }
+
+        private void OnGUI()
+        {
+            if (!_showDiagnostics || !_animator.isInitialized || Event.current.type != EventType.Repaint) return;
+            var report = new StringBuilder(240);
+            report.AppendLine($"{GetComponentInParent<CharacterView>()?.PostureName}  |  {ActualSpeed:F2} m/s  |  Speed {_animator.GetFloat("Speed"):F2}");
+            for (int i = 0; i < _animator.layerCount; i++)
+            {
+                var state = _animator.GetCurrentAnimatorStateInfo(i);
+                var next = _animator.GetNextAnimatorStateInfo(i);
+                report.Append($"{_animator.GetLayerName(i)} {(_animator.GetLayerWeight(i)):F2} | {state.shortNameHash} → {next.shortNameHash} | {Mathf.Repeat(state.normalizedTime, 1f):F2} ");
+                foreach (var clip in _animator.GetCurrentAnimatorClipInfo(i)) report.Append($"{clip.clip.name} ({clip.weight:F2}) ");
+                report.AppendLine();
+            }
+            report.Append($"Regard: {GazeTarget?.ToString() ?? "libre"} {_gaze:F2} | IK {_weight:F2} | {_planted[0]} / {_planted[1]} | racine {transform.forward}");
+            GUI.Box(new Rect(8, 8, 860, 30 + 22 * (_animator.layerCount + 2)), report.ToString());
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (!_showDiagnostics || _animator == null || !_animator.isHuman || !_animator.isInitialized) return;
+            Transform pelvis = _animator.GetBoneTransform(HumanBodyBones.Hips);
+            Transform sternum = _animator.GetBoneTransform(HumanBodyBones.Chest);
+            Transform head = _animator.GetBoneTransform(HumanBodyBones.Head);
+            Gizmos.color = Color.yellow;
+            if (pelvis != null) Gizmos.DrawWireSphere(pelvis.position, 0.075f);
+            if (sternum != null && pelvis != null) Gizmos.DrawLine(pelvis.position, sternum.position);
+            if (head != null && _gaze > 0f) Gizmos.DrawLine(head.position, _gazePoint);
+            for (int i = 0; i < 2; i++)
+            {
+                Transform foot = _animator.GetBoneTransform(i == 0 ? HumanBodyBones.LeftFoot : HumanBodyBones.RightFoot);
+                Gizmos.color = _planted[i] ? Color.green : Color.red;
+                if (foot != null) Gizmos.DrawWireSphere(foot.position, 0.07f);
+            }
         }
 
         private float SoleHeight(int foot) => (foot == 0 ? _animator.leftFeetBottomHeight : _animator.rightFeetBottomHeight) * transform.lossyScale.y;

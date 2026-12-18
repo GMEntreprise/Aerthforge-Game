@@ -1,120 +1,104 @@
 using Aetherforge.Domain.Inventory;
-using Aetherforge.Session;
 using UnityEngine;
 
 namespace Aetherforge.Character
 {
-    /// <summary>
-    /// 3.2 §4: what the character wears in the main and off hand, seen on the body the moment it is equipped or
-    /// removed. The single source is the adventure's equipment; the inventory's mirror shows the weapons in hand, the
-    /// player in the world carries them on the back (sheathed) until a drawn state exists. One object per slot and view.
-    /// </summary>
+    /// <summary>Shows the hand slots of the current view, including temporary comparisons in the inventory.</summary>
     public sealed class EquippedWeapons : MonoBehaviour
     {
         [SerializeField] private CharacterView _view;
         [SerializeField] private StartingWeapons _weapons;
-        /// <summary>True in the inventory's mirror: held as in a guard. False on the player: carried on the back.</summary>
         [SerializeField] private bool _drawn;
 
-        private readonly Held[] _held = { new Held(), new Held() };
-        private EquipmentState _equipment;
+        private WeaponDisplay _display;
+        public GameObject MainHand => _display?.MainHand;
+        public GameObject OffHand => _display?.OffHand;
+
+        private void OnEnable()
+        {
+            _display ??= new WeaponDisplay(_view, _weapons);
+            _view.Applied += Refresh;
+            Refresh();
+        }
+
+        private void OnDisable() => _view.Applied -= Refresh;
+        private void Refresh() => _display.Refresh();
+        private void LateUpdate() => _display.Place(_drawn);
+    }
+
+    /// <summary>Owns the visible weapon instances and uses the same grip in every view.</summary>
+    internal sealed class WeaponDisplay
+    {
+        private readonly CharacterView _view;
+        private readonly StartingWeapons _weapons;
+        private readonly bool _creator;
+        private readonly Held[] _hands = { new Held(), new Held() };
 
         private sealed class Held
         {
             public GameObject Instance;
             public StartingWeapons.Entry Entry;
-            public string Item;
         }
 
-        public GameObject MainHand => _held[0].Instance;
-        public GameObject OffHand => _held[1].Instance;
-
-        private void OnEnable()
+        public WeaponDisplay(CharacterView view, StartingWeapons weapons, bool creator = false)
         {
-            _view.Applied += Refresh;
-            Bind();
+            _view = view;
+            _weapons = weapons;
+            _creator = creator;
         }
 
-        private void OnDisable()
+        public GameObject MainHand => _hands[0].Instance;
+        public GameObject OffHand => _hands[1].Instance;
+        public string MainId => _hands[0].Entry?.Id;
+        public string OffId => _hands[1].Entry?.Id;
+
+        public void Refresh()
         {
-            _view.Applied -= Refresh;
-            if (_equipment != null) _equipment.Changed -= Refresh;
-            _equipment = null;
+            Show(0, _weapons?.InSlot(_view.Look, EquipmentSlot.MainHand));
+            Show(1, _weapons?.InSlot(_view.Look, EquipmentSlot.OffHand));
         }
 
-        private void Bind()
+        private void Show(int index, StartingWeapons.Entry entry)
         {
-            EquipmentState current = GameContext.Current?.State?.Equipment;
-            if (current == _equipment) return;
-            if (_equipment != null) _equipment.Changed -= Refresh;
-            _equipment = current;
-            if (_equipment != null) _equipment.Changed += Refresh;
-            Refresh();
-        }
-
-        private void Refresh()
-        {
-            Show(0, _equipment?[EquipmentSlot.MainHand]);
-            Show(1, _equipment?[EquipmentSlot.OffHand]);
-        }
-
-        private void Show(int index, InventoryStack? stack)
-        {
-            Held held = _held[index];
-            string item = stack.HasValue && !stack.Value.IsEmpty ? stack.Value.Item.Value : null;
-            const string prefix = "equipment.weapon.";
-            StartingWeapons.Entry entry = item != null && item.StartsWith(prefix) && _weapons != null ? _weapons.Find(item.Substring(prefix.Length)) : null;
-            if (item == held.Item && held.Instance != null && held.Instance.transform.parent == _view.transform) return;
-            if (held.Instance != null) Destroy(held.Instance);
+            Held held = _hands[index];
+            if (held.Entry == entry) return;
+            if (held.Instance != null)
+            {
+                held.Instance.SetActive(false);
+                Object.Destroy(held.Instance);
+            }
             held.Instance = null;
-            held.Item = item;
             held.Entry = entry;
-            if (entry == null) return;
-            held.Instance = Instantiate(entry.Prefab, _view.transform);
-            held.Instance.name = (index == 0 ? "MainHand " : "OffHand ") + entry.Id;
+            if (entry == null || entry.Prefab == null) return;
+            held.Instance = Object.Instantiate(entry.Prefab, _view.transform);
+            string prefix = _creator ? "Weapon " : index == 0 ? "MainHand " : "OffHand ";
+            held.Instance.name = prefix + entry.Id;
             held.Instance.transform.localScale = Vector3.one;
+            held.Instance.SetActive(false);
             foreach (Transform part in held.Instance.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = _view.gameObject.layer;
-            foreach (Collider c in held.Instance.GetComponentsInChildren<Collider>()) Destroy(c);
+            foreach (Collider collider in held.Instance.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
         }
 
-        private void LateUpdate()
+        public void Place(bool drawn)
         {
-            if (_equipment == null || GameContext.Current?.State?.Equipment != _equipment) Bind();
-            if (_view.Body == null || !_view.Body.Animator.isHuman) return;
-            Animator animator = _view.Body.Animator;
-            for (int i = 0; i < _held.Length; i++)
+            Animator animator = _view.Body != null ? _view.Body.Animator : null;
+            for (int i = 0; i < _hands.Length; i++)
             {
-                Held held = _held[i];
+                Held held = _hands[i];
                 if (held.Instance == null) continue;
-                held.Instance.SetActive(_view.Body.gameObject.activeInHierarchy);
-                Pose pose;
-                if (_drawn) { if (!Hold(animator, held.Entry, out pose)) continue; }
-                else if (!Carry(animator, held.Entry, i, out pose)) continue;
-                held.Instance.transform.SetPositionAndRotation(pose.position, pose.rotation);
+                Pose pose = default;
+                Vector3 scale = held.Instance.transform.lossyScale;
+                // A left-handed bow occupies the same side as the shield; the equipped shield stays visible on the back.
+                bool inHand = drawn && !(i == 1 && _hands[0].Entry?.Hand == WeaponHand.Left);
+                bool placed = animator != null && animator.isHuman && animator.isInitialized &&
+                    (inHand ? WeaponGrip.TryHold(animator, held.Entry, scale, out pose) :
+                        Carry(animator, held.Entry, i, scale, out pose));
+                if (placed) held.Instance.transform.SetPositionAndRotation(pose.position, pose.rotation);
+                if (held.Instance.activeSelf != placed) held.Instance.SetActive(placed);
             }
         }
 
-        private static bool Hold(Animator animator, StartingWeapons.Entry entry, out Pose pose)
-        {
-            pose = default;
-            if (entry.Hand == WeaponHand.LeftForearm)
-            {
-                if (!WeaponGrip.TryForearm(animator, out WeaponGrip.Palm arm)) return false;
-                pose = WeaponGrip.Place(arm, entry.GripPosition, entry.GripRotation, entry.Radius, Vector3.one);
-                return true;
-            }
-            bool right = entry.Hand == WeaponHand.Right;
-            if (!WeaponGrip.TryPalm(animator, right, out WeaponGrip.Palm palm)) return false;
-            WeaponGrip.CloseFingers(animator, right, palm);
-            pose = WeaponGrip.Place(palm, entry.GripPosition, entry.GripRotation, entry.Radius, Vector3.one);
-            return true;
-        }
-
-        /// <summary>
-        /// On the back: a blade or haft diagonally, its grip over the right shoulder and the head down to the left;
-        /// a shield flat between the shoulder blades, face out.
-        /// </summary>
-        private static bool Carry(Animator animator, StartingWeapons.Entry entry, int index, out Pose pose)
+        private static bool Carry(Animator animator, StartingWeapons.Entry entry, int index, Vector3 scale, out Pose pose)
         {
             pose = default;
             Transform chest = animator.GetBoneTransform(HumanBodyBones.UpperChest) ?? animator.GetBoneTransform(HumanBodyBones.Chest);
@@ -139,7 +123,7 @@ namespace Aetherforge.Character
                 Vector3 z = Vector3.Cross(back, down).normalized;
                 frame.Rotation = Quaternion.LookRotation(z, Vector3.Cross(z, down));
             }
-            pose = WeaponGrip.Place(frame, entry.GripPosition, entry.GripRotation, entry.Radius, Vector3.one);
+            pose = WeaponGrip.Place(frame, entry.GripPosition, entry.GripRotation, entry.Radius, scale);
             return true;
         }
     }

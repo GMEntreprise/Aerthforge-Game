@@ -301,6 +301,8 @@ MonoBehaviour:
     Text: Caminar
   - Key: preview.run
     Text: Correr
+  - Key: preview.guard
+    Text: Guardia
   - Key: preview.neutral
     Text: Luz neutra
   - Key: preview.outdoor

@@ -40,7 +40,8 @@ namespace Aetherforge.World
         public string NameKey => _nameKey;
         public GuardianPhase Phase => _routine.Phase;
         public float CurrentSpeed => _walker.Speed;
-        public Vector3 Face => transform.position + Vector3.up * _eyeHeight;
+        public Vector3 Face => _animator != null && _animator.isHuman && _animator.GetBoneTransform(HumanBodyBones.Head) is Transform head
+            ? head.position : transform.position + Vector3.up * _eyeHeight;
 
         public string PromptKey => _promptKey;
         public Vector3 FocusPoint => transform.position + Vector3.up * 1.3f;
@@ -51,6 +52,7 @@ namespace Aetherforge.World
         private void Start()
         {
             CharacterLibrary library = GameContext.Current.Assets.Characters;
+            _view.PostureIdentity = "elwen";
             _view.Apply(CharacterLook.StartingOutfit(library.Apply(new LookPreset { Values = _appearance })));
             _animator = _view.Body.Animator;
             _placement = _view.Body.GetComponent<BodyPlacement>();
@@ -90,6 +92,8 @@ namespace Aetherforge.World
             float speed = Mathf.Max(_walker.Speed, turning ? 0.6f : 0f);
             _animator.SetFloat(Speed, speed, 0.1f, Time.deltaTime);
             _animator.SetFloat(CycleRate, speed > 0.3f ? 1f / _view.transform.lossyScale.y : 1f);
+            _placement.ActualSpeed = _walker.Speed;
+            _placement.GazeForward = transform.forward;
             _placement.Grounded = distance < FarAway;
             _placement.GazeTarget = attentive || distance < 4f && InFront(_player.position) ? _player.position + Vector3.up * 1.5f : (Vector3?)null;
         }
