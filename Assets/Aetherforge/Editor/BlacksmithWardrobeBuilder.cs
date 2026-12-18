@@ -39,6 +39,10 @@ namespace Aetherforge.EditorTools
                     Vector3[] fitted = new Vector3[source.Length];
                     Transform bone = rig.GetBoneTransform(anchor);
                     bool scarf = anchor == HumanBodyBones.Chest;
+                    Vector3 pin = Vector3.Lerp(chest, neck, 0.81f) + forward * 0.22f;
+                    Vector3 pinLocal = bone.InverseTransformPoint(pin);
+                    Quaternion pinRotation = Quaternion.Inverse(bone.rotation) * Quaternion.LookRotation(forward, Vector3.up);
+                    var weights = scarf ? new BoneWeight[source.Length] : null;
                     for (int i = 0; i < source.Length; i++)
                     {
                         Vector3 point = source[i];
@@ -48,9 +52,15 @@ namespace Aetherforge.EditorTools
                             float collar = Mathf.InverseLerp(top - 0.18f, top, point.y);
                             float drop = top - point.y;
                             Vector3 middle = Vector3.Lerp(chest, neck, Mathf.Lerp(0.65f, 1f, collar));
-                            float depth = Mathf.Lerp(0.292f + point.z * 0.35f, -point.z * 1.2f, collar);
-                            world = middle + Vector3.up * (0.035f - drop * 0.54f)
-                                + right * (point.x * 1.32f) + forward * depth;
+                            float hanging = 1f - collar;
+                            float depth = Mathf.Lerp(0.265f + point.z * 0.30f, -point.z * 1.2f, collar);
+                            float asymmetry = point.x > 0f ? 0.055f * hanging * hanging : 0f;
+                            world = middle + Vector3.up * (0.045f - drop * 0.47f + asymmetry)
+                                + right * (point.x * Mathf.Lerp(1.05f, 1.32f, collar)) + forward * depth;
+                            float influence = hanging * hanging;
+                            weights[i] = influence <= 0.5f
+                                ? new BoneWeight { boneIndex0 = 0, weight0 = 1f - influence, boneIndex1 = 1, weight1 = influence }
+                                : new BoneWeight { boneIndex0 = 1, weight0 = influence, boneIndex1 = 0, weight1 = 1f - influence };
                         }
                         else
                         {
@@ -65,6 +75,11 @@ namespace Aetherforge.EditorTools
                     mesh.RecalculateNormals();
                     mesh.RecalculateBounds();
                     if (mesh.uv.Length == mesh.vertexCount) mesh.RecalculateTangents();
+                    if (scarf)
+                    {
+                        mesh.bindposes = new[] { Matrix4x4.identity, Matrix4x4.TRS(pinLocal, pinRotation, Vector3.one).inverse };
+                        mesh.boneWeights = weights;
+                    }
                     string path = Folder + id + ".asset";
                     Mesh previous = AssetDatabase.LoadAssetAtPath<Mesh>(path);
                     if (previous == null) AssetDatabase.CreateAsset(mesh, path);
@@ -75,9 +90,27 @@ namespace Aetherforge.EditorTools
                         mesh = previous;
                     }
 
-                    var root = new GameObject(id, typeof(MeshFilter), typeof(MeshRenderer));
-                    root.GetComponent<MeshFilter>().sharedMesh = mesh;
-                    root.GetComponent<MeshRenderer>().sharedMaterials = part.sharedMaterials;
+                    var root = new GameObject(id);
+                    if (scarf)
+                    {
+                        var ends = new GameObject("ScarfEnds").transform;
+                        ends.SetParent(root.transform, false);
+                        ends.localPosition = pinLocal;
+                        ends.localRotation = pinRotation;
+                        var renderer = root.AddComponent<SkinnedMeshRenderer>();
+                        renderer.sharedMesh = mesh;
+                        renderer.sharedMaterials = part.sharedMaterials;
+                        renderer.rootBone = root.transform;
+                        renderer.bones = new[] { root.transform, ends };
+                        Bounds bounds = mesh.bounds;
+                        bounds.Expand(16f);
+                        renderer.localBounds = bounds;
+                    }
+                    else
+                    {
+                        root.AddComponent<MeshFilter>().sharedMesh = mesh;
+                        root.AddComponent<MeshRenderer>().sharedMaterials = part.sharedMaterials;
+                    }
                     PrefabUtility.SaveAsPrefabAsset(root, Folder + id + ".prefab");
                     Object.DestroyImmediate(root);
                 }

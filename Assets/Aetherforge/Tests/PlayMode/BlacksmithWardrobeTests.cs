@@ -63,7 +63,7 @@ namespace Aetherforge.Tests
 
         private static void AssertVisible(CharacterView view, ItemId item, bool expected)
         {
-            var worn = view.GetComponentsInChildren<MeshRenderer>().Where(renderer => renderer.name == item.Value).ToArray();
+            var worn = view.GetComponentsInChildren<Renderer>().Where(renderer => renderer.name == item.Value).ToArray();
             Assert.That(worn.Count(renderer => renderer.enabled), Is.EqualTo(expected ? 1 : 0), item.Value + " on " + view.name);
         }
     }
@@ -79,11 +79,11 @@ namespace Aetherforge.Tests
             Choose(Title.Kit, "category-Accessories");
             Choose(Title.Kit, "outfit.back=equipment.back.satchel");
             yield return null;
-            Assert.That(Title.Stage.View.GetComponentsInChildren<MeshRenderer>()
+            Assert.That(Title.Stage.View.GetComponentsInChildren<Renderer>()
                 .Count(renderer => renderer.enabled && renderer.name == "equipment.back.satchel"), Is.EqualTo(1));
             Choose(Title.Kit, "outfit.back=none");
             yield return null;
-            Assert.That(Title.Stage.View.GetComponentsInChildren<MeshRenderer>()
+            Assert.That(Title.Stage.View.GetComponentsInChildren<Renderer>()
                 .Any(renderer => renderer.enabled && renderer.name == "equipment.back.satchel"), Is.False);
         }
 
@@ -94,7 +94,7 @@ namespace Aetherforge.Tests
             Context.State.Wear(new[] { new ItemId("equipment.back.satchel"), new ItemId("equipment.scarf.brumeval") });
             Creator.Open("Bless", Context.Look.With(Looks.Model, "black_blacksmith"), Context.State.Equipment);
             yield return Seconds(0.4f);
-            var accessories = Title.Stage.View.GetComponentsInChildren<MeshRenderer>().Select(renderer => renderer.name);
+            var accessories = Title.Stage.View.GetComponentsInChildren<Renderer>().Select(renderer => renderer.name);
             Assert.That(accessories, Does.Contain("equipment.back.satchel"));
             Assert.That(accessories, Does.Contain("equipment.scarf.brumeval"));
         }

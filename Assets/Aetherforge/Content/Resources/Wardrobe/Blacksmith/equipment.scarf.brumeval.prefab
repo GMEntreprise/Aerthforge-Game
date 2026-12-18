@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4325629229563537267
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5539717746557227833}
+  m_Layer: 0
+  m_Name: ScarfEnds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5539717746557227833
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4325629229563537267}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.024654454, y: -0.68701094, z: 0.021940995, w: 0.7258972}
+  m_LocalPosition: {x: -20.138937, y: 21.361502, z: 1.1069531}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5143443879556368079}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4682146581249547720
 GameObject:
   m_ObjectHideFlags: 0
@@ -9,8 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5143443879556368079}
-  - component: {fileID: 101719590366880405}
-  - component: {fileID: 8997247257255259868}
+  - component: {fileID: 2183417372415528842}
   m_Layer: 0
   m_Name: equipment.scarf.brumeval
   m_TagString: Untagged
@@ -30,19 +60,12 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5539717746557227833}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &101719590366880405
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4682146581249547720}
-  m_Mesh: {fileID: 4300000, guid: 17d8c299003444994a27fd6a6d7a713c, type: 2}
---- !u!23 &8997247257255259868
-MeshRenderer:
+--- !u!137 &2183417372415528842
+SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -56,7 +79,7 @@ MeshRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
+  m_RayTracingMode: 3
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
@@ -90,4 +113,17 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: 4300000, guid: 17d8c299003444994a27fd6a6d7a713c, type: 2}
+  m_Bones:
+  - {fileID: 5143443879556368079}
+  - {fileID: 5539717746557227833}
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 5143443879556368079}
+  m_AABB:
+    m_Center: {x: -7.89787, y: 12.938312, z: 0.5243492}
+    m_Extent: {x: 20.094917, y: 27.46093, z: 23.100945}
+  m_DirtyAABB: 0

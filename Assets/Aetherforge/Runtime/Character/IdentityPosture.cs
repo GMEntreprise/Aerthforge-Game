@@ -34,12 +34,19 @@ namespace Aetherforge.Character
             return model switch
             {
                 "hooded_adventurer" or "assassin" => new IdentityPosture("Ombre", 0.65f, 120f),
+                BlacksmithWardrobe.Model => new IdentityPosture("Forgeron", 0.65f, 120f),
                 "elderly_man" or "elderly_man2" => new IdentityPosture("Ancien", 0.65f, 95f),
                 _ => new IdentityPosture("Aubin", 0.76f, 140f)
             };
         }
 
         public AnimationClip Rest => string.IsNullOrEmpty(Name) || Name == "Aubin" ? null : Resources.Load<AnimationClip>("Postures/" + Name);
+
+        public AnimationClip Run => LoadRunVariant("Course_");
+        public AnimationClip Sprint => LoadRunVariant("Sprint_");
+
+        private AnimationClip LoadRunVariant(string prefix) => Name is "Ombre" or "Forgeron"
+            ? Resources.Load<AnimationClip>("Postures/" + prefix + Name) : null;
 
         // Independent of String.GetHashCode and of the order in which the village was loaded.
         public static float Phase(string identity)

@@ -51,7 +51,8 @@ namespace Aetherforge.Character
             if (_restOverride == null || animator.runtimeAnimatorController != _restOverride)
                 _sourceController = animator.runtimeAnimatorController;
             AnimationClip rest = _profile.Rest;
-            if (!animator.isHuman || _sourceController == null || (rest == null && _guard == null))
+            AnimationClip run = _profile.Run, sprint = _profile.Sprint;
+            if (!animator.isHuman || _sourceController == null || (rest == null && run == null && sprint == null && _guard == null))
             {
                 ReleaseOverride();
                 return;
@@ -70,6 +71,8 @@ namespace Aetherforge.Character
             }
 
             Replace("Idle_17", rest);
+            Replace("Jog_Fwd_Loop", run);
+            Replace("Sprint_Loop", sprint);
             Replace("Sword_And_Shield_Idle", _guard);
             _restOverride.ApplyOverrides(clips);
             if (animator.runtimeAnimatorController != _restOverride) animator.runtimeAnimatorController = _restOverride;

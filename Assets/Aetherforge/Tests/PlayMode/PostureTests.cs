@@ -135,6 +135,29 @@ namespace Aetherforge.Tests
             Report("crouch", slides);
         }
 
+        [UnityTest]
+        public IEnumerator IdentityRunProfilesKeepTheirFeetCalibratedOnFlatGround()
+        {
+            foreach (string model in new[] { "aubin", "assassin", "black_blacksmith" })
+            {
+                yield return StandOnRunway();
+                var view = Motor.GetComponentInChildren<CharacterView>();
+                view.Apply(CharacterLook.Of(Context.Look.With(Looks.Model, model), Context.State.Equipment));
+                yield return Seconds(0.35f);
+                float leftAtRest = Body.GetBoneTransform(HumanBodyBones.LeftFoot).position.y - Position.y;
+                float rightAtRest = Body.GetBoneTransform(HumanBodyBones.RightFoot).position.y - Position.y;
+                float contactHeight = Mathf.Max(0.16f, Mathf.Min(leftAtRest, rightAtRest) + 0.045f);
+                TestContext.WriteLine($"{model} resting ankles {leftAtRest:F3} and {rightAtRest:F3} m");
+                Press(Keys.wKey);
+                yield return Seconds(0.8f);
+                var slides = new List<float>();
+                yield return MeasureSlide(5.2f, slides, contactHeight);
+                Assert.That(slides.Count, Is.GreaterThan(5), model);
+                Report(model, slides);
+                Release(Keys.wKey);
+            }
+        }
+
         /// <summary>A long flat floor away from everything, so that only the gait is measured.</summary>
         private IEnumerator StandOnRunway()
         {
@@ -161,7 +184,7 @@ namespace Aetherforge.Tests
         }
 
         /// <summary>Horizontal speed of the lowest foot while it is on the ground.</summary>
-        private IEnumerator MeasureSlide(float duration, List<float> slides)
+        private IEnumerator MeasureSlide(float duration, List<float> slides, float contactHeight = 0.16f)
         {
             Transform[] feet = { Body.GetBoneTransform(HumanBodyBones.LeftFoot), Body.GetBoneTransform(HumanBodyBones.RightFoot) };
             Vector3[] last = { feet[0].position, feet[1].position };
@@ -170,7 +193,7 @@ namespace Aetherforge.Tests
                 yield return null;
                 int low = feet[0].position.y < feet[1].position.y ? 0 : 1;
                 Vector3 moved = feet[low].position - last[low];
-                if (feet[low].position.y - Position.y < 0.16f) slides.Add(new Vector2(moved.x, moved.z).magnitude / Time.deltaTime);
+                if (feet[low].position.y - Position.y < contactHeight) slides.Add(new Vector2(moved.x, moved.z).magnitude / Time.deltaTime);
                 last[0] = feet[0].position;
                 last[1] = feet[1].position;
             }

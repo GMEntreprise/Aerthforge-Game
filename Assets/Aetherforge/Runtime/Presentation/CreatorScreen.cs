@@ -225,6 +225,9 @@ namespace Aetherforge.Presentation
                     _kit.Raw(row, item.IsEmpty ? _kit["equipment.nothing"] : _kit[_kit.Game.Assets.Items.Entry(item.Item).NameKey], "field-value");
                 }
             }
+            if ((_equipment == null || !_equipment[EquipmentSlot.Scarf].IsEmpty) &&
+                Library.Fields.FirstOrDefault(field => field.Id == Looks.ScarfDye) is LookField dye)
+                BuildField(dye);
         }
 
         private static PreviewFraming FramingOf(AppearanceCategory category)
