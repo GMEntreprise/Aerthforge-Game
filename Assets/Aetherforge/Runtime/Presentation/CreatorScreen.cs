@@ -187,7 +187,14 @@ namespace Aetherforge.Presentation
             _refresh.Clear();
             _kit.Text(_controls, "creator.category." + category, "section");
             if (category == AppearanceCategory.Identity) BuildIdentity();
-            else if (Realistic) { RealisticNote(); RefreshControls(); return; }
+            else if (Realistic)
+            {
+                if (category == AppearanceCategory.Accessories && _editor.Current[Looks.Model] == BlacksmithWardrobe.Model)
+                    BuildBlacksmithAccessories();
+                else RealisticNote();
+                RefreshControls();
+                return;
+            }
             foreach (LookField field in FieldsOf(category)) BuildField(field);
             if (category != AppearanceCategory.Identity)
             {
@@ -198,6 +205,26 @@ namespace Aetherforge.Presentation
                 _kit.Button(row, "creator.reset", () => _editor.ResetCategory(category), "segment");
             }
             RefreshControls();
+        }
+
+        private void BuildBlacksmithAccessories()
+        {
+            foreach (EquipmentSlot slot in new[] { EquipmentSlot.Scarf, EquipmentSlot.Back })
+            {
+                string key = Looks.OutfitOf(slot);
+                if (_equipment == null)
+                {
+                    LookField field = Library.Fields.FirstOrDefault(candidate => candidate.Id == key);
+                    if (field != null) BuildField(field);
+                }
+                else
+                {
+                    InventoryStack item = _equipment[slot];
+                    VisualElement row = _kit.Box(_controls, "field-header");
+                    _kit.Text(row, key, "field-label");
+                    _kit.Raw(row, item.IsEmpty ? _kit["equipment.nothing"] : _kit[_kit.Game.Assets.Items.Entry(item.Item).NameKey], "field-value");
+                }
+            }
         }
 
         private static PreviewFraming FramingOf(AppearanceCategory category)

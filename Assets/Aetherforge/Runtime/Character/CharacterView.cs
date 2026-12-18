@@ -34,6 +34,7 @@ namespace Aetherforge.Character
         private readonly HashSet<string> _visible = new HashSet<string>(StringComparer.Ordinal);
         private MaterialPropertyBlock _block;
         private bool _knightSkinApplied;
+        private BlacksmithWardrobe _blacksmithWardrobe;
 
         /// <summary>Raised when the animated body is replaced by the other one.</summary>
         public event Action<CharacterBody> BodyChanged;
@@ -114,6 +115,11 @@ namespace Aetherforge.Character
                 _visible.Clear();
                 foreach (SkinnedMeshRenderer part in body.Parts) _visible.Add(part.name);
                 body.Show(_visible);
+                if (identity == BlacksmithWardrobe.Model && body != _realistic)
+                {
+                    _blacksmithWardrobe ??= new BlacksmithWardrobe(body);
+                    _blacksmithWardrobe.Apply(look, _library);
+                }
                 Applied?.Invoke();
                 return;
             }

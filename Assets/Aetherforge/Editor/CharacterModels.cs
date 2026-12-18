@@ -152,36 +152,63 @@ namespace Aetherforge.EditorTools
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Aetherforge/Animation/Régénérer les portraits du catalogue")]
+        public static void RefreshPortraits()
+        {
+            foreach (var (id, _, model) in All()) Thumbnail(id, model, refresh: true);
+        }
+
+        internal static Animator EvaluatePortraitRest(GameObject body)
+        {
+            Animator animator = body.GetComponent<Animator>();
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(AubinBuilder.Override) as RuntimeAnimatorController
+                ?? Paths.Require<RuntimeAnimatorController>(ContentSetup.Animator);
+            animator.applyRootMotion = false;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.Rebind();
+            animator.SetBool("Grounded", true);
+            animator.SetFloat("Speed", 0f);
+            animator.Play("Base Layer.Locomotion", 0, 0.13f);
+            animator.Update(0f);
+            return animator;
+        }
+
+        internal static Vector3 PortraitForward(Animator rig)
+        {
+            Vector3 right = rig.GetBoneTransform(HumanBodyBones.RightUpperLeg).position
+                - rig.GetBoneTransform(HumanBodyBones.LeftUpperLeg).position;
+            return Vector3.Cross(right, Vector3.up).normalized;
+        }
+
         /// <summary>A 256 px portrait in the studio light, at rest (Idle_17), saved beside the model once.</summary>
-        private static Texture2D Thumbnail(string id, string model)
+        private static Texture2D Thumbnail(string id, string model, bool refresh = false)
         {
             string path = Paths.Generated + "/Thumbnails/model_" + id + ".png";
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(path) != null) return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (!refresh && AssetDatabase.LoadAssetAtPath<Texture2D>(path) is Texture2D existing) return existing;
             Paths.EnsureFolder(Paths.Generated + "/Thumbnails");
             var root = new GameObject("ThumbnailStage");
             try
             {
                 var body = (GameObject)Object.Instantiate(Paths.Require<GameObject>(model), root.transform);
-                body.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-                Animator animator = body.GetComponent<Animator>();
-                animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(AubinBuilder.Override) as RuntimeAnimatorController
-                    ?? Paths.Require<RuntimeAnimatorController>(ContentSetup.Animator);
-                animator.Rebind();
-                animator.Update(0.5f);
-                Bounds b = body.GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((x, y) => { x.Encapsulate(y); return x; });
+                Animator rig = EvaluatePortraitRest(body);
+                Vector3 direction = Quaternion.Euler(0f, 20f, 0f) * PortraitForward(rig);
+                Vector3 head = rig.GetBoneTransform(HumanBodyBones.Head).position;
+                Vector3 feet = (rig.GetBoneTransform(HumanBodyBones.LeftFoot).position
+                    + rig.GetBoneTransform(HumanBodyBones.RightFoot).position) * 0.5f;
+                float height = Mathf.Max(head.y - feet.y + 0.34f, 1.65f);
+                Vector3 target = Vector3.Lerp(feet, head, 0.52f) + Vector3.up * 0.04f;
                 var light = new GameObject("Key", typeof(Light)).GetComponent<Light>();
                 light.transform.SetParent(root.transform);
                 light.type = LightType.Directional;
                 light.intensity = 1.4f;
                 light.color = new Color(1f, 0.96f, 0.9f);
-                light.transform.rotation = Quaternion.Euler(25f, 160f, 0f);
+                light.transform.rotation = Quaternion.LookRotation(-direction - Vector3.up * 0.55f + Vector3.Cross(direction, Vector3.up) * 0.35f);
                 var camera = new GameObject("Lens", typeof(Camera)).GetComponent<Camera>();
                 camera.transform.SetParent(root.transform);
                 camera.clearFlags = CameraClearFlags.SolidColor;
                 camera.backgroundColor = new Color(0.07f, 0.09f, 0.15f, 1f);
                 camera.fieldOfView = 22f;
-                Vector3 target = new Vector3(b.center.x, b.min.y + b.size.y * 0.55f, b.center.z);
-                camera.transform.position = target + Vector3.forward * (b.size.y * 2.6f);
+                camera.transform.position = target + direction * (height * 3.03f);
                 camera.transform.LookAt(target);
                 camera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
                 var texture = new RenderTexture(256, 256, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -195,6 +222,7 @@ namespace Aetherforge.EditorTools
                 System.IO.File.WriteAllBytes(path, image.EncodeToPNG());
                 Object.DestroyImmediate(image);
                 texture.Release();
+                Object.DestroyImmediate(texture);
             }
             finally
             {
